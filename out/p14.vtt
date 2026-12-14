@@ -1,0 +1,1498 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.322
+Okay.
+
+2
+00:00:00.322 --> 00:00:01.934
+This is problem fourteen.
+
+3
+00:00:01.934 --> 00:00:05.029
+We will go very slowly, one tiny step at a time.
+
+4
+00:00:05.029 --> 00:00:08.446
+I will explain every word before we use it, so you do
+
+5
+00:00:08.446 --> 00:00:11.090
+not need to remember anything from class.
+
+6
+00:00:11.690 --> 00:00:13.891
+First, what is this problem about?
+
+7
+00:00:13.891 --> 00:00:15.704
+Picture a frog on lily pads.
+
+8
+00:00:15.704 --> 00:00:18.811
+Every second it hops to a pad, chosen by chance.
+
+9
+00:00:18.811 --> 00:00:21.206
+But two of the pads are sticky traps.
+
+10
+00:00:21.206 --> 00:00:25.090
+Once the frog lands on a sticky pad, it stays there forever.
+
+11
+00:00:25.690 --> 00:00:27.470
+This is called a Markov chain.
+
+12
+00:00:27.470 --> 00:00:29.071
+The pads are called states.
+
+13
+00:00:29.071 --> 00:00:32.452
+Here we have four states, named one, two, three and four.
+
+14
+00:00:32.452 --> 00:00:35.952
+We will find which pads are traps, the chance the frog ends
+
+15
+00:00:35.952 --> 00:00:39.808
+up stuck on a particular trap, where the whole table settles, and
+
+16
+00:00:39.808 --> 00:00:41.647
+how long it takes to get stuck.
+
+17
+00:00:42.247 --> 00:00:44.351
+How do we write down the chances?
+
+18
+00:00:44.351 --> 00:00:47.603
+In a table called the transition matrix, capital P.
+
+19
+00:00:47.603 --> 00:00:49.962
+Here is a tiny example with two pads.
+
+20
+00:00:49.962 --> 00:00:51.747
+Row means where you are now.
+
+21
+00:00:51.747 --> 00:00:53.787
+Column means where you hop next.
+
+22
+00:00:54.387 --> 00:00:57.737
+Row one says, from pad one, the chance to hop to pad
+
+23
+00:00:57.737 --> 00:01:01.152
+one is zero point seven, and the chance to hop to pad
+
+24
+00:01:01.152 --> 00:01:02.698
+two is zero point three.
+
+25
+00:01:02.698 --> 00:01:06.241
+We write that as p sub one two equals zero point three.
+
+26
+00:01:06.241 --> 00:01:10.106
+The small p, with the row number first and the column number
+
+27
+00:01:10.106 --> 00:01:13.843
+second, is the chance to hop from that row to that column.
+
+28
+00:01:14.443 --> 00:01:18.177
+A row lists every place the next hop can go, so each
+
+29
+00:01:18.177 --> 00:01:19.542
+row adds up to one.
+
+30
+00:01:19.542 --> 00:01:20.547
+Check row one.
+
+31
+00:01:20.547 --> 00:01:23.851
+Zero point seven plus zero point three is one.
+
+32
+00:01:24.451 --> 00:01:27.171
+Now the real matrix for our problem.
+
+33
+00:01:27.171 --> 00:01:29.664
+Row one is one, zero, zero, zero.
+
+34
+00:01:29.664 --> 00:01:32.459
+Row two is one quarter in every spot.
+
+35
+00:01:32.459 --> 00:01:35.783
+Row three is zero, one half, zero, one half.
+
+36
+00:01:35.783 --> 00:01:38.351
+Row four is zero, zero, zero, one.
+
+37
+00:01:38.951 --> 00:01:40.553
+First, a safety check.
+
+38
+00:01:40.553 --> 00:01:42.374
+Each row must add to one.
+
+39
+00:01:42.374 --> 00:01:46.671
+Row one is one plus zero plus zero plus zero, which is one.
+
+40
+00:01:46.671 --> 00:01:49.147
+Row two is one quarter four times.
+
+41
+00:01:49.147 --> 00:01:52.351
+Four quarters is four fourths, which is one.
+
+42
+00:01:52.951 --> 00:01:57.082
+Row three is zero plus one half plus zero plus one half.
+
+43
+00:01:57.082 --> 00:01:58.409
+Two halves is one.
+
+44
+00:01:58.409 --> 00:02:01.950
+Row four is zero, zero, zero, one, which is one.
+
+45
+00:02:01.950 --> 00:02:03.351
+All four rows pass.
+
+46
+00:02:03.951 --> 00:02:06.002
+Now we read each row as a story.
+
+47
+00:02:06.002 --> 00:02:08.310
+Row one has a one in the first spot.
+
+48
+00:02:08.310 --> 00:02:11.323
+So from state one, the only hop is back to one.
+
+49
+00:02:11.323 --> 00:02:15.041
+We draw that as an arrow from one to one, with chance one.
+
+50
+00:02:15.641 --> 00:02:18.151
+Row two has one quarter in every spot.
+
+51
+00:02:18.151 --> 00:02:21.718
+So from two, the frog hops to one, two, three or four,
+
+52
+00:02:21.718 --> 00:02:23.634
+each with chance one quarter.
+
+53
+00:02:23.634 --> 00:02:25.219
+It can even stay at two.
+
+54
+00:02:25.819 --> 00:02:30.109
+Row three has one half at column two, and one half at column four.
+
+55
+00:02:30.109 --> 00:02:34.920
+So from three, the frog hops to two or to four, each with chance one half.
+
+56
+00:02:34.920 --> 00:02:38.235
+It never stays at three, because that spot is zero.
+
+57
+00:02:38.835 --> 00:02:41.245
+Row four has a one in the last spot.
+
+58
+00:02:41.245 --> 00:02:44.124
+So from four, the only hop is back to four.
+
+59
+00:02:44.124 --> 00:02:46.735
+An arrow from four to four, chance one.
+
+60
+00:02:47.335 --> 00:02:47.739
+Part A.
+
+61
+00:02:47.739 --> 00:02:50.736
+Which states are absorbing, and which are transient?
+
+62
+00:02:50.736 --> 00:02:52.235
+Let me explain both words.
+
+63
+00:02:52.835 --> 00:02:56.201
+Absorbing means once you are there, you never leave.
+
+64
+00:02:56.201 --> 00:03:00.021
+The chance of hopping from the state back to itself is one.
+
+65
+00:03:00.021 --> 00:03:03.905
+On your cheat sheet, under Markov chains, it says state s is
+
+66
+00:03:03.905 --> 00:03:06.235
+absorbing when p sub s s equals one.
+
+67
+00:03:06.835 --> 00:03:10.186
+To check this, look at the diagonal of the matrix.
+
+68
+00:03:10.186 --> 00:03:14.007
+That is row one column one, row two column two, row three
+
+69
+00:03:14.007 --> 00:03:16.621
+column three, and row four column four.
+
+70
+00:03:16.621 --> 00:03:19.235
+The line from top left to bottom right.
+
+71
+00:03:19.835 --> 00:03:21.281
+Read the diagonal.
+
+72
+00:03:21.281 --> 00:03:22.968
+p sub one one is one.
+
+73
+00:03:22.968 --> 00:03:25.298
+p sub two two is one quarter.
+
+74
+00:03:25.298 --> 00:03:27.387
+p sub three three is zero.
+
+75
+00:03:27.387 --> 00:03:29.235
+p sub four four is one.
+
+76
+00:03:29.835 --> 00:03:33.202
+Only p sub one one and p sub four four equal one.
+
+77
+00:03:33.202 --> 00:03:35.745
+So states one and four are absorbing.
+
+78
+00:03:35.745 --> 00:03:37.875
+These are the two sticky traps.
+
+79
+00:03:38.475 --> 00:03:39.502
+Now transient.
+
+80
+00:03:39.502 --> 00:03:41.555
+First a new word, reachable.
+
+81
+00:03:41.555 --> 00:03:46.322
+State j is reachable from i if you can follow arrows from i to j.
+
+82
+00:03:46.322 --> 00:03:51.015
+The set of all states reachable from i is called capital A of i.
+
+83
+00:03:51.615 --> 00:03:52.881
+Two small symbols.
+
+84
+00:03:52.881 --> 00:03:54.358
+This one means is in.
+
+85
+00:03:54.358 --> 00:03:57.452
+So j in A of i reads j is in the set A of i.
+
+86
+00:03:57.452 --> 00:04:00.265
+The crossed out version means is not in.
+
+87
+00:04:00.265 --> 00:04:02.515
+And the double arrow means then.
+
+88
+00:04:03.115 --> 00:04:07.177
+The come back rule is on your cheat sheet, under Markov chains.
+
+89
+00:04:07.177 --> 00:04:11.045
+A state i is recurrent, meaning the frog always can get back
+
+90
+00:04:11.045 --> 00:04:14.655
+to it, if everything reachable from i can get back to i.
+
+91
+00:04:14.655 --> 00:04:17.621
+If this fails for some j, then i is transient.
+
+92
+00:04:18.221 --> 00:04:21.851
+So state i is transient if it reaches some state j that
+
+93
+00:04:21.851 --> 00:04:23.237
+never gets back to i.
+
+94
+00:04:23.237 --> 00:04:24.887
+Think of a one way slide.
+
+95
+00:04:24.887 --> 00:04:28.121
+You can slide down, but you cannot climb back up.
+
+96
+00:04:28.721 --> 00:04:29.749
+Test state two.
+
+97
+00:04:29.749 --> 00:04:31.325
+Can it reach state one?
+
+98
+00:04:31.325 --> 00:04:36.259
+Yes, in one hop, because p sub two one is one quarter, bigger than zero.
+
+99
+00:04:36.259 --> 00:04:37.766
+So one is in A of two.
+
+100
+00:04:38.366 --> 00:04:40.374
+Can state one get back to two?
+
+101
+00:04:40.374 --> 00:04:42.850
+From one the only hop is back to one.
+
+102
+00:04:42.850 --> 00:04:45.727
+So A of one is just the set containing one.
+
+103
+00:04:45.727 --> 00:04:47.266
+Two is not in A of one.
+
+104
+00:04:47.866 --> 00:04:48.911
+Put it together.
+
+105
+00:04:48.911 --> 00:04:52.502
+State two reaches one, but one never comes back to two.
+
+106
+00:04:52.502 --> 00:04:54.069
+That is a one way slide.
+
+107
+00:04:54.069 --> 00:04:55.766
+So state two is transient.
+
+108
+00:04:56.366 --> 00:04:58.101
+Same test for state three.
+
+109
+00:04:58.101 --> 00:05:01.771
+It can reach state four in one hop, because p sub three
+
+110
+00:05:01.771 --> 00:05:04.106
+four is one half, bigger than zero.
+
+111
+00:05:04.106 --> 00:05:05.774
+So four is in A of three.
+
+112
+00:05:06.374 --> 00:05:08.446
+Can state four get back to three?
+
+113
+00:05:08.446 --> 00:05:10.895
+From four the only hop is back to four.
+
+114
+00:05:10.895 --> 00:05:13.721
+So A of four is just the set containing four.
+
+115
+00:05:13.721 --> 00:05:15.354
+Three is not in A of four.
+
+116
+00:05:15.954 --> 00:05:19.554
+So three reaches four, but four never comes back to three.
+
+117
+00:05:19.554 --> 00:05:21.354
+State three is transient too.
+
+118
+00:05:21.954 --> 00:05:23.945
+So what did we just do in part A?
+
+119
+00:05:23.945 --> 00:05:24.548
+Two moves.
+
+120
+00:05:24.548 --> 00:05:27.443
+Look at the diagonal, and a one means absorbing.
+
+121
+00:05:27.443 --> 00:05:30.941
+For each other state, find a state it can reach that never
+
+122
+00:05:30.941 --> 00:05:33.354
+comes back, and that makes it transient.
+
+123
+00:05:33.954 --> 00:05:34.393
+Part B.
+
+124
+00:05:34.393 --> 00:05:38.843
+For each starting state, find the chance of getting stuck in state one.
+
+125
+00:05:38.843 --> 00:05:41.224
+Starting at one, two, three, and four.
+
+126
+00:05:41.224 --> 00:05:42.854
+Let me name these chances.
+
+127
+00:05:43.454 --> 00:05:46.797
+Little a sub i is the chance the chain ends stuck at
+
+128
+00:05:46.797 --> 00:05:48.275
+one, if it starts at i.
+
+129
+00:05:48.275 --> 00:05:52.004
+We want a sub one, a sub two, a sub three, and a sub four.
+
+130
+00:05:52.604 --> 00:05:56.820
+Before the rules, a tiny lesson on a trick called first step analysis.
+
+131
+00:05:56.820 --> 00:05:58.025
+Say you play a game.
+
+132
+00:05:58.025 --> 00:06:01.879
+With chance one half, your first move lands on a winning square,
+
+133
+00:06:01.879 --> 00:06:03.626
+where your win chance is one.
+
+134
+00:06:03.626 --> 00:06:08.504
+With chance one half, it lands on a losing square, where your win chance is zero.
+
+135
+00:06:09.104 --> 00:06:12.921
+Your overall win chance is, for each case, the chance of the
+
+136
+00:06:12.921 --> 00:06:16.166
+case times the win chance from there, all added up.
+
+137
+00:06:16.166 --> 00:06:19.856
+One half times one, plus one half times zero, is one half.
+
+138
+00:06:19.856 --> 00:06:20.938
+That is the idea.
+
+139
+00:06:20.938 --> 00:06:26.282
+Split by where the first hop lands, then add chance of case times answer from there.
+
+140
+00:06:26.282 --> 00:06:30.672
+This is called LoTP on your cheat sheet, under Probability of events.
+
+141
+00:06:31.272 --> 00:06:36.509
+Now the rules from your cheat sheet, under Markov chains, called absorption probability.
+
+142
+00:06:36.509 --> 00:06:40.913
+Here the target is state one, because that is the state we want to end in.
+
+143
+00:06:40.913 --> 00:06:43.531
+Rule one, for the target, the chance is one.
+
+144
+00:06:43.531 --> 00:06:47.161
+Rule two, for the other absorbing states, the chance is zero.
+
+145
+00:06:47.161 --> 00:06:50.672
+Rule three, for a transient state, use first step analysis.
+
+146
+00:06:51.272 --> 00:06:55.172
+The big sigma sign just means add up one term for each state j.
+
+147
+00:06:55.772 --> 00:06:56.598
+Start at one.
+
+148
+00:06:56.598 --> 00:06:58.694
+The frog is already stuck at one.
+
+149
+00:06:58.694 --> 00:07:00.092
+So that chance is one.
+
+150
+00:07:00.092 --> 00:07:01.172
+That is rule one.
+
+151
+00:07:01.772 --> 00:07:02.623
+Start at four.
+
+152
+00:07:02.623 --> 00:07:06.210
+The frog is stuck at four forever, so it never gets to one.
+
+153
+00:07:06.210 --> 00:07:08.702
+That is rule two, and the chance is zero.
+
+154
+00:07:09.302 --> 00:07:12.316
+State two is transient, so use rule three.
+
+155
+00:07:12.316 --> 00:07:15.833
+The first hop lands on j with chance p sub two j.
+
+156
+00:07:15.833 --> 00:07:18.991
+From j, the chance to end at one is a sub j.
+
+157
+00:07:18.991 --> 00:07:22.292
+We write one term for each j from one to four.
+
+158
+00:07:22.892 --> 00:07:24.985
+Put in the numbers from row two.
+
+159
+00:07:24.985 --> 00:07:27.144
+Every p sub two j is one quarter.
+
+160
+00:07:27.144 --> 00:07:30.807
+Notice a sub two shows up on the right side too, because
+
+161
+00:07:30.807 --> 00:07:33.292
+the frog can hop from two back to two.
+
+162
+00:07:33.892 --> 00:07:37.412
+Put in a sub one equals one, and a sub four equals zero.
+
+163
+00:07:38.012 --> 00:07:38.627
+Clean up.
+
+164
+00:07:38.627 --> 00:07:41.155
+One quarter times one is one quarter.
+
+165
+00:07:41.155 --> 00:07:44.912
+One quarter times zero is zero, so that term drops out.
+
+166
+00:07:45.512 --> 00:07:50.278
+State three is transient too, so use rule three with i equal to three.
+
+167
+00:07:50.278 --> 00:07:51.912
+Row three of the matrix.
+
+168
+00:07:52.512 --> 00:07:54.850
+Put in the numbers from row three.
+
+169
+00:07:54.850 --> 00:07:58.083
+p sub three one is zero, p sub three two is one
+
+170
+00:07:58.083 --> 00:08:02.622
+half, p sub three three is zero, and p sub three four is one half.
+
+171
+00:08:03.222 --> 00:08:07.122
+Zero times anything is zero, so the zero terms drop out.
+
+172
+00:08:07.722 --> 00:08:09.834
+Put in a sub four equals zero.
+
+173
+00:08:09.834 --> 00:08:11.806
+One half times zero is zero.
+
+174
+00:08:11.806 --> 00:08:14.622
+So a sub three is one half of a sub two.
+
+175
+00:08:15.222 --> 00:08:18.189
+Now we have two equations with two unknowns.
+
+176
+00:08:18.189 --> 00:08:20.548
+Let's get down to just one unknown.
+
+177
+00:08:20.548 --> 00:08:23.649
+Put one half a sub two in place of a sub three
+
+178
+00:08:23.649 --> 00:08:25.672
+in the equation for a sub two.
+
+179
+00:08:26.272 --> 00:08:27.978
+Multiply the fractions.
+
+180
+00:08:27.978 --> 00:08:30.573
+Top times top, bottom times bottom.
+
+181
+00:08:30.573 --> 00:08:32.130
+One times one is one.
+
+182
+00:08:32.130 --> 00:08:33.909
+Four times two is eight.
+
+183
+00:08:33.909 --> 00:08:37.172
+So one quarter times one half is one eighth.
+
+184
+00:08:37.772 --> 00:08:39.862
+Put the one eighth back into the equation.
+
+185
+00:08:40.462 --> 00:08:43.390
+Now we move the a sub two terms to the left side.
+
+186
+00:08:43.390 --> 00:08:45.362
+We subtract them from both sides.
+
+187
+00:08:45.962 --> 00:08:47.404
+Combine the left side.
+
+188
+00:08:47.404 --> 00:08:49.305
+Use a common bottom of eight.
+
+189
+00:08:49.305 --> 00:08:51.731
+A sub two is eight eighths a sub two.
+
+190
+00:08:51.731 --> 00:08:55.205
+One quarter is two eighths, top and bottom times two.
+
+191
+00:08:55.205 --> 00:08:56.582
+And one eighth stays.
+
+192
+00:08:57.182 --> 00:08:59.358
+Eight minus two minus one is five.
+
+193
+00:08:59.358 --> 00:09:02.110
+So the left side is five eighths a sub two.
+
+194
+00:09:02.710 --> 00:09:06.610
+So the equation is five eighths a sub two equals one quarter.
+
+195
+00:09:07.210 --> 00:09:11.137
+To get a sub two alone, divide both sides by five eighths.
+
+196
+00:09:11.137 --> 00:09:15.334
+Dividing by a fraction is the same as multiplying by its flip.
+
+197
+00:09:15.334 --> 00:09:18.110
+The flip of five eighths is eight fifths.
+
+198
+00:09:18.710 --> 00:09:19.394
+Simplify.
+
+199
+00:09:19.394 --> 00:09:21.675
+Divide top and bottom by four.
+
+200
+00:09:21.675 --> 00:09:23.879
+Eight divided by four is two.
+
+201
+00:09:23.879 --> 00:09:26.236
+Twenty divided by four is five.
+
+202
+00:09:26.236 --> 00:09:28.288
+So a sub two is two fifths.
+
+203
+00:09:28.888 --> 00:09:30.053
+Now a sub three.
+
+204
+00:09:30.053 --> 00:09:33.620
+Use a sub three equals one half a sub two, with a
+
+205
+00:09:33.620 --> 00:09:35.658
+sub two equal to two fifths.
+
+206
+00:09:35.658 --> 00:09:37.187
+One times two is two.
+
+207
+00:09:37.187 --> 00:09:38.788
+Two times five is ten.
+
+208
+00:09:39.388 --> 00:09:40.029
+Simplify.
+
+209
+00:09:40.029 --> 00:09:42.095
+Divide top and bottom by two.
+
+210
+00:09:42.095 --> 00:09:43.804
+Two tenths is one fifth.
+
+211
+00:09:44.404 --> 00:09:45.933
+Now let's check our work.
+
+212
+00:09:45.933 --> 00:09:49.237
+Put a sub two equals two fifths and a sub three equals
+
+213
+00:09:49.237 --> 00:09:52.908
+one fifth into the right side of the equation for a sub two.
+
+214
+00:09:52.908 --> 00:09:54.804
+It should give back two fifths.
+
+215
+00:09:55.404 --> 00:09:56.741
+Multiply the pieces.
+
+216
+00:09:56.741 --> 00:09:59.884
+One quarter times two fifths is two twentieths.
+
+217
+00:09:59.884 --> 00:10:02.892
+One quarter times one fifth is one twentieth.
+
+218
+00:10:03.492 --> 00:10:06.497
+Now use a bottom of twenty for all of them.
+
+219
+00:10:06.497 --> 00:10:08.663
+One quarter is five twentieths.
+
+220
+00:10:08.663 --> 00:10:10.898
+Five plus two plus one is eight.
+
+221
+00:10:10.898 --> 00:10:13.623
+Eight twentieths reduces to two fifths.
+
+222
+00:10:13.623 --> 00:10:14.392
+It matches.
+
+223
+00:10:14.992 --> 00:10:17.164
+So what did we just do in part B?
+
+224
+00:10:17.164 --> 00:10:17.888
+Four moves.
+
+225
+00:10:17.888 --> 00:10:20.126
+Set the trap values, one and zero.
+
+226
+00:10:20.126 --> 00:10:23.746
+Write the first step equation for each transient state.
+
+227
+00:10:23.746 --> 00:10:26.773
+Put one into the other so one unknown is left.
+
+228
+00:10:26.773 --> 00:10:27.892
+Solve, and check.
+
+229
+00:10:28.492 --> 00:10:29.001
+Part C.
+
+230
+00:10:29.001 --> 00:10:31.107
+Find the limit of P to the n.
+
+231
+00:10:31.107 --> 00:10:32.995
+First, what is P to the n?
+
+232
+00:10:32.995 --> 00:10:37.644
+It is the same kind of table, but for n hops instead of one hop.
+
+233
+00:10:37.644 --> 00:10:41.130
+The entry in row i and column j is the chance of
+
+234
+00:10:41.130 --> 00:10:44.108
+being at j after n hops, starting from i.
+
+235
+00:10:44.708 --> 00:10:49.628
+Limit as n goes to infinity means what the table settles to when n is huge.
+
+236
+00:10:49.628 --> 00:10:53.171
+So we are asking, after a very long time, where is the
+
+237
+00:10:53.171 --> 00:10:55.204
+frog, starting from each state?
+
+238
+00:10:55.804 --> 00:10:57.522
+Columns two and three first.
+
+239
+00:10:57.522 --> 00:11:01.756
+States two and three are transient, so the frog leaves them for good.
+
+240
+00:11:01.756 --> 00:11:05.008
+After a very long time, the chance of being at two or
+
+241
+00:11:05.008 --> 00:11:07.523
+at three shrinks to zero, from any start.
+
+242
+00:11:07.523 --> 00:11:10.714
+So columns two and three of the limit are all zeros.
+
+243
+00:11:11.314 --> 00:11:11.850
+Row one.
+
+244
+00:11:11.850 --> 00:11:12.720
+Start at one.
+
+245
+00:11:12.720 --> 00:11:16.268
+The frog stays at one at every step, so the chance of
+
+246
+00:11:16.268 --> 00:11:18.076
+being at one is always one.
+
+247
+00:11:18.076 --> 00:11:20.352
+It is never at two, three or four.
+
+248
+00:11:20.352 --> 00:11:23.431
+Row one of the limit is one, zero, zero, zero.
+
+249
+00:11:24.031 --> 00:11:24.642
+Row four.
+
+250
+00:11:24.642 --> 00:11:25.593
+Start at four.
+
+251
+00:11:25.593 --> 00:11:28.107
+The frog stays at four at every step.
+
+252
+00:11:28.107 --> 00:11:30.348
+It is never at one, two or three.
+
+253
+00:11:30.348 --> 00:11:33.541
+Row four of the limit is zero, zero, zero, one.
+
+254
+00:11:34.141 --> 00:11:34.677
+Row two.
+
+255
+00:11:34.677 --> 00:11:35.547
+Start at two.
+
+256
+00:11:35.547 --> 00:11:38.895
+In the end, the frog has left two and three, so it
+
+257
+00:11:38.895 --> 00:11:40.703
+is stuck at one or at four.
+
+258
+00:11:40.703 --> 00:11:44.051
+The chance it is stuck at one is exactly a sub two
+
+259
+00:11:44.051 --> 00:11:46.260
+from part B, which is two fifths.
+
+260
+00:11:46.260 --> 00:11:49.541
+So the limit of P sub two one of n is two fifths.
+
+261
+00:11:50.141 --> 00:11:53.293
+It is stuck at four with the rest of the chance.
+
+262
+00:11:53.293 --> 00:11:55.066
+The two chances add to one.
+
+263
+00:11:55.066 --> 00:11:56.445
+One minus two fifths.
+
+264
+00:11:56.445 --> 00:11:58.086
+Write one as five fifths.
+
+265
+00:11:58.086 --> 00:12:01.041
+Five fifths minus two fifths is three fifths.
+
+266
+00:12:01.641 --> 00:12:03.441
+Write row two of the limit.
+
+267
+00:12:03.441 --> 00:12:05.108
+Column one is two fifths.
+
+268
+00:12:05.108 --> 00:12:07.174
+Columns two and three are zero.
+
+269
+00:12:07.174 --> 00:12:09.041
+Column four is three fifths.
+
+270
+00:12:09.641 --> 00:12:11.387
+Row three, in the same way.
+
+271
+00:12:11.387 --> 00:12:16.041
+The chance of ending stuck at one is a sub three from part B, one fifth.
+
+272
+00:12:16.641 --> 00:12:19.737
+It ends stuck at four with the rest of the chance.
+
+273
+00:12:19.737 --> 00:12:24.257
+One minus one fifth is five fifths minus one fifth, which is four fifths.
+
+274
+00:12:24.857 --> 00:12:26.713
+Write row three of the limit.
+
+275
+00:12:26.713 --> 00:12:28.953
+One fifth, zero, zero, four fifths.
+
+276
+00:12:29.553 --> 00:12:32.953
+Now stack the four rows in order, one, two, three, four.
+
+277
+00:12:32.953 --> 00:12:37.143
+Each row says where the frog ends up, starting from that row's state.
+
+278
+00:12:37.743 --> 00:12:40.445
+Check that rows two and three add to one.
+
+279
+00:12:40.445 --> 00:12:44.267
+Two fifths plus three fifths is five fifths, which is one.
+
+280
+00:12:44.267 --> 00:12:47.957
+One fifth plus four fifths is five fifths, which is one.
+
+281
+00:12:47.957 --> 00:12:50.329
+Rows one and four hold a single one.
+
+282
+00:12:50.929 --> 00:12:53.056
+So what did we just do in part C?
+
+283
+00:12:53.056 --> 00:12:53.764
+Four moves.
+
+284
+00:12:53.764 --> 00:12:55.697
+Transient columns become zero.
+
+285
+00:12:55.697 --> 00:12:56.922
+Trap rows stay put.
+
+286
+00:12:56.922 --> 00:13:00.659
+For other rows, the stuck at one chance comes from part B.
+
+287
+00:13:00.659 --> 00:13:03.494
+And the rest of the chance is stuck at four.
+
+288
+00:13:04.094 --> 00:13:04.544
+Part D.
+
+289
+00:13:04.544 --> 00:13:06.408
+The frog starts at state two.
+
+290
+00:13:06.408 --> 00:13:10.071
+We want the expected number of steps until it gets stuck.
+
+291
+00:13:10.071 --> 00:13:12.963
+Expected means the average over many repeats.
+
+292
+00:13:12.963 --> 00:13:16.626
+For example, if half the time it takes two steps and half
+
+293
+00:13:16.626 --> 00:13:19.710
+the time four steps, the average is three steps.
+
+294
+00:13:20.310 --> 00:13:24.029
+Let capital T be the number of steps until the chain first
+
+295
+00:13:24.029 --> 00:13:25.504
+sits at one or at four.
+
+296
+00:13:25.504 --> 00:13:27.748
+That is the first time it is stuck.
+
+297
+00:13:27.748 --> 00:13:31.339
+Let mu sub i be the average of T, starting from state i.
+
+298
+00:13:31.939 --> 00:13:37.659
+The cheat sheet has two rules, under Markov chains, called expected time to absorption.
+
+299
+00:13:37.659 --> 00:13:40.552
+Rule one, at an absorbing state, mu is zero.
+
+300
+00:13:40.552 --> 00:13:43.839
+The frog is already stuck, so no steps are needed.
+
+301
+00:13:44.439 --> 00:13:48.475
+Rule two, for every other state, mu sub i equals one plus
+
+302
+00:13:48.475 --> 00:13:51.519
+the sum over j of p sub i j times mu sub j.
+
+303
+00:13:51.519 --> 00:13:53.573
+The one is for the first hop.
+
+304
+00:13:53.573 --> 00:13:57.538
+Then we add the chance of landing on j times the average
+
+305
+00:13:57.538 --> 00:13:59.379
+steps still needed from j.
+
+306
+00:13:59.379 --> 00:14:03.839
+This is the tower rule on your cheat sheet, under Conditioning.
+
+307
+00:14:04.439 --> 00:14:05.463
+Apply rule one.
+
+308
+00:14:05.463 --> 00:14:09.286
+States one and four are absorbing, so mu sub one is zero
+
+309
+00:14:09.286 --> 00:14:10.924
+and mu sub four is zero.
+
+310
+00:14:11.524 --> 00:14:15.903
+State two is not absorbing, so use rule two with i equal to two.
+
+311
+00:14:15.903 --> 00:14:18.434
+One term for each j from one to four.
+
+312
+00:14:19.034 --> 00:14:21.200
+Put in the numbers from row two.
+
+313
+00:14:21.200 --> 00:14:23.434
+Every p sub two j is one quarter.
+
+314
+00:14:24.034 --> 00:14:28.434
+Put in mu sub one equals zero and mu sub four equals zero.
+
+315
+00:14:29.034 --> 00:14:30.442
+Drop the zero terms.
+
+316
+00:14:31.042 --> 00:14:33.477
+State three is not absorbing either.
+
+317
+00:14:33.477 --> 00:14:37.942
+Use rule two with i equal to three, using row three of the matrix.
+
+318
+00:14:38.542 --> 00:14:40.896
+Put in the numbers from row three.
+
+319
+00:14:40.896 --> 00:14:44.150
+p sub three one is zero, p sub three two is one
+
+320
+00:14:44.150 --> 00:14:48.442
+half, p sub three three is zero, p sub three four is one half.
+
+321
+00:14:49.042 --> 00:14:50.459
+Drop the zero terms.
+
+322
+00:14:50.459 --> 00:14:52.442
+Zero times anything is zero.
+
+323
+00:14:53.042 --> 00:14:55.331
+Put in mu sub four equals zero.
+
+324
+00:14:55.331 --> 00:14:57.398
+One half times zero is zero.
+
+325
+00:14:57.398 --> 00:15:00.942
+So mu sub three is one plus one half mu sub two.
+
+326
+00:15:01.542 --> 00:15:04.595
+Now put one plus one half mu sub two in place of
+
+327
+00:15:04.595 --> 00:15:07.457
+mu sub three, in the equation for mu sub two.
+
+328
+00:15:07.457 --> 00:15:08.602
+Keep the brackets.
+
+329
+00:15:09.202 --> 00:15:10.850
+Multiply out the bracket.
+
+330
+00:15:10.850 --> 00:15:13.223
+One quarter times each piece inside.
+
+331
+00:15:13.223 --> 00:15:15.662
+One quarter times one is one quarter.
+
+332
+00:15:16.262 --> 00:15:19.355
+And one quarter times one half mu sub two.
+
+333
+00:15:19.355 --> 00:15:22.007
+Top times top, one times one is one.
+
+334
+00:15:22.007 --> 00:15:25.321
+Bottom times bottom, four times two is eight.
+
+335
+00:15:25.321 --> 00:15:27.162
+So one eighth mu sub two.
+
+336
+00:15:27.762 --> 00:15:30.162
+Put these two pieces back into the equation.
+
+337
+00:15:30.762 --> 00:15:33.553
+Add the plain numbers, one and one quarter.
+
+338
+00:15:33.553 --> 00:15:35.241
+Write one as four fourths.
+
+339
+00:15:35.241 --> 00:15:38.162
+Four fourths plus one fourth is five fourths.
+
+340
+00:15:38.762 --> 00:15:40.662
+Put five fourths into the equation.
+
+341
+00:15:41.262 --> 00:15:43.854
+Move the mu sub two terms to the left side.
+
+342
+00:15:43.854 --> 00:15:45.662
+Subtract them from both sides.
+
+343
+00:15:46.262 --> 00:15:50.611
+Combine the left side over a bottom of eight, just like in part B.
+
+344
+00:15:50.611 --> 00:15:53.840
+Eight eighths minus two eighths minus one eighth.
+
+345
+00:15:53.840 --> 00:15:56.081
+Eight minus two minus one is five.
+
+346
+00:15:56.081 --> 00:15:57.662
+Five eighths mu sub two.
+
+347
+00:15:58.262 --> 00:16:02.208
+So the equation is five eighths mu sub two equals five fourths.
+
+348
+00:16:02.808 --> 00:16:07.059
+Divide both sides by five eighths, which is the same as multiplying
+
+349
+00:16:07.059 --> 00:16:08.708
+by its flip, eight fifths.
+
+350
+00:16:09.308 --> 00:16:12.956
+Multiply top times top, five times eight is forty.
+
+351
+00:16:12.956 --> 00:16:16.384
+Bottom times bottom, four times five is twenty.
+
+352
+00:16:16.384 --> 00:16:18.208
+Forty over twenty is two.
+
+353
+00:16:18.808 --> 00:16:20.881
+We can also find mu sub three.
+
+354
+00:16:20.881 --> 00:16:24.613
+Put mu sub two equals two into mu sub three equals one
+
+355
+00:16:24.613 --> 00:16:26.340
+plus one half mu sub two.
+
+356
+00:16:26.340 --> 00:16:30.348
+One plus one half times two is one plus one, which is two.
+
+357
+00:16:30.948 --> 00:16:33.181
+So what did we just do in part D?
+
+358
+00:16:33.181 --> 00:16:33.925
+Four moves.
+
+359
+00:16:33.925 --> 00:16:36.022
+Name the average time mu sub i.
+
+360
+00:16:36.022 --> 00:16:37.916
+Set mu to zero at the traps.
+
+361
+00:16:37.916 --> 00:16:42.245
+For the other states, write one plus the chances times the mu's.
+
+362
+00:16:42.245 --> 00:16:44.004
+Then substitute and solve.
+
+363
+00:16:44.604 --> 00:16:46.538
+How to spot this on the exam.
+
+364
+00:16:46.538 --> 00:16:51.138
+A one on the diagonal of the matrix means a trap, an absorbing state.
+
+365
+00:16:51.138 --> 00:16:56.004
+If you see words like absorbed, stuck, or eventually, here is the recipe.
+
+366
+00:16:56.604 --> 00:16:59.681
+Then use first step analysis on each other state.
+
+367
+00:16:59.681 --> 00:17:03.887
+For a chance, add up chance of landing times the answer from there.
+
+368
+00:17:03.887 --> 00:17:08.533
+For an average number of steps, do the same and add one for the first hop.
+
+369
+00:17:08.533 --> 00:17:12.049
+Finally substitute until one unknown is left, and solve.
+
+370
+00:17:12.649 --> 00:17:13.903
+One common mistake.
+
+371
+00:17:13.903 --> 00:17:17.731
+Do not forget the plus one in the expected steps equation.
+
+372
+00:17:17.731 --> 00:17:19.249
+Every hop costs a step.
+
+373
+00:17:19.249 --> 00:17:22.615
+Without the one, all the equations would give zero.
+
+374
+00:17:22.615 --> 00:17:24.595
+Chances do not get a plus one.
+

@@ -1,0 +1,1638 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.190
+Hi!
+
+2
+00:00:00.190 --> 00:00:04.489
+Let's do problem eleven together, nice and slow, starting from zero.
+
+3
+00:00:04.489 --> 00:00:07.524
+You do not need to remember anything from class.
+
+4
+00:00:07.524 --> 00:00:10.243
+First question: what is this problem about?
+
+5
+00:00:10.243 --> 00:00:15.808
+Picture yourself standing next to a highway, watching vehicles drive past one at a time.
+
+6
+00:00:15.808 --> 00:00:18.400
+Every vehicle is either a truck or a car.
+
+7
+00:00:19.000 --> 00:00:21.153
+Here is what the problem tells us.
+
+8
+00:00:21.153 --> 00:00:25.713
+Right behind a truck, the next vehicle is a car three times out of four.
+
+9
+00:00:25.713 --> 00:00:30.400
+Right behind a car, the next vehicle is a truck only one time out of five.
+
+10
+00:00:31.000 --> 00:00:32.921
+Let's understand those numbers.
+
+11
+00:00:32.921 --> 00:00:36.949
+Three times out of four is written as the fraction three fourths.
+
+12
+00:00:36.949 --> 00:00:39.179
+The bottom number is how many tries.
+
+13
+00:00:39.179 --> 00:00:41.782
+The top number is how many of them happen.
+
+14
+00:00:41.782 --> 00:00:44.880
+Three fourths is the same as seventy five percent.
+
+15
+00:00:44.880 --> 00:00:48.536
+One time out of five is one fifth, which is twenty percent.
+
+16
+00:00:49.136 --> 00:00:53.095
+To keep our notes short, we give each type of vehicle a number.
+
+17
+00:00:53.095 --> 00:00:54.289
+Truck is state one.
+
+18
+00:00:54.289 --> 00:00:55.357
+Car is state two.
+
+19
+00:00:55.357 --> 00:00:58.436
+A state is just what the thing is at this moment.
+
+20
+00:00:58.436 --> 00:01:01.327
+So our list of possible states is one and two.
+
+21
+00:01:01.327 --> 00:01:03.086
+We call that list capital S.
+
+22
+00:01:03.686 --> 00:01:05.676
+Next, names for the vehicles.
+
+23
+00:01:05.676 --> 00:01:09.862
+Capital X sub zero is the type of the first vehicle you pick.
+
+24
+00:01:09.862 --> 00:01:12.675
+X sub one is the vehicle right behind it.
+
+25
+00:01:12.675 --> 00:01:15.695
+X sub two is the one behind that, and so on.
+
+26
+00:01:15.695 --> 00:01:18.371
+X sub n is the type of the nth vehicle.
+
+27
+00:01:18.371 --> 00:01:22.214
+If X sub two equals one, that means the third vehicle in
+
+28
+00:01:22.214 --> 00:01:23.586
+the line is a truck.
+
+29
+00:01:24.186 --> 00:01:27.200
+The problem says to treat this as a Markov chain.
+
+30
+00:01:27.200 --> 00:01:29.784
+That sounds scary, but the idea is simple.
+
+31
+00:01:29.784 --> 00:01:33.843
+The next vehicle depends only on the vehicle right in front of it.
+
+32
+00:01:33.843 --> 00:01:36.796
+It does not care about the vehicles before that.
+
+33
+00:01:36.796 --> 00:01:40.241
+To guess the next vehicle, you only need to know: is the
+
+34
+00:01:40.241 --> 00:01:42.086
+one in front a truck or a car?
+
+35
+00:01:42.686 --> 00:01:43.588
+One more word.
+
+36
+00:01:43.588 --> 00:01:46.810
+The chances never change as we walk down the road.
+
+37
+00:01:46.810 --> 00:01:50.612
+The chance of a car behind a truck is always three fourths,
+
+38
+00:01:50.612 --> 00:01:52.416
+at the start and at the end.
+
+39
+00:01:52.416 --> 00:01:54.671
+The fancy name is time homogeneity.
+
+40
+00:01:54.671 --> 00:01:58.086
+You only need to know that the chances stay the same.
+
+41
+00:01:58.686 --> 00:02:00.150
+There are four parts.
+
+42
+00:02:00.150 --> 00:02:02.589
+Part a, write the table of chances.
+
+43
+00:02:02.589 --> 00:02:05.865
+Part b, what fraction of all vehicles are cars.
+
+44
+00:02:05.865 --> 00:02:09.559
+Part c, a chance for X sub two when the first vehicle
+
+45
+00:02:09.559 --> 00:02:11.022
+is more likely a car.
+
+46
+00:02:11.022 --> 00:02:14.438
+Part d, a chance for X sub four, given X sub two.
+
+47
+00:02:14.438 --> 00:02:17.086
+Every part uses the table from part a.
+
+48
+00:02:17.686 --> 00:02:18.143
+Part a.
+
+49
+00:02:18.143 --> 00:02:19.970
+Write the transition matrix.
+
+50
+00:02:19.970 --> 00:02:23.885
+Transition just means a switch from one vehicle to the next.
+
+51
+00:02:23.885 --> 00:02:26.234
+A matrix is just a table of numbers.
+
+52
+00:02:26.234 --> 00:02:31.193
+So the transition matrix is a table of the chances of every possible switch.
+
+53
+00:02:31.193 --> 00:02:34.586
+Before we fill it in, we need one piece of notation.
+
+54
+00:02:35.186 --> 00:02:37.652
+The little bar symbol means given that.
+
+55
+00:02:37.652 --> 00:02:40.750
+Capital P of A given B means: the chance of A, if
+
+56
+00:02:40.750 --> 00:02:42.457
+we already know B happened.
+
+57
+00:02:42.457 --> 00:02:42.963
+Example.
+
+58
+00:02:42.963 --> 00:02:46.820
+The chance it rains today, given that it is cloudy, is bigger
+
+59
+00:02:46.820 --> 00:02:50.045
+than the chance it rains today with no information.
+
+60
+00:02:50.045 --> 00:02:52.764
+The bar is how we say "if we already know".
+
+61
+00:02:53.364 --> 00:02:54.882
+Now our table entries.
+
+62
+00:02:54.882 --> 00:02:58.469
+We write lowercase p sub i j for the chance that the
+
+63
+00:02:58.469 --> 00:03:01.987
+next vehicle is j, given that the vehicle now is i.
+
+64
+00:03:01.987 --> 00:03:05.091
+The first small letter i is where we are now.
+
+65
+00:03:05.091 --> 00:03:08.264
+The second small letter j is where we go next.
+
+66
+00:03:08.864 --> 00:03:11.919
+So p sub one two means: now it is a truck, which
+
+67
+00:03:11.919 --> 00:03:15.420
+is state one, and next it is a car, which is state two.
+
+68
+00:03:15.420 --> 00:03:18.538
+And p sub two one means: now a car, next a truck.
+
+69
+00:03:18.538 --> 00:03:22.102
+We will write the table with the row as the vehicle now,
+
+70
+00:03:22.102 --> 00:03:24.330
+and the column as the next vehicle.
+
+71
+00:03:24.930 --> 00:03:25.974
+We fix the order.
+
+72
+00:03:25.974 --> 00:03:27.325
+Truck first, then car.
+
+73
+00:03:27.325 --> 00:03:31.010
+The table will have two rows and two columns, in that order.
+
+74
+00:03:31.610 --> 00:03:34.565
+Fill row one, where the vehicle now is a truck.
+
+75
+00:03:34.565 --> 00:03:38.150
+The problem says that from a truck, the next vehicle is a
+
+76
+00:03:38.150 --> 00:03:39.910
+car three times out of four.
+
+77
+00:03:39.910 --> 00:03:42.174
+Now is state one, next is state two.
+
+78
+00:03:42.174 --> 00:03:46.010
+So this chance is p sub one two, and it equals three fourths.
+
+79
+00:03:46.610 --> 00:03:51.205
+We still need p sub one one, the chance of a truck right behind a truck.
+
+80
+00:03:51.205 --> 00:03:54.906
+Here is a fact from your cheat sheet, under Markov chains.
+
+81
+00:03:54.906 --> 00:03:57.267
+Each row of the table adds up to one.
+
+82
+00:03:57.267 --> 00:03:57.522
+Why?
+
+83
+00:03:57.522 --> 00:04:01.096
+Because the next vehicle is surely a truck or a car, and
+
+84
+00:04:01.096 --> 00:04:03.010
+one means one hundred percent.
+
+85
+00:04:03.610 --> 00:04:05.779
+Now we want p sub one one alone.
+
+86
+00:04:05.779 --> 00:04:09.915
+So we move p sub one two to the other side by subtracting it.
+
+87
+00:04:09.915 --> 00:04:11.542
+One minus three fourths.
+
+88
+00:04:11.542 --> 00:04:14.864
+To subtract fractions, write one as four fourths.
+
+89
+00:04:14.864 --> 00:04:18.050
+Four fourths minus three fourths is one fourth.
+
+90
+00:04:18.650 --> 00:04:21.392
+Row two, where the vehicle now is a car.
+
+91
+00:04:21.392 --> 00:04:25.025
+From a car, the next is a truck one time out of five.
+
+92
+00:04:25.025 --> 00:04:27.493
+Now is state two, next is state one.
+
+93
+00:04:27.493 --> 00:04:29.550
+So p sub two one is one fifth.
+
+94
+00:04:30.150 --> 00:04:33.696
+Row two also adds to one, so p sub two one plus
+
+95
+00:04:33.696 --> 00:04:35.280
+p sub two two is one.
+
+96
+00:04:35.280 --> 00:04:38.373
+We want p sub two two alone, so subtract.
+
+97
+00:04:38.373 --> 00:04:39.806
+One is five fifths.
+
+98
+00:04:39.806 --> 00:04:43.050
+Five fifths minus one fifth is four fifths.
+
+99
+00:04:43.650 --> 00:04:45.868
+Put the four chances in the table.
+
+100
+00:04:45.868 --> 00:04:49.455
+Row one is the truck row, one fourth and three fourths.
+
+101
+00:04:49.455 --> 00:04:52.716
+Row two is the car row, one fifth and four fifths.
+
+102
+00:04:53.316 --> 00:04:54.838
+So what did we just do?
+
+103
+00:04:54.838 --> 00:04:55.632
+Three moves.
+
+104
+00:04:55.632 --> 00:05:01.123
+One, read the chance given in words, and decide which row and column it belongs to.
+
+105
+00:05:01.123 --> 00:05:05.225
+Two, get the other number in that row by subtracting from one.
+
+106
+00:05:05.225 --> 00:05:07.540
+Three, put everything in the table.
+
+107
+00:05:07.540 --> 00:05:09.327
+Row is now, column is next.
+
+108
+00:05:09.327 --> 00:05:10.716
+Each row adds to one.
+
+109
+00:05:11.316 --> 00:05:11.777
+Part b.
+
+110
+00:05:11.777 --> 00:05:15.726
+About what fraction of all vehicles on the highway are cars?
+
+111
+00:05:15.726 --> 00:05:21.649
+Picture watching a thousand vehicles go by, counting the cars, and dividing by a thousand.
+
+112
+00:05:21.649 --> 00:05:24.216
+We want that fraction, in the long run.
+
+113
+00:05:24.816 --> 00:05:26.972
+There is a famous result for this.
+
+114
+00:05:26.972 --> 00:05:30.334
+If you watch a Markov chain for a very long time, the
+
+115
+00:05:30.334 --> 00:05:34.583
+fraction of time spent in each state settles down to fixed numbers.
+
+116
+00:05:34.583 --> 00:05:37.945
+Those numbers are called the stationary distribution.
+
+117
+00:05:37.945 --> 00:05:40.291
+We write it with the Greek letter pi.
+
+118
+00:05:40.291 --> 00:05:41.750
+Here pi is just a name.
+
+119
+00:05:41.750 --> 00:05:43.716
+It is not three point one four.
+
+120
+00:05:44.316 --> 00:05:48.349
+This is the main result on your cheat sheet, under Markov chains.
+
+121
+00:05:48.349 --> 00:05:51.389
+But it only works if the chain passes two checks.
+
+122
+00:05:51.389 --> 00:05:54.863
+The chain must be irreducible, and it must be aperiodic.
+
+123
+00:05:54.863 --> 00:05:57.841
+Let's learn what each word means and check them.
+
+124
+00:05:58.441 --> 00:05:59.958
+First, a recurrent state.
+
+125
+00:05:59.958 --> 00:06:03.357
+A state is recurrent if, whenever you can get from it to
+
+126
+00:06:03.357 --> 00:06:05.785
+some other state, you can also get back.
+
+127
+00:06:05.785 --> 00:06:09.670
+A state that you can leave and never return to is not recurrent.
+
+128
+00:06:09.670 --> 00:06:13.615
+Irreducible means the chain has just one group of states that all
+
+129
+00:06:13.615 --> 00:06:15.679
+reach each other, with no way out.
+
+130
+00:06:15.679 --> 00:06:18.046
+That group is called a recurrent class.
+
+131
+00:06:18.646 --> 00:06:21.810
+Copy the table from part a, and look at its entries.
+
+132
+00:06:21.810 --> 00:06:23.635
+All four are bigger than zero.
+
+133
+00:06:23.635 --> 00:06:27.286
+That means from any vehicle type, either type can come next.
+
+134
+00:06:27.886 --> 00:06:29.431
+Can a truck reach a car?
+
+135
+00:06:29.431 --> 00:06:33.487
+Yes, because p sub one two, three fourths, is bigger than zero.
+
+136
+00:06:33.487 --> 00:06:35.032
+Can a car reach a truck?
+
+137
+00:06:35.032 --> 00:06:38.830
+Yes, because p sub two one, one fifth, is bigger than zero.
+
+138
+00:06:38.830 --> 00:06:41.856
+So each one can reach the other, and come back.
+
+139
+00:06:42.456 --> 00:06:44.237
+So both states are recurrent.
+
+140
+00:06:44.237 --> 00:06:48.660
+Together they form one recurrent class, the group of states one and two.
+
+141
+00:06:48.660 --> 00:06:51.793
+There are no other states, so it is the only group.
+
+142
+00:06:51.793 --> 00:06:54.435
+A single recurrent class means irreducible.
+
+143
+00:06:54.435 --> 00:06:55.356
+Check one done.
+
+144
+00:06:55.956 --> 00:06:56.925
+Now aperiodic.
+
+145
+00:06:56.925 --> 00:07:01.979
+It means there is no forced rhythm, like truck, car, truck, car, forever.
+
+146
+00:07:01.979 --> 00:07:03.987
+The cheat sheet test is this.
+
+147
+00:07:03.987 --> 00:07:07.656
+If for some number of steps k, every k step chance is
+
+148
+00:07:07.656 --> 00:07:10.356
+bigger than zero, then it is aperiodic.
+
+149
+00:07:10.956 --> 00:07:12.542
+Let's try k equals one.
+
+150
+00:07:12.542 --> 00:07:15.920
+A one step chance is just the table entry itself.
+
+151
+00:07:15.920 --> 00:07:19.780
+And all four entries are bigger than zero from step two.
+
+152
+00:07:19.780 --> 00:07:23.020
+So the test passes, and the chain is aperiodic.
+
+153
+00:07:23.020 --> 00:07:24.054
+Check two done.
+
+154
+00:07:24.654 --> 00:07:27.738
+Both checks pass, so the main result applies.
+
+155
+00:07:27.738 --> 00:07:31.096
+It says: as n gets very big, the n step chance of
+
+156
+00:07:31.096 --> 00:07:34.523
+going from i to j gets closer and closer to pi sub
+
+157
+00:07:34.523 --> 00:07:36.510
+j, whatever i you start from.
+
+158
+00:07:36.510 --> 00:07:40.142
+In plain words, the starting vehicle stops mattering.
+
+159
+00:07:40.742 --> 00:07:42.321
+Each hop is one vehicle.
+
+160
+00:07:42.321 --> 00:07:45.742
+So the long run fraction of time in state two is the
+
+161
+00:07:45.742 --> 00:07:48.044
+fraction of vehicles that are cars.
+
+162
+00:07:48.044 --> 00:07:49.886
+So our answer is pi sub two.
+
+163
+00:07:49.886 --> 00:07:51.728
+Now we just need to find pi.
+
+164
+00:07:52.328 --> 00:07:56.804
+To find pi we use the balance equations, also on your cheat sheet.
+
+165
+00:07:56.804 --> 00:07:57.956
+The idea is this.
+
+166
+00:07:57.956 --> 00:08:02.025
+In the long run, the fraction of vehicles in state j equals:
+
+167
+00:08:02.025 --> 00:08:05.754
+add up, over every state r, the fraction in r times the
+
+168
+00:08:05.754 --> 00:08:08.060
+chance of switching from r into j.
+
+169
+00:08:08.060 --> 00:08:10.908
+Trucks now come from trucks, or from cars.
+
+170
+00:08:11.508 --> 00:08:15.091
+The big sigma, the sum sign, just means add up.
+
+171
+00:08:15.091 --> 00:08:18.979
+And r in capital S means one term for each state r.
+
+172
+00:08:18.979 --> 00:08:21.189
+Here r is one, then r is two.
+
+173
+00:08:21.189 --> 00:08:23.095
+So the sum has two terms.
+
+174
+00:08:23.095 --> 00:08:26.983
+Written out, pi sub j equals pi sub one times p sub
+
+175
+00:08:26.983 --> 00:08:30.108
+one j, plus pi sub two times p sub two j.
+
+176
+00:08:30.708 --> 00:08:32.331
+Write it for state one.
+
+177
+00:08:32.331 --> 00:08:34.025
+That means j equals one.
+
+178
+00:08:34.025 --> 00:08:37.624
+It uses column one of the table, which is p sub one
+
+179
+00:08:37.624 --> 00:08:39.177
+one and p sub two one.
+
+180
+00:08:39.777 --> 00:08:41.063
+Put in the numbers.
+
+181
+00:08:41.063 --> 00:08:42.959
+P sub one one is one fourth.
+
+182
+00:08:42.959 --> 00:08:44.787
+P sub two one is one fifth.
+
+183
+00:08:45.387 --> 00:08:48.325
+We want all the pi sub one terms on the left.
+
+184
+00:08:48.325 --> 00:08:51.588
+So subtract one fourth pi sub one from both sides.
+
+185
+00:08:51.588 --> 00:08:54.787
+Whatever you do to one side, you do to the other.
+
+186
+00:08:55.387 --> 00:08:57.024
+Work out the left side.
+
+187
+00:08:57.024 --> 00:09:00.154
+Write pi sub one as four fourths pi sub one.
+
+188
+00:09:00.154 --> 00:09:03.499
+Four fourths minus one fourth is three fourths.
+
+189
+00:09:03.499 --> 00:09:07.483
+So three fourths pi sub one equals one fifth pi sub two.
+
+190
+00:09:08.083 --> 00:09:09.846
+We want pi sub two alone.
+
+191
+00:09:09.846 --> 00:09:12.032
+So multiply both sides by five.
+
+192
+00:09:12.032 --> 00:09:16.544
+On the right, five times one fifth is five fifths, which is one.
+
+193
+00:09:16.544 --> 00:09:20.563
+On the left, five times three fourths is fifteen fourths.
+
+194
+00:09:21.163 --> 00:09:24.519
+So pi sub two equals fifteen fourths pi sub one.
+
+195
+00:09:24.519 --> 00:09:27.245
+That is one equation with two unknowns.
+
+196
+00:09:27.245 --> 00:09:29.063
+We need a second equation.
+
+197
+00:09:29.663 --> 00:09:34.294
+We could try the balance equation for state two, using column two.
+
+198
+00:09:34.294 --> 00:09:38.363
+It reads pi sub two equals pi sub one times three fourths,
+
+199
+00:09:38.363 --> 00:09:40.749
+plus pi sub two times four fifths.
+
+200
+00:09:40.749 --> 00:09:44.117
+Subtract four fifths pi sub two from both sides.
+
+201
+00:09:44.117 --> 00:09:47.134
+Five fifths minus four fifths is one fifth.
+
+202
+00:09:47.134 --> 00:09:51.063
+So one fifth pi sub two equals three fourths pi sub one.
+
+203
+00:09:51.663 --> 00:09:52.489
+Look closely.
+
+204
+00:09:52.489 --> 00:09:56.620
+That is the same equation as before, just with the sides swapped.
+
+205
+00:09:56.620 --> 00:09:58.145
+It gives us nothing new.
+
+206
+00:09:58.145 --> 00:10:01.386
+For balance equations, one of them is always extra.
+
+207
+00:10:01.386 --> 00:10:04.563
+So we use the other equation from the main result.
+
+208
+00:10:05.163 --> 00:10:06.775
+The normalizing equation.
+
+209
+00:10:06.775 --> 00:10:10.773
+It says the two fractions add up to one, because every vehicle
+
+210
+00:10:10.773 --> 00:10:12.063
+is a truck or a car.
+
+211
+00:10:12.663 --> 00:10:16.690
+Now put in pi sub two equals fifteen fourths pi sub one.
+
+212
+00:10:16.690 --> 00:10:19.639
+This leaves only one unknown, pi sub one.
+
+213
+00:10:20.239 --> 00:10:21.538
+Add the two terms.
+
+214
+00:10:21.538 --> 00:10:24.713
+Write pi sub one as four fourths pi sub one.
+
+215
+00:10:24.713 --> 00:10:28.609
+Four fourths plus fifteen fourths is nineteen fourths.
+
+216
+00:10:28.609 --> 00:10:31.639
+So nineteen fourths pi sub one equals one.
+
+217
+00:10:32.239 --> 00:10:34.918
+Divide both sides by nineteen fourths.
+
+218
+00:10:34.918 --> 00:10:39.288
+Dividing by a fraction is the same as multiplying by its flip.
+
+219
+00:10:39.288 --> 00:10:42.742
+The flip of nineteen fourths is four nineteenths.
+
+220
+00:10:42.742 --> 00:10:45.139
+So pi sub one is four nineteenths.
+
+221
+00:10:45.739 --> 00:10:49.672
+Put that into pi sub two equals fifteen fourths pi sub one.
+
+222
+00:10:49.672 --> 00:10:53.006
+The four on top and the four on the bottom cancel.
+
+223
+00:10:53.006 --> 00:10:55.139
+That leaves fifteen nineteenths.
+
+224
+00:10:55.739 --> 00:10:56.599
+Always check.
+
+225
+00:10:56.599 --> 00:10:59.377
+Four nineteenths plus fifteen nineteenths.
+
+226
+00:10:59.377 --> 00:11:02.287
+Add the tops, four plus fifteen is nineteen.
+
+227
+00:11:02.287 --> 00:11:04.139
+Nineteen nineteenths is one.
+
+228
+00:11:04.739 --> 00:11:06.230
+Turn it into a decimal.
+
+229
+00:11:06.230 --> 00:11:10.119
+Fifteen divided by nineteen is about point seven eight nine.
+
+230
+00:11:10.119 --> 00:11:13.101
+Times one hundred, about seventy nine percent.
+
+231
+00:11:13.101 --> 00:11:17.639
+So about seventy nine percent of the vehicles on the highway are cars.
+
+232
+00:11:18.239 --> 00:11:19.766
+So what did we just do?
+
+233
+00:11:19.766 --> 00:11:20.496
+Four moves.
+
+234
+00:11:20.496 --> 00:11:24.809
+One, check irreducible and aperiodic, so the main result applies.
+
+235
+00:11:24.809 --> 00:11:29.787
+Two, write the balance equation for one state, using a column of the table.
+
+236
+00:11:29.787 --> 00:11:33.371
+Three, add the equation that the fractions sum to one.
+
+237
+00:11:33.371 --> 00:11:36.689
+Four, solve for pi, then read off the one we want.
+
+238
+00:11:37.289 --> 00:11:37.767
+Part c.
+
+239
+00:11:37.767 --> 00:11:41.663
+The first vehicle you pick is three times as likely to be
+
+240
+00:11:41.663 --> 00:11:42.825
+a car as a truck.
+
+241
+00:11:42.825 --> 00:11:45.695
+Find the chance that X sub two is a truck.
+
+242
+00:11:45.695 --> 00:11:46.857
+First, the words.
+
+243
+00:11:46.857 --> 00:11:50.889
+Let lowercase q be the chance the first vehicle is a truck.
+
+244
+00:11:50.889 --> 00:11:55.399
+Three times as likely to be a car means the car chance is three q.
+
+245
+00:11:55.999 --> 00:12:01.174
+The first vehicle is a truck or a car, so the two chances add to one.
+
+246
+00:12:01.174 --> 00:12:03.424
+Then q plus three q is four q.
+
+247
+00:12:03.424 --> 00:12:04.999
+So four q equals one.
+
+248
+00:12:04.999 --> 00:12:06.949
+Divide both sides by four.
+
+249
+00:12:06.949 --> 00:12:08.899
+Lowercase q is one fourth.
+
+250
+00:12:09.499 --> 00:12:12.851
+So the car chance is three q, which is three times one
+
+251
+00:12:12.851 --> 00:12:14.775
+fourth, which is three fourths.
+
+252
+00:12:14.775 --> 00:12:17.009
+Truck one fourth, car three fourths.
+
+253
+00:12:17.009 --> 00:12:18.437
+Check: they add to one.
+
+254
+00:12:19.037 --> 00:12:19.791
+Now a tool.
+
+255
+00:12:19.791 --> 00:12:23.764
+A P M F is a list of chances, one for each possible value.
+
+256
+00:12:23.764 --> 00:12:27.052
+Here it is a list of two chances, truck and car.
+
+257
+00:12:27.052 --> 00:12:32.190
+We write it as a row of numbers in parentheses, with truck first, then car.
+
+258
+00:12:32.190 --> 00:12:34.108
+This is called a row vector.
+
+259
+00:12:34.108 --> 00:12:36.437
+It is the same order as our table.
+
+260
+00:12:37.037 --> 00:12:40.877
+Cheat sheet, Markov chains: the P M F of X sub n
+
+261
+00:12:40.877 --> 00:12:44.717
+equals the P M F of X sub zero times P to the n.
+
+262
+00:12:44.717 --> 00:12:45.837
+Here n is two.
+
+263
+00:12:45.837 --> 00:12:47.917
+P squared means P times P.
+
+264
+00:12:47.917 --> 00:12:50.877
+So we move forward one hop at a time.
+
+265
+00:12:50.877 --> 00:12:53.437
+First X sub one, then X sub two.
+
+266
+00:12:54.037 --> 00:12:54.720
+First hop.
+
+267
+00:12:54.720 --> 00:12:57.864
+Multiply the row of X sub zero by the table P.
+
+268
+00:12:57.864 --> 00:13:00.255
+What does that multiplication mean?
+
+269
+00:13:00.255 --> 00:13:04.287
+Entry one of the answer is the chance X sub one is a truck.
+
+270
+00:13:04.287 --> 00:13:08.114
+You take the row, and multiply it with column one of the
+
+271
+00:13:08.114 --> 00:13:10.437
+table, matching entries, then add.
+
+272
+00:13:11.037 --> 00:13:14.327
+In words: X sub one is a truck if the first vehicle
+
+273
+00:13:14.327 --> 00:13:17.616
+was a truck and then a truck came, or the first was
+
+274
+00:13:17.616 --> 00:13:19.422
+a car and then a truck came.
+
+275
+00:13:19.422 --> 00:13:21.615
+Two separate ways, so we add them.
+
+276
+00:13:21.615 --> 00:13:23.937
+Each way is a chance times a chance.
+
+277
+00:13:24.537 --> 00:13:25.891
+Put in the numbers.
+
+278
+00:13:25.891 --> 00:13:29.240
+P of X sub zero equals one is one fourth, and p
+
+279
+00:13:29.240 --> 00:13:31.093
+sub one one is one fourth.
+
+280
+00:13:31.093 --> 00:13:34.656
+P of X sub zero equals two is three fourths, and p
+
+281
+00:13:34.656 --> 00:13:36.437
+sub two one is one fifth.
+
+282
+00:13:37.037 --> 00:13:38.716
+Multiply the fractions.
+
+283
+00:13:38.716 --> 00:13:41.563
+Tops times tops, bottoms times bottoms.
+
+284
+00:13:41.563 --> 00:13:45.141
+One times one is one, four times four is sixteen.
+
+285
+00:13:45.141 --> 00:13:48.937
+Three times one is three, four times five is twenty.
+
+286
+00:13:49.537 --> 00:13:52.440
+To add fractions, they need the same bottom.
+
+287
+00:13:52.440 --> 00:13:54.353
+Sixteen times five is eighty.
+
+288
+00:13:54.353 --> 00:13:56.201
+Twenty times four is eighty.
+
+289
+00:13:56.201 --> 00:13:57.124
+So use eighty.
+
+290
+00:13:57.124 --> 00:14:00.093
+Whatever you do to the bottom, do to the top.
+
+291
+00:14:00.093 --> 00:14:02.600
+One sixteenth becomes five eightieths.
+
+292
+00:14:02.600 --> 00:14:05.437
+Three twentieths becomes twelve eightieths.
+
+293
+00:14:06.037 --> 00:14:06.917
+Add the tops.
+
+294
+00:14:06.917 --> 00:14:08.946
+Five plus twelve is seventeen.
+
+295
+00:14:08.946 --> 00:14:12.937
+So the chance X sub one is a truck is seventeen eightieths.
+
+296
+00:14:13.537 --> 00:14:16.972
+The second entry is the chance X sub one is a car.
+
+297
+00:14:16.972 --> 00:14:21.162
+X sub one is a truck or a car, so the two entries add to one.
+
+298
+00:14:21.162 --> 00:14:21.780
+Subtract.
+
+299
+00:14:21.780 --> 00:14:26.657
+Eighty eightieths minus seventeen eightieths is sixty three eightieths.
+
+300
+00:14:27.257 --> 00:14:32.657
+So after one hop, the row of chances is seventeen eightieths, sixty three eightieths.
+
+301
+00:14:33.257 --> 00:14:33.974
+Second hop.
+
+302
+00:14:33.974 --> 00:14:37.036
+Same move again, but starting from the new row.
+
+303
+00:14:37.036 --> 00:14:41.467
+We only want the truck chance, so again use column one of the table.
+
+304
+00:14:41.467 --> 00:14:44.008
+X sub two is a truck if X sub one was a
+
+305
+00:14:44.008 --> 00:14:47.657
+truck then a truck, or X sub one was a car then a truck.
+
+306
+00:14:48.257 --> 00:14:52.277
+Put in the numbers from step fourteen, and column one of the table.
+
+307
+00:14:52.277 --> 00:14:57.257
+Seventeen eightieths times one fourth, plus sixty three eightieths times one fifth.
+
+308
+00:14:57.857 --> 00:14:59.658
+Multiply out each product.
+
+309
+00:14:59.658 --> 00:15:04.921
+Seventeen times one is seventeen, eighty times four is three hundred twenty.
+
+310
+00:15:04.921 --> 00:15:09.907
+Sixty three times one is sixty three, eighty times five is four hundred.
+
+311
+00:15:10.507 --> 00:15:11.922
+Find a common bottom.
+
+312
+00:15:11.922 --> 00:15:15.360
+Three hundred twenty times five is sixteen hundred.
+
+313
+00:15:15.360 --> 00:15:18.258
+Four hundred times four is sixteen hundred.
+
+314
+00:15:18.258 --> 00:15:23.246
+So multiply the first by five over five, and the second by four over four.
+
+315
+00:15:23.246 --> 00:15:25.672
+Seventeen times five is eighty five.
+
+316
+00:15:25.672 --> 00:15:28.907
+Sixty three times four is two hundred fifty two.
+
+317
+00:15:29.507 --> 00:15:30.292
+Add the tops.
+
+318
+00:15:30.292 --> 00:15:34.456
+Eighty five plus two hundred fifty two is three hundred thirty seven.
+
+319
+00:15:35.056 --> 00:15:39.589
+As a decimal, three hundred thirty seven divided by sixteen hundred is
+
+320
+00:15:39.589 --> 00:15:41.143
+about point two one one.
+
+321
+00:15:41.143 --> 00:15:42.956
+So about twenty one percent.
+
+322
+00:15:43.556 --> 00:15:45.099
+So what did we just do?
+
+323
+00:15:45.099 --> 00:15:45.904
+Three moves.
+
+324
+00:15:45.904 --> 00:15:49.324
+One, turn the words into a row of starting chances.
+
+325
+00:15:49.324 --> 00:15:53.080
+Two, move one hop at a time: new truck chance equals old
+
+326
+00:15:53.080 --> 00:15:58.044
+truck chance times p sub one one, plus old car chance times p sub two one.
+
+327
+00:15:58.044 --> 00:16:01.196
+Three, repeat until you reach the day you want.
+
+328
+00:16:01.796 --> 00:16:02.286
+Part d.
+
+329
+00:16:02.286 --> 00:16:04.526
+You are told X sub two is a car.
+
+330
+00:16:04.526 --> 00:16:07.536
+Find the chance that X sub four is a truck.
+
+331
+00:16:07.536 --> 00:16:10.686
+Using our codes, car is two and truck is one.
+
+332
+00:16:10.686 --> 00:16:12.436
+The bar means given that.
+
+333
+00:16:12.436 --> 00:16:16.006
+So we want the chance X sub four is one, given that
+
+334
+00:16:16.006 --> 00:16:17.196
+X sub two is two.
+
+335
+00:16:17.796 --> 00:16:20.938
+How many hops from X sub two to X sub four?
+
+336
+00:16:20.938 --> 00:16:22.911
+Four minus two is two hops.
+
+337
+00:16:22.911 --> 00:16:26.346
+One hop to X sub three, one more to X sub four.
+
+338
+00:16:26.946 --> 00:16:28.528
+Now two facts we learned.
+
+339
+00:16:28.528 --> 00:16:33.276
+The next vehicle depends only on the one now, and the chances never change.
+
+340
+00:16:33.276 --> 00:16:37.390
+So only two things matter: the starting state, and how many hops.
+
+341
+00:16:37.390 --> 00:16:41.631
+It does not matter that we start at vehicle two or at vehicle zero.
+
+342
+00:16:41.631 --> 00:16:43.846
+So we slide both times down by two.
+
+343
+00:16:44.446 --> 00:16:45.619
+This has a name.
+
+344
+00:16:45.619 --> 00:16:50.166
+The k step chance, from your cheat sheet, under Markov chains.
+
+345
+00:16:50.166 --> 00:16:53.246
+P sub i j of k is the chance of going from
+
+346
+00:16:53.246 --> 00:16:54.492
+i to j in k hops.
+
+347
+00:16:54.492 --> 00:16:57.206
+Here we start at i equals two, a car.
+
+348
+00:16:57.206 --> 00:16:59.552
+We end at j equals one, a truck.
+
+349
+00:16:59.552 --> 00:17:00.872
+And k is two hops.
+
+350
+00:17:01.472 --> 00:17:04.230
+List every two hop route from car to truck.
+
+351
+00:17:04.230 --> 00:17:06.988
+The middle vehicle can be a truck or a car.
+
+352
+00:17:06.988 --> 00:17:08.528
+So there are two routes.
+
+353
+00:17:08.528 --> 00:17:09.682
+Car, truck, truck.
+
+354
+00:17:09.682 --> 00:17:10.901
+Or car, car, truck.
+
+355
+00:17:11.501 --> 00:17:13.760
+How do we get the chance of one route?
+
+356
+00:17:13.760 --> 00:17:16.375
+Multiply the hop chances along it, in order.
+
+357
+00:17:16.375 --> 00:17:19.881
+It is like flipping two coins: heads then heads is one half
+
+358
+00:17:19.881 --> 00:17:22.021
+times one half, which is one fourth.
+
+359
+00:17:22.021 --> 00:17:26.062
+For a route, it is the first hop chance times the second hop chance.
+
+360
+00:17:26.062 --> 00:17:29.866
+This is the rule on your cheat sheet, under Markov chains, Path.
+
+361
+00:17:29.866 --> 00:17:33.491
+We leave out the starting chance, because the start is given.
+
+362
+00:17:34.091 --> 00:17:36.321
+Route A, car to truck to truck.
+
+363
+00:17:36.321 --> 00:17:40.709
+First hop is p sub two one, car to truck, which is one fifth.
+
+364
+00:17:40.709 --> 00:17:45.384
+Second hop is p sub one one, truck to truck, which is one fourth.
+
+365
+00:17:45.384 --> 00:17:46.031
+Multiply.
+
+366
+00:17:46.031 --> 00:17:49.484
+One times one is one, five times four is twenty.
+
+367
+00:17:49.484 --> 00:17:50.491
+One twentieth.
+
+368
+00:17:51.091 --> 00:17:53.179
+Route B, car to car to truck.
+
+369
+00:17:53.179 --> 00:17:57.570
+First hop is p sub two two, car to car, which is four fifths.
+
+370
+00:17:57.570 --> 00:18:02.033
+Second hop is p sub two one, car to truck, which is one fifth.
+
+371
+00:18:02.033 --> 00:18:02.681
+Multiply.
+
+372
+00:18:02.681 --> 00:18:06.640
+Four times one is four, five times five is twenty five.
+
+373
+00:18:06.640 --> 00:18:08.008
+Four twenty fifths.
+
+374
+00:18:08.608 --> 00:18:11.862
+The two routes are separate ways to end at a truck.
+
+375
+00:18:11.862 --> 00:18:14.223
+For separate ways we add the chances.
+
+376
+00:18:14.223 --> 00:18:17.031
+This is called the law of total probability.
+
+377
+00:18:17.031 --> 00:18:22.008
+Like getting to school by bus or by car: the chances of the separate ways add.
+
+378
+00:18:22.608 --> 00:18:24.386
+Common bottom one hundred.
+
+379
+00:18:24.386 --> 00:18:26.643
+Twenty times five is one hundred.
+
+380
+00:18:26.643 --> 00:18:29.242
+Twenty five times four is one hundred.
+
+381
+00:18:29.242 --> 00:18:31.704
+So one twentieth is five hundredths.
+
+382
+00:18:31.704 --> 00:18:34.508
+Four twenty fifths is sixteen hundredths.
+
+383
+00:18:35.108 --> 00:18:35.891
+Add the tops.
+
+384
+00:18:35.891 --> 00:18:37.819
+Five plus sixteen is twenty one.
+
+385
+00:18:37.819 --> 00:18:41.614
+So the chance is twenty one hundredths, which is point two one.
+
+386
+00:18:42.214 --> 00:18:43.738
+So what did we just do?
+
+387
+00:18:43.738 --> 00:18:44.467
+Four moves.
+
+388
+00:18:44.467 --> 00:18:45.792
+One, count the hops.
+
+389
+00:18:45.792 --> 00:18:49.701
+Two, shift time so we start at zero, because only the start
+
+390
+00:18:49.701 --> 00:18:51.357
+and the hop count matter.
+
+391
+00:18:51.357 --> 00:18:55.863
+Three, list every route and multiply the hop chances along each one.
+
+392
+00:18:55.863 --> 00:18:57.254
+Four, add the routes.
+
+393
+00:18:57.854 --> 00:19:00.033
+How to spot this type on the exam.
+
+394
+00:19:00.033 --> 00:19:04.070
+If a problem gives chances like "right behind a truck, the next
+
+395
+00:19:04.070 --> 00:19:07.594
+is a car three times out of four", the next one depends
+
+396
+00:19:07.594 --> 00:19:08.875
+on the one in front.
+
+397
+00:19:08.875 --> 00:19:13.553
+That is a Markov chain, and the first job is always the transition table.
+
+398
+00:19:13.553 --> 00:19:15.283
+Then look at what is asked.
+
+399
+00:19:15.883 --> 00:19:17.094
+Here is the recipe.
+
+400
+00:19:17.094 --> 00:19:20.471
+If it says long run, or what fraction of all, use pi.
+
+401
+00:19:20.471 --> 00:19:25.186
+If it says a chance after some hops from a known start, add up the routes.
+
+402
+00:19:25.186 --> 00:19:30.283
+If it gives starting chances, move the row of chances forward one hop at a time.
+
+403
+00:19:30.883 --> 00:19:31.861
+Common mistake.
+
+404
+00:19:31.861 --> 00:19:33.491
+Mixing up row and column.
+
+405
+00:19:33.491 --> 00:19:35.381
+The row is where you are now.
+
+406
+00:19:35.381 --> 00:19:37.467
+The column is where you go next.
+
+407
+00:19:37.467 --> 00:19:40.857
+If you swap them, your rows will not add to one, and
+
+408
+00:19:40.857 --> 00:19:42.357
+that is how you notice.
+
+409
+00:19:42.357 --> 00:19:44.899
+Always check that each row adds to one.
+

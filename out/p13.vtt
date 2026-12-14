@@ -1,0 +1,1682 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.323
+Okay.
+
+2
+00:00:00.323 --> 00:00:01.938
+This is problem thirteen.
+
+3
+00:00:01.938 --> 00:00:05.038
+We will go very slowly, one tiny step at a time.
+
+4
+00:00:05.038 --> 00:00:08.462
+I will explain every word before we use it, so you do
+
+5
+00:00:08.462 --> 00:00:11.110
+not need to remember anything from class.
+
+6
+00:00:11.710 --> 00:00:14.015
+First, what is this problem about?
+
+7
+00:00:14.015 --> 00:00:15.913
+Picture a frog on lily pads.
+
+8
+00:00:15.913 --> 00:00:19.506
+Every second it hops to a pad, and which pad it lands
+
+9
+00:00:19.506 --> 00:00:21.132
+on is decided by chance.
+
+10
+00:00:21.132 --> 00:00:23.166
+That is all a Markov chain is.
+
+11
+00:00:23.766 --> 00:00:25.633
+The pads are called states.
+
+12
+00:00:25.633 --> 00:00:29.851
+Here we have five pads, named one, two, three, four and five.
+
+13
+00:00:29.851 --> 00:00:32.894
+Capital X sub zero is where the frog starts.
+
+14
+00:00:32.894 --> 00:00:36.143
+Capital X sub one is where it is after one hop.
+
+15
+00:00:36.143 --> 00:00:39.186
+Capital X sub n is where it is after n hops.
+
+16
+00:00:39.786 --> 00:00:41.897
+How do we write down the chances?
+
+17
+00:00:41.897 --> 00:00:45.160
+In a table called the transition matrix, capital P.
+
+18
+00:00:45.160 --> 00:00:47.847
+Here is a tiny example with just two pads.
+
+19
+00:00:47.847 --> 00:00:49.639
+Row means where you are now.
+
+20
+00:00:49.639 --> 00:00:51.686
+Column means where you hop next.
+
+21
+00:00:52.286 --> 00:00:53.317
+Look at row one.
+
+22
+00:00:53.317 --> 00:00:56.604
+From pad one, the chance to hop to pad one again is
+
+23
+00:00:56.604 --> 00:01:01.180
+zero point seven, and the chance to hop to pad two is zero point three.
+
+24
+00:01:01.180 --> 00:01:04.725
+We write that as p sub one two equals zero point three.
+
+25
+00:01:04.725 --> 00:01:08.786
+The small p, with row number first and column number second, is
+
+26
+00:01:08.786 --> 00:01:11.686
+the chance to hop from the row to the column.
+
+27
+00:01:12.286 --> 00:01:15.198
+A row lists every place the next hop can go.
+
+28
+00:01:15.198 --> 00:01:19.235
+So each row must add up to one hundred percent, which is one.
+
+29
+00:01:19.235 --> 00:01:20.162
+Check row one.
+
+30
+00:01:20.162 --> 00:01:23.206
+Zero point seven plus zero point three is one.
+
+31
+00:01:23.806 --> 00:01:26.173
+Now the real matrix for our problem.
+
+32
+00:01:26.173 --> 00:01:27.422
+It is five by five.
+
+33
+00:01:27.422 --> 00:01:31.170
+Row one says, from state one, stay at one with chance one
+
+34
+00:01:31.170 --> 00:01:33.801
+third, go to two with chance two thirds.
+
+35
+00:01:33.801 --> 00:01:35.642
+Take a moment to look at it.
+
+36
+00:01:35.642 --> 00:01:38.206
+We will read it row by row in a minute.
+
+37
+00:01:38.806 --> 00:01:40.322
+First, a safety check.
+
+38
+00:01:40.322 --> 00:01:42.113
+Every row must add to one.
+
+39
+00:01:42.113 --> 00:01:47.210
+Row one is one third plus two thirds, which is three thirds, which is one.
+
+40
+00:01:47.210 --> 00:01:48.588
+Row two is just one.
+
+41
+00:01:48.588 --> 00:01:51.206
+Row three is one, and row four is one.
+
+42
+00:01:51.806 --> 00:01:54.532
+Row five is five copies of one fifth.
+
+43
+00:01:54.532 --> 00:01:55.931
+Five fifths is one.
+
+44
+00:01:55.931 --> 00:01:57.331
+All five rows pass.
+
+45
+00:01:57.931 --> 00:01:59.594
+What does the question ask?
+
+46
+00:01:59.594 --> 00:02:03.290
+Part A, sort the states into traps and non-traps, and say if
+
+47
+00:02:03.290 --> 00:02:05.200
+a group goes around in a cycle.
+
+48
+00:02:05.200 --> 00:02:09.512
+Part B, start at one, and find where the frog is in the very long run.
+
+49
+00:02:09.512 --> 00:02:13.516
+Part C, start at three, and ask if a long run chance even exists.
+
+50
+00:02:13.516 --> 00:02:16.904
+Part D, start at five, and find the chance it ever gets
+
+51
+00:02:16.904 --> 00:02:19.861
+into the set one and two, and a long run chance.
+
+52
+00:02:20.461 --> 00:02:23.184
+The big idea for the whole problem is this.
+
+53
+00:02:23.184 --> 00:02:26.984
+Turn the matrix into arrows, and every question gets easier.
+
+54
+00:02:26.984 --> 00:02:28.567
+So that is our first job.
+
+55
+00:02:29.167 --> 00:02:32.840
+An arrow from state i to state j means the chance p
+
+56
+00:02:32.840 --> 00:02:34.857
+sub i j is bigger than zero.
+
+57
+00:02:34.857 --> 00:02:38.314
+In words, it means the frog can hop from i to j.
+
+58
+00:02:38.314 --> 00:02:41.267
+If the chance is zero, there is no arrow.
+
+59
+00:02:41.267 --> 00:02:43.067
+Let's do it for each row.
+
+60
+00:02:43.667 --> 00:02:47.128
+Row one has p sub one one equal to one third, and
+
+61
+00:02:47.128 --> 00:02:49.530
+p sub one two equal to two thirds.
+
+62
+00:02:49.530 --> 00:02:52.427
+Both are bigger than zero, so two arrows.
+
+63
+00:02:52.427 --> 00:02:55.817
+From one the frog can stay at one, or go to two.
+
+64
+00:02:55.817 --> 00:02:59.067
+The other entries are zero, so no more arrows.
+
+65
+00:02:59.667 --> 00:03:02.505
+Row two has p sub two one equal to one.
+
+66
+00:03:02.505 --> 00:03:05.488
+So from two, the frog always goes to one.
+
+67
+00:03:05.488 --> 00:03:06.216
+One arrow.
+
+68
+00:03:06.816 --> 00:03:09.860
+Row three has p sub three four equal to one.
+
+69
+00:03:09.860 --> 00:03:12.628
+From three the frog always goes to four.
+
+70
+00:03:12.628 --> 00:03:15.603
+Row four has p sub four three equal to one.
+
+71
+00:03:15.603 --> 00:03:18.716
+From four the frog always goes back to three.
+
+72
+00:03:19.316 --> 00:03:21.783
+Row five has one fifth in every spot.
+
+73
+00:03:21.783 --> 00:03:26.382
+So from five there is an arrow to every state, including five itself.
+
+74
+00:03:26.382 --> 00:03:28.382
+Each hop has chance one fifth.
+
+75
+00:03:28.982 --> 00:03:31.471
+Here is the whole picture in one place.
+
+76
+00:03:31.471 --> 00:03:34.916
+Ones and twos point at each other, with a loop at one.
+
+77
+00:03:34.916 --> 00:03:37.150
+Three and four point at each other.
+
+78
+00:03:37.150 --> 00:03:39.000
+And five points at everybody.
+
+79
+00:03:39.000 --> 00:03:40.659
+Keep these arrows in view.
+
+80
+00:03:40.659 --> 00:03:42.382
+We use them for every part.
+
+81
+00:03:42.982 --> 00:03:43.427
+Part A.
+
+82
+00:03:43.427 --> 00:03:47.686
+Sort the states into two piles, recurrent and transient, and say if
+
+83
+00:03:47.686 --> 00:03:49.784
+each recurrent group is periodic.
+
+84
+00:03:49.784 --> 00:03:52.390
+Let me explain those words one at a time.
+
+85
+00:03:52.990 --> 00:03:54.457
+First word, reachable.
+
+86
+00:03:54.457 --> 00:03:58.323
+State j is reachable from state i if you can follow arrows
+
+87
+00:03:58.323 --> 00:04:01.123
+from i to j, maybe through several states.
+
+88
+00:04:01.123 --> 00:04:01.990
+Tiny example.
+
+89
+00:04:01.990 --> 00:04:05.190
+Say the arrows are one to two, and two to three.
+
+90
+00:04:05.190 --> 00:04:08.390
+Then from one you can reach two, and then three.
+
+91
+00:04:08.990 --> 00:04:13.401
+The set of all states reachable from i gets a name, capital A of i.
+
+92
+00:04:13.401 --> 00:04:16.890
+In our tiny example, A of one contains two and three.
+
+93
+00:04:17.490 --> 00:04:19.265
+Second, two small symbols.
+
+94
+00:04:19.265 --> 00:04:20.903
+This symbol means is in.
+
+95
+00:04:20.903 --> 00:04:23.975
+So j in A of i reads, j is in the set A of i.
+
+96
+00:04:23.975 --> 00:04:26.706
+The crossed out version means is not in.
+
+97
+00:04:26.706 --> 00:04:28.890
+And the double arrow means then.
+
+98
+00:04:29.490 --> 00:04:31.167
+Now the idea of recurrent.
+
+99
+00:04:31.167 --> 00:04:32.328
+Think of the frog.
+
+100
+00:04:32.328 --> 00:04:35.812
+A pad is recurrent if the frog always gets back to it.
+
+101
+00:04:35.812 --> 00:04:37.812
+When would a frog not get back?
+
+102
+00:04:37.812 --> 00:04:40.715
+If it can reach a place that has no way back.
+
+103
+00:04:40.715 --> 00:04:42.908
+Like sliding down a one way slide.
+
+104
+00:04:43.508 --> 00:04:47.963
+This is the come back rule on your cheat sheet, under Markov chains.
+
+105
+00:04:47.963 --> 00:04:52.549
+State i is recurrent if everything reachable from i can get back to i.
+
+106
+00:04:52.549 --> 00:04:54.908
+If this fails, state i is transient.
+
+107
+00:04:55.508 --> 00:04:57.717
+Let's use the rule on state one.
+
+108
+00:04:57.717 --> 00:04:59.373
+Step one, find A of one.
+
+109
+00:04:59.373 --> 00:05:02.203
+From one the arrows go to one and to two.
+
+110
+00:05:02.203 --> 00:05:05.032
+From two the only arrow goes back to one.
+
+111
+00:05:05.032 --> 00:05:08.414
+So from one, the frog is only ever at one or two.
+
+112
+00:05:09.014 --> 00:05:13.276
+Step two, check that each state in A of one can get back to one.
+
+113
+00:05:13.276 --> 00:05:15.807
+State one reaches one by its own loop.
+
+114
+00:05:15.807 --> 00:05:18.870
+State two reaches one by the arrow two to one.
+
+115
+00:05:18.870 --> 00:05:21.600
+Both get back, so state one is recurrent.
+
+116
+00:05:22.200 --> 00:05:23.164
+Now state two.
+
+117
+00:05:23.164 --> 00:05:24.128
+Find A of two.
+
+118
+00:05:24.128 --> 00:05:26.194
+From two the frog goes to one.
+
+119
+00:05:26.194 --> 00:05:28.190
+From one it can go on to two.
+
+120
+00:05:28.190 --> 00:05:30.600
+So A of two is the set one and two.
+
+121
+00:05:31.200 --> 00:05:34.683
+Check that each state in A of two can get back to two.
+
+122
+00:05:34.683 --> 00:05:37.650
+State one gets to two by the arrow one to two.
+
+123
+00:05:37.650 --> 00:05:41.456
+State two gets to two by going to one and then back to two.
+
+124
+00:05:41.456 --> 00:05:44.100
+Both get back, so state two is recurrent.
+
+125
+00:05:44.700 --> 00:05:46.367
+Next word, recurrent class.
+
+126
+00:05:46.367 --> 00:05:50.132
+A recurrent class is a group of recurrent states that can all
+
+127
+00:05:50.132 --> 00:05:53.466
+reach each other, and the frog never leaves the group.
+
+128
+00:05:53.466 --> 00:05:57.540
+On your cheat sheet, under Markov chains, for a recurrent state i,
+
+129
+00:05:57.540 --> 00:05:59.762
+the set A of i is a recurrent class.
+
+130
+00:05:59.762 --> 00:06:02.108
+So one and two form a recurrent class.
+
+131
+00:06:02.708 --> 00:06:04.234
+Now the word periodic.
+
+132
+00:06:04.234 --> 00:06:08.258
+A class is periodic if the frog goes around a fixed cycle.
+
+133
+00:06:08.258 --> 00:06:12.628
+For example, if it goes three, four, three, four forever, it is
+
+134
+00:06:12.628 --> 00:06:16.027
+in a cycle with two groups, so the period is two.
+
+135
+00:06:16.027 --> 00:06:18.108
+Aperiodic means no such cycle.
+
+136
+00:06:18.708 --> 00:06:22.918
+There is a shortcut, from your cheat sheet under Markov chains.
+
+137
+00:06:22.918 --> 00:06:26.660
+If any state in the class has an arrow to itself, called
+
+138
+00:06:26.660 --> 00:06:29.400
+a self loop, then the class is aperiodic.
+
+139
+00:06:29.400 --> 00:06:32.608
+A self loop means p sub i i is bigger than zero.
+
+140
+00:06:33.208 --> 00:06:35.099
+Check our class one and two.
+
+141
+00:06:35.099 --> 00:06:38.543
+State one has a self loop, because p sub one one is
+
+142
+00:06:38.543 --> 00:06:41.042
+one third, which is bigger than zero.
+
+143
+00:06:41.042 --> 00:06:43.608
+So the class one and two is aperiodic.
+
+144
+00:06:44.208 --> 00:06:47.073
+So what did we just do for states one and two?
+
+145
+00:06:47.073 --> 00:06:47.821
+Three moves.
+
+146
+00:06:47.821 --> 00:06:49.066
+Find A of the state.
+
+147
+00:06:49.066 --> 00:06:51.122
+Check everything in it gets back.
+
+148
+00:06:51.122 --> 00:06:52.741
+Then look for a self loop.
+
+149
+00:06:52.741 --> 00:06:55.108
+Now we repeat that for three and four.
+
+150
+00:06:55.708 --> 00:06:56.476
+State three.
+
+151
+00:06:56.476 --> 00:07:00.126
+From three the only arrow goes to four, and from four the
+
+152
+00:07:00.126 --> 00:07:02.047
+only arrow goes back to three.
+
+153
+00:07:02.047 --> 00:07:04.608
+So A of three is the set three and four.
+
+154
+00:07:05.208 --> 00:07:06.385
+Check state three.
+
+155
+00:07:06.385 --> 00:07:09.787
+State three gets to three by going to four and back.
+
+156
+00:07:09.787 --> 00:07:13.188
+State four gets to three by the arrow four to three.
+
+157
+00:07:13.188 --> 00:07:15.608
+Both get back, so three is recurrent.
+
+158
+00:07:16.208 --> 00:07:17.797
+State four, the same way.
+
+159
+00:07:17.797 --> 00:07:22.311
+From four, the frog goes to three, and from three it goes back to four.
+
+160
+00:07:22.311 --> 00:07:25.108
+So A of four is also the set three and four.
+
+161
+00:07:25.708 --> 00:07:26.841
+Check state four.
+
+162
+00:07:26.841 --> 00:07:30.308
+State three gets to four by the arrow three to four.
+
+163
+00:07:30.308 --> 00:07:33.708
+State four gets to four by going to three and back.
+
+164
+00:07:33.708 --> 00:07:36.108
+Both get back, so four is recurrent.
+
+165
+00:07:36.708 --> 00:07:41.778
+Three and four reach each other and never leave, so they are a recurrent class.
+
+166
+00:07:41.778 --> 00:07:43.062
+Now, is it periodic?
+
+167
+00:07:43.062 --> 00:07:44.410
+Look for a self loop.
+
+168
+00:07:44.410 --> 00:07:47.940
+p sub three three is zero, and p sub four four is zero.
+
+169
+00:07:47.940 --> 00:07:50.828
+There is none, so the shortcut does not help.
+
+170
+00:07:51.428 --> 00:07:52.845
+So we follow the frog.
+
+171
+00:07:52.845 --> 00:07:54.905
+Every hop is forced, chance one.
+
+172
+00:07:54.905 --> 00:07:58.124
+From three it must go to four, then back to three.
+
+173
+00:07:58.124 --> 00:08:00.828
+It goes three, four, three, four, forever.
+
+174
+00:08:01.428 --> 00:08:04.076
+The frog goes around a cycle of two groups.
+
+175
+00:08:04.076 --> 00:08:07.833
+The first group is just the state three, and the second group
+
+176
+00:08:07.833 --> 00:08:09.249
+is just the state four.
+
+177
+00:08:09.249 --> 00:08:12.328
+Two groups visited in order, so the period is two.
+
+178
+00:08:12.928 --> 00:08:14.155
+Last, state five.
+
+179
+00:08:14.155 --> 00:08:18.845
+Row five has p sub five one equal to one fifth, bigger than zero.
+
+180
+00:08:18.845 --> 00:08:21.586
+So there is an arrow from five to one.
+
+181
+00:08:21.586 --> 00:08:24.328
+That means one is reachable from five.
+
+182
+00:08:24.928 --> 00:08:27.693
+Now, can the frog get back to five from one?
+
+183
+00:08:27.693 --> 00:08:30.332
+From one it only ever reaches one and two.
+
+184
+00:08:30.332 --> 00:08:32.719
+We found that A of one is one and two.
+
+185
+00:08:32.719 --> 00:08:34.039
+Five is not in there.
+
+186
+00:08:34.039 --> 00:08:37.557
+So once the frog is at one, it can never return to five.
+
+187
+00:08:38.157 --> 00:08:40.202
+Put it into the come back rule.
+
+188
+00:08:40.202 --> 00:08:44.753
+State one is reachable from five, but five is not reachable from one.
+
+189
+00:08:44.753 --> 00:08:45.742
+The rule fails.
+
+190
+00:08:45.742 --> 00:08:47.523
+So state five is transient.
+
+191
+00:08:47.523 --> 00:08:50.557
+In the long run the frog leaves five for good.
+
+192
+00:08:51.157 --> 00:08:53.257
+So what did we just do in part A?
+
+193
+00:08:53.257 --> 00:08:54.021
+Three moves.
+
+194
+00:08:54.021 --> 00:08:56.184
+One, list where each state can go.
+
+195
+00:08:56.184 --> 00:09:00.066
+Two, test the come back rule to find recurrent and transient.
+
+196
+00:09:00.066 --> 00:09:03.948
+Three, for each recurrent class, look for a self loop, and if
+
+197
+00:09:03.948 --> 00:09:06.557
+none, follow the path to find the period.
+
+198
+00:09:07.157 --> 00:09:07.606
+Part B.
+
+199
+00:09:07.606 --> 00:09:09.465
+The frog starts at state one.
+
+200
+00:09:09.465 --> 00:09:12.799
+We want the long run chance of being at one, and the
+
+201
+00:09:12.799 --> 00:09:14.851
+long run chance of being at two.
+
+202
+00:09:14.851 --> 00:09:17.287
+First, what does long run chance mean?
+
+203
+00:09:17.887 --> 00:09:21.205
+The word limit means the number a list settles to.
+
+204
+00:09:21.205 --> 00:09:25.452
+For example, the list one, one half, one third, one quarter, and
+
+205
+00:09:25.452 --> 00:09:27.974
+so on, gets closer and closer to zero.
+
+206
+00:09:27.974 --> 00:09:29.367
+So its limit is zero.
+
+207
+00:09:29.367 --> 00:09:32.287
+In symbols, the limit as n goes to infinity.
+
+208
+00:09:32.887 --> 00:09:34.335
+The chain starts at one.
+
+209
+00:09:34.335 --> 00:09:37.653
+Remember the class one and two never lets the frog out.
+
+210
+00:09:37.653 --> 00:09:40.850
+From one and two the arrows only point to one or two.
+
+211
+00:09:40.850 --> 00:09:45.012
+So the frog is in the set one and two at every time, with chance one.
+
+212
+00:09:45.012 --> 00:09:47.787
+States three, four and five never matter here.
+
+213
+00:09:48.387 --> 00:09:50.244
+So we can shrink the matrix.
+
+214
+00:09:50.244 --> 00:09:53.693
+Keep only rows one and two, and columns one and two.
+
+215
+00:09:53.693 --> 00:09:56.811
+This is the chain on the set one and two alone.
+
+216
+00:09:56.811 --> 00:09:58.934
+Check the rows still add to one.
+
+217
+00:09:58.934 --> 00:10:02.847
+One third plus two thirds is one, and one plus zero is one.
+
+218
+00:10:03.447 --> 00:10:04.734
+Now the main result.
+
+219
+00:10:04.734 --> 00:10:07.758
+It is on your cheat sheet, under Markov chains.
+
+220
+00:10:07.758 --> 00:10:12.132
+If a chain has just one recurrent class, that is called irreducible,
+
+221
+00:10:12.132 --> 00:10:15.864
+and that class is aperiodic, then the chance of being at j
+
+222
+00:10:15.864 --> 00:10:19.209
+after many hops settles to a number called pi sub j.
+
+223
+00:10:19.209 --> 00:10:21.847
+And it does not matter where you started.
+
+224
+00:10:22.447 --> 00:10:25.519
+Check the two conditions for our small chain.
+
+225
+00:10:25.519 --> 00:10:28.727
+It is a single recurrent class, so irreducible.
+
+226
+00:10:28.727 --> 00:10:33.164
+And it has a self loop, p sub one one is one third, so aperiodic.
+
+227
+00:10:33.164 --> 00:10:33.847
+Both hold.
+
+228
+00:10:34.447 --> 00:10:35.213
+What is pi?
+
+229
+00:10:35.213 --> 00:10:38.066
+It is called the stationary distribution.
+
+230
+00:10:38.066 --> 00:10:42.938
+It is the long run fraction of the time the frog spends in each state.
+
+231
+00:10:42.938 --> 00:10:46.209
+If pi sub one is zero point six, the frog is at
+
+232
+00:10:46.209 --> 00:10:48.715
+state one sixty percent of the time.
+
+233
+00:10:48.715 --> 00:10:51.847
+Our job is to find pi sub one and pi sub two.
+
+234
+00:10:52.447 --> 00:10:55.822
+To find pi we use two rules from the cheat sheet.
+
+235
+00:10:55.822 --> 00:10:58.026
+Rule one, the balance equations.
+
+236
+00:10:58.026 --> 00:11:01.607
+For each state j, pi sub j equals the sum over every
+
+237
+00:11:01.607 --> 00:11:04.086
+state r of pi sub r times p sub r j.
+
+238
+00:11:04.086 --> 00:11:07.599
+In words, the chance to be at j equals, add up over
+
+239
+00:11:07.599 --> 00:11:11.593
+each place r you could have come from, the chance you were
+
+240
+00:11:11.593 --> 00:11:14.417
+at r times the chance to hop from r to j.
+
+241
+00:11:15.017 --> 00:11:16.929
+Write rule one for state one.
+
+242
+00:11:16.929 --> 00:11:20.423
+The ways to arrive at one are from one, with chance p
+
+243
+00:11:20.423 --> 00:11:23.917
+sub one one, and from two, with chance p sub two one.
+
+244
+00:11:24.517 --> 00:11:27.081
+Put in column one of the small matrix.
+
+245
+00:11:27.081 --> 00:11:30.657
+p sub one one is one third, and p sub two one is one.
+
+246
+00:11:31.257 --> 00:11:33.064
+Now rule one for state two.
+
+247
+00:11:33.064 --> 00:11:36.610
+The ways to arrive at two are from one, with chance p
+
+248
+00:11:36.610 --> 00:11:40.157
+sub one two, and from two, with chance p sub two two.
+
+249
+00:11:40.757 --> 00:11:42.099
+Put in column two.
+
+250
+00:11:42.099 --> 00:11:46.200
+p sub one two is two thirds, and p sub two two is zero.
+
+251
+00:11:46.200 --> 00:11:48.287
+Anything times zero is zero.
+
+252
+00:11:48.887 --> 00:11:51.191
+Back to the equation for state one.
+
+253
+00:11:51.191 --> 00:11:53.693
+We want the pi sub one terms together.
+
+254
+00:11:53.693 --> 00:11:56.787
+Take one third pi sub one away from both sides.
+
+255
+00:11:57.387 --> 00:12:01.701
+Write pi sub one as three thirds pi sub one, so the bottoms match.
+
+256
+00:12:01.701 --> 00:12:04.512
+Three thirds minus one third is two thirds.
+
+257
+00:12:05.112 --> 00:12:05.948
+Look at that.
+
+258
+00:12:05.948 --> 00:12:08.840
+It is the same equation we got for state two.
+
+259
+00:12:08.840 --> 00:12:12.117
+So the two balance equations only give us one fact.
+
+260
+00:12:12.117 --> 00:12:15.138
+We have two unknowns, so we need a second fact.
+
+261
+00:12:15.738 --> 00:12:17.606
+The second fact is rule two.
+
+262
+00:12:17.606 --> 00:12:21.208
+The pi's add up to one, because the frog is somewhere.
+
+263
+00:12:21.208 --> 00:12:24.676
+Put pi sub two equals two thirds pi sub one into it.
+
+264
+00:12:25.276 --> 00:12:27.024
+Add the pi sub one terms.
+
+265
+00:12:27.024 --> 00:12:30.100
+Write pi sub one as three thirds pi sub one.
+
+266
+00:12:30.100 --> 00:12:33.176
+Three thirds plus two thirds is five thirds.
+
+267
+00:12:33.776 --> 00:12:37.782
+To undo the five thirds, divide both sides by five thirds.
+
+268
+00:12:37.782 --> 00:12:42.064
+Dividing by a fraction is the same as multiplying by its flip.
+
+269
+00:12:42.064 --> 00:12:44.826
+The flip of five thirds is three fifths.
+
+270
+00:12:45.426 --> 00:12:46.522
+Now pi sub two.
+
+271
+00:12:46.522 --> 00:12:49.738
+Use pi sub two equals two thirds pi sub one.
+
+272
+00:12:49.738 --> 00:12:53.026
+Multiply tops together, and bottoms together.
+
+273
+00:12:53.026 --> 00:12:56.826
+Two times three is six, three times five is fifteen.
+
+274
+00:12:57.426 --> 00:13:00.346
+Reduce by dividing top and bottom by three.
+
+275
+00:13:00.346 --> 00:13:02.994
+Six over fifteen becomes two over five.
+
+276
+00:13:03.594 --> 00:13:03.977
+Check.
+
+277
+00:13:03.977 --> 00:13:07.675
+Three fifths plus two fifths is five fifths, which is one.
+
+278
+00:13:07.675 --> 00:13:07.994
+Good.
+
+279
+00:13:08.594 --> 00:13:12.456
+By the main result, the limits are pi sub one and pi sub two.
+
+280
+00:13:12.456 --> 00:13:16.065
+So starting from one, the long run chance of being at one
+
+281
+00:13:16.065 --> 00:13:18.724
+is three fifths, and at two is two fifths.
+
+282
+00:13:19.324 --> 00:13:21.588
+So what did we just do in part B?
+
+283
+00:13:21.588 --> 00:13:22.343
+Four moves.
+
+284
+00:13:22.343 --> 00:13:25.225
+Keep only the class the chain is stuck in.
+
+285
+00:13:25.225 --> 00:13:27.695
+Check it is one class and aperiodic.
+
+286
+00:13:27.695 --> 00:13:31.332
+Write the balance equations plus the add to one rule.
+
+287
+00:13:31.332 --> 00:13:32.224
+Solve for pi.
+
+288
+00:13:32.824 --> 00:13:33.273
+Part C.
+
+289
+00:13:33.273 --> 00:13:35.517
+Now the frog starts at state three.
+
+290
+00:13:35.517 --> 00:13:38.915
+Does the limit of the chance of being at three exist?
+
+291
+00:13:38.915 --> 00:13:43.724
+Remember, a limit exists only if the list of chances settles to one number.
+
+292
+00:13:44.324 --> 00:13:46.122
+We can just follow the frog.
+
+293
+00:13:46.122 --> 00:13:49.460
+Row three says p sub three four is one, so the first
+
+294
+00:13:49.460 --> 00:13:51.130
+hop goes to four for sure.
+
+295
+00:13:51.130 --> 00:13:54.340
+Row four says p sub four three is one, so the next
+
+296
+00:13:54.340 --> 00:13:56.394
+hop goes back to three for sure.
+
+297
+00:13:56.994 --> 00:13:58.290
+This repeats forever.
+
+298
+00:13:58.290 --> 00:14:00.943
+Three, four, three, four, three, and so on.
+
+299
+00:14:00.943 --> 00:14:04.584
+The path is certain, so every chance is either one or zero.
+
+300
+00:14:05.184 --> 00:14:09.596
+The frog is at three exactly at the even times, zero, two, four.
+
+301
+00:14:09.596 --> 00:14:11.457
+At odd times it is at four.
+
+302
+00:14:11.457 --> 00:14:14.765
+So the chance of being at three is one when n is
+
+303
+00:14:14.765 --> 00:14:16.764
+even, and zero when n is odd.
+
+304
+00:14:17.364 --> 00:14:21.322
+Write the chances for n equals zero, one, two, three, four.
+
+305
+00:14:21.322 --> 00:14:24.340
+It goes one, zero, one, zero, one, and so on.
+
+306
+00:14:24.940 --> 00:14:27.699
+The list keeps jumping between one and zero.
+
+307
+00:14:27.699 --> 00:14:29.956
+It never settles on a single number.
+
+308
+00:14:29.956 --> 00:14:31.273
+So there is no limit.
+
+309
+00:14:31.273 --> 00:14:32.840
+The limit does not exist.
+
+310
+00:14:33.440 --> 00:14:34.733
+This matches part A.
+
+311
+00:14:34.733 --> 00:14:37.318
+The class three and four has period two.
+
+312
+00:14:37.318 --> 00:14:41.713
+The main result needs an aperiodic class, so it does not apply here.
+
+313
+00:14:41.713 --> 00:14:44.040
+That is exactly why the limit fails.
+
+314
+00:14:44.640 --> 00:14:46.006
+So what did we just do?
+
+315
+00:14:46.006 --> 00:14:46.599
+Two moves.
+
+316
+00:14:46.599 --> 00:14:47.965
+Follow the forced path.
+
+317
+00:14:47.965 --> 00:14:51.230
+Then look at the list of chances and ask if it settles.
+
+318
+00:14:51.830 --> 00:14:52.312
+Part D.
+
+319
+00:14:52.312 --> 00:14:54.378
+The frog starts at state five.
+
+320
+00:14:54.378 --> 00:14:55.343
+Two questions.
+
+321
+00:14:55.343 --> 00:14:59.200
+First, the chance it ever gets into the set one and two.
+
+322
+00:14:59.200 --> 00:15:02.230
+Second, the long run chance of being at one.
+
+323
+00:15:02.830 --> 00:15:04.044
+Question one first.
+
+324
+00:15:04.044 --> 00:15:05.385
+We name the unknowns.
+
+325
+00:15:05.385 --> 00:15:08.898
+Little a sub i is the chance that, starting from i, the
+
+326
+00:15:08.898 --> 00:15:11.517
+chain ever gets into the set one and two.
+
+327
+00:15:11.517 --> 00:15:12.730
+We want a sub five.
+
+328
+00:15:13.330 --> 00:15:18.665
+The cheat sheet has a rule for this, under Markov chains, called absorption probability.
+
+329
+00:15:18.665 --> 00:15:22.424
+It is written for a target that is absorbing, meaning once the
+
+330
+00:15:22.424 --> 00:15:24.424
+frog gets there, it never leaves.
+
+331
+00:15:24.424 --> 00:15:26.486
+For the target, the chance is one.
+
+332
+00:15:26.486 --> 00:15:28.850
+For other absorbing states, it is zero.
+
+333
+00:15:28.850 --> 00:15:32.730
+For a transient state, we add up over where the first hop lands.
+
+334
+00:15:33.330 --> 00:15:37.329
+Our class one and two is never left, so we treat it as the target.
+
+335
+00:15:37.329 --> 00:15:39.873
+Starting at one or two, we are already in.
+
+336
+00:15:39.873 --> 00:15:42.418
+So a sub one is one, and a sub two is one.
+
+337
+00:15:43.018 --> 00:15:47.593
+The class three and four is never left either, but it is not the target.
+
+338
+00:15:47.593 --> 00:15:51.533
+Starting there, the frog is stuck in three and four, and never
+
+339
+00:15:51.533 --> 00:15:52.931
+gets into one and two.
+
+340
+00:15:52.931 --> 00:15:55.918
+So a sub three is zero, and a sub four is zero.
+
+341
+00:15:56.518 --> 00:15:59.635
+Five is transient, so use the third rule.
+
+342
+00:15:59.635 --> 00:16:02.676
+This idea is called first step analysis.
+
+343
+00:16:02.676 --> 00:16:06.401
+The first hop goes to j with chance p sub five j.
+
+344
+00:16:06.401 --> 00:16:09.061
+Then from j, the chance is a sub j.
+
+345
+00:16:09.061 --> 00:16:11.418
+We multiply and add over all j.
+
+346
+00:16:12.018 --> 00:16:14.491
+Every p sub five j is one fifth.
+
+347
+00:16:14.491 --> 00:16:15.418
+Put that in.
+
+348
+00:16:16.018 --> 00:16:19.578
+Now put in a sub one equals one, and a sub two equals one.
+
+349
+00:16:20.178 --> 00:16:24.078
+Put in a sub three equals zero, and a sub four equals zero.
+
+350
+00:16:24.678 --> 00:16:25.614
+Multiply out.
+
+351
+00:16:25.614 --> 00:16:27.990
+One fifth times one is one fifth.
+
+352
+00:16:27.990 --> 00:16:30.078
+One fifth times zero is zero.
+
+353
+00:16:30.678 --> 00:16:32.638
+Add one fifth and one fifth.
+
+354
+00:16:32.638 --> 00:16:34.668
+Same bottom, so add the tops.
+
+355
+00:16:34.668 --> 00:16:37.118
+One plus one is two, so two fifths.
+
+356
+00:16:37.718 --> 00:16:40.058
+Notice a sub five is on both sides.
+
+357
+00:16:40.058 --> 00:16:43.468
+That is because the frog can hop from five to five.
+
+358
+00:16:43.468 --> 00:16:45.006
+So move it to the left.
+
+359
+00:16:45.006 --> 00:16:48.148
+Take one fifth a sub five away from both sides.
+
+360
+00:16:48.748 --> 00:16:50.254
+Combine the left side.
+
+361
+00:16:50.254 --> 00:16:54.704
+Write a sub five as five fifths a sub five, so the bottoms match.
+
+362
+00:16:54.704 --> 00:16:57.648
+Five fifths minus one fifth is four fifths.
+
+363
+00:16:58.248 --> 00:17:02.901
+Divide both sides by four fifths, which is the same as multiplying
+
+364
+00:17:02.901 --> 00:17:04.734
+by its flip, five fourths.
+
+365
+00:17:04.734 --> 00:17:08.188
+Two times five is ten, five times four is twenty.
+
+366
+00:17:08.788 --> 00:17:11.700
+Reduce by dividing top and bottom by ten.
+
+367
+00:17:11.700 --> 00:17:13.688
+Ten over twenty is one half.
+
+368
+00:17:14.288 --> 00:17:15.670
+A quick sanity check.
+
+369
+00:17:15.670 --> 00:17:19.751
+When the frog finally leaves five, it lands on one, two, three
+
+370
+00:17:19.751 --> 00:17:21.660
+or four, each equally likely.
+
+371
+00:17:21.660 --> 00:17:24.621
+Two of those four are in the set one and two.
+
+372
+00:17:24.621 --> 00:17:26.464
+Two out of four is one half.
+
+373
+00:17:26.464 --> 00:17:27.188
+It matches.
+
+374
+00:17:27.788 --> 00:17:28.623
+Question two.
+
+375
+00:17:28.623 --> 00:17:32.221
+The long run chance of being at one, starting from five.
+
+376
+00:17:32.221 --> 00:17:35.498
+We will split into two cases that cover everything.
+
+377
+00:17:35.498 --> 00:17:38.646
+Case one, the frog gets into the set one and two.
+
+378
+00:17:38.646 --> 00:17:40.188
+Case two, it never does.
+
+379
+00:17:40.788 --> 00:17:43.842
+The chance of case one is a sub five, one half.
+
+380
+00:17:43.842 --> 00:17:46.246
+Case two is the opposite of case one.
+
+381
+00:17:46.246 --> 00:17:50.600
+On your cheat sheet, under Probability of events, the chance of the
+
+382
+00:17:50.600 --> 00:17:52.744
+opposite is one minus the chance.
+
+383
+00:17:52.744 --> 00:17:56.188
+So case two is one minus one half, which is one half.
+
+384
+00:17:56.788 --> 00:18:01.428
+In case one, the frog stays in one and two forever, so part B takes over.
+
+385
+00:18:01.428 --> 00:18:05.497
+The long run chance of being at one is three fifths, pi sub one.
+
+386
+00:18:05.497 --> 00:18:08.739
+And it does not matter whether it came in at one or
+
+387
+00:18:08.739 --> 00:18:13.188
+at two, because the main result gives the same limit from every start.
+
+388
+00:18:13.788 --> 00:18:17.206
+In case two the frog is never in the set one and two.
+
+389
+00:18:17.206 --> 00:18:18.625
+So it is never at one.
+
+390
+00:18:18.625 --> 00:18:20.688
+That chance is zero for every n.
+
+391
+00:18:21.288 --> 00:18:23.007
+Now combine the two cases.
+
+392
+00:18:23.007 --> 00:18:29.087
+This is the law of total probability, LoTP, on your cheat sheet under Probability of events.
+
+393
+00:18:29.087 --> 00:18:33.119
+Chance of the event equals, add up over the cases, the chance
+
+394
+00:18:33.119 --> 00:18:36.754
+of the event in that case times the chance of the case.
+
+395
+00:18:37.354 --> 00:18:38.831
+Let n go to infinity.
+
+396
+00:18:38.831 --> 00:18:41.996
+In case one, the chance goes to three fifths.
+
+397
+00:18:41.996 --> 00:18:43.614
+In case two it is zero.
+
+398
+00:18:43.614 --> 00:18:45.864
+Both cases have chance one half.
+
+399
+00:18:46.464 --> 00:18:50.224
+Multiply tops times tops and bottoms times bottoms.
+
+400
+00:18:50.224 --> 00:18:53.762
+Three times one is three, five times two is ten.
+
+401
+00:18:53.762 --> 00:18:55.826
+Zero times one half is zero.
+
+402
+00:18:55.826 --> 00:18:56.489
+Add them.
+
+403
+00:18:56.489 --> 00:18:59.364
+Three tenths plus zero is three tenths.
+
+404
+00:18:59.964 --> 00:19:02.220
+So what did we just do in part D?
+
+405
+00:19:02.220 --> 00:19:03.040
+Three moves.
+
+406
+00:19:03.040 --> 00:19:06.662
+Chance to enter the class, using first step analysis.
+
+407
+00:19:06.662 --> 00:19:09.260
+Then split into case one and case two.
+
+408
+00:19:09.260 --> 00:19:12.199
+Then add case chance times long run answer.
+
+409
+00:19:12.199 --> 00:19:14.864
+Case one gives pi, case two gives zero.
+
+410
+00:19:15.464 --> 00:19:17.338
+How to spot this on the exam.
+
+411
+00:19:17.338 --> 00:19:22.636
+You get a transition matrix, and the words recurrent, transient, period, or limit.
+
+412
+00:19:22.636 --> 00:19:23.864
+Here is the recipe.
+
+413
+00:19:24.464 --> 00:19:26.206
+Then the long run answers.
+
+414
+00:19:26.206 --> 00:19:30.492
+From inside one aperiodic class, the limit is pi, found from the
+
+415
+00:19:30.492 --> 00:19:32.769
+balance equations plus add to one.
+
+416
+00:19:32.769 --> 00:19:38.864
+From a transient state, it is the chance of entering each class, times that class's answer.
+
+417
+00:19:39.464 --> 00:19:40.697
+One common mistake.
+
+418
+00:19:40.697 --> 00:19:43.746
+Do not say a limit exists for a periodic class.
+
+419
+00:19:43.746 --> 00:19:48.352
+If the chain just alternates, like three, four, three, four, the chance
+
+420
+00:19:48.352 --> 00:19:52.050
+flips between one and zero, and the limit does not exist.
+
