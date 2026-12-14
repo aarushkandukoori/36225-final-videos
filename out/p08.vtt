@@ -1,0 +1,1562 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.308
+Okay.
+
+2
+00:00:00.308 --> 00:00:04.372
+We are going to do this one from the very beginning, super slowly.
+
+3
+00:00:04.372 --> 00:00:04.865
+No rush.
+
+4
+00:00:04.865 --> 00:00:08.006
+If you missed every class, that is completely fine.
+
+5
+00:00:08.006 --> 00:00:10.900
+By the end, you will be able to do it yourself.
+
+6
+00:00:11.500 --> 00:00:13.738
+First, what is this problem about?
+
+7
+00:00:13.738 --> 00:00:16.699
+Picture a salesperson who phones ten clients.
+
+8
+00:00:16.699 --> 00:00:19.134
+Some clients say yes and make a deal.
+
+9
+00:00:19.134 --> 00:00:19.924
+Some say no.
+
+10
+00:00:19.924 --> 00:00:23.544
+If a client says yes, the salesperson earns some money.
+
+11
+00:00:23.544 --> 00:00:26.900
+If a client says no, the salesperson earns nothing.
+
+12
+00:00:27.500 --> 00:00:28.250
+The numbers.
+
+13
+00:00:28.250 --> 00:00:31.250
+Each client says yes with chance zero point two.
+
+14
+00:00:31.250 --> 00:00:32.500
+That is one in five.
+
+15
+00:00:32.500 --> 00:00:35.062
+If there is a deal, the profit is random.
+
+16
+00:00:35.062 --> 00:00:40.312
+It is something called exponential, with rate two, measured in thousands of dollars.
+
+17
+00:00:40.312 --> 00:00:42.812
+If there is no deal, the profit is zero.
+
+18
+00:00:42.812 --> 00:00:47.937
+And the clients are independent, so one client's answer does not change another's.
+
+19
+00:00:48.537 --> 00:00:51.957
+Capital Y is the total profit from all ten clients.
+
+20
+00:00:51.957 --> 00:00:55.913
+The question: find the average of Y, and the variance of Y.
+
+21
+00:00:55.913 --> 00:00:58.663
+Do not worry about the word variance yet.
+
+22
+00:00:58.663 --> 00:00:59.937
+We will explain it.
+
+23
+00:01:00.537 --> 00:01:01.391
+The big idea.
+
+24
+00:01:01.391 --> 00:01:03.230
+Ten clients at once is hard.
+
+25
+00:01:03.230 --> 00:01:04.479
+One client is easy.
+
+26
+00:01:04.479 --> 00:01:08.420
+So we find the average and the variance for just one client.
+
+27
+00:01:08.420 --> 00:01:10.194
+Then we add up ten clients.
+
+28
+00:01:10.194 --> 00:01:14.595
+Along the way, we will learn a handful of tools, each from scratch.
+
+29
+00:01:15.195 --> 00:01:16.440
+Tool one: a switch.
+
+30
+00:01:16.440 --> 00:01:19.453
+A switch is a number that is only zero or one.
+
+31
+00:01:19.453 --> 00:01:22.597
+For one client, we make a switch called D sub i.
+
+32
+00:01:22.597 --> 00:01:26.200
+It is one if that client makes a deal, and zero if not.
+
+33
+00:01:26.200 --> 00:01:28.034
+This is called an indicator.
+
+34
+00:01:28.034 --> 00:01:30.785
+It just records, did it happen, yes or no.
+
+35
+00:01:31.385 --> 00:01:35.818
+A switch that is one with chance p, and zero otherwise, has a name.
+
+36
+00:01:35.818 --> 00:01:37.802
+It is called Bernoulli with p.
+
+37
+00:01:37.802 --> 00:01:40.912
+Think of a coin that lands heads with chance p.
+
+38
+00:01:40.912 --> 00:01:42.764
+Heads is one, tails is zero.
+
+39
+00:01:42.764 --> 00:01:46.403
+Our switch is Bernoulli with p equal to zero point two.
+
+40
+00:01:47.003 --> 00:01:50.462
+That wavy symbol just means, has the distribution.
+
+41
+00:01:50.462 --> 00:01:55.304
+So D sub i has the Bernoulli distribution with p equal zero point two.
+
+42
+00:01:55.304 --> 00:01:58.002
+The chance of a deal is zero point two.
+
+43
+00:01:58.002 --> 00:02:03.328
+The chance of no deal is one minus zero point two, which is zero point eight.
+
+44
+00:02:03.328 --> 00:02:05.403
+The two chances add up to one.
+
+45
+00:02:06.003 --> 00:02:07.427
+Tool two: exponential.
+
+46
+00:02:07.427 --> 00:02:10.987
+It describes a random amount that is always above zero.
+
+47
+00:02:10.987 --> 00:02:15.713
+Like how long you wait for a bus, or here, how much profit a deal brings.
+
+48
+00:02:15.713 --> 00:02:18.561
+It has one setting, called lambda, the rate.
+
+49
+00:02:18.561 --> 00:02:21.021
+We write exponential with rate lambda.
+
+50
+00:02:21.621 --> 00:02:24.261
+You do not need to know where it comes from.
+
+51
+00:02:24.261 --> 00:02:29.181
+You just need two facts, and they are both on your cheat sheet, under Exponential.
+
+52
+00:02:29.181 --> 00:02:32.121
+The average of an exponential is one over lambda.
+
+53
+00:02:32.121 --> 00:02:34.521
+The variance is one over lambda squared.
+
+54
+00:02:35.121 --> 00:02:36.079
+A tiny example.
+
+55
+00:02:36.079 --> 00:02:40.549
+If lambda is two, then the average is one over two, which is one half.
+
+56
+00:02:40.549 --> 00:02:44.699
+And the variance is one over two squared, which is one over four.
+
+57
+00:02:44.699 --> 00:02:46.551
+Keep those, we will use them.
+
+58
+00:02:47.151 --> 00:02:49.917
+Tool three: what are average and variance?
+
+59
+00:02:49.917 --> 00:02:55.450
+The average, also called expected value, is the long-run average of a random number.
+
+60
+00:02:55.450 --> 00:02:56.701
+We write it E of X.
+
+61
+00:02:56.701 --> 00:02:58.282
+A die is a good example.
+
+62
+00:02:58.282 --> 00:03:03.551
+Roll it many times, and the average of all rolls gets close to three point five.
+
+63
+00:03:04.151 --> 00:03:08.283
+The variance says how spread out the number is around its average.
+
+64
+00:03:08.283 --> 00:03:09.473
+We write it V of X.
+
+65
+00:03:09.473 --> 00:03:13.731
+A number that is always five has no spread, so its variance is zero.
+
+66
+00:03:13.731 --> 00:03:18.051
+A number that is either zero or ten, half and half, has a big spread.
+
+67
+00:03:18.651 --> 00:03:21.056
+Here is how to compute that last one.
+
+68
+00:03:21.056 --> 00:03:22.356
+The average is five.
+
+69
+00:03:22.356 --> 00:03:25.021
+Each value is five away from the average.
+
+70
+00:03:25.021 --> 00:03:26.906
+Squared, that is twenty five.
+
+71
+00:03:26.906 --> 00:03:30.481
+Average the squared distances, and you get twenty five.
+
+72
+00:03:30.481 --> 00:03:32.496
+So the variance is twenty five.
+
+73
+00:03:32.496 --> 00:03:35.551
+Remember this tiny example, it comes back soon.
+
+74
+00:03:36.151 --> 00:03:37.480
+Tool four: the bar.
+
+75
+00:03:37.480 --> 00:03:40.978
+A bar in the middle of an expression means, given.
+
+76
+00:03:40.978 --> 00:03:43.916
+So E of P sub i, given D sub i equals one,
+
+77
+00:03:43.916 --> 00:03:48.673
+means, the average profit of client i, when we know there is a deal.
+
+78
+00:03:48.673 --> 00:03:51.051
+It is the average inside one case.
+
+79
+00:03:51.651 --> 00:03:52.919
+Same for variance.
+
+80
+00:03:52.919 --> 00:03:55.876
+V of P sub i, given D sub i equals one, is
+
+81
+00:03:55.876 --> 00:03:59.186
+the spread of the profit, when there is a deal.
+
+82
+00:03:59.186 --> 00:04:02.988
+Now notice, if you leave off the equals one, like E of
+
+83
+00:04:02.988 --> 00:04:06.509
+P sub i given D sub i, it is a formula in D sub i.
+
+84
+00:04:06.509 --> 00:04:10.241
+Put in D sub i equals one, or zero, to get each case.
+
+85
+00:04:10.241 --> 00:04:13.551
+So it is random too, because D sub i is random.
+
+86
+00:04:14.151 --> 00:04:15.987
+Tool five: the tower rule.
+
+87
+00:04:15.987 --> 00:04:21.778
+Idea: when something acts differently in different cases, average it case by case.
+
+88
+00:04:21.778 --> 00:04:22.696
+Tiny example.
+
+89
+00:04:22.696 --> 00:04:23.543
+Flip a coin.
+
+90
+00:04:23.543 --> 00:04:25.450
+Heads, you win ten dollars.
+
+91
+00:04:25.450 --> 00:04:27.074
+Tails, you win nothing.
+
+92
+00:04:27.074 --> 00:04:29.051
+What is the overall average?
+
+93
+00:04:29.651 --> 00:04:34.051
+The average given heads is ten, and heads has chance one half.
+
+94
+00:04:34.051 --> 00:04:38.522
+The average given tails is zero, and tails has chance one half.
+
+95
+00:04:38.522 --> 00:04:42.851
+Ten times one half is five, plus zero times one half is zero.
+
+96
+00:04:42.851 --> 00:04:45.051
+So the overall average is five.
+
+97
+00:04:45.651 --> 00:04:47.160
+That is the tower rule.
+
+98
+00:04:47.160 --> 00:04:50.177
+It is on your cheat sheet, under Conditioning.
+
+99
+00:04:50.177 --> 00:04:53.523
+The average of X is the sum, over the cases, of the
+
+100
+00:04:53.523 --> 00:04:57.328
+average of X given the case, times the chance of the case.
+
+101
+00:04:57.328 --> 00:05:02.051
+The cases are called a partition: a list where exactly one case happens.
+
+102
+00:05:02.651 --> 00:05:05.009
+Tool six: the variance decomposition.
+
+103
+00:05:05.009 --> 00:05:06.665
+Same idea, for the spread.
+
+104
+00:05:06.665 --> 00:05:09.596
+It is on your cheat sheet, under Conditioning.
+
+105
+00:05:09.596 --> 00:05:11.635
+Variance of X equals two pieces.
+
+106
+00:05:11.635 --> 00:05:15.076
+Piece one: the average of the spread inside each case.
+
+107
+00:05:15.076 --> 00:05:17.816
+Piece two: the spread of the case averages.
+
+108
+00:05:17.816 --> 00:05:21.831
+The letter Y here is just the cheat sheet's name for the cases.
+
+109
+00:05:21.831 --> 00:05:23.551
+It is not our total profit.
+
+110
+00:05:24.151 --> 00:05:25.845
+Let's test it on the coin.
+
+111
+00:05:25.845 --> 00:05:31.514
+Heads, you win exactly ten, so inside the heads case there is no spread: variance zero.
+
+112
+00:05:31.514 --> 00:05:34.316
+Tails, you win exactly zero: variance zero.
+
+113
+00:05:34.316 --> 00:05:38.551
+So the first piece, the average spread inside the cases, is zero.
+
+114
+00:05:39.151 --> 00:05:42.440
+The case averages are ten and zero, half and half.
+
+115
+00:05:42.440 --> 00:05:47.571
+That is the zero or ten example from before, and its variance was twenty five.
+
+116
+00:05:47.571 --> 00:05:49.216
+That is the second piece.
+
+117
+00:05:49.216 --> 00:05:52.965
+Add the two pieces: zero plus twenty five is twenty five.
+
+118
+00:05:52.965 --> 00:05:56.057
+That matches the twenty five we found directly.
+
+119
+00:05:56.057 --> 00:05:57.241
+So the rule works.
+
+120
+00:05:57.841 --> 00:06:00.090
+Tool seven: pulling constants out.
+
+121
+00:06:00.090 --> 00:06:05.317
+Two rules from your cheat sheet, under Random variables, expectation, variance.
+
+122
+00:06:05.317 --> 00:06:07.368
+Here a and b are fixed numbers.
+
+123
+00:06:07.368 --> 00:06:10.874
+First, the average of a times X plus b equals a times
+
+124
+00:06:10.874 --> 00:06:12.528
+the average of X, plus b.
+
+125
+00:06:12.528 --> 00:06:15.241
+A constant multiplier comes straight out.
+
+126
+00:06:15.841 --> 00:06:19.567
+Second, the variance of a times X plus b equals a squared
+
+127
+00:06:19.567 --> 00:06:21.136
+times the variance of X.
+
+128
+00:06:21.136 --> 00:06:21.855
+Two things.
+
+129
+00:06:21.855 --> 00:06:23.881
+The constant comes out squared.
+
+130
+00:06:23.881 --> 00:06:29.241
+And adding b does nothing, because shifting everything does not change the spread.
+
+131
+00:06:29.841 --> 00:06:30.651
+Tiny example.
+
+132
+00:06:30.651 --> 00:06:32.583
+Let X be the coin: zero or ten.
+
+133
+00:06:32.583 --> 00:06:33.518
+Take half of X.
+
+134
+00:06:33.518 --> 00:06:36.447
+The average is half of five, so two and a half.
+
+135
+00:06:36.447 --> 00:06:41.059
+The variance is one half squared, which is one quarter, times twenty five.
+
+136
+00:06:41.059 --> 00:06:42.680
+That is six and a quarter.
+
+137
+00:06:42.680 --> 00:06:45.983
+Check by hand: half of X is zero or five, spread from
+
+138
+00:06:45.983 --> 00:06:49.909
+two and a half by two and a half, squared is six and a quarter.
+
+139
+00:06:49.909 --> 00:06:50.470
+It works.
+
+140
+00:06:51.070 --> 00:06:53.591
+Last two tools, for adding up pieces.
+
+141
+00:06:53.591 --> 00:06:57.339
+First, the average of a sum is the sum of the averages.
+
+142
+00:06:57.339 --> 00:06:58.565
+This always works.
+
+143
+00:06:58.565 --> 00:06:59.996
+No conditions at all.
+
+144
+00:06:59.996 --> 00:07:04.970
+It is on your cheat sheet, under Random variables, expectation, variance.
+
+145
+00:07:05.570 --> 00:07:09.251
+Second, the variance of a sum is the sum of the variances,
+
+146
+00:07:09.251 --> 00:07:11.727
+but only if the pieces are independent.
+
+147
+00:07:11.727 --> 00:07:15.281
+Independent means one tells you nothing about the other.
+
+148
+00:07:15.281 --> 00:07:19.470
+It is on your cheat sheet, under Independence of random variables.
+
+149
+00:07:20.070 --> 00:07:24.454
+One more small tool, from your cheat sheet, the shortcut for variance.
+
+150
+00:07:24.454 --> 00:07:28.399
+Variance of X equals the average of X squared, minus the square
+
+151
+00:07:28.399 --> 00:07:29.651
+of the average of X.
+
+152
+00:07:29.651 --> 00:07:32.970
+We will use it at the end to double check our answer.
+
+153
+00:07:33.570 --> 00:07:34.750
+Now we are ready.
+
+154
+00:07:34.750 --> 00:07:38.222
+First job: split the total profit into ten pieces.
+
+155
+00:07:38.222 --> 00:07:40.375
+One client at a time is easier.
+
+156
+00:07:40.375 --> 00:07:43.083
+Number the clients one, two, up to ten.
+
+157
+00:07:43.083 --> 00:07:47.943
+Call P sub i the profit from client number i, in thousands of dollars.
+
+158
+00:07:47.943 --> 00:07:51.068
+Careful: P sub i with a little i is a profit.
+
+159
+00:07:51.068 --> 00:07:53.290
+But P with brackets is a chance.
+
+160
+00:07:53.290 --> 00:07:54.470
+Different things.
+
+161
+00:07:55.070 --> 00:07:58.142
+The total profit is the ten pieces added up.
+
+162
+00:07:58.142 --> 00:08:02.470
+That big sigma just means, add up, for i equals one up to ten.
+
+163
+00:08:03.070 --> 00:08:07.024
+Next, give each client a switch D sub i, as we learned.
+
+164
+00:08:07.024 --> 00:08:09.613
+One if there is a deal, zero if not.
+
+165
+00:08:09.613 --> 00:08:11.985
+A deal has chance zero point two.
+
+166
+00:08:11.985 --> 00:08:14.574
+No deal has chance zero point eight.
+
+167
+00:08:14.574 --> 00:08:18.600
+And so D sub i is Bernoulli with p equal zero point two.
+
+168
+00:08:19.200 --> 00:08:22.056
+Now write what P sub i is in each case.
+
+169
+00:08:22.056 --> 00:08:26.231
+If there is a deal, P sub i is exponential with rate two.
+
+170
+00:08:26.231 --> 00:08:29.600
+If there is no deal, P sub i is zero for sure.
+
+171
+00:08:30.200 --> 00:08:34.104
+The clients are independent, so their profits are independent.
+
+172
+00:08:34.104 --> 00:08:36.246
+We will need that at the very end.
+
+173
+00:08:36.246 --> 00:08:40.654
+And every client follows the same rule, same chance, same exponential.
+
+174
+00:08:40.654 --> 00:08:44.432
+So every P sub i has the same average and the same variance.
+
+175
+00:08:44.432 --> 00:08:47.266
+So we can work out one client, and then copy.
+
+176
+00:08:47.866 --> 00:08:49.365
+So what did we just do?
+
+177
+00:08:49.365 --> 00:08:50.146
+Three moves.
+
+178
+00:08:50.146 --> 00:08:52.687
+Split the total into ten client pieces.
+
+179
+00:08:52.687 --> 00:08:54.707
+Give each client a deal switch.
+
+180
+00:08:54.707 --> 00:08:58.290
+Say what a client's profit is, with a deal and without.
+
+181
+00:08:58.290 --> 00:09:00.766
+Now we find the average of one client.
+
+182
+00:09:01.366 --> 00:09:05.282
+Second job: the average profit from one client, E of P sub i.
+
+183
+00:09:05.282 --> 00:09:08.876
+The profit acts differently with a deal and without one.
+
+184
+00:09:08.876 --> 00:09:10.609
+So average it case by case.
+
+185
+00:09:10.609 --> 00:09:14.846
+That is the tower rule, from your cheat sheet, under Conditioning.
+
+186
+00:09:15.446 --> 00:09:19.212
+Our two cases are deal, D sub i equals one, and no
+
+187
+00:09:19.212 --> 00:09:21.170
+deal, D sub i equals zero.
+
+188
+00:09:21.170 --> 00:09:25.086
+Put P sub i in place of X, and write out both cases.
+
+189
+00:09:25.686 --> 00:09:28.830
+Case deal: P sub i is exponential with rate two.
+
+190
+00:09:28.830 --> 00:09:33.546
+The cheat sheet, under Exponential, says the average is one over lambda.
+
+191
+00:09:33.546 --> 00:09:35.184
+Put in lambda equals two.
+
+192
+00:09:35.184 --> 00:09:36.298
+That is one half.
+
+193
+00:09:36.298 --> 00:09:39.573
+One half thousand dollars is five hundred dollars.
+
+194
+00:09:39.573 --> 00:09:42.586
+A deal brings five hundred dollars on average.
+
+195
+00:09:43.186 --> 00:09:47.559
+Case no deal: the profit is zero for sure, so its average is zero.
+
+196
+00:09:47.559 --> 00:09:51.335
+And the chances of the two cases come from the first job.
+
+197
+00:09:51.335 --> 00:09:53.786
+Zero point two, and zero point eight.
+
+198
+00:09:54.386 --> 00:09:56.319
+Put those into the tower rule.
+
+199
+00:09:56.319 --> 00:10:00.444
+One half times zero point two, plus zero times zero point eight.
+
+200
+00:10:01.044 --> 00:10:01.925
+First piece.
+
+201
+00:10:01.925 --> 00:10:07.433
+Half of zero point two is zero point two over two, which is zero point one.
+
+202
+00:10:07.433 --> 00:10:08.388
+Second piece.
+
+203
+00:10:08.388 --> 00:10:10.444
+Anything times zero is zero.
+
+204
+00:10:11.044 --> 00:10:12.336
+Add the two pieces.
+
+205
+00:10:12.336 --> 00:10:15.259
+Zero point one plus zero is zero point one.
+
+206
+00:10:15.259 --> 00:10:19.814
+So one client brings in zero point one thousand dollars on average.
+
+207
+00:10:19.814 --> 00:10:21.582
+That is a hundred dollars.
+
+208
+00:10:22.182 --> 00:10:23.704
+So what did we just do?
+
+209
+00:10:23.704 --> 00:10:24.499
+Three moves.
+
+210
+00:10:24.499 --> 00:10:27.014
+Use the tower rule with the two cases.
+
+211
+00:10:27.014 --> 00:10:31.846
+Find the average inside each case: one half for a deal, zero for no deal.
+
+212
+00:10:31.846 --> 00:10:34.096
+Weight each by its chance and add.
+
+213
+00:10:34.096 --> 00:10:36.082
+The average is zero point one.
+
+214
+00:10:36.682 --> 00:10:40.586
+Third job: the variance of one client's profit, V of P sub i.
+
+215
+00:10:40.586 --> 00:10:42.954
+We split the spread case by case too.
+
+216
+00:10:42.954 --> 00:10:47.946
+That is the variance decomposition, from your cheat sheet, under Conditioning.
+
+217
+00:10:47.946 --> 00:10:53.322
+Remember, the letter Y there is only the cheat sheet's letter, not our total profit.
+
+218
+00:10:53.922 --> 00:10:56.792
+Put P sub i in place of X, and our switch D
+
+219
+00:10:56.792 --> 00:10:59.327
+sub i in place of the cheat sheet's Y.
+
+220
+00:10:59.327 --> 00:11:00.529
+We get two pieces.
+
+221
+00:11:00.529 --> 00:11:04.065
+The first is the average spread inside the two cases.
+
+222
+00:11:04.065 --> 00:11:07.402
+The second is the spread of the two case averages.
+
+223
+00:11:08.002 --> 00:11:11.154
+Let's get the second piece's ingredient first.
+
+224
+00:11:11.154 --> 00:11:15.334
+We need E of P sub i given D sub i, the average in each case.
+
+225
+00:11:15.334 --> 00:11:19.582
+From the second job, one half for a deal and zero for no deal.
+
+226
+00:11:20.182 --> 00:11:23.073
+Write both cases as one formula in D sub i.
+
+227
+00:11:23.073 --> 00:11:26.435
+Multiply the deal answer, one half, by the switch.
+
+228
+00:11:26.435 --> 00:11:29.527
+When the switch is one, you keep the one half.
+
+229
+00:11:29.527 --> 00:11:32.082
+When the switch is zero, you get zero.
+
+230
+00:11:32.682 --> 00:11:34.158
+Check the formula.
+
+231
+00:11:34.158 --> 00:11:37.438
+Put in D sub i equals one: one over two.
+
+232
+00:11:37.438 --> 00:11:37.848
+Good.
+
+233
+00:11:37.848 --> 00:11:41.948
+Put in D sub i equals zero: zero over two is zero.
+
+234
+00:11:41.948 --> 00:11:42.358
+Good.
+
+235
+00:11:42.358 --> 00:11:43.752
+Both cases match.
+
+236
+00:11:44.352 --> 00:11:47.975
+Now the first piece's ingredient: V of P sub i given D
+
+237
+00:11:47.975 --> 00:11:50.189
+sub i, the variance in each case.
+
+238
+00:11:50.189 --> 00:11:52.672
+Case deal: exponential with rate two.
+
+239
+00:11:52.672 --> 00:11:56.496
+The cheat sheet says variance is one over lambda squared.
+
+240
+00:11:56.496 --> 00:12:00.455
+Lambda is two, two squared is two times two, which is four.
+
+241
+00:12:00.455 --> 00:12:01.461
+So one quarter.
+
+242
+00:12:02.061 --> 00:12:04.790
+Case no deal: the profit is zero for sure.
+
+243
+00:12:04.790 --> 00:12:07.714
+It never changes, so it has no spread at all.
+
+244
+00:12:07.714 --> 00:12:09.079
+The variance is zero.
+
+245
+00:12:09.679 --> 00:12:13.279
+Same trick as before, write both as one formula.
+
+246
+00:12:13.279 --> 00:12:17.254
+Multiply the deal answer, one quarter, by the switch.
+
+247
+00:12:17.254 --> 00:12:21.079
+So V of P sub i given D sub i is D sub i over four.
+
+248
+00:12:21.679 --> 00:12:24.610
+Put both formulas into the decomposition.
+
+249
+00:12:24.610 --> 00:12:27.898
+First piece: the average of D sub i over four.
+
+250
+00:12:27.898 --> 00:12:31.257
+Second piece: the variance of D sub i over two.
+
+251
+00:12:31.857 --> 00:12:33.365
+So what did we just do?
+
+252
+00:12:33.365 --> 00:12:34.151
+Three moves.
+
+253
+00:12:34.151 --> 00:12:37.363
+Write the variance decomposition with our switch.
+
+254
+00:12:37.363 --> 00:12:42.082
+Turn each case's average and variance into one formula using the switch.
+
+255
+00:12:42.082 --> 00:12:42.869
+Put them in.
+
+256
+00:12:42.869 --> 00:12:46.277
+Now we have two small jobs left, one for each piece.
+
+257
+00:12:46.877 --> 00:12:50.932
+Fourth job: the first piece, the average of D sub i over four.
+
+258
+00:12:50.932 --> 00:12:54.268
+We want to pull the one quarter out of the average.
+
+259
+00:12:54.268 --> 00:12:57.277
+Use the rule for E of a X plus b, from before.
+
+260
+00:12:57.877 --> 00:13:02.289
+Dividing by four is the same as multiplying by one quarter.
+
+261
+00:13:02.289 --> 00:13:06.851
+So D sub i over four is one quarter times D sub i, plus zero.
+
+262
+00:13:06.851 --> 00:13:11.786
+That is a equals one quarter, X equals D sub i, and b equals zero.
+
+263
+00:13:12.386 --> 00:13:13.108
+Use the rule.
+
+264
+00:13:13.108 --> 00:13:15.884
+The one quarter comes out in front of the average.
+
+265
+00:13:16.484 --> 00:13:21.251
+The cheat sheet, under Bernoulli, says the average of a Bernoulli is p.
+
+266
+00:13:21.251 --> 00:13:22.930
+Here p is zero point two.
+
+267
+00:13:22.930 --> 00:13:25.884
+So the average of D sub i is zero point two.
+
+268
+00:13:26.484 --> 00:13:27.174
+Put it in.
+
+269
+00:13:27.174 --> 00:13:31.384
+One quarter times zero point two is zero point two over four.
+
+270
+00:13:31.984 --> 00:13:32.487
+Divide.
+
+271
+00:13:32.487 --> 00:13:37.232
+Zero point two is twenty hundredths, which is zero point two zero.
+
+272
+00:13:37.232 --> 00:13:39.460
+Twenty divided by four is five.
+
+273
+00:13:39.460 --> 00:13:43.054
+So five hundredths, which is zero point zero five.
+
+274
+00:13:43.654 --> 00:13:45.195
+So what did we just do?
+
+275
+00:13:45.195 --> 00:13:45.998
+Three moves.
+
+276
+00:13:45.998 --> 00:13:49.481
+Write the divide as a multiply, so the rule applies.
+
+277
+00:13:49.481 --> 00:13:51.758
+Pull the one quarter out in front.
+
+278
+00:13:51.758 --> 00:13:55.375
+Use the Bernoulli average, p, which is zero point two.
+
+279
+00:13:55.375 --> 00:13:58.054
+The first piece is zero point zero five.
+
+280
+00:13:58.654 --> 00:14:02.942
+Fifth job: the second piece, the variance of D sub i over two.
+
+281
+00:14:02.942 --> 00:14:05.915
+Now we pull the one half out of a variance.
+
+282
+00:14:05.915 --> 00:14:08.958
+Use the other rule: V of a X plus b equals a
+
+283
+00:14:08.958 --> 00:14:10.410
+squared times V of X.
+
+284
+00:14:10.410 --> 00:14:12.554
+The constant comes out squared.
+
+285
+00:14:13.154 --> 00:14:14.804
+Same step as before.
+
+286
+00:14:14.804 --> 00:14:19.259
+D sub i over two is one half times D sub i, plus zero.
+
+287
+00:14:19.259 --> 00:14:23.054
+So a is one half, X is D sub i, and b is zero.
+
+288
+00:14:23.654 --> 00:14:24.362
+Use the rule.
+
+289
+00:14:24.362 --> 00:14:27.084
+The one half comes out in front of V, but squared.
+
+290
+00:14:27.684 --> 00:14:28.968
+Square the one half.
+
+291
+00:14:28.968 --> 00:14:32.500
+One half times one half is one times one over two times
+
+292
+00:14:32.500 --> 00:14:34.169
+two, which is one quarter.
+
+293
+00:14:34.769 --> 00:14:37.313
+Now we need the variance of D sub i.
+
+294
+00:14:37.313 --> 00:14:42.330
+The cheat sheet, under Bernoulli, says variance is p times one minus p.
+
+295
+00:14:42.330 --> 00:14:46.641
+Here p is zero point two, so one minus p is zero point eight.
+
+296
+00:14:46.641 --> 00:14:50.669
+So the variance is zero point two times zero point eight.
+
+297
+00:14:51.269 --> 00:14:51.888
+Multiply.
+
+298
+00:14:51.888 --> 00:14:53.883
+Write the decimals as tenths.
+
+299
+00:14:53.883 --> 00:14:58.630
+Two tenths times eight tenths is two times eight, over ten times ten.
+
+300
+00:14:58.630 --> 00:15:02.895
+That is sixteen over one hundred, which is zero point one six.
+
+301
+00:15:03.495 --> 00:15:07.270
+Put the one quarter and the zero point one six together.
+
+302
+00:15:07.270 --> 00:15:11.921
+One quarter times zero point one six is zero point one six over four.
+
+303
+00:15:12.521 --> 00:15:13.021
+Divide.
+
+304
+00:15:13.021 --> 00:15:15.949
+Zero point one six is sixteen hundredths.
+
+305
+00:15:15.949 --> 00:15:18.235
+Sixteen divided by four is four.
+
+306
+00:15:18.235 --> 00:15:21.806
+So four hundredths, which is zero point zero four.
+
+307
+00:15:21.806 --> 00:15:23.591
+That is the second piece.
+
+308
+00:15:24.191 --> 00:15:25.721
+So what did we just do?
+
+309
+00:15:25.721 --> 00:15:29.447
+The same three moves as the fourth job, with one change.
+
+310
+00:15:29.447 --> 00:15:33.506
+Pull the constant out, but squared, because it is a variance.
+
+311
+00:15:33.506 --> 00:15:36.700
+Use the Bernoulli variance, p times one minus p.
+
+312
+00:15:36.700 --> 00:15:38.363
+Then multiply and divide.
+
+313
+00:15:38.363 --> 00:15:41.091
+The second piece is zero point zero four.
+
+314
+00:15:41.691 --> 00:15:43.845
+Now put the two pieces together.
+
+315
+00:15:43.845 --> 00:15:45.528
+Go back to the third job.
+
+316
+00:15:45.528 --> 00:15:49.904
+The variance of P sub i is the first piece plus the second piece.
+
+317
+00:15:49.904 --> 00:15:54.011
+The first piece is zero point zero five, from the fourth job.
+
+318
+00:15:54.011 --> 00:15:56.771
+The second piece is zero point zero four.
+
+319
+00:15:57.371 --> 00:15:57.687
+Add.
+
+320
+00:15:57.687 --> 00:16:03.295
+Zero point zero five plus zero point zero four is zero point zero nine.
+
+321
+00:16:03.295 --> 00:16:08.271
+So the variance of one client's profit is zero point zero nine.
+
+322
+00:16:08.871 --> 00:16:09.879
+Notice something.
+
+323
+00:16:09.879 --> 00:16:14.561
+If we had only used the exponential's variance, one quarter, we would be wrong.
+
+324
+00:16:14.561 --> 00:16:18.058
+The deal might not even happen, and that adds extra spread.
+
+325
+00:16:18.058 --> 00:16:19.836
+The decomposition includes it.
+
+326
+00:16:20.436 --> 00:16:23.344
+Let's double check with the shortcut formula.
+
+327
+00:16:23.344 --> 00:16:28.190
+Variance equals the average of the square, minus the square of the average.
+
+328
+00:16:28.190 --> 00:16:30.968
+For P sub i, we need the average of P sub i
+
+329
+00:16:30.968 --> 00:16:33.876
+squared, and the average of P sub i, squared.
+
+330
+00:16:34.476 --> 00:16:37.436
+To get the average of P sub i squared in the deal
+
+331
+00:16:37.436 --> 00:16:39.309
+case, turn the shortcut around.
+
+332
+00:16:39.309 --> 00:16:41.966
+Add the square of the average to both sides.
+
+333
+00:16:41.966 --> 00:16:46.376
+So the average of X squared equals the variance plus the average squared.
+
+334
+00:16:46.976 --> 00:16:50.709
+Case deal: variance is one quarter, average is one half.
+
+335
+00:16:50.709 --> 00:16:54.109
+So the average of P sub i squared, given a deal, is
+
+336
+00:16:54.109 --> 00:16:56.376
+one quarter plus one half squared.
+
+337
+00:16:56.976 --> 00:16:59.006
+Square the one half: one quarter.
+
+338
+00:16:59.006 --> 00:17:02.450
+Add the two quarters: one plus one over four is two over
+
+339
+00:17:02.450 --> 00:17:03.926
+four, which is one half.
+
+340
+00:17:04.526 --> 00:17:07.649
+Case no deal: P sub i is zero, so P sub i
+
+341
+00:17:07.649 --> 00:17:10.619
+squared is zero squared, which is zero.
+
+342
+00:17:10.619 --> 00:17:12.142
+Its average is zero.
+
+343
+00:17:12.742 --> 00:17:16.139
+Now the tower rule again, for P sub i squared.
+
+344
+00:17:16.139 --> 00:17:20.866
+One half times zero point two, plus zero times zero point eight.
+
+345
+00:17:20.866 --> 00:17:23.894
+Half of zero point two is zero point one.
+
+346
+00:17:23.894 --> 00:17:25.962
+Anything times zero is zero.
+
+347
+00:17:25.962 --> 00:17:27.291
+So zero point one.
+
+348
+00:17:27.891 --> 00:17:29.770
+The square of the average.
+
+349
+00:17:29.770 --> 00:17:34.252
+The average of P sub i is zero point one, from the second job.
+
+350
+00:17:34.252 --> 00:17:36.275
+Zero point one is one tenth.
+
+351
+00:17:36.275 --> 00:17:40.901
+Squared, it is one over a hundred, which is zero point zero one.
+
+352
+00:17:41.501 --> 00:17:42.219
+Subtract.
+
+353
+00:17:42.219 --> 00:17:47.406
+Zero point one minus zero point zero one is zero point zero nine.
+
+354
+00:17:47.406 --> 00:17:49.401
+It matches the fifth job.
+
+355
+00:17:50.001 --> 00:17:52.316
+Last job: add up the ten clients.
+
+356
+00:17:52.316 --> 00:17:54.490
+First the average of the total.
+
+357
+00:17:54.490 --> 00:17:57.857
+The average of a sum is the sum of the averages.
+
+358
+00:17:57.857 --> 00:17:59.751
+This needs no independence.
+
+359
+00:17:59.751 --> 00:18:02.627
+So E of Y is the average of P sub one, up
+
+360
+00:18:02.627 --> 00:18:04.591
+to the average of P sub ten.
+
+361
+00:18:05.191 --> 00:18:09.429
+Each of the ten averages is zero point one, from the second job.
+
+362
+00:18:09.429 --> 00:18:12.607
+So it is ten times zero point one, which is one.
+
+363
+00:18:12.607 --> 00:18:17.308
+The profit is in thousands of dollars, so that is one thousand dollars.
+
+364
+00:18:17.908 --> 00:18:19.845
+Now the variance of the total.
+
+365
+00:18:19.845 --> 00:18:22.945
+The clients are independent, from the first job.
+
+366
+00:18:22.945 --> 00:18:24.495
+So the variances add up.
+
+367
+00:18:24.495 --> 00:18:28.886
+That is on your cheat sheet, under Independence of random variables.
+
+368
+00:18:28.886 --> 00:18:32.308
+Here every constant a is one, and one squared is one.
+
+369
+00:18:32.908 --> 00:18:38.158
+Each of the ten variances is zero point zero nine, from the fifth job.
+
+370
+00:18:38.158 --> 00:18:42.508
+So ten times zero point zero nine is zero point nine zero.
+
+371
+00:18:42.508 --> 00:18:44.308
+That is zero point nine.
+
+372
+00:18:44.908 --> 00:18:46.472
+So what did we just do?
+
+373
+00:18:46.472 --> 00:18:47.152
+Two moves.
+
+374
+00:18:47.152 --> 00:18:50.077
+Average of a sum: add the averages, always.
+
+375
+00:18:50.077 --> 00:18:55.110
+Variance of a sum: add the variances, because the clients are independent.
+
+376
+00:18:55.110 --> 00:18:57.898
+Both are ten times the one-client answer.
+
+377
+00:18:58.498 --> 00:19:00.300
+How to spot this on the exam.
+
+378
+00:19:00.300 --> 00:19:04.089
+Look for pieces where something may or may not happen, and if
+
+379
+00:19:04.089 --> 00:19:06.201
+it does, there is a random amount.
+
+380
+00:19:06.201 --> 00:19:09.804
+Like a deal that may not happen, and then a random profit.
+
+381
+00:19:09.804 --> 00:19:13.221
+Words like, each one has chance p of working, and if it
+
+382
+00:19:13.221 --> 00:19:14.898
+does, the amount is random.
+
+383
+00:19:15.498 --> 00:19:16.761
+Here is the recipe.
+
+384
+00:19:16.761 --> 00:19:22.210
+One, write each piece as a switch times an amount, and give the switch its chance.
+
+385
+00:19:22.210 --> 00:19:25.865
+Two, find the average of one piece with the tower rule.
+
+386
+00:19:25.865 --> 00:19:30.517
+Three, find the variance of one piece with the variance decomposition.
+
+387
+00:19:30.517 --> 00:19:34.438
+Four, for n independent pieces, multiply both answers by n.
+
+388
+00:19:35.038 --> 00:19:36.206
+One common mistake.
+
+389
+00:19:36.206 --> 00:19:42.231
+Using only the exponential's variance, one quarter, and forgetting that the deal might not happen.
+
+390
+00:19:42.231 --> 00:19:44.998
+The spread of the switch adds a second piece.
+

@@ -1,0 +1,2618 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.193
+Hi.
+
+2
+00:00:00.193 --> 00:00:01.095
+Take a breath.
+
+3
+00:00:01.095 --> 00:00:04.766
+This problem looks scary, but we will go one tiny step at
+
+4
+00:00:04.766 --> 00:00:08.308
+a time, and I will explain every word before we use it.
+
+5
+00:00:08.308 --> 00:00:11.400
+You do not need to remember anything from class.
+
+6
+00:00:12.000 --> 00:00:13.152
+Here is the story.
+
+7
+00:00:13.152 --> 00:00:15.904
+Imagine a dartboard shaped like a triangle.
+
+8
+00:00:15.904 --> 00:00:19.039
+You throw a dart, and it sticks somewhere inside.
+
+9
+00:00:19.039 --> 00:00:22.815
+Where it sticks is described by two numbers: how far to the
+
+10
+00:00:22.815 --> 00:00:24.223
+right, and how far up.
+
+11
+00:00:24.223 --> 00:00:28.510
+We call those two numbers capital Y sub one, and capital Y sub two.
+
+12
+00:00:29.110 --> 00:00:31.565
+Some spots are more likely than others.
+
+13
+00:00:31.565 --> 00:00:35.468
+A formula called the density tells us how likely each spot is.
+
+14
+00:00:35.468 --> 00:00:38.553
+In this problem the density is c times y sub one.
+
+15
+00:00:38.553 --> 00:00:42.707
+So the farther right you go, the more likely the dart lands there.
+
+16
+00:00:42.707 --> 00:00:47.240
+Outside the triangle the density is zero, so the dart never lands there.
+
+17
+00:00:47.840 --> 00:00:50.793
+The letter c is just a number we do not know yet.
+
+18
+00:00:50.793 --> 00:00:52.058
+Part A is to find it.
+
+19
+00:00:52.058 --> 00:00:55.553
+The whole problem has four parts, and I will say what each
+
+20
+00:00:55.553 --> 00:00:57.240
+one wants when we get there.
+
+21
+00:00:57.840 --> 00:00:59.405
+The one big idea is this.
+
+22
+00:00:59.405 --> 00:01:02.974
+A chance is found by adding up the density over a region,
+
+23
+00:01:02.974 --> 00:01:06.730
+and adding up in two directions is called a double integral.
+
+24
+00:01:06.730 --> 00:01:09.485
+So the main job is to find the right limits.
+
+25
+00:01:09.485 --> 00:01:12.240
+We will learn each piece first, then use it.
+
+26
+00:01:12.840 --> 00:01:13.624
+First word.
+
+27
+00:01:13.624 --> 00:01:14.336
+The p.d.f.
+
+28
+00:01:14.336 --> 00:01:17.186
+stands for probability density function.
+
+29
+00:01:17.186 --> 00:01:19.609
+Start with just one random number.
+
+30
+00:01:19.609 --> 00:01:22.530
+Picture a hill drawn above a number line.
+
+31
+00:01:22.530 --> 00:01:24.240
+The hill is the density.
+
+32
+00:01:24.840 --> 00:01:25.876
+The rule is this.
+
+33
+00:01:25.876 --> 00:01:29.656
+The area under the hill between two numbers is the chance that
+
+34
+00:01:29.656 --> 00:01:31.911
+the random number lands between them.
+
+35
+00:01:31.911 --> 00:01:33.740
+Taller hill means more likely.
+
+36
+00:01:34.340 --> 00:01:39.323
+The total area under the whole hill is one, because the number has to land somewhere.
+
+37
+00:01:39.323 --> 00:01:41.316
+And one means one hundred percent.
+
+38
+00:01:41.916 --> 00:01:42.952
+A tiny example.
+
+39
+00:01:42.952 --> 00:01:47.096
+Suppose the hill is flat, with height one, from zero to one.
+
+40
+00:01:47.096 --> 00:01:52.277
+The chance of landing between zero and one half is the area of a rectangle.
+
+41
+00:01:52.277 --> 00:01:54.142
+Width one half, height one.
+
+42
+00:01:54.142 --> 00:01:55.316
+Area is one half.
+
+43
+00:01:55.916 --> 00:01:58.117
+Now two random numbers at once.
+
+44
+00:01:58.117 --> 00:02:00.105
+We need a hill over a floor.
+
+45
+00:02:00.105 --> 00:02:03.656
+The floor is the flat page with the y sub one axis
+
+46
+00:02:03.656 --> 00:02:06.851
+going right, and the y sub two axis going up.
+
+47
+00:02:06.851 --> 00:02:10.188
+A spot on the floor is a pair of numbers, y sub
+
+48
+00:02:10.188 --> 00:02:11.466
+one and y sub two.
+
+49
+00:02:12.066 --> 00:02:16.118
+The height of the hill above that spot is the joint density,
+
+50
+00:02:16.118 --> 00:02:18.414
+written f of y sub one, y sub two.
+
+51
+00:02:18.414 --> 00:02:22.466
+The word joint just means we describe both numbers together.
+
+52
+00:02:23.066 --> 00:02:24.091
+Now the key rule.
+
+53
+00:02:24.091 --> 00:02:27.647
+The chance that the point lands in some region of the floor
+
+54
+00:02:27.647 --> 00:02:30.479
+is the volume under the hill above that region.
+
+55
+00:02:30.479 --> 00:02:33.071
+And the volume under the whole hill is one.
+
+56
+00:02:33.671 --> 00:02:35.636
+One more thing about letters.
+
+57
+00:02:35.636 --> 00:02:39.499
+Capital Y means the random number, before the dart lands.
+
+58
+00:02:39.499 --> 00:02:43.023
+Small y means a plain number, like zero point three.
+
+59
+00:02:43.023 --> 00:02:46.547
+We write capital Y sub one equals small y sub one to
+
+60
+00:02:46.547 --> 00:02:50.071
+mean the dart's first number came out as that value.
+
+61
+00:02:50.671 --> 00:02:52.955
+How do we find a volume or an area?
+
+62
+00:02:52.955 --> 00:02:54.064
+With an integral.
+
+63
+00:02:54.064 --> 00:02:57.001
+An integral just adds up lots of tiny slices.
+
+64
+00:02:57.001 --> 00:03:00.982
+We do it in three moves: find the antiderivative, plug in the
+
+65
+00:03:00.982 --> 00:03:03.527
+top, plug in the bottom, then subtract.
+
+66
+00:03:03.527 --> 00:03:04.571
+Let me show you.
+
+67
+00:03:05.171 --> 00:03:10.586
+The antiderivative is the thing you would differentiate to get back where you started.
+
+68
+00:03:10.586 --> 00:03:12.034
+We need only two rules.
+
+69
+00:03:12.034 --> 00:03:13.797
+Rule one, the constant rule.
+
+70
+00:03:13.797 --> 00:03:17.071
+The antiderivative of a plain number k is k times y.
+
+71
+00:03:17.671 --> 00:03:19.418
+Rule two, the power rule.
+
+72
+00:03:19.418 --> 00:03:22.632
+The antiderivative of y to the n is y to the n
+
+73
+00:03:22.632 --> 00:03:24.728
+plus one, all over n plus one.
+
+74
+00:03:24.728 --> 00:03:28.571
+You add one to the power, then divide by the new power.
+
+75
+00:03:29.171 --> 00:03:30.906
+Now a full tiny example.
+
+76
+00:03:30.906 --> 00:03:34.376
+The integral from zero to one of y squared, d y.
+
+77
+00:03:34.376 --> 00:03:37.340
+The antiderivative is y cubed over three.
+
+78
+00:03:37.340 --> 00:03:41.172
+Plug in the top, one, minus plug in the bottom, zero.
+
+79
+00:03:41.172 --> 00:03:43.630
+One cubed over three is one third.
+
+80
+00:03:43.630 --> 00:03:45.799
+Zero cubed over three is zero.
+
+81
+00:03:45.799 --> 00:03:47.751
+So the answer is one third.
+
+82
+00:03:48.351 --> 00:03:51.266
+A second tiny example, with a constant.
+
+83
+00:03:51.266 --> 00:03:54.479
+The integral from zero to two of five, d y.
+
+84
+00:03:54.479 --> 00:03:56.646
+The antiderivative is five y.
+
+85
+00:03:56.646 --> 00:04:00.308
+Plug in two to get ten, plug in zero to get zero,
+
+86
+00:04:00.308 --> 00:04:02.251
+and ten minus zero is ten.
+
+87
+00:04:02.851 --> 00:04:06.513
+A double integral is just two integrals, one after the other.
+
+88
+00:04:06.513 --> 00:04:08.194
+You do the inside one first.
+
+89
+00:04:08.194 --> 00:04:12.697
+While you do it, the other letter is frozen, so treat it as a plain number.
+
+90
+00:04:12.697 --> 00:04:15.459
+Then you do the outside one with what is left.
+
+91
+00:04:16.059 --> 00:04:17.012
+Tiny example.
+
+92
+00:04:17.012 --> 00:04:21.117
+The outside integral is over y sub one from zero to one.
+
+93
+00:04:21.117 --> 00:04:26.689
+The inside integral is over y sub two from zero to two, of the number three.
+
+94
+00:04:26.689 --> 00:04:31.307
+Inside first: antiderivative of three is three times y sub two.
+
+95
+00:04:31.307 --> 00:04:34.459
+Plug in two, minus plug in zero, gives six.
+
+96
+00:04:35.059 --> 00:04:40.037
+Now the outside is the integral from zero to one of six, d y sub one.
+
+97
+00:04:40.037 --> 00:04:44.221
+That is six times one, minus six times zero, which is six.
+
+98
+00:04:44.221 --> 00:04:46.169
+The double integral is six.
+
+99
+00:04:46.769 --> 00:04:52.217
+Now let's get the triangle right, because every part of this problem uses it.
+
+100
+00:04:52.217 --> 00:04:53.703
+We call it capital T.
+
+101
+00:04:53.703 --> 00:04:55.754
+It is defined by three rules.
+
+102
+00:04:55.754 --> 00:04:58.372
+Rule one, y sub one is at least zero.
+
+103
+00:04:58.372 --> 00:05:00.990
+Rule two, y sub two is at least zero.
+
+104
+00:05:00.990 --> 00:05:04.669
+Rule three, y sub one plus y sub two is at most one.
+
+105
+00:05:05.269 --> 00:05:05.878
+Step one.
+
+106
+00:05:05.878 --> 00:05:09.533
+On paper, draw the y sub one axis going right, and the
+
+107
+00:05:09.533 --> 00:05:11.157
+y sub two axis going up.
+
+108
+00:05:11.157 --> 00:05:14.879
+The first two rules keep us in the top right quarter of
+
+109
+00:05:14.879 --> 00:05:18.669
+the page, right of the up axis and above the right axis.
+
+110
+00:05:19.269 --> 00:05:19.946
+Step two.
+
+111
+00:05:19.946 --> 00:05:23.706
+The third rule has a line as its border: y sub one
+
+112
+00:05:23.706 --> 00:05:25.662
+plus y sub two equals one.
+
+113
+00:05:25.662 --> 00:05:29.046
+To draw a line, find where it hits each axis.
+
+114
+00:05:29.046 --> 00:05:30.701
+Set y sub two to zero.
+
+115
+00:05:30.701 --> 00:05:34.687
+Then y sub one plus zero is one, so y sub one is one.
+
+116
+00:05:34.687 --> 00:05:37.169
+That is the point one comma zero.
+
+117
+00:05:37.769 --> 00:05:39.706
+Now set y sub one to zero.
+
+118
+00:05:39.706 --> 00:05:43.655
+Then zero plus y sub two is one, so y sub two is one.
+
+119
+00:05:43.655 --> 00:05:46.114
+That is the point zero comma one.
+
+120
+00:05:46.114 --> 00:05:49.169
+Join the two points with a straight line.
+
+121
+00:05:49.769 --> 00:05:50.504
+Step three.
+
+122
+00:05:50.504 --> 00:05:52.777
+Which side of the line do we want?
+
+123
+00:05:52.777 --> 00:05:56.053
+Test the point zero comma zero in the third rule.
+
+124
+00:05:56.053 --> 00:05:59.262
+Zero plus zero is zero, and zero is at most one.
+
+125
+00:05:59.262 --> 00:06:02.872
+That is true, so the triangle is on the zero zero side
+
+126
+00:06:02.872 --> 00:06:05.747
+of the line, which is on or below the line.
+
+127
+00:06:06.347 --> 00:06:07.046
+Step four.
+
+128
+00:06:07.046 --> 00:06:11.872
+So the triangle has three corners: zero zero, one zero, and zero one.
+
+129
+00:06:12.472 --> 00:06:13.138
+Step five.
+
+130
+00:06:13.138 --> 00:06:16.137
+Where does y sub one run inside the triangle?
+
+131
+00:06:16.137 --> 00:06:19.802
+From the left edge, y sub one equals zero, to the right
+
+132
+00:06:19.802 --> 00:06:21.734
+corner, y sub one equals one.
+
+133
+00:06:21.734 --> 00:06:25.932
+These plain numbers will be the limits of our outside integral.
+
+134
+00:06:26.532 --> 00:06:27.170
+Step six.
+
+135
+00:06:27.170 --> 00:06:30.717
+Pick one value of y sub one, between zero and one.
+
+136
+00:06:30.717 --> 00:06:34.832
+Draw the up and down line through it, inside the triangle.
+
+137
+00:06:34.832 --> 00:06:36.676
+We call that line a slice.
+
+138
+00:06:36.676 --> 00:06:40.932
+On a slice, y sub one stays fixed, and only y sub two moves.
+
+139
+00:06:41.532 --> 00:06:42.265
+Step seven.
+
+140
+00:06:42.265 --> 00:06:44.065
+Where does the slice start?
+
+141
+00:06:44.065 --> 00:06:48.332
+On the bottom edge of the triangle, which is the y sub one axis.
+
+142
+00:06:48.332 --> 00:06:49.932
+There y sub two is zero.
+
+143
+00:06:50.532 --> 00:06:51.350
+Step eight.
+
+144
+00:06:51.350 --> 00:06:53.283
+Where does the slice stop?
+
+145
+00:06:53.283 --> 00:06:57.521
+At the slanted side, y sub one plus y sub two equals one.
+
+146
+00:06:57.521 --> 00:07:02.279
+We want y sub two alone, so take y sub one away from both sides.
+
+147
+00:07:02.279 --> 00:07:05.550
+We get y sub two equals one minus y sub one.
+
+148
+00:07:06.150 --> 00:07:06.887
+Step nine.
+
+149
+00:07:06.887 --> 00:07:10.201
+So for a fixed y sub one, y sub two goes from
+
+150
+00:07:10.201 --> 00:07:12.485
+zero up to one minus y sub one.
+
+151
+00:07:12.485 --> 00:07:15.726
+These are the limits of our inside integral.
+
+152
+00:07:15.726 --> 00:07:18.894
+Example: y sub one equals zero point three.
+
+153
+00:07:18.894 --> 00:07:24.050
+Then the top is one minus zero point three, which is zero point seven.
+
+154
+00:07:24.650 --> 00:07:25.263
+Step ten.
+
+155
+00:07:25.263 --> 00:07:27.717
+Put the two sets of limits together.
+
+156
+00:07:27.717 --> 00:07:31.670
+The outside integral runs over y sub one from zero to one.
+
+157
+00:07:31.670 --> 00:07:36.645
+The inside integral runs over y sub two from zero to one minus y sub one.
+
+158
+00:07:36.645 --> 00:07:41.483
+Every double integral over the triangle in this problem has this shape.
+
+159
+00:07:41.483 --> 00:07:44.550
+The dots stand for whatever we are adding up.
+
+160
+00:07:45.150 --> 00:07:46.725
+So what did we just do?
+
+161
+00:07:46.725 --> 00:07:47.547
+Three moves.
+
+162
+00:07:47.547 --> 00:07:48.711
+Draw the corners.
+
+163
+00:07:48.711 --> 00:07:51.313
+Find the outside limits for y sub one.
+
+164
+00:07:51.313 --> 00:07:54.943
+Then for one fixed y sub one, find the bottom and the
+
+165
+00:07:54.943 --> 00:07:57.066
+top of the slice for y sub two.
+
+166
+00:07:57.066 --> 00:07:59.120
+We will reuse this every time.
+
+167
+00:07:59.720 --> 00:08:00.153
+Part A.
+
+168
+00:08:00.153 --> 00:08:01.265
+Find the number c.
+
+169
+00:08:01.265 --> 00:08:02.439
+What is this about?
+
+170
+00:08:02.439 --> 00:08:06.331
+The density has to describe a real chance, and the total chance
+
+171
+00:08:06.331 --> 00:08:08.061
+must be one hundred percent.
+
+172
+00:08:08.061 --> 00:08:11.150
+That gives us an equation, and solving it gives c.
+
+173
+00:08:11.750 --> 00:08:12.363
+Step one.
+
+174
+00:08:12.363 --> 00:08:17.270
+On your cheat sheet, under Multiple random variables, it says the double
+
+175
+00:08:17.270 --> 00:08:21.222
+integral of the joint density over the whole plane is one.
+
+176
+00:08:21.222 --> 00:08:24.288
+The cheat sheet uses capital X and capital Y.
+
+177
+00:08:24.288 --> 00:08:27.150
+For us, those are Y sub one and Y sub two.
+
+178
+00:08:27.750 --> 00:08:28.401
+Step two.
+
+179
+00:08:28.401 --> 00:08:33.970
+The density is zero outside the triangle, so only the triangle adds anything.
+
+180
+00:08:33.970 --> 00:08:37.804
+Inside the triangle the density is c times y sub one.
+
+181
+00:08:37.804 --> 00:08:42.650
+So the double integral of c y sub one over the triangle equals one.
+
+182
+00:08:43.250 --> 00:08:44.097
+Step three.
+
+183
+00:08:44.097 --> 00:08:46.948
+Put in the limits from the first job.
+
+184
+00:08:46.948 --> 00:08:49.721
+Outside, y sub one from zero to one.
+
+185
+00:08:49.721 --> 00:08:53.650
+Inside, y sub two from zero to one minus y sub one.
+
+186
+00:08:54.250 --> 00:08:54.882
+Step four.
+
+187
+00:08:54.882 --> 00:08:58.419
+We do the inside integral first, the one over y sub two.
+
+188
+00:08:58.419 --> 00:09:00.820
+Let's write it alone so we can see it.
+
+189
+00:09:01.420 --> 00:09:02.192
+Step five.
+
+190
+00:09:02.192 --> 00:09:03.349
+Antiderivative.
+
+191
+00:09:03.349 --> 00:09:06.822
+Only y sub two moves, so c times y sub one is
+
+192
+00:09:06.822 --> 00:09:08.983
+frozen, it is just a number.
+
+193
+00:09:08.983 --> 00:09:14.925
+The constant rule says the antiderivative of a number k is k times y sub two.
+
+194
+00:09:14.925 --> 00:09:18.320
+So we get c times y sub one times y sub two.
+
+195
+00:09:18.920 --> 00:09:19.627
+Step six.
+
+196
+00:09:19.627 --> 00:09:20.962
+Top minus bottom.
+
+197
+00:09:20.962 --> 00:09:24.496
+Plug in y sub two equals one minus y sub one.
+
+198
+00:09:24.496 --> 00:09:27.244
+Then plug in y sub two equals zero.
+
+199
+00:09:27.244 --> 00:09:28.265
+And subtract.
+
+200
+00:09:28.265 --> 00:09:32.820
+Anything times zero is zero, so the second piece vanishes.
+
+201
+00:09:33.420 --> 00:09:34.175
+Step seven.
+
+202
+00:09:34.175 --> 00:09:37.331
+Now put this answer into the outside integral.
+
+203
+00:09:37.331 --> 00:09:42.820
+The inside is finished, and what is left is an ordinary integral over y sub one.
+
+204
+00:09:43.420 --> 00:09:44.063
+Step eight.
+
+205
+00:09:44.063 --> 00:09:47.801
+The c is just a number, so pull it out in front of the integral.
+
+206
+00:09:47.801 --> 00:09:49.320
+This keeps the board neat.
+
+207
+00:09:49.920 --> 00:09:50.781
+Step nine.
+
+208
+00:09:50.781 --> 00:09:52.933
+Multiply out the bracket.
+
+209
+00:09:52.933 --> 00:09:55.774
+Y sub one times one is y sub one.
+
+210
+00:09:55.774 --> 00:09:59.820
+Y sub one times y sub one is y sub one squared.
+
+211
+00:10:00.420 --> 00:10:01.085
+Step ten.
+
+212
+00:10:01.085 --> 00:10:03.670
+Antiderivative with the power rule.
+
+213
+00:10:03.670 --> 00:10:07.364
+Add one to each power and divide by the new power.
+
+214
+00:10:07.364 --> 00:10:10.319
+Y sub one is y sub one to the one, so it
+
+215
+00:10:10.319 --> 00:10:12.905
+becomes y sub one squared over two.
+
+216
+00:10:12.905 --> 00:10:16.820
+Y sub one squared becomes y sub one cubed over three.
+
+217
+00:10:17.420 --> 00:10:18.311
+Step eleven.
+
+218
+00:10:18.311 --> 00:10:19.572
+Top minus bottom.
+
+219
+00:10:19.572 --> 00:10:24.842
+Plug in y sub one equals one, then y sub one equals zero, and subtract.
+
+220
+00:10:24.842 --> 00:10:26.400
+Here is how it looks.
+
+221
+00:10:27.000 --> 00:10:27.861
+Step twelve.
+
+222
+00:10:27.861 --> 00:10:29.296
+Work out the powers.
+
+223
+00:10:29.296 --> 00:10:31.017
+One to any power is one.
+
+224
+00:10:31.017 --> 00:10:33.528
+Zero to any positive power is zero.
+
+225
+00:10:34.128 --> 00:10:35.090
+Step thirteen.
+
+226
+00:10:35.090 --> 00:10:35.984
+Put those in.
+
+227
+00:10:35.984 --> 00:10:40.314
+Zero divided by any number is zero, so the whole second bracket
+
+228
+00:10:40.314 --> 00:10:42.651
+is zero minus zero, which is zero.
+
+229
+00:10:42.651 --> 00:10:45.538
+We are left with one half minus one third.
+
+230
+00:10:46.138 --> 00:10:47.099
+Step fourteen.
+
+231
+00:10:47.099 --> 00:10:48.677
+Subtract the fractions.
+
+232
+00:10:48.677 --> 00:10:50.873
+First make the bottoms the same.
+
+233
+00:10:50.873 --> 00:10:52.451
+Two times three is six.
+
+234
+00:10:52.451 --> 00:10:57.597
+One half becomes three sixths, because we multiply top and bottom by three.
+
+235
+00:10:57.597 --> 00:11:02.538
+One third becomes two sixths, because we multiply top and bottom by two.
+
+236
+00:11:03.138 --> 00:11:04.647
+Now subtract the tops.
+
+237
+00:11:04.647 --> 00:11:06.225
+Three minus two is one.
+
+238
+00:11:06.225 --> 00:11:08.215
+So the integral is one sixth.
+
+239
+00:11:08.815 --> 00:11:09.710
+Step fifteen.
+
+240
+00:11:09.710 --> 00:11:11.774
+Put this back into step eight.
+
+241
+00:11:11.774 --> 00:11:15.215
+One equals c times one sixth, which is c over six.
+
+242
+00:11:15.815 --> 00:11:16.836
+Step sixteen.
+
+243
+00:11:16.836 --> 00:11:18.958
+Multiply both sides by six.
+
+244
+00:11:18.958 --> 00:11:21.629
+On the left, one times six is six.
+
+245
+00:11:21.629 --> 00:11:24.772
+On the right, c over six times six is c.
+
+246
+00:11:24.772 --> 00:11:25.715
+So c is six.
+
+247
+00:11:26.315 --> 00:11:27.771
+So what did we just do?
+
+248
+00:11:27.771 --> 00:11:28.530
+Three moves.
+
+249
+00:11:28.530 --> 00:11:31.442
+We set the total double integral equal to one.
+
+250
+00:11:31.442 --> 00:11:37.138
+We did the inside integral, then the outside integral, using the limits from the triangle.
+
+251
+00:11:37.138 --> 00:11:39.733
+Then we solved the little equation for c.
+
+252
+00:11:40.333 --> 00:11:40.793
+Part B.
+
+253
+00:11:40.793 --> 00:11:44.276
+Find the chance that y sub two is below one half and,
+
+254
+00:11:44.276 --> 00:11:47.299
+at the same time, y sub one is above one half.
+
+255
+00:11:47.299 --> 00:11:48.547
+What is this about?
+
+256
+00:11:48.547 --> 00:11:52.622
+It is the chance that the dart lands in one particular region.
+
+257
+00:11:52.622 --> 00:11:58.733
+The rule from before says: chance equals the double integral of the density over that region.
+
+258
+00:11:59.333 --> 00:11:59.907
+Step one.
+
+259
+00:11:59.907 --> 00:12:04.565
+On your cheat sheet, under Multiple random variables, the chance that the
+
+260
+00:12:04.565 --> 00:12:09.287
+point is in a region A is the double integral of the joint density over A.
+
+261
+00:12:09.287 --> 00:12:13.753
+The little symbol that looks like an element-of sign just means is in.
+
+262
+00:12:14.353 --> 00:12:14.981
+Step two.
+
+263
+00:12:14.981 --> 00:12:16.237
+Name our region A.
+
+264
+00:12:16.237 --> 00:12:20.213
+It is the points of the triangle where both rules hold: y
+
+265
+00:12:20.213 --> 00:12:23.910
+sub two below one half, and y sub one above one half.
+
+266
+00:12:24.510 --> 00:12:26.085
+Now a clever shortcut.
+
+267
+00:12:26.085 --> 00:12:30.167
+Does the rule y sub two below one half cut anything away?
+
+268
+00:12:30.167 --> 00:12:31.027
+Let's check.
+
+269
+00:12:31.027 --> 00:12:31.814
+Step three.
+
+270
+00:12:31.814 --> 00:12:36.039
+Take a point of the triangle with y sub one above one half.
+
+271
+00:12:36.039 --> 00:12:39.333
+Its y sub two is at most the top of its slice,
+
+272
+00:12:39.333 --> 00:12:41.410
+which is one minus y sub one.
+
+273
+00:12:42.010 --> 00:12:42.702
+Step four.
+
+274
+00:12:42.702 --> 00:12:45.954
+Y sub one is more than one half, so one minus y
+
+275
+00:12:45.954 --> 00:12:48.721
+sub one is less than one minus one half.
+
+276
+00:12:48.721 --> 00:12:50.728
+Taking away more leaves less.
+
+277
+00:12:50.728 --> 00:12:55.640
+And one minus one half is two halves minus one half, which is one half.
+
+278
+00:12:56.240 --> 00:12:56.986
+Step five.
+
+279
+00:12:56.986 --> 00:12:59.149
+Chain the two facts together.
+
+280
+00:12:59.149 --> 00:13:02.505
+Y sub two is at most one minus y sub one, and
+
+281
+00:13:02.505 --> 00:13:04.519
+that is less than one half.
+
+282
+00:13:04.519 --> 00:13:07.875
+So y sub two is below one half all by itself.
+
+283
+00:13:07.875 --> 00:13:12.052
+For example, y sub one equals zero point six gives y sub
+
+284
+00:13:12.052 --> 00:13:14.140
+two at most zero point four.
+
+285
+00:13:14.740 --> 00:13:15.351
+Step six.
+
+286
+00:13:15.351 --> 00:13:18.267
+So the rule on y sub two cuts nothing away.
+
+287
+00:13:18.267 --> 00:13:21.930
+Picture it: the part of the triangle to the right of y
+
+288
+00:13:21.930 --> 00:13:26.203
+sub one equals one half is a small triangle with these corners,
+
+289
+00:13:26.203 --> 00:13:30.273
+and all of it sits below the line y sub two equals one half.
+
+290
+00:13:30.273 --> 00:13:34.750
+So our chance is just the chance that y sub one is above one half.
+
+291
+00:13:35.350 --> 00:13:36.044
+Step seven.
+
+292
+00:13:36.044 --> 00:13:36.990
+Now the limits.
+
+293
+00:13:36.990 --> 00:13:38.568
+Where does y sub one run?
+
+294
+00:13:38.568 --> 00:13:42.921
+Above one half, up to the right corner of the triangle, which is one.
+
+295
+00:13:42.921 --> 00:13:44.750
+These are the outside limits.
+
+296
+00:13:45.350 --> 00:13:46.128
+Step eight.
+
+297
+00:13:46.128 --> 00:13:49.522
+Where does y sub two run, for a fixed y sub one?
+
+298
+00:13:49.522 --> 00:13:53.270
+The whole slice, from zero up to one minus y sub one.
+
+299
+00:13:53.270 --> 00:13:55.250
+These are the inside limits.
+
+300
+00:13:55.850 --> 00:13:56.517
+Step nine.
+
+301
+00:13:56.517 --> 00:13:59.450
+Write the double integral with these limits.
+
+302
+00:13:59.450 --> 00:14:02.250
+The density is six y sub one, from part A.
+
+303
+00:14:02.850 --> 00:14:03.459
+Step ten.
+
+304
+00:14:03.459 --> 00:14:06.570
+Inside integral first, the one over y sub two.
+
+305
+00:14:06.570 --> 00:14:07.990
+Let's write it alone.
+
+306
+00:14:08.590 --> 00:14:09.546
+Step eleven.
+
+307
+00:14:09.546 --> 00:14:10.741
+Antiderivative.
+
+308
+00:14:10.741 --> 00:14:14.964
+Only y sub two moves, so six y sub one is a constant.
+
+309
+00:14:14.964 --> 00:14:19.107
+The antiderivative is six y sub one times y sub two.
+
+310
+00:14:19.707 --> 00:14:20.647
+Step twelve.
+
+311
+00:14:20.647 --> 00:14:21.979
+Top minus bottom.
+
+312
+00:14:21.979 --> 00:14:26.131
+Plug in one minus y sub one, then zero, and subtract.
+
+313
+00:14:26.131 --> 00:14:28.325
+Anything times zero is zero.
+
+314
+00:14:28.925 --> 00:14:29.778
+Step thirteen.
+
+315
+00:14:29.778 --> 00:14:31.911
+Put that into the outside integral.
+
+316
+00:14:32.511 --> 00:14:33.693
+Step fourteen.
+
+317
+00:14:33.693 --> 00:14:35.804
+Multiply out the bracket.
+
+318
+00:14:35.804 --> 00:14:39.267
+Six y sub one times one is six y sub one.
+
+319
+00:14:39.267 --> 00:14:43.911
+Six y sub one times y sub one is six y sub one squared.
+
+320
+00:14:44.511 --> 00:14:45.448
+Step fifteen.
+
+321
+00:14:45.448 --> 00:14:47.970
+Antiderivative with the power rule.
+
+322
+00:14:47.970 --> 00:14:51.357
+The six in front just stays along for the ride.
+
+323
+00:14:51.357 --> 00:14:54.601
+Y sub one becomes y sub one squared over two.
+
+324
+00:14:54.601 --> 00:14:58.420
+Y sub one squared becomes y sub one cubed over three.
+
+325
+00:14:59.020 --> 00:15:00.009
+Step sixteen.
+
+326
+00:15:00.009 --> 00:15:00.617
+Tidy up.
+
+327
+00:15:00.617 --> 00:15:02.747
+Six divided by two is three.
+
+328
+00:15:02.747 --> 00:15:04.876
+Six divided by three is two.
+
+329
+00:15:04.876 --> 00:15:10.580
+So the antiderivative is three y sub one squared minus two y sub one cubed.
+
+330
+00:15:11.180 --> 00:15:12.311
+Step seventeen.
+
+331
+00:15:12.311 --> 00:15:13.592
+Top minus bottom.
+
+332
+00:15:13.592 --> 00:15:19.245
+Plug in y sub one equals one, then y sub one equals one half, and subtract.
+
+333
+00:15:19.245 --> 00:15:20.225
+Two brackets.
+
+334
+00:15:20.825 --> 00:15:21.730
+Step eighteen.
+
+335
+00:15:21.730 --> 00:15:23.411
+Work out the powers first.
+
+336
+00:15:23.411 --> 00:15:25.932
+One squared and one cubed are both one.
+
+337
+00:15:25.932 --> 00:15:30.781
+One half squared is one times one over two times two, which is one quarter.
+
+338
+00:15:30.781 --> 00:15:35.435
+One half cubed is one over two times two times two, which is one eighth.
+
+339
+00:15:36.035 --> 00:15:37.039
+Step nineteen.
+
+340
+00:15:37.039 --> 00:15:40.266
+First bracket, the top, y sub one equals one.
+
+341
+00:15:40.266 --> 00:15:41.557
+Put in the powers.
+
+342
+00:15:41.557 --> 00:15:46.505
+Three times one minus two times one is three minus two, which is one.
+
+343
+00:15:47.105 --> 00:15:47.907
+Step twenty.
+
+344
+00:15:47.907 --> 00:15:51.515
+Second bracket, the bottom, y sub one equals one half.
+
+345
+00:15:51.515 --> 00:15:52.718
+Put in the powers.
+
+346
+00:15:52.718 --> 00:15:56.193
+Three times one quarter, minus two times one eighth.
+
+347
+00:15:56.793 --> 00:15:57.812
+Step twenty one.
+
+348
+00:15:57.812 --> 00:15:59.530
+Do the two multiplications.
+
+349
+00:15:59.530 --> 00:16:02.204
+Three times one quarter is three quarters.
+
+350
+00:16:02.204 --> 00:16:04.495
+Two times one eighth is two eighths.
+
+351
+00:16:04.495 --> 00:16:09.333
+Two eighths shrinks to one quarter, if you divide the top and bottom by two.
+
+352
+00:16:09.933 --> 00:16:10.936
+Step twenty two.
+
+353
+00:16:10.936 --> 00:16:13.317
+Subtract to finish the second bracket.
+
+354
+00:16:13.317 --> 00:16:16.388
+Three quarters minus one quarter is two quarters.
+
+355
+00:16:16.388 --> 00:16:19.333
+Two quarters shrinks to one half, the same way.
+
+356
+00:16:19.933 --> 00:16:21.105
+Step twenty three.
+
+357
+00:16:21.105 --> 00:16:23.905
+Subtract the second bracket from the first.
+
+358
+00:16:23.905 --> 00:16:25.859
+Write one as two halves first.
+
+359
+00:16:25.859 --> 00:16:28.333
+Two halves minus one half is one half.
+
+360
+00:16:28.933 --> 00:16:30.368
+So what did we just do?
+
+361
+00:16:30.368 --> 00:16:31.117
+Three moves.
+
+362
+00:16:31.117 --> 00:16:34.361
+We noticed one rule was automatic, so we dropped it.
+
+363
+00:16:34.361 --> 00:16:37.543
+We wrote the double integral with the slice limits.
+
+364
+00:16:37.543 --> 00:16:41.349
+Then we did inside, outside, and plugged in top minus bottom.
+
+365
+00:16:41.949 --> 00:16:44.017
+Before part C, two new words.
+
+366
+00:16:44.017 --> 00:16:46.013
+First, the marginal density.
+
+367
+00:16:46.013 --> 00:16:50.789
+Right now we have a hill over the floor, for both numbers together.
+
+368
+00:16:50.789 --> 00:16:54.425
+The marginal density of y sub one is the hill for y
+
+369
+00:16:54.425 --> 00:16:56.849
+sub one alone, ignoring y sub two.
+
+370
+00:16:57.449 --> 00:16:58.548
+How do we get it?
+
+371
+00:16:58.548 --> 00:17:02.103
+We add up, or integrate, over every possible y sub two.
+
+372
+00:17:02.103 --> 00:17:05.529
+It is like squashing the hill sideways onto one axis.
+
+373
+00:17:05.529 --> 00:17:09.989
+The word marginal comes from writing totals in the margin of a table.
+
+374
+00:17:10.589 --> 00:17:13.265
+Second word, the conditional density.
+
+375
+00:17:13.265 --> 00:17:17.822
+It is the density of y sub two once you already know y sub one.
+
+376
+00:17:17.822 --> 00:17:20.281
+The bar in the middle reads given.
+
+377
+00:17:20.281 --> 00:17:23.463
+So f of y sub two given y sub one means: how
+
+378
+00:17:23.463 --> 00:17:26.139
+y sub two behaves, knowing y sub one.
+
+379
+00:17:26.739 --> 00:17:27.870
+Real life picture.
+
+380
+00:17:27.870 --> 00:17:30.634
+The heights of people overall is a marginal.
+
+381
+00:17:30.634 --> 00:17:35.408
+The heights of people given that they are twelve years old is a conditional.
+
+382
+00:17:35.408 --> 00:17:37.795
+Knowing something changes the picture.
+
+383
+00:17:37.795 --> 00:17:41.689
+And the rule is: conditional equals joint divided by marginal.
+
+384
+00:17:42.289 --> 00:17:44.051
+One more word, the uniform.
+
+385
+00:17:44.051 --> 00:17:47.575
+A number that is uniform from a to b is equally likely
+
+386
+00:17:47.575 --> 00:17:49.599
+to be anywhere between a and b.
+
+387
+00:17:49.599 --> 00:17:54.689
+Like a spinner that is perfectly fair, with every spot as likely as any other.
+
+388
+00:17:55.289 --> 00:17:59.165
+Its density is a flat line, with height one over b minus a.
+
+389
+00:17:59.165 --> 00:18:02.712
+That makes sense: the width is b minus a, and the area
+
+390
+00:18:02.712 --> 00:18:06.062
+has to be one, so the height is one over the width.
+
+391
+00:18:06.062 --> 00:18:08.689
+On your cheat sheet it is under Uniform.
+
+392
+00:18:09.289 --> 00:18:10.184
+Tiny example.
+
+393
+00:18:10.184 --> 00:18:11.975
+Uniform from zero to four.
+
+394
+00:18:11.975 --> 00:18:15.281
+The width is four, so the height is one quarter.
+
+395
+00:18:15.281 --> 00:18:19.345
+Check the area: width four times height one quarter is one.
+
+396
+00:18:19.345 --> 00:18:19.689
+Good.
+
+397
+00:18:20.289 --> 00:18:22.449
+Another fact from the cheat sheet.
+
+398
+00:18:22.449 --> 00:18:26.134
+The average of a uniform is the middle: a plus b over two.
+
+399
+00:18:26.134 --> 00:18:30.200
+For zero to four, that is zero plus four over two, which is two.
+
+400
+00:18:30.200 --> 00:18:31.915
+We will use this in part D.
+
+401
+00:18:32.515 --> 00:18:33.002
+Part C.
+
+402
+00:18:33.002 --> 00:18:34.463
+We need three things.
+
+403
+00:18:34.463 --> 00:18:36.829
+The marginal density of y sub one.
+
+404
+00:18:36.829 --> 00:18:40.516
+The conditional density of y sub two given y sub one.
+
+405
+00:18:40.516 --> 00:18:43.438
+And then one chance from that conditional.
+
+406
+00:18:43.438 --> 00:18:45.525
+Let's start with the marginal.
+
+407
+00:18:46.125 --> 00:18:46.700
+Step one.
+
+408
+00:18:46.700 --> 00:18:51.363
+On your cheat sheet, under Multiple random variables, the marginal is the
+
+409
+00:18:51.363 --> 00:18:55.068
+integral of the joint over all values of the other letter.
+
+410
+00:18:55.068 --> 00:18:58.645
+In our letters, that is the integral over all y sub two.
+
+411
+00:18:59.245 --> 00:18:59.918
+Step two.
+
+412
+00:18:59.918 --> 00:19:02.534
+Fix y sub one between zero and one.
+
+413
+00:19:02.534 --> 00:19:07.244
+The density is zero off the triangle, so only the slice counts.
+
+414
+00:19:07.244 --> 00:19:10.907
+The slice has y sub two from zero up to one minus
+
+415
+00:19:10.907 --> 00:19:14.645
+y sub one, and the density there is six y sub one.
+
+416
+00:19:15.245 --> 00:19:16.118
+Step three.
+
+417
+00:19:16.118 --> 00:19:17.309
+Antiderivative.
+
+418
+00:19:17.309 --> 00:19:21.517
+Only y sub two moves, so six y sub one is a constant.
+
+419
+00:19:21.517 --> 00:19:25.645
+The antiderivative is six y sub one times y sub two.
+
+420
+00:19:26.245 --> 00:19:27.032
+Step four.
+
+421
+00:19:27.032 --> 00:19:28.371
+Top minus bottom.
+
+422
+00:19:28.371 --> 00:19:31.441
+Plug in one minus y sub one, then zero.
+
+423
+00:19:31.441 --> 00:19:33.645
+Anything times zero is zero.
+
+424
+00:19:34.245 --> 00:19:34.935
+Step five.
+
+425
+00:19:34.935 --> 00:19:36.591
+Write it with its range.
+
+426
+00:19:36.591 --> 00:19:40.385
+For y sub one below zero or above one, the triangle has
+
+427
+00:19:40.385 --> 00:19:43.145
+no points, so the density there is zero.
+
+428
+00:19:43.745 --> 00:19:45.007
+Quick sanity check.
+
+429
+00:19:45.007 --> 00:19:48.994
+At y sub one equals zero, the formula gives zero, because of
+
+430
+00:19:48.994 --> 00:19:50.389
+the y sub one factor.
+
+431
+00:19:50.389 --> 00:19:54.176
+At y sub one equals one, it gives zero, because the slice
+
+432
+00:19:54.176 --> 00:19:57.033
+has shrunk to nothing at the pointy corner.
+
+433
+00:19:57.033 --> 00:20:01.019
+In the middle, at one half, it is three halves, the biggest.
+
+434
+00:20:01.019 --> 00:20:03.145
+That looks like a sensible hill.
+
+435
+00:20:03.745 --> 00:20:04.347
+Step six.
+
+436
+00:20:04.347 --> 00:20:06.221
+Now the conditional density.
+
+437
+00:20:06.221 --> 00:20:12.645
+Cheat sheet, under Conditioning: joint divided by marginal, wherever the marginal is above zero.
+
+438
+00:20:13.245 --> 00:20:14.114
+Step seven.
+
+439
+00:20:14.114 --> 00:20:16.721
+Where is our marginal above zero?
+
+440
+00:20:16.721 --> 00:20:20.513
+Six y sub one times one minus y sub one is above
+
+441
+00:20:20.513 --> 00:20:24.462
+zero when y sub one is above zero, and one minus y
+
+442
+00:20:24.462 --> 00:20:26.200
+sub one is above zero.
+
+443
+00:20:26.200 --> 00:20:29.755
+That means y sub one is between zero and one.
+
+444
+00:20:30.355 --> 00:20:31.161
+Step eight.
+
+445
+00:20:31.161 --> 00:20:32.700
+Fix such a y sub one.
+
+446
+00:20:32.700 --> 00:20:36.510
+Use the cheat sheet rule, with y sub two in place of
+
+447
+00:20:36.510 --> 00:20:38.781
+X, and y sub one in place of Y.
+
+448
+00:20:39.381 --> 00:20:40.047
+Step nine.
+
+449
+00:20:40.047 --> 00:20:42.777
+On the slice, the joint is six y sub one.
+
+450
+00:20:42.777 --> 00:20:46.971
+Put that on top, and the marginal from step five on the bottom.
+
+451
+00:20:47.571 --> 00:20:48.253
+Step ten.
+
+452
+00:20:48.253 --> 00:20:51.967
+Cancel six y sub one from the top and the bottom.
+
+453
+00:20:51.967 --> 00:20:53.559
+A one is left on top.
+
+454
+00:20:53.559 --> 00:20:57.652
+We are allowed, because six y sub one is not zero when
+
+455
+00:20:57.652 --> 00:20:59.471
+y sub one is above zero.
+
+456
+00:21:00.071 --> 00:21:00.897
+Step eleven.
+
+457
+00:21:00.897 --> 00:21:02.549
+Write it with its range.
+
+458
+00:21:02.549 --> 00:21:06.954
+Off the slice the joint is zero, so the conditional is zero too.
+
+459
+00:21:06.954 --> 00:21:10.671
+This is for each fixed y sub one between zero and one.
+
+460
+00:21:11.271 --> 00:21:12.092
+Step twelve.
+
+461
+00:21:12.092 --> 00:21:13.117
+Give it a name.
+
+462
+00:21:13.117 --> 00:21:16.058
+Look: there is no y sub two in the formula.
+
+463
+00:21:16.058 --> 00:21:20.366
+So the density is flat along the slice, and flat means uniform.
+
+464
+00:21:20.366 --> 00:21:25.221
+Cheat sheet, under Uniform: height one over b minus a, between a and b.
+
+465
+00:21:25.821 --> 00:21:26.872
+Step thirteen.
+
+466
+00:21:26.872 --> 00:21:30.627
+Match them up with a equal to zero, and b equal to
+
+467
+00:21:30.627 --> 00:21:32.129
+one minus y sub one.
+
+468
+00:21:32.129 --> 00:21:36.034
+Then one over b minus a is one over the quantity one
+
+469
+00:21:36.034 --> 00:21:38.137
+minus y sub one, minus zero.
+
+470
+00:21:38.137 --> 00:21:40.239
+That is exactly our formula.
+
+471
+00:21:40.239 --> 00:21:43.994
+So given y sub one, y sub two is uniform from zero
+
+472
+00:21:43.994 --> 00:21:45.721
+to one minus y sub one.
+
+473
+00:21:46.321 --> 00:21:47.386
+Step fourteen.
+
+474
+00:21:47.386 --> 00:21:51.646
+Now plug in a specific value, y sub one equals one half.
+
+475
+00:21:51.646 --> 00:21:56.287
+The slice then ends at one minus one half, which is one half.
+
+476
+00:21:56.287 --> 00:21:59.939
+So given y sub one equals one half, y sub two is
+
+477
+00:21:59.939 --> 00:22:02.221
+uniform from zero to one half.
+
+478
+00:22:02.821 --> 00:22:03.786
+Step fifteen.
+
+479
+00:22:03.786 --> 00:22:04.974
+Find its height.
+
+480
+00:22:04.974 --> 00:22:09.724
+Put y sub one equals one half into one over one minus y sub one.
+
+481
+00:22:09.724 --> 00:22:11.060
+One over one half.
+
+482
+00:22:11.060 --> 00:22:15.662
+Dividing by one half is multiplying by its flip, two over one.
+
+483
+00:22:15.662 --> 00:22:17.221
+So the height is two.
+
+484
+00:22:17.821 --> 00:22:18.653
+Step sixteen.
+
+485
+00:22:18.653 --> 00:22:19.614
+Now the chance.
+
+486
+00:22:19.614 --> 00:22:24.095
+To get a chance from a density, integrate it over the values you want.
+
+487
+00:22:24.095 --> 00:22:28.960
+On your cheat sheet, under Continuous random variables, that is the integral
+
+488
+00:22:28.960 --> 00:22:30.368
+of the density over A.
+
+489
+00:22:30.368 --> 00:22:34.721
+Under Conditioning it says a conditional density works the same way.
+
+490
+00:22:35.321 --> 00:22:36.342
+Step seventeen.
+
+491
+00:22:36.342 --> 00:22:38.791
+We want y sub two above one quarter.
+
+492
+00:22:38.791 --> 00:22:41.376
+So the integral starts at one quarter.
+
+493
+00:22:41.376 --> 00:22:45.390
+The density is zero above one half, so we stop at one half.
+
+494
+00:22:45.990 --> 00:22:46.938
+Step eighteen.
+
+495
+00:22:46.938 --> 00:22:49.309
+Antiderivative of the constant two.
+
+496
+00:22:49.309 --> 00:22:52.560
+By the constant rule, it is two times y sub two.
+
+497
+00:22:53.160 --> 00:22:54.105
+Step nineteen.
+
+498
+00:22:54.105 --> 00:22:55.253
+Top minus bottom.
+
+499
+00:22:55.253 --> 00:22:58.560
+Plug in one half, then one quarter, and subtract.
+
+500
+00:22:59.160 --> 00:22:59.920
+Step twenty.
+
+501
+00:22:59.920 --> 00:23:01.629
+Do the two multiplications.
+
+502
+00:23:01.629 --> 00:23:04.603
+Two times one half is two halves, which is one.
+
+503
+00:23:04.603 --> 00:23:08.717
+Two times one quarter is two quarters, which shrinks to one half.
+
+504
+00:23:09.317 --> 00:23:10.418
+Step twenty one.
+
+505
+00:23:10.418 --> 00:23:11.038
+Subtract.
+
+506
+00:23:11.038 --> 00:23:13.102
+Write one as two halves first.
+
+507
+00:23:13.102 --> 00:23:15.717
+Two halves minus one half is one half.
+
+508
+00:23:16.317 --> 00:23:17.365
+Step twenty two.
+
+509
+00:23:17.365 --> 00:23:18.283
+A quick check.
+
+510
+00:23:18.283 --> 00:23:21.755
+The middle of zero to one half is zero plus one half,
+
+511
+00:23:21.755 --> 00:23:23.787
+over two, which is one quarter.
+
+512
+00:23:23.787 --> 00:23:26.866
+A uniform lands above its middle half the time.
+
+513
+00:23:26.866 --> 00:23:28.242
+So one half is right.
+
+514
+00:23:28.842 --> 00:23:30.403
+So what did we just do?
+
+515
+00:23:30.403 --> 00:23:31.149
+Four moves.
+
+516
+00:23:31.149 --> 00:23:34.202
+Integrate y sub two away to get the marginal.
+
+517
+00:23:34.202 --> 00:23:37.322
+Divide the joint by it to get the conditional.
+
+518
+00:23:37.322 --> 00:23:40.511
+Notice it has no y sub two, so name it uniform.
+
+519
+00:23:40.511 --> 00:23:44.242
+Then integrate the conditional over the values we want.
+
+520
+00:23:44.842 --> 00:23:46.242
+New words for part D.
+
+521
+00:23:46.242 --> 00:23:51.175
+Expectation, or expected value, written capital E, just means the average.
+
+522
+00:23:51.175 --> 00:23:54.442
+If you threw the dart again and again, E of Y sub
+
+523
+00:23:54.442 --> 00:23:58.242
+two is the average of the heights where the darts landed.
+
+524
+00:23:58.842 --> 00:24:03.318
+Conditional expectation is the average once you know something.
+
+525
+00:24:03.318 --> 00:24:06.515
+E of Y sub two given Y sub one equals small y
+
+526
+00:24:06.515 --> 00:24:10.919
+sub one is the average height among only the darts that landed
+
+527
+00:24:10.919 --> 00:24:12.198
+at that y sub one.
+
+528
+00:24:12.198 --> 00:24:14.969
+Different y sub one, different average.
+
+529
+00:24:14.969 --> 00:24:17.242
+So it is a formula in y sub one.
+
+530
+00:24:17.842 --> 00:24:21.925
+Replace the small y sub one by the random capital Y sub
+
+531
+00:24:21.925 --> 00:24:26.157
+one, and we write E of Y sub two given capital Y sub one.
+
+532
+00:24:26.157 --> 00:24:30.982
+Now it is a formula in the random Y sub one, so it is random too.
+
+533
+00:24:31.582 --> 00:24:35.887
+The tower rule on your cheat sheet, under Conditioning, says: E of
+
+534
+00:24:35.887 --> 00:24:37.778
+X equals E of E of X given Y.
+
+535
+00:24:37.778 --> 00:24:42.018
+In words, to find the overall average, first find the average for
+
+536
+00:24:42.018 --> 00:24:44.431
+each fixed value of the other letter.
+
+537
+00:24:44.431 --> 00:24:46.257
+Then average those averages.
+
+538
+00:24:46.257 --> 00:24:50.692
+Like finding a school average by averaging each classroom's average.
+
+539
+00:24:51.292 --> 00:24:56.507
+One last rule, linearity, under Random variables, expectation, variance.
+
+540
+00:24:56.507 --> 00:25:00.201
+E of a times X plus b equals a times E of X plus b.
+
+541
+00:25:00.201 --> 00:25:04.692
+A plain number a can be pulled out in front, and b just stays.
+
+542
+00:25:05.292 --> 00:25:05.819
+Part D.
+
+543
+00:25:05.819 --> 00:25:09.204
+Find E of Y sub two given Y sub one, then use
+
+544
+00:25:09.204 --> 00:25:12.063
+the tower rule to find E of Y sub two.
+
+545
+00:25:12.063 --> 00:25:17.630
+The plan: use the uniform fact from part C to get the conditional average.
+
+546
+00:25:17.630 --> 00:25:21.692
+Then the tower rule turns it into the overall average.
+
+547
+00:25:22.292 --> 00:25:23.031
+Step one.
+
+548
+00:25:23.031 --> 00:25:26.564
+Suppose we know Y sub one equals y sub one.
+
+549
+00:25:26.564 --> 00:25:30.671
+By part C, Y sub two is then uniform on the slice,
+
+550
+00:25:30.671 --> 00:25:33.382
+from zero to one minus y sub one.
+
+551
+00:25:33.982 --> 00:25:34.599
+Step two.
+
+552
+00:25:34.599 --> 00:25:37.271
+The average of a uniform is its middle.
+
+553
+00:25:37.271 --> 00:25:41.382
+Cheat sheet, under Uniform, E of X equals a plus b over two.
+
+554
+00:25:41.982 --> 00:25:42.752
+Step three.
+
+555
+00:25:42.752 --> 00:25:46.882
+Put in a equal to zero, and b equal to one minus y sub one.
+
+556
+00:25:47.482 --> 00:25:48.216
+Step four.
+
+557
+00:25:48.216 --> 00:25:52.988
+Swap the plain number y sub one for the random capital Y sub one.
+
+558
+00:25:52.988 --> 00:25:56.512
+The cheat sheet says E of X given Y is just that
+
+559
+00:25:56.512 --> 00:25:59.742
+same formula, with the capital letter in it.
+
+560
+00:25:59.742 --> 00:26:03.119
+Ours is one minus capital Y sub one, over two.
+
+561
+00:26:03.719 --> 00:26:05.121
+Now the tower rule.
+
+562
+00:26:05.121 --> 00:26:09.992
+We will average this formula, and for that we need E of Y sub one.
+
+563
+00:26:09.992 --> 00:26:12.501
+So step five: find E of Y sub one.
+
+564
+00:26:12.501 --> 00:26:17.889
+Cheat sheet, under Random variables, expectation, variance: E of X is the
+
+565
+00:26:17.889 --> 00:26:20.619
+integral of x times the density of x.
+
+566
+00:26:21.219 --> 00:26:21.924
+Step six.
+
+567
+00:26:21.924 --> 00:26:26.000
+Put in our marginal, six y sub one times one minus y
+
+568
+00:26:26.000 --> 00:26:27.645
+sub one, from part C.
+
+569
+00:26:27.645 --> 00:26:32.269
+It is zero outside zero to one, so only zero to one counts.
+
+570
+00:26:32.869 --> 00:26:33.727
+Step seven.
+
+571
+00:26:33.727 --> 00:26:35.754
+Multiply the front pieces.
+
+572
+00:26:35.754 --> 00:26:39.418
+Y sub one times y sub one is y sub one squared.
+
+573
+00:26:40.018 --> 00:26:40.829
+Step eight.
+
+574
+00:26:40.829 --> 00:26:42.672
+Multiply out the bracket.
+
+575
+00:26:42.672 --> 00:26:46.063
+Y sub one squared times y sub one is y sub one
+
+576
+00:26:46.063 --> 00:26:49.528
+cubed, because we add the powers, two plus one.
+
+577
+00:26:50.128 --> 00:26:50.795
+Step nine.
+
+578
+00:26:50.795 --> 00:26:52.528
+Pull the six out in front.
+
+579
+00:26:53.128 --> 00:26:53.790
+Step ten.
+
+580
+00:26:53.790 --> 00:26:56.364
+Antiderivative with the power rule.
+
+581
+00:26:56.364 --> 00:27:00.262
+Y sub one squared becomes y sub one cubed over three.
+
+582
+00:27:00.262 --> 00:27:04.528
+Y sub one cubed becomes y sub one to the fourth over four.
+
+583
+00:27:05.128 --> 00:27:06.019
+Step eleven.
+
+584
+00:27:06.019 --> 00:27:07.281
+Top minus bottom.
+
+585
+00:27:07.281 --> 00:27:10.028
+Plug in one, then zero, and subtract.
+
+586
+00:27:10.628 --> 00:27:11.527
+Step twelve.
+
+587
+00:27:11.527 --> 00:27:12.350
+The powers.
+
+588
+00:27:12.350 --> 00:27:14.147
+One to any power is one.
+
+589
+00:27:14.147 --> 00:27:16.768
+Zero to any positive power is zero.
+
+590
+00:27:17.368 --> 00:27:18.254
+Step thirteen.
+
+591
+00:27:18.254 --> 00:27:19.014
+Put them in.
+
+592
+00:27:19.014 --> 00:27:20.723
+The second bracket is zero.
+
+593
+00:27:20.723 --> 00:27:23.508
+We are left with one third minus one fourth.
+
+594
+00:27:24.108 --> 00:27:25.076
+Step fourteen.
+
+595
+00:27:25.076 --> 00:27:27.979
+Common bottom: three times four is twelve.
+
+596
+00:27:27.979 --> 00:27:29.845
+One third is four twelfths.
+
+597
+00:27:29.845 --> 00:27:31.849
+One fourth is three twelfths.
+
+598
+00:27:31.849 --> 00:27:33.508
+Four minus three is one.
+
+599
+00:27:33.508 --> 00:27:35.028
+So we get one twelfth.
+
+600
+00:27:35.628 --> 00:27:36.550
+Step fifteen.
+
+601
+00:27:36.550 --> 00:27:38.963
+Multiply by the six we pulled out.
+
+602
+00:27:38.963 --> 00:27:41.659
+Six times one twelfth is six twelfths.
+
+603
+00:27:41.659 --> 00:27:45.206
+Divide top and bottom by six, and we get one half.
+
+604
+00:27:45.806 --> 00:27:46.730
+Step sixteen.
+
+605
+00:27:46.730 --> 00:27:48.576
+Now the tower rule itself.
+
+606
+00:27:48.576 --> 00:27:50.849
+Cheat sheet, under Conditioning.
+
+607
+00:27:50.849 --> 00:27:53.264
+Put in the formula from step four.
+
+608
+00:27:53.264 --> 00:27:56.957
+The average of Y sub two is the average of one minus
+
+609
+00:27:56.957 --> 00:27:58.946
+capital Y sub one, over two.
+
+610
+00:27:59.546 --> 00:28:00.714
+Step seventeen.
+
+611
+00:28:00.714 --> 00:28:03.439
+Split the fraction into two pieces.
+
+612
+00:28:03.439 --> 00:28:06.475
+One over two, minus Y sub one over two.
+
+613
+00:28:06.475 --> 00:28:10.446
+And Y sub one over two is one half times Y sub one.
+
+614
+00:28:11.046 --> 00:28:12.098
+Step eighteen.
+
+615
+00:28:12.098 --> 00:28:13.149
+Use linearity.
+
+616
+00:28:13.149 --> 00:28:17.505
+Cheat sheet: E of a X plus b equals a times E of X plus b.
+
+617
+00:28:17.505 --> 00:28:20.809
+Here a is minus one half, and b is one half.
+
+618
+00:28:20.809 --> 00:28:25.391
+So we get minus one half times E of Y sub one, plus one half.
+
+619
+00:28:25.391 --> 00:28:29.446
+Which is one half minus one half times E of Y sub one.
+
+620
+00:28:30.046 --> 00:28:31.012
+Step nineteen.
+
+621
+00:28:31.012 --> 00:28:34.946
+Put in E of Y sub one equals one half, from step fifteen.
+
+622
+00:28:35.546 --> 00:28:36.416
+Step twenty.
+
+623
+00:28:36.416 --> 00:28:39.678
+Multiply, top times top, bottom times bottom.
+
+624
+00:28:39.678 --> 00:28:41.200
+One times one is one.
+
+625
+00:28:41.200 --> 00:28:42.795
+Two times two is four.
+
+626
+00:28:42.795 --> 00:28:45.839
+So one half times one half is one quarter.
+
+627
+00:28:45.839 --> 00:28:48.666
+We now have one half minus one quarter.
+
+628
+00:28:49.266 --> 00:28:50.315
+Step twenty one.
+
+629
+00:28:50.315 --> 00:28:50.905
+Subtract.
+
+630
+00:28:50.905 --> 00:28:53.331
+Write one half as two quarters first.
+
+631
+00:28:53.331 --> 00:28:56.346
+Two quarters minus one quarter is one quarter.
+
+632
+00:28:56.946 --> 00:28:58.168
+A quick sense check.
+
+633
+00:28:58.168 --> 00:29:02.016
+The dart favors the right side, where the triangle is short, so
+
+634
+00:29:02.016 --> 00:29:05.436
+an average height as small as one quarter is believable.
+
+635
+00:29:06.036 --> 00:29:07.603
+So what did we just do?
+
+636
+00:29:07.603 --> 00:29:08.421
+Three moves.
+
+637
+00:29:08.421 --> 00:29:11.555
+Get the average of y sub two for a fixed y sub
+
+638
+00:29:11.555 --> 00:29:13.599
+one, using the uniform middle.
+
+639
+00:29:13.599 --> 00:29:16.665
+Find the average of y sub one by integrating.
+
+640
+00:29:16.665 --> 00:29:21.502
+Then the tower rule: plug the first into the second, and use linearity.
+
+641
+00:29:22.102 --> 00:29:24.011
+How to spot this on the exam.
+
+642
+00:29:24.011 --> 00:29:28.816
+You see a joint density that is only nonzero on a region like a triangle.
+
+643
+00:29:28.816 --> 00:29:32.107
+Then the recipe is always the same, in four steps.
+
+644
+00:29:32.707 --> 00:29:33.933
+Here is the recipe.
+
+645
+00:29:33.933 --> 00:29:37.739
+One, find the corners, then the limits: y sub one from left
+
+646
+00:29:37.739 --> 00:29:41.739
+to right, and y sub two from the bottom of a slice to its top.
+
+647
+00:29:41.739 --> 00:29:45.158
+Two, a chance is the double integral over the region.
+
+648
+00:29:45.158 --> 00:29:48.126
+Three, the conditional is joint over marginal.
+
+649
+00:29:48.126 --> 00:29:51.416
+Four, if the conditional has no y sub two in it, it
+
+650
+00:29:51.416 --> 00:29:54.125
+is uniform, and its average is the middle.
+
+651
+00:29:54.725 --> 00:29:56.010
+One common mistake.
+
+652
+00:29:56.010 --> 00:30:00.743
+In the inside integral, the top limit is one minus y sub one, not one.
+
+653
+00:30:00.743 --> 00:30:04.801
+Also, the other letter is just a number while you integrate.
+
+654
+00:30:04.801 --> 00:30:08.655
+Slow down on the limits, and the rest is easy arithmetic.
+

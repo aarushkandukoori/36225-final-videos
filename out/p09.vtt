@@ -1,0 +1,2466 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.185
+Hi.
+
+2
+00:00:00.185 --> 00:00:03.586
+Let's do problem nine together, very slowly, from zero.
+
+3
+00:00:03.586 --> 00:00:05.873
+You do not need to remember anything.
+
+4
+00:00:05.873 --> 00:00:07.975
+First, what is this problem about?
+
+5
+00:00:07.975 --> 00:00:11.004
+A mail carrier has four letters, and four houses.
+
+6
+00:00:11.004 --> 00:00:13.539
+Each letter belongs to exactly one house.
+
+7
+00:00:13.539 --> 00:00:17.619
+But the carrier is silly, and drops the letters into the mailboxes
+
+8
+00:00:17.619 --> 00:00:20.586
+in a totally random order, one letter per house.
+
+9
+00:00:21.186 --> 00:00:21.996
+Tiny picture.
+
+10
+00:00:21.996 --> 00:00:23.554
+Four friends, four coats.
+
+11
+00:00:23.554 --> 00:00:26.545
+The coats get handed back with your eyes closed.
+
+12
+00:00:26.545 --> 00:00:28.788
+Does each friend get their own coat?
+
+13
+00:00:28.788 --> 00:00:30.533
+Sometimes yes, sometimes no.
+
+14
+00:00:30.533 --> 00:00:33.586
+We want to know chances about who gets their own.
+
+15
+00:00:34.186 --> 00:00:35.141
+Now the names.
+
+16
+00:00:35.141 --> 00:00:37.394
+Houses are one, two, three, four.
+
+17
+00:00:37.394 --> 00:00:41.352
+For each house i, we make a switch called capital Y sub i.
+
+18
+00:00:41.352 --> 00:00:44.218
+It is a number that is either one or zero.
+
+19
+00:00:44.218 --> 00:00:47.358
+Y sub i is one if house i gets its own letter.
+
+20
+00:00:47.358 --> 00:00:48.586
+It is zero if not.
+
+21
+00:00:48.586 --> 00:00:51.316
+When it is one, we say house i is right.
+
+22
+00:00:51.916 --> 00:00:57.181
+A number that comes out of something random is called a random variable, or r v.
+
+23
+00:00:57.181 --> 00:01:02.051
+Here Y sub i is a random variable, because it depends on the random order.
+
+24
+00:01:02.051 --> 00:01:06.789
+A switch that is one or zero like this has a special name, an indicator.
+
+25
+00:01:06.789 --> 00:01:09.816
+It indicates, yes or no, did the thing happen.
+
+26
+00:01:10.416 --> 00:01:12.165
+The question has four parts.
+
+27
+00:01:12.165 --> 00:01:15.974
+Part a, find the chances for the number of right houses among
+
+28
+00:01:15.974 --> 00:01:19.847
+houses two and three, once we know whether house one is right.
+
+29
+00:01:19.847 --> 00:01:22.157
+Part b, find an average of a product.
+
+30
+00:01:22.157 --> 00:01:24.905
+Part c, find something called a correlation.
+
+31
+00:01:24.905 --> 00:01:29.402
+Part d, count all the right houses, and find its average and its spread.
+
+32
+00:01:30.002 --> 00:01:34.489
+Before the parts, there is one job we do first, and every part will use it.
+
+33
+00:01:34.489 --> 00:01:36.045
+We need the basic chances.
+
+34
+00:01:36.045 --> 00:01:39.754
+The big idea is this: every chance here is a counting problem.
+
+35
+00:01:39.754 --> 00:01:43.584
+All the orders are equally likely, so the chance of something is
+
+36
+00:01:43.584 --> 00:01:48.071
+the number of orders where it happens, divided by the number of all orders.
+
+37
+00:01:48.671 --> 00:01:51.822
+Equally likely just means fair, like a fair die.
+
+38
+00:01:51.822 --> 00:01:55.957
+If a fair die has six sides, each side has chance one over six.
+
+39
+00:01:55.957 --> 00:01:56.941
+Same idea here.
+
+40
+00:01:56.941 --> 00:02:01.536
+If there are twenty four orders, each has chance one over twenty four.
+
+41
+00:02:01.536 --> 00:02:03.111
+Let me count the orders.
+
+42
+00:02:03.711 --> 00:02:04.292
+Step one.
+
+43
+00:02:04.292 --> 00:02:07.581
+How many ways are there to fill the four mailboxes?
+
+44
+00:02:07.581 --> 00:02:10.291
+Pick a letter for house one, four choices.
+
+45
+00:02:10.291 --> 00:02:12.548
+Then house two, three choices left.
+
+46
+00:02:12.548 --> 00:02:13.645
+Then two choices.
+
+47
+00:02:13.645 --> 00:02:14.226
+Then one.
+
+48
+00:02:14.226 --> 00:02:14.806
+Multiply.
+
+49
+00:02:14.806 --> 00:02:19.257
+This is called four factorial, written four with an exclamation mark.
+
+50
+00:02:19.257 --> 00:02:24.611
+On your cheat sheet, under Counting, orderings of n distinct things is n factorial.
+
+51
+00:02:25.211 --> 00:02:25.768
+Step two.
+
+52
+00:02:25.768 --> 00:02:27.562
+There are twenty four orders.
+
+53
+00:02:27.562 --> 00:02:31.087
+They are equally likely, and their chances add up to one.
+
+54
+00:02:31.087 --> 00:02:34.366
+So each single order has chance one over twenty four.
+
+55
+00:02:34.366 --> 00:02:38.201
+And the chance of any event is a count divided by twenty four.
+
+56
+00:02:38.801 --> 00:02:39.509
+Step three.
+
+57
+00:02:39.509 --> 00:02:41.440
+One particular house is right.
+
+58
+00:02:41.440 --> 00:02:43.500
+Say house i gets its own letter.
+
+59
+00:02:43.500 --> 00:02:45.110
+Put that letter in place.
+
+60
+00:02:45.110 --> 00:02:49.294
+The other three letters fill the other three houses in any order.
+
+61
+00:02:49.294 --> 00:02:53.350
+That is three factorial, three times two times one, six orders.
+
+62
+00:02:53.950 --> 00:02:54.656
+Step four.
+
+63
+00:02:54.656 --> 00:02:56.209
+Divide by twenty four.
+
+64
+00:02:56.209 --> 00:02:57.691
+Six over twenty four.
+
+65
+00:02:57.691 --> 00:03:02.915
+Simplify by dividing the top and bottom by six, which gives one over four.
+
+66
+00:03:02.915 --> 00:03:05.103
+It is the same for every house.
+
+67
+00:03:05.103 --> 00:03:08.350
+So each Y sub i is one with chance one fourth.
+
+68
+00:03:08.950 --> 00:03:09.586
+Step five.
+
+69
+00:03:09.586 --> 00:03:12.511
+Two different houses, i and j, are both right.
+
+70
+00:03:12.511 --> 00:03:14.482
+Put those two letters in place.
+
+71
+00:03:14.482 --> 00:03:18.360
+The other two letters fill the other two houses in any order.
+
+72
+00:03:18.360 --> 00:03:22.048
+That is two factorial, two times one, which is two orders.
+
+73
+00:03:22.648 --> 00:03:23.328
+Step six.
+
+74
+00:03:23.328 --> 00:03:25.972
+Divide by twenty four and simplify.
+
+75
+00:03:25.972 --> 00:03:28.466
+Divide the top and bottom by two.
+
+76
+00:03:28.466 --> 00:03:31.488
+Two over twenty four is one over twelve.
+
+77
+00:03:31.488 --> 00:03:35.719
+We write this as P of Y sub i equals Y sub j equals one.
+
+78
+00:03:35.719 --> 00:03:40.026
+It means Y sub i is one and Y sub j is one, both at once.
+
+79
+00:03:40.026 --> 00:03:43.048
+Same for every pair of different houses.
+
+80
+00:03:43.648 --> 00:03:44.355
+Step seven.
+
+81
+00:03:44.355 --> 00:03:46.668
+Houses one, two and three all right.
+
+82
+00:03:46.668 --> 00:03:50.074
+Then letter four has only one house left, house four.
+
+83
+00:03:50.074 --> 00:03:51.809
+So there is just one order.
+
+84
+00:03:51.809 --> 00:03:53.158
+One over twenty four.
+
+85
+00:03:53.758 --> 00:03:58.819
+Let me keep these three numbers on the board, because we use them again and again.
+
+86
+00:03:58.819 --> 00:04:00.547
+One house right, one fourth.
+
+87
+00:04:00.547 --> 00:04:02.399
+Two houses right, one twelfth.
+
+88
+00:04:02.399 --> 00:04:04.744
+Three houses right, one twenty fourth.
+
+89
+00:04:05.344 --> 00:04:05.837
+Part a.
+
+90
+00:04:05.837 --> 00:04:09.145
+We want the conditional p m f of Y sub two plus
+
+91
+00:04:09.145 --> 00:04:12.875
+Y sub three, first given Y sub one is one, then given
+
+92
+00:04:12.875 --> 00:04:14.142
+Y sub one is zero.
+
+93
+00:04:14.142 --> 00:04:15.127
+Two new words.
+
+94
+00:04:15.127 --> 00:04:17.802
+P m f means probability mass function.
+
+95
+00:04:17.802 --> 00:04:23.010
+It is just a list of the chances of each value a random variable can take.
+
+96
+00:04:23.010 --> 00:04:27.444
+Like, the chance of one is a half, the chance of two is a half.
+
+97
+00:04:28.044 --> 00:04:30.721
+Conditional means, once you know something.
+
+98
+00:04:30.721 --> 00:04:34.144
+If I tell you house one got its own letter, the chances
+
+99
+00:04:34.144 --> 00:04:35.887
+for the other houses change.
+
+100
+00:04:35.887 --> 00:04:38.689
+We write P of A given B, with a bar, and read
+
+101
+00:04:38.689 --> 00:04:40.432
+it, the chance of A given B.
+
+102
+00:04:40.432 --> 00:04:44.416
+The formula is on your cheat sheet, under Probability of events.
+
+103
+00:04:44.416 --> 00:04:46.781
+It is P of A and B, divided by P of B.
+
+104
+00:04:46.781 --> 00:04:48.524
+The upside down U means and.
+
+105
+00:04:49.124 --> 00:04:50.146
+A tiny example.
+
+106
+00:04:50.146 --> 00:04:50.896
+A fair die.
+
+107
+00:04:50.896 --> 00:04:54.986
+Given that the roll is even, what is the chance it is a six?
+
+108
+00:04:54.986 --> 00:04:58.053
+Even rolls are two, four, six, three of them.
+
+109
+00:04:58.053 --> 00:05:00.779
+Six is one of those three, so one third.
+
+110
+00:05:00.779 --> 00:05:04.391
+By the formula, one sixth over one half is one third.
+
+111
+00:05:04.391 --> 00:05:05.209
+Same answer.
+
+112
+00:05:05.809 --> 00:05:06.399
+Step one.
+
+113
+00:05:06.399 --> 00:05:09.543
+What values can Y sub two plus Y sub three take?
+
+114
+00:05:09.543 --> 00:05:13.474
+Each of them is one for a right house, zero for a wrong one.
+
+115
+00:05:13.474 --> 00:05:17.471
+So the sum counts how many of houses two and three are right.
+
+116
+00:05:17.471 --> 00:05:18.650
+Zero, one, or two.
+
+117
+00:05:18.650 --> 00:05:22.319
+The little symbol that looks like an E means, is one of.
+
+118
+00:05:22.919 --> 00:05:24.101
+We do two cases.
+
+119
+00:05:24.101 --> 00:05:29.199
+Case one, given Y sub one is one, meaning letter one is in house one.
+
+120
+00:05:29.199 --> 00:05:31.711
+Case two, given Y sub one is zero.
+
+121
+00:05:31.711 --> 00:05:32.819
+Case one first.
+
+122
+00:05:33.419 --> 00:05:33.997
+Step two.
+
+123
+00:05:33.997 --> 00:05:37.211
+Count the orders where letter one is in house one.
+
+124
+00:05:37.211 --> 00:05:41.710
+Letters two, three and four fill houses two, three, four in any order.
+
+125
+00:05:41.710 --> 00:05:43.509
+Three factorial, six orders.
+
+126
+00:05:44.109 --> 00:05:44.912
+Step three.
+
+127
+00:05:44.912 --> 00:05:48.926
+What is the chance of each of those six orders, once we
+
+128
+00:05:48.926 --> 00:05:50.532
+know Y sub one is one?
+
+129
+00:05:50.532 --> 00:05:54.546
+Use the conditional formula, P of A given B equals P of
+
+130
+00:05:54.546 --> 00:05:56.006
+A and B over P of B.
+
+131
+00:05:56.006 --> 00:05:57.611
+A is the order itself.
+
+132
+00:05:57.611 --> 00:05:59.509
+B is Y sub one equals one.
+
+133
+00:06:00.109 --> 00:06:00.789
+Step four.
+
+134
+00:06:00.789 --> 00:06:01.333
+The top.
+
+135
+00:06:01.333 --> 00:06:04.461
+The order already has letter one in house one.
+
+136
+00:06:04.461 --> 00:06:08.269
+So the order and Y sub one equals one is just the order.
+
+137
+00:06:08.269 --> 00:06:12.009
+Its chance is one over twenty four, from the first job.
+
+138
+00:06:12.609 --> 00:06:13.313
+Step five.
+
+139
+00:06:13.313 --> 00:06:16.761
+The bottom is P of Y sub one equals one, which is
+
+140
+00:06:16.761 --> 00:06:19.295
+one fourth, also from the first job.
+
+141
+00:06:19.295 --> 00:06:20.139
+Put them in.
+
+142
+00:06:20.739 --> 00:06:21.360
+Step six.
+
+143
+00:06:21.360 --> 00:06:26.668
+Dividing by one fourth is the same as multiplying by its flip, four over one.
+
+144
+00:06:26.668 --> 00:06:30.598
+One over twenty four times four is four over twenty four.
+
+145
+00:06:30.598 --> 00:06:33.425
+Divide top and bottom by four, one sixth.
+
+146
+00:06:33.425 --> 00:06:36.665
+So each of the six orders has chance one sixth.
+
+147
+00:06:36.665 --> 00:06:39.768
+Good sign, six orders times one sixth is one.
+
+148
+00:06:40.368 --> 00:06:41.048
+Step seven.
+
+149
+00:06:41.048 --> 00:06:42.284
+List the six orders.
+
+150
+00:06:42.284 --> 00:06:46.362
+Each triple tells which letters are in houses two, three and four.
+
+151
+00:06:46.362 --> 00:06:50.440
+For example two, four, three means letter two in house two, letter
+
+152
+00:06:50.440 --> 00:06:53.405
+four in house three, letter three in house four.
+
+153
+00:06:53.405 --> 00:06:55.877
+I group them by the letter in house two.
+
+154
+00:06:56.477 --> 00:06:57.174
+Step eight.
+
+155
+00:06:57.174 --> 00:07:00.533
+For each one, check Y sub two, is letter two in house
+
+156
+00:07:00.533 --> 00:07:02.371
+two, which is the first spot.
+
+157
+00:07:02.371 --> 00:07:06.490
+And Y sub three, is letter three in house three, the second spot.
+
+158
+00:07:06.490 --> 00:07:07.377
+Then add them.
+
+159
+00:07:07.977 --> 00:07:08.713
+Step nine.
+
+160
+00:07:08.713 --> 00:07:11.364
+Count how many orders give each sum.
+
+161
+00:07:11.364 --> 00:07:13.278
+Sum two shows up one time.
+
+162
+00:07:13.278 --> 00:07:15.266
+Sum one shows up two times.
+
+163
+00:07:15.266 --> 00:07:17.475
+Sum zero shows up three times.
+
+164
+00:07:17.475 --> 00:07:19.757
+One plus two plus three is six.
+
+165
+00:07:19.757 --> 00:07:21.377
+All six accounted for.
+
+166
+00:07:21.977 --> 00:07:22.622
+Step ten.
+
+167
+00:07:22.622 --> 00:07:26.710
+Each order has chance one sixth, so a group of orders has
+
+168
+00:07:26.710 --> 00:07:29.220
+chance, the count, times one sixth.
+
+169
+00:07:29.220 --> 00:07:29.793
+Sum two.
+
+170
+00:07:29.793 --> 00:07:30.511
+One order.
+
+171
+00:07:30.511 --> 00:07:32.877
+One times one sixth is one sixth.
+
+172
+00:07:33.477 --> 00:07:34.380
+Step eleven.
+
+173
+00:07:34.380 --> 00:07:34.982
+Sum one.
+
+174
+00:07:34.982 --> 00:07:35.809
+Two orders.
+
+175
+00:07:35.809 --> 00:07:38.368
+Two times one sixth is two sixths.
+
+176
+00:07:38.368 --> 00:07:41.377
+Divide top and bottom by two, one third.
+
+177
+00:07:41.977 --> 00:07:42.858
+Step twelve.
+
+178
+00:07:42.858 --> 00:07:43.519
+Sum zero.
+
+179
+00:07:43.519 --> 00:07:44.473
+Three orders.
+
+180
+00:07:44.473 --> 00:07:45.427
+Three sixths.
+
+181
+00:07:45.427 --> 00:07:48.437
+Divide top and bottom by three, one half.
+
+182
+00:07:49.037 --> 00:07:50.030
+Step thirteen.
+
+183
+00:07:50.030 --> 00:07:50.455
+Check.
+
+184
+00:07:50.455 --> 00:07:52.866
+A list of chances must add to one.
+
+185
+00:07:52.866 --> 00:07:55.064
+Make the bottoms the same, six.
+
+186
+00:07:55.064 --> 00:07:58.608
+One third is two sixths, one half is three sixths.
+
+187
+00:07:58.608 --> 00:08:02.437
+One plus two plus three over six is six over six, one.
+
+188
+00:08:03.037 --> 00:08:04.041
+Step fourteen.
+
+189
+00:08:04.041 --> 00:08:07.844
+Write the answer for case one, the conditional p m f.
+
+190
+00:08:07.844 --> 00:08:10.068
+Value zero has chance one half.
+
+191
+00:08:10.068 --> 00:08:11.574
+Value one, one third.
+
+192
+00:08:11.574 --> 00:08:13.081
+Value two, one sixth.
+
+193
+00:08:13.081 --> 00:08:15.161
+Any other value, chance zero.
+
+194
+00:08:15.161 --> 00:08:17.457
+The letter k stands for a value.
+
+195
+00:08:18.057 --> 00:08:20.253
+So what did we just do in case one?
+
+196
+00:08:20.253 --> 00:08:21.006
+Three moves.
+
+197
+00:08:21.006 --> 00:08:25.272
+One, once you know Y sub one is one, count the orders that are left.
+
+198
+00:08:25.272 --> 00:08:27.467
+Two, each of them has equal chance.
+
+199
+00:08:27.467 --> 00:08:32.047
+Three, list them, count each sum, and multiply the counts by that chance.
+
+200
+00:08:32.647 --> 00:08:35.247
+Now case two, given Y sub one is zero.
+
+201
+00:08:35.247 --> 00:08:38.120
+This means letter one is not in house one.
+
+202
+00:08:38.120 --> 00:08:39.010
+Step fifteen.
+
+203
+00:08:39.010 --> 00:08:43.251
+Y sub one equals zero is the opposite of Y sub one equals one.
+
+204
+00:08:43.251 --> 00:08:47.835
+Your cheat sheet, under Probability of events, says the chance of A
+
+205
+00:08:47.835 --> 00:08:50.777
+not happening is one minus the chance of A.
+
+206
+00:08:51.377 --> 00:08:52.249
+Step sixteen.
+
+207
+00:08:52.249 --> 00:08:53.456
+Put in one fourth.
+
+208
+00:08:53.456 --> 00:08:55.200
+Write one as four fourths.
+
+209
+00:08:55.200 --> 00:08:58.353
+Four fourths minus one fourth is three fourths.
+
+210
+00:08:58.953 --> 00:08:59.961
+Step seventeen.
+
+211
+00:08:59.961 --> 00:09:02.985
+How many orders have Y sub one equal to zero?
+
+212
+00:09:02.985 --> 00:09:06.815
+All twenty four minus the six from case one, so eighteen.
+
+213
+00:09:06.815 --> 00:09:08.495
+That is too many to list.
+
+214
+00:09:08.495 --> 00:09:12.056
+So we use a trick, with the same conditional formula.
+
+215
+00:09:12.056 --> 00:09:15.282
+For any event A, the chance of A given Y sub one
+
+216
+00:09:15.282 --> 00:09:19.582
+is zero is the top, A and Y sub one is zero, over three fourths.
+
+217
+00:09:20.182 --> 00:09:21.091
+Step eighteen.
+
+218
+00:09:21.091 --> 00:09:22.648
+How do we find that top?
+
+219
+00:09:22.648 --> 00:09:26.412
+The cases where A happens split into two groups, Y sub one
+
+220
+00:09:26.412 --> 00:09:28.294
+is one, or Y sub one is zero.
+
+221
+00:09:28.294 --> 00:09:31.345
+No order is in both groups, so the chances add.
+
+222
+00:09:31.345 --> 00:09:36.082
+That is from the Axioms, on your cheat sheet under Probability of events.
+
+223
+00:09:36.682 --> 00:09:37.552
+Step nineteen.
+
+224
+00:09:37.552 --> 00:09:40.101
+Subtract the first piece from both sides.
+
+225
+00:09:40.101 --> 00:09:41.780
+That gives the top we want.
+
+226
+00:09:42.380 --> 00:09:43.164
+Step twenty.
+
+227
+00:09:43.164 --> 00:09:45.320
+Put that top into step seventeen.
+
+228
+00:09:45.320 --> 00:09:48.522
+This is our recipe for every event A in case two.
+
+229
+00:09:48.522 --> 00:09:53.814
+Chance of A, minus chance of A and house one right, all divided by three fourths.
+
+230
+00:09:53.814 --> 00:09:57.800
+Here A is just a name for whatever event we are asking about.
+
+231
+00:09:58.400 --> 00:09:59.548
+Step twenty one.
+
+232
+00:09:59.548 --> 00:10:01.341
+Start with the value two.
+
+233
+00:10:01.341 --> 00:10:05.286
+A sum of two means houses two and three are both right.
+
+234
+00:10:05.286 --> 00:10:08.800
+So A is, Y sub two equals Y sub three equals one.
+
+235
+00:10:09.400 --> 00:10:10.473
+Step twenty two.
+
+236
+00:10:10.473 --> 00:10:11.278
+First piece.
+
+237
+00:10:11.278 --> 00:10:14.095
+P of A is houses two and three both right.
+
+238
+00:10:14.095 --> 00:10:16.845
+First job, two houses right, one twelfth.
+
+239
+00:10:17.445 --> 00:10:18.597
+Step twenty three.
+
+240
+00:10:18.597 --> 00:10:19.428
+Second piece.
+
+241
+00:10:19.428 --> 00:10:22.819
+Houses two and three right, and also house one right.
+
+242
+00:10:22.819 --> 00:10:25.570
+So houses one, two and three are all right.
+
+243
+00:10:25.570 --> 00:10:27.425
+First job, one twenty fourth.
+
+244
+00:10:28.025 --> 00:10:29.205
+Step twenty four.
+
+245
+00:10:29.205 --> 00:10:31.425
+Put both pieces into the recipe.
+
+246
+00:10:32.025 --> 00:10:33.227
+Step twenty five.
+
+247
+00:10:33.227 --> 00:10:33.793
+The top.
+
+248
+00:10:33.793 --> 00:10:36.551
+Make the bottoms the same, twenty four.
+
+249
+00:10:36.551 --> 00:10:38.955
+One twelfth is two twenty fourths.
+
+250
+00:10:38.955 --> 00:10:40.440
+Two minus one is one.
+
+251
+00:10:40.440 --> 00:10:41.925
+So one twenty fourth.
+
+252
+00:10:42.525 --> 00:10:43.636
+Step twenty six.
+
+253
+00:10:43.636 --> 00:10:47.941
+Divide by three fourths, so multiply by the flip, four thirds.
+
+254
+00:10:47.941 --> 00:10:52.731
+One times four over twenty four times three is four over seventy two.
+
+255
+00:10:52.731 --> 00:10:55.925
+Divide top and bottom by four, one eighteenth.
+
+256
+00:10:56.525 --> 00:10:57.635
+Step twenty seven.
+
+257
+00:10:57.635 --> 00:11:01.090
+By step twenty one, that is the chance of the value two.
+
+258
+00:11:01.690 --> 00:11:02.913
+Step twenty eight.
+
+259
+00:11:02.913 --> 00:11:06.852
+For the value one, we first need the chance that house two
+
+260
+00:11:06.852 --> 00:11:09.569
+alone is right, given Y sub one is zero.
+
+261
+00:11:09.569 --> 00:11:13.101
+Use the recipe with A equal to Y sub two equals one.
+
+262
+00:11:13.101 --> 00:11:16.090
+First piece, one fourth, from the first job.
+
+263
+00:11:16.690 --> 00:11:17.782
+Step twenty nine.
+
+264
+00:11:17.782 --> 00:11:18.616
+Second piece.
+
+265
+00:11:18.616 --> 00:11:21.249
+House two right and also house one right.
+
+266
+00:11:21.249 --> 00:11:23.175
+Two houses right, one twelfth.
+
+267
+00:11:23.775 --> 00:11:24.557
+Step thirty.
+
+268
+00:11:24.557 --> 00:11:26.185
+Put both into the recipe.
+
+269
+00:11:26.785 --> 00:11:27.953
+Step thirty one.
+
+270
+00:11:27.953 --> 00:11:28.537
+The top.
+
+271
+00:11:28.537 --> 00:11:31.019
+Make the bottoms the same, twelve.
+
+272
+00:11:31.019 --> 00:11:33.137
+One fourth is three twelfths.
+
+273
+00:11:33.137 --> 00:11:34.816
+Three minus one is two.
+
+274
+00:11:34.816 --> 00:11:35.765
+Two twelfths.
+
+275
+00:11:35.765 --> 00:11:38.685
+Divide top and bottom by two, one sixth.
+
+276
+00:11:39.285 --> 00:11:40.404
+Step thirty two.
+
+277
+00:11:40.404 --> 00:11:44.041
+Divide by three fourths, so multiply by four thirds.
+
+278
+00:11:44.041 --> 00:11:47.818
+One times four over six times three, four eighteenths.
+
+279
+00:11:47.818 --> 00:11:50.685
+Divide top and bottom by two, two ninths.
+
+280
+00:11:51.285 --> 00:11:52.330
+Step thirty three.
+
+281
+00:11:52.330 --> 00:11:56.685
+House three is just like house two, so it gets the same chance, two ninths.
+
+282
+00:11:57.285 --> 00:11:58.327
+Step thirty four.
+
+283
+00:11:58.327 --> 00:11:59.431
+Now the value one.
+
+284
+00:11:59.431 --> 00:12:02.189
+Exactly one of houses two and three is right.
+
+285
+00:12:02.189 --> 00:12:05.683
+That can happen in two ways, and they cannot both happen.
+
+286
+00:12:05.683 --> 00:12:11.017
+Either house two right and house three wrong, or house two wrong and house three right.
+
+287
+00:12:11.017 --> 00:12:13.775
+Inside the curly brackets, a comma means and.
+
+288
+00:12:14.375 --> 00:12:15.444
+Step thirty five.
+
+289
+00:12:15.444 --> 00:12:16.072
+First way.
+
+290
+00:12:16.072 --> 00:12:21.478
+The cases where house two is right split into house three right, or house three wrong.
+
+291
+00:12:21.478 --> 00:12:25.689
+So take the both right chance away from the house two right chance.
+
+292
+00:12:25.689 --> 00:12:29.775
+That is two ninths minus one eighteenth, given Y sub one is zero.
+
+293
+00:12:30.375 --> 00:12:31.451
+Step thirty six.
+
+294
+00:12:31.451 --> 00:12:32.191
+Second way.
+
+295
+00:12:32.191 --> 00:12:35.219
+Same thing with houses two and three swapped.
+
+296
+00:12:35.219 --> 00:12:37.775
+Again two ninths minus one eighteenth.
+
+297
+00:12:38.375 --> 00:12:39.515
+Step thirty seven.
+
+298
+00:12:39.515 --> 00:12:43.123
+The two ways cannot both happen, so we add their chances.
+
+299
+00:12:43.123 --> 00:12:45.275
+We take away one eighteenth twice.
+
+300
+00:12:45.875 --> 00:12:47.111
+Step thirty eight.
+
+301
+00:12:47.111 --> 00:12:49.583
+Make the bottoms the same, eighteen.
+
+302
+00:12:49.583 --> 00:12:51.712
+Two ninths is four eighteenths.
+
+303
+00:12:51.712 --> 00:12:54.733
+Two times one eighteenth is two eighteenths.
+
+304
+00:12:54.733 --> 00:12:56.930
+Four plus four minus two is six.
+
+305
+00:12:56.930 --> 00:12:58.029
+Six eighteenths.
+
+306
+00:12:58.029 --> 00:13:00.775
+Divide top and bottom by six, one third.
+
+307
+00:13:01.375 --> 00:13:02.531
+Step thirty nine.
+
+308
+00:13:02.531 --> 00:13:03.958
+The last value, zero.
+
+309
+00:13:03.958 --> 00:13:08.988
+The three chances must add up to one, so take the other two away from one.
+
+310
+00:13:08.988 --> 00:13:11.775
+One minus one eighteenth minus one third.
+
+311
+00:13:12.375 --> 00:13:13.149
+Step forty.
+
+312
+00:13:13.149 --> 00:13:15.683
+Make the bottoms the same, eighteen.
+
+313
+00:13:15.683 --> 00:13:17.653
+One is eighteen eighteenths.
+
+314
+00:13:17.653 --> 00:13:19.694
+One third is six eighteenths.
+
+315
+00:13:19.694 --> 00:13:22.438
+Eighteen minus one minus six is eleven.
+
+316
+00:13:22.438 --> 00:13:23.775
+Eleven eighteenths.
+
+317
+00:13:24.375 --> 00:13:25.462
+Step forty one.
+
+318
+00:13:25.462 --> 00:13:27.635
+Write the answer for case two.
+
+319
+00:13:27.635 --> 00:13:29.880
+Value zero, eleven eighteenths.
+
+320
+00:13:29.880 --> 00:13:31.402
+Value one, one third.
+
+321
+00:13:31.402 --> 00:13:33.285
+Value two, one eighteenth.
+
+322
+00:13:33.285 --> 00:13:37.921
+Check, eleven plus six plus one is eighteen, so they add to one.
+
+323
+00:13:38.521 --> 00:13:40.545
+Notice the two lists are different.
+
+324
+00:13:40.545 --> 00:13:44.476
+That tells us knowing about house one really does change the chances
+
+325
+00:13:44.476 --> 00:13:45.921
+for houses two and three.
+
+326
+00:13:46.521 --> 00:13:47.564
+Recap of part a.
+
+327
+00:13:47.564 --> 00:13:48.281
+Four moves.
+
+328
+00:13:48.281 --> 00:13:51.996
+One, if the given leaves few orders, list them and count.
+
+329
+00:13:51.996 --> 00:13:55.711
+Two, if it leaves many, use the recipe, chance of A minus
+
+330
+00:13:55.711 --> 00:13:59.752
+chance of A and the given event, over the chance of the given.
+
+331
+00:13:59.752 --> 00:14:04.640
+Three, get each value's chance, and the last value by subtracting from one.
+
+332
+00:14:04.640 --> 00:14:06.921
+Four, check the chances add to one.
+
+333
+00:14:07.521 --> 00:14:08.020
+Part b.
+
+334
+00:14:08.020 --> 00:14:12.087
+Find the expected value of Y sub one times the quantity Y
+
+335
+00:14:12.087 --> 00:14:13.870
+sub two plus Y sub three.
+
+336
+00:14:13.870 --> 00:14:15.653
+New word, expected value.
+
+337
+00:14:15.653 --> 00:14:17.294
+Written capital E of X.
+
+338
+00:14:17.294 --> 00:14:21.004
+It is the long run average of X, if you could repeat
+
+339
+00:14:21.004 --> 00:14:23.215
+the experiment many many times.
+
+340
+00:14:23.215 --> 00:14:27.495
+Example, a fair die has expected value three and a half, the
+
+341
+00:14:27.495 --> 00:14:29.421
+average of one through six.
+
+342
+00:14:30.021 --> 00:14:30.678
+The plan.
+
+343
+00:14:30.678 --> 00:14:36.814
+Multiply out the bracket, split into two pieces, and find the average of each piece.
+
+344
+00:14:36.814 --> 00:14:37.471
+Step one.
+
+345
+00:14:37.471 --> 00:14:40.539
+Multiply out the bracket, like in algebra.
+
+346
+00:14:40.539 --> 00:14:44.921
+Y sub one times Y sub two, plus Y sub one times Y sub three.
+
+347
+00:14:45.521 --> 00:14:46.124
+Step two.
+
+348
+00:14:46.124 --> 00:14:48.739
+A rule called linearity of expectation.
+
+349
+00:14:48.739 --> 00:14:53.633
+It is on your cheat sheet, under Random variables, expectation, variance.
+
+350
+00:14:53.633 --> 00:14:57.521
+In words, the average of a sum is the sum of the averages.
+
+351
+00:14:57.521 --> 00:14:59.332
+The big sigma means add up.
+
+352
+00:14:59.332 --> 00:15:03.421
+It works even when the pieces affect each other, and ours do.
+
+353
+00:15:04.021 --> 00:15:04.846
+Step three.
+
+354
+00:15:04.846 --> 00:15:08.446
+Use it with our two pieces, Y sub one Y sub two,
+
+355
+00:15:08.446 --> 00:15:10.396
+and Y sub one Y sub three.
+
+356
+00:15:10.396 --> 00:15:13.921
+Each has a coefficient a of one, and b is zero.
+
+357
+00:15:14.521 --> 00:15:15.221
+Step four.
+
+358
+00:15:15.221 --> 00:15:17.599
+What is Y sub one times Y sub two?
+
+359
+00:15:17.599 --> 00:15:19.628
+It is also a zero one switch.
+
+360
+00:15:19.628 --> 00:15:24.384
+It is one only when both are one, since anything times zero is zero.
+
+361
+00:15:24.384 --> 00:15:25.854
+Otherwise it is zero.
+
+362
+00:15:25.854 --> 00:15:29.421
+So it is a switch that says, are both houses right?
+
+363
+00:15:30.021 --> 00:15:30.677
+Step five.
+
+364
+00:15:30.677 --> 00:15:31.399
+A key fact.
+
+365
+00:15:31.399 --> 00:15:35.795
+The average of a zero one switch is just the chance that it is one.
+
+366
+00:15:35.795 --> 00:15:40.322
+Think, a switch that is one a quarter of the time averages a quarter.
+
+367
+00:15:40.322 --> 00:15:42.881
+It is on your cheat sheet as Indicator.
+
+368
+00:15:42.881 --> 00:15:47.277
+So the average of Y sub one Y sub two is the chance both are right.
+
+369
+00:15:47.277 --> 00:15:49.967
+First job, two houses right, one twelfth.
+
+370
+00:15:50.567 --> 00:15:51.167
+Step six.
+
+371
+00:15:51.167 --> 00:15:53.167
+Same for houses one and three.
+
+372
+00:15:53.167 --> 00:15:53.967
+One twelfth.
+
+373
+00:15:54.567 --> 00:15:55.357
+Step seven.
+
+374
+00:15:55.357 --> 00:15:56.865
+Add the two averages.
+
+375
+00:15:56.865 --> 00:16:00.095
+One twelfth plus one twelfth is two twelfths.
+
+376
+00:16:00.095 --> 00:16:02.967
+Divide top and bottom by two, one sixth.
+
+377
+00:16:03.567 --> 00:16:04.617
+Recap of part b.
+
+378
+00:16:04.617 --> 00:16:05.404
+Three moves.
+
+379
+00:16:05.404 --> 00:16:07.371
+One, multiply out the bracket.
+
+380
+00:16:07.371 --> 00:16:09.995
+Two, use linearity to split the average.
+
+381
+00:16:09.995 --> 00:16:14.061
+Three, each product of switches is a switch, so its average is
+
+382
+00:16:14.061 --> 00:16:17.537
+a chance, and we know that chance from the first job.
+
+383
+00:16:18.137 --> 00:16:18.626
+Part c.
+
+384
+00:16:18.626 --> 00:16:23.517
+Find the correlation between Y sub one and Y sub two plus Y sub three.
+
+385
+00:16:23.517 --> 00:16:24.495
+Two new words.
+
+386
+00:16:24.495 --> 00:16:25.682
+Covariance first.
+
+387
+00:16:25.682 --> 00:16:30.363
+Covariance of X and Y says whether X and Y tend to be big together.
+
+388
+00:16:30.363 --> 00:16:33.367
+Positive means they tend to go up together.
+
+389
+00:16:33.367 --> 00:16:37.000
+Negative means one goes up when the other goes down.
+
+390
+00:16:37.000 --> 00:16:38.537
+Zero means no pattern.
+
+391
+00:16:39.137 --> 00:16:43.778
+Formula on your cheat sheet, under Covariance and correlation.
+
+392
+00:16:43.778 --> 00:16:46.848
+Covariance of X and Y is E of X Y minus E
+
+393
+00:16:46.848 --> 00:16:48.195
+of X times E of Y.
+
+394
+00:16:48.195 --> 00:16:52.537
+Average of the product, minus the product of the averages.
+
+395
+00:16:53.137 --> 00:16:57.691
+Correlation is the covariance squeezed onto a scale from minus one to
+
+396
+00:16:57.691 --> 00:16:59.473
+one, so it is easy to read.
+
+397
+00:16:59.473 --> 00:17:03.499
+The formula is covariance on top, over the square root of the
+
+398
+00:17:03.499 --> 00:17:06.007
+variance of X times the variance of Y.
+
+399
+00:17:06.007 --> 00:17:08.911
+Variance means how spread out a variable is.
+
+400
+00:17:08.911 --> 00:17:10.627
+We will compute those too.
+
+401
+00:17:11.227 --> 00:17:14.004
+Step one, the correlation formula again.
+
+402
+00:17:14.004 --> 00:17:17.406
+Step two, put in X equals Y sub one, and Y equals
+
+403
+00:17:17.406 --> 00:17:19.280
+Y sub two plus Y sub three.
+
+404
+00:17:19.280 --> 00:17:21.016
+So we need three numbers.
+
+405
+00:17:21.016 --> 00:17:25.667
+The covariance on top, and the two variances under the square root.
+
+406
+00:17:26.267 --> 00:17:27.018
+Step three.
+
+407
+00:17:27.018 --> 00:17:31.794
+Each Y sub i is a zero one switch with chance one fourth of being one.
+
+408
+00:17:31.794 --> 00:17:35.888
+A switch like that has a name, Bernoulli, written Bern of p,
+
+409
+00:17:35.888 --> 00:17:38.004
+where p is the chance of a one.
+
+410
+00:17:38.004 --> 00:17:40.801
+The squiggle means, has the distribution.
+
+411
+00:17:40.801 --> 00:17:43.667
+So Y sub i is Bernoulli with p one fourth.
+
+412
+00:17:44.267 --> 00:17:44.979
+Step four.
+
+413
+00:17:44.979 --> 00:17:45.834
+Its average.
+
+414
+00:17:45.834 --> 00:17:49.679
+Cheat sheet, Common discrete distributions, Bernoulli.
+
+415
+00:17:49.679 --> 00:17:50.889
+The average is p.
+
+416
+00:17:50.889 --> 00:17:53.737
+So the average of Y sub i is one fourth.
+
+417
+00:17:54.337 --> 00:17:55.050
+Step five.
+
+418
+00:17:55.050 --> 00:17:55.976
+Its variance.
+
+419
+00:17:55.976 --> 00:17:56.761
+Same place.
+
+420
+00:17:56.761 --> 00:18:00.396
+The variance of a Bernoulli is p times one minus p.
+
+421
+00:18:00.396 --> 00:18:02.320
+First work out one minus p.
+
+422
+00:18:02.320 --> 00:18:07.737
+One minus one fourth, which is four fourths minus one fourth, three fourths.
+
+423
+00:18:08.337 --> 00:18:09.046
+Step six.
+
+424
+00:18:09.046 --> 00:18:11.095
+Multiply p by one minus p.
+
+425
+00:18:11.095 --> 00:18:13.538
+One fourth times three fourths.
+
+426
+00:18:13.538 --> 00:18:15.981
+Top times top, one times three.
+
+427
+00:18:15.981 --> 00:18:18.897
+Bottom times bottom, four times four.
+
+428
+00:18:18.897 --> 00:18:20.237
+Three sixteenths.
+
+429
+00:18:20.837 --> 00:18:21.611
+Step seven.
+
+430
+00:18:21.611 --> 00:18:25.269
+Now the covariance of two different houses, i and j.
+
+431
+00:18:25.269 --> 00:18:28.787
+We will need it for the variance of Y sub two plus
+
+432
+00:18:28.787 --> 00:18:30.687
+Y sub three, and in part d.
+
+433
+00:18:30.687 --> 00:18:36.737
+Use the covariance formula, average of the product, minus the product of the averages.
+
+434
+00:18:37.337 --> 00:18:38.144
+Step eight.
+
+435
+00:18:38.144 --> 00:18:39.024
+First piece.
+
+436
+00:18:39.024 --> 00:18:42.032
+Y sub i times Y sub j is a switch, so its
+
+437
+00:18:42.032 --> 00:18:44.673
+average is its chance, as in part b.
+
+438
+00:18:44.673 --> 00:18:46.873
+Two houses right, one twelfth.
+
+439
+00:18:47.473 --> 00:18:48.203
+Step nine.
+
+440
+00:18:48.203 --> 00:18:49.152
+Second piece.
+
+441
+00:18:49.152 --> 00:18:51.050
+Multiply the two averages.
+
+442
+00:18:51.050 --> 00:18:54.553
+One fourth times one fourth is one over sixteen.
+
+443
+00:18:55.153 --> 00:18:55.724
+Step ten.
+
+444
+00:18:55.724 --> 00:18:56.294
+Subtract.
+
+445
+00:18:56.294 --> 00:18:59.147
+To subtract fractions the bottoms must match.
+
+446
+00:18:59.147 --> 00:19:03.775
+Twelve times four is forty eight, and sixteen times three is forty eight.
+
+447
+00:19:03.775 --> 00:19:08.784
+So one twelfth is four forty eighths, and one sixteenth is three forty eighths.
+
+448
+00:19:08.784 --> 00:19:10.305
+Four minus three is one.
+
+449
+00:19:10.305 --> 00:19:11.383
+One forty eighth.
+
+450
+00:19:11.383 --> 00:19:14.553
+It is the same for every pair of different houses.
+
+451
+00:19:15.153 --> 00:19:16.099
+Step eleven.
+
+452
+00:19:16.099 --> 00:19:18.542
+Now the top of the correlation.
+
+453
+00:19:18.542 --> 00:19:23.113
+The same covariance formula, with X equals Y sub one and Y
+
+454
+00:19:23.113 --> 00:19:25.793
+equals Y sub two plus Y sub three.
+
+455
+00:19:25.793 --> 00:19:30.837
+Average of the product, minus average of Y sub one times average
+
+456
+00:19:30.837 --> 00:19:33.201
+of Y sub two plus Y sub three.
+
+457
+00:19:33.801 --> 00:19:34.656
+Step twelve.
+
+458
+00:19:34.656 --> 00:19:38.220
+We need the average of Y sub two plus Y sub three.
+
+459
+00:19:38.220 --> 00:19:40.928
+By linearity, the sum of the averages.
+
+460
+00:19:40.928 --> 00:19:43.922
+One fourth plus one fourth is two fourths.
+
+461
+00:19:43.922 --> 00:19:46.701
+Divide top and bottom by two, one half.
+
+462
+00:19:47.301 --> 00:19:48.148
+Step thirteen.
+
+463
+00:19:48.148 --> 00:19:52.201
+Put in the one sixth from part b, the one fourth, and the one half.
+
+464
+00:19:52.801 --> 00:19:53.779
+Step fourteen.
+
+465
+00:19:53.779 --> 00:19:54.826
+Multiply first.
+
+466
+00:19:54.826 --> 00:19:57.899
+One fourth times one half is one over eight.
+
+467
+00:19:58.499 --> 00:19:59.385
+Step fifteen.
+
+468
+00:19:59.385 --> 00:19:59.998
+Subtract.
+
+469
+00:19:59.998 --> 00:20:02.654
+Make the bottoms the same, twenty four.
+
+470
+00:20:02.654 --> 00:20:04.901
+One sixth is four twenty fourths.
+
+471
+00:20:04.901 --> 00:20:07.285
+One eighth is three twenty fourths.
+
+472
+00:20:07.285 --> 00:20:08.920
+Four minus three is one.
+
+473
+00:20:08.920 --> 00:20:11.576
+So the covariance is one twenty fourth.
+
+474
+00:20:12.176 --> 00:20:13.424
+That is the top done.
+
+475
+00:20:13.424 --> 00:20:16.869
+It is positive, so when house one is right, houses two and
+
+476
+00:20:16.869 --> 00:20:19.126
+three tend to be right more often too.
+
+477
+00:20:19.726 --> 00:20:20.623
+Step sixteen.
+
+478
+00:20:20.623 --> 00:20:23.867
+Now the variance of Y sub two plus Y sub three.
+
+479
+00:20:23.867 --> 00:20:29.940
+The rule for the variance of a sum, on the cheat sheet under Covariance and correlation.
+
+480
+00:20:29.940 --> 00:20:34.219
+Add the variances, plus two times the covariance of each pair.
+
+481
+00:20:34.219 --> 00:20:38.222
+The sum with i less than j means add over every pair once.
+
+482
+00:20:38.822 --> 00:20:39.803
+Step seventeen.
+
+483
+00:20:39.803 --> 00:20:43.334
+Here we have two variables, Y sub two and Y sub three,
+
+484
+00:20:43.334 --> 00:20:46.537
+each with a equal to one, and one squared is one.
+
+485
+00:20:46.537 --> 00:20:48.891
+So there is one pair, two and three.
+
+486
+00:20:49.491 --> 00:20:50.318
+Step eighteen.
+
+487
+00:20:50.318 --> 00:20:53.391
+Put in three sixteenths twice, and one forty eighth.
+
+488
+00:20:53.991 --> 00:20:54.942
+Step nineteen.
+
+489
+00:20:54.942 --> 00:20:57.592
+Make the bottoms the same, forty eight.
+
+490
+00:20:57.592 --> 00:21:00.242
+Three sixteenths is nine forty eighths.
+
+491
+00:21:00.242 --> 00:21:03.503
+Two times one forty eighth is two forty eighths.
+
+492
+00:21:03.503 --> 00:21:05.813
+Nine plus nine plus two is twenty.
+
+493
+00:21:05.813 --> 00:21:07.444
+Twenty over forty eight.
+
+494
+00:21:07.444 --> 00:21:10.501
+Divide top and bottom by four, five twelfths.
+
+495
+00:21:11.101 --> 00:21:11.850
+Step twenty.
+
+496
+00:21:11.850 --> 00:21:13.472
+We have all three numbers.
+
+497
+00:21:13.472 --> 00:21:15.281
+The top is one twenty fourth.
+
+498
+00:21:15.281 --> 00:21:18.588
+Under the root, three sixteenths times five twelfths.
+
+499
+00:21:18.588 --> 00:21:20.210
+Put them into the formula.
+
+500
+00:21:20.810 --> 00:21:21.918
+Step twenty one.
+
+501
+00:21:21.918 --> 00:21:23.579
+Multiply under the root.
+
+502
+00:21:23.579 --> 00:21:25.517
+Three times five is fifteen.
+
+503
+00:21:25.517 --> 00:21:28.770
+Sixteen times twelve is one hundred ninety two.
+
+504
+00:21:28.770 --> 00:21:31.262
+Fifteen over one hundred ninety two.
+
+505
+00:21:31.262 --> 00:21:34.930
+Divide top and bottom by three, five over sixty four.
+
+506
+00:21:35.530 --> 00:21:36.535
+Step twenty two.
+
+507
+00:21:36.535 --> 00:21:38.921
+Square root of the top and the bottom.
+
+508
+00:21:38.921 --> 00:21:43.943
+The square root of sixty four is eight, because eight times eight is sixty four.
+
+509
+00:21:43.943 --> 00:21:45.450
+So root five over eight.
+
+510
+00:21:46.050 --> 00:21:47.293
+Step twenty three.
+
+511
+00:21:47.293 --> 00:21:51.575
+Dividing by root five over eight is the same as multiplying by
+
+512
+00:21:51.575 --> 00:21:53.716
+its flip, eight over root five.
+
+513
+00:21:53.716 --> 00:21:57.030
+One over twenty four times eight over root five.
+
+514
+00:21:57.030 --> 00:21:59.517
+Eight over twenty four is one third.
+
+515
+00:21:59.517 --> 00:22:01.450
+So one over three root five.
+
+516
+00:22:02.050 --> 00:22:03.239
+Step twenty four.
+
+517
+00:22:03.239 --> 00:22:05.338
+A decimal, using a calculator.
+
+518
+00:22:05.338 --> 00:22:08.346
+Root five is about two point two three six.
+
+519
+00:22:08.346 --> 00:22:12.053
+Three times that is about six point seven zero eight.
+
+520
+00:22:12.053 --> 00:22:16.950
+One over six point seven zero eight is about zero point one four nine.
+
+521
+00:22:17.550 --> 00:22:18.712
+Step twenty five.
+
+522
+00:22:18.712 --> 00:22:19.122
+Check.
+
+523
+00:22:19.122 --> 00:22:24.795
+A correlation is always between minus one and one, and zero point one four nine is.
+
+524
+00:22:24.795 --> 00:22:26.504
+It is positive but small.
+
+525
+00:22:26.504 --> 00:22:30.331
+When house one is right, houses two and three are only a
+
+526
+00:22:30.331 --> 00:22:32.450
+little more likely to be right.
+
+527
+00:22:33.050 --> 00:22:34.124
+Recap of part c.
+
+528
+00:22:34.124 --> 00:22:34.930
+Three moves.
+
+529
+00:22:34.930 --> 00:22:39.830
+One, correlation is covariance over the square root of the two variances.
+
+530
+00:22:39.830 --> 00:22:41.172
+Two, get the pieces.
+
+531
+00:22:41.172 --> 00:22:48.556
+Averages and variances from the Bernoulli facts, covariance from average of product minus product of averages.
+
+532
+00:22:48.556 --> 00:22:54.060
+Three, put the pieces together, and check the answer is between minus one and one.
+
+533
+00:22:54.660 --> 00:22:55.170
+Part d.
+
+534
+00:22:55.170 --> 00:22:57.935
+N is the total number of right houses.
+
+535
+00:22:57.935 --> 00:23:01.136
+N equals Y sub one plus Y sub two plus Y sub
+
+536
+00:23:01.136 --> 00:23:02.737
+three plus Y sub four.
+
+537
+00:23:02.737 --> 00:23:04.120
+Why does this work?
+
+538
+00:23:04.120 --> 00:23:08.049
+Each right house adds one, each wrong house adds zero.
+
+539
+00:23:08.049 --> 00:23:09.722
+So the sum just counts.
+
+540
+00:23:09.722 --> 00:23:12.560
+Find the average and the variance of N.
+
+541
+00:23:13.160 --> 00:23:13.740
+Step one.
+
+542
+00:23:13.740 --> 00:23:15.414
+The average, by linearity.
+
+543
+00:23:15.414 --> 00:23:18.635
+The average of the sum is the sum of the averages.
+
+544
+00:23:18.635 --> 00:23:24.560
+It works even though the Y variables are not independent, meaning they do affect each other.
+
+545
+00:23:25.160 --> 00:23:25.772
+Step two.
+
+546
+00:23:25.772 --> 00:23:28.489
+Each average is one fourth, from part c.
+
+547
+00:23:28.489 --> 00:23:32.021
+Four times one fourth is four fourths, which is one.
+
+548
+00:23:32.021 --> 00:23:34.670
+On average, exactly one house is right.
+
+549
+00:23:35.270 --> 00:23:36.012
+Step three.
+
+550
+00:23:36.012 --> 00:23:36.890
+The variance.
+
+551
+00:23:36.890 --> 00:23:40.736
+Use the sum rule from part c, step sixteen, now with four
+
+552
+00:23:40.736 --> 00:23:43.166
+variables, each with a equal to one.
+
+553
+00:23:43.166 --> 00:23:47.553
+Add the four variances, plus two times the sum of the covariances
+
+554
+00:23:47.553 --> 00:23:49.307
+over every pair of houses.
+
+555
+00:23:49.907 --> 00:23:50.607
+Step four.
+
+556
+00:23:50.607 --> 00:23:52.356
+How many pairs are there?
+
+557
+00:23:52.356 --> 00:23:56.063
+Choosing two houses out of four, order not mattering.
+
+558
+00:23:56.063 --> 00:23:58.931
+Cheat sheet, Counting, unordered choices.
+
+559
+00:23:58.931 --> 00:24:00.540
+Read it as, n choose r.
+
+560
+00:24:00.540 --> 00:24:04.807
+It is n factorial over r factorial times n minus r factorial.
+
+561
+00:24:05.407 --> 00:24:06.136
+Step five.
+
+562
+00:24:06.136 --> 00:24:08.907
+Put in n equals four and r equals two.
+
+563
+00:24:08.907 --> 00:24:11.094
+Four factorial is twenty four.
+
+564
+00:24:11.094 --> 00:24:12.625
+Two factorial is two.
+
+565
+00:24:12.625 --> 00:24:16.927
+Twenty four over two times two, twenty four over four, six.
+
+566
+00:24:17.527 --> 00:24:18.144
+Step six.
+
+567
+00:24:18.144 --> 00:24:19.994
+Check by listing the pairs.
+
+568
+00:24:19.994 --> 00:24:24.242
+One two, one three, one four, two three, two four, three four.
+
+569
+00:24:24.242 --> 00:24:24.927
+Six pairs.
+
+570
+00:24:25.527 --> 00:24:26.267
+Step seven.
+
+571
+00:24:26.267 --> 00:24:27.208
+The first sum.
+
+572
+00:24:27.208 --> 00:24:30.637
+Four variances, each three sixteenths, from part c.
+
+573
+00:24:30.637 --> 00:24:33.057
+That is four times three sixteenths.
+
+574
+00:24:33.657 --> 00:24:34.416
+Step eight.
+
+575
+00:24:34.416 --> 00:24:35.451
+The second sum.
+
+576
+00:24:35.451 --> 00:24:38.142
+Six covariances, each one forty eighth.
+
+577
+00:24:38.142 --> 00:24:40.557
+That is six times one forty eighth.
+
+578
+00:24:41.157 --> 00:24:41.882
+Step nine.
+
+579
+00:24:41.882 --> 00:24:44.057
+Put both sums into step three.
+
+580
+00:24:44.657 --> 00:24:45.289
+Step ten.
+
+581
+00:24:45.289 --> 00:24:46.132
+First piece.
+
+582
+00:24:46.132 --> 00:24:48.028
+Four times three is twelve.
+
+583
+00:24:48.028 --> 00:24:49.433
+Twelve over sixteen.
+
+584
+00:24:49.433 --> 00:24:52.593
+Divide top and bottom by four, three fourths.
+
+585
+00:24:53.193 --> 00:24:54.055
+Step eleven.
+
+586
+00:24:54.055 --> 00:24:54.988
+Second piece.
+
+587
+00:24:54.988 --> 00:24:56.711
+Two times six is twelve.
+
+588
+00:24:56.711 --> 00:24:58.434
+Twelve over forty eight.
+
+589
+00:24:58.434 --> 00:25:01.593
+Divide top and bottom by twelve, one fourth.
+
+590
+00:25:02.193 --> 00:25:02.942
+Step twelve.
+
+591
+00:25:02.942 --> 00:25:03.504
+Add them.
+
+592
+00:25:03.504 --> 00:25:07.249
+Three fourths plus one fourth is four fourths, which is one.
+
+593
+00:25:07.849 --> 00:25:08.970
+Recap of part d.
+
+594
+00:25:08.970 --> 00:25:09.811
+Three moves.
+
+595
+00:25:09.811 --> 00:25:12.194
+One, write N as a sum of switches.
+
+596
+00:25:12.194 --> 00:25:15.278
+Two, the average is the sum of the averages.
+
+597
+00:25:15.278 --> 00:25:20.113
+Three, the variance is the variances plus two times the covariance of
+
+598
+00:25:20.113 --> 00:25:23.827
+every pair, and we count the pairs with n choose two.
+
+599
+00:25:24.427 --> 00:25:26.102
+How to spot this on the exam.
+
+600
+00:25:26.102 --> 00:25:29.740
+Whenever you see a count of things that match, like houses with
+
+601
+00:25:29.740 --> 00:25:33.551
+their own letter, hats with their owner, people in their own seat,
+
+602
+00:25:33.551 --> 00:25:35.688
+write a zero one switch for each one.
+
+603
+00:25:35.688 --> 00:25:39.326
+Then you can use linearity for the average, and the variance of
+
+604
+00:25:39.326 --> 00:25:40.827
+a sum rule for the spread.
+
+605
+00:25:41.427 --> 00:25:43.107
+The recipe in five steps.
+
+606
+00:25:43.107 --> 00:25:45.526
+One, write the switch for each item.
+
+607
+00:25:45.526 --> 00:25:50.094
+Two, count orders to get the chance of one match and of two matches.
+
+608
+00:25:50.094 --> 00:25:52.849
+Three, average of a switch is its chance.
+
+609
+00:25:52.849 --> 00:25:58.022
+Four, covariance is average of the product minus the product of the averages.
+
+610
+00:25:58.022 --> 00:26:03.397
+Five, variance of a sum is the variances plus two times every pair's covariance.
+
+611
+00:26:03.997 --> 00:26:05.173
+One common mistake.
+
+612
+00:26:05.173 --> 00:26:07.588
+Do not treat the houses as independent.
+
+613
+00:26:07.588 --> 00:26:10.931
+If house one is right, the other houses are a bit more
+
+614
+00:26:10.931 --> 00:26:14.150
+likely to be right, so the covariances are not zero.
+
+615
+00:26:14.150 --> 00:26:16.688
+If you skip them, part d comes out wrong.
+
+616
+00:26:16.688 --> 00:26:20.897
+Without the covariances you would get three fourths, instead of one.
+

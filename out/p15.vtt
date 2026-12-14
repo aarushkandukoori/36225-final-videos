@@ -1,0 +1,1554 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.565
+Okay, let's take this slowly, one tiny step at a time.
+
+2
+00:00:03.565 --> 00:00:05.876
+Problem fifteen is about a gambler.
+
+3
+00:00:05.876 --> 00:00:07.658
+Picture a girl in a casino.
+
+4
+00:00:07.658 --> 00:00:10.365
+She has exactly one dollar in her pocket.
+
+5
+00:00:10.365 --> 00:00:13.930
+She is going to play a simple game, round after round.
+
+6
+00:00:14.530 --> 00:00:17.085
+In each round, one of two things happens.
+
+7
+00:00:17.085 --> 00:00:19.827
+She wins one dollar, with chance two thirds.
+
+8
+00:00:19.827 --> 00:00:22.756
+Or she loses one dollar, with chance one third.
+
+9
+00:00:22.756 --> 00:00:27.430
+Two thirds is bigger than one third, so she wins more often than she loses.
+
+10
+00:00:28.030 --> 00:00:32.250
+She keeps playing until her money hits zero dollars, then she is broke.
+
+11
+00:00:32.250 --> 00:00:35.876
+Or until it hits four dollars, then she has reached her goal.
+
+12
+00:00:35.876 --> 00:00:38.610
+As soon as either happens, she stops for good.
+
+13
+00:00:39.210 --> 00:00:40.791
+There are three questions.
+
+14
+00:00:40.791 --> 00:00:44.259
+Part A, write a table of chances for how her money moves,
+
+15
+00:00:44.259 --> 00:00:46.996
+and sort the amounts of money into two kinds.
+
+16
+00:00:46.996 --> 00:00:50.159
+Part B, what is the chance she reaches four dollars?
+
+17
+00:00:50.159 --> 00:00:53.200
+Part C, on average, how many rounds does she play?
+
+18
+00:00:53.800 --> 00:00:56.587
+The one big idea is called first step analysis.
+
+19
+00:00:56.587 --> 00:00:59.966
+It means, look only at the very first round, see where it
+
+20
+00:00:59.966 --> 00:01:03.880
+takes her, and then use what we already know about that new place.
+
+21
+00:01:03.880 --> 00:01:07.200
+Do not worry, we will learn it slowly when we get there.
+
+22
+00:01:07.800 --> 00:01:08.296
+Part A.
+
+23
+00:01:08.296 --> 00:01:09.502
+First, the words.
+
+24
+00:01:09.502 --> 00:01:12.976
+We call her money after n rounds capital X sub n.
+
+25
+00:01:12.976 --> 00:01:17.655
+So X sub zero is her money at the very start, which is one dollar.
+
+26
+00:01:17.655 --> 00:01:21.200
+X sub one is her money after one round, and so on.
+
+27
+00:01:21.800 --> 00:01:25.043
+The amounts her money can be are called the states.
+
+28
+00:01:25.043 --> 00:01:29.558
+Her money moves one dollar at a time and she stops at zero and at four.
+
+29
+00:01:29.558 --> 00:01:32.992
+So her money is always zero, one, two, three, or four.
+
+30
+00:01:32.992 --> 00:01:33.755
+Five states.
+
+31
+00:01:33.755 --> 00:01:35.218
+We write them in a set.
+
+32
+00:01:35.818 --> 00:01:38.662
+A list like X sub zero, X sub one, X sub two,
+
+33
+00:01:38.662 --> 00:01:44.034
+where the next number depends only on the number right now, is called a Markov chain.
+
+34
+00:01:44.034 --> 00:01:46.878
+Her next money depends only on her money now.
+
+35
+00:01:46.878 --> 00:01:49.849
+If she has two dollars and wins, she has three.
+
+36
+00:01:49.849 --> 00:01:52.756
+It does not matter how she got to two dollars.
+
+37
+00:01:53.356 --> 00:01:54.257
+Another thing.
+
+38
+00:01:54.257 --> 00:01:57.990
+The chances are the same in every round, two thirds to win
+
+39
+00:01:57.990 --> 00:01:59.406
+and one third to lose.
+
+40
+00:01:59.406 --> 00:02:03.718
+Your cheat sheet, under Markov chains, calls this time homogeneous.
+
+41
+00:02:03.718 --> 00:02:08.416
+The big payoff is that one single table of chances works for every round.
+
+42
+00:02:09.016 --> 00:02:10.489
+So what did we just do?
+
+43
+00:02:10.489 --> 00:02:11.642
+Three small moves.
+
+44
+00:02:11.642 --> 00:02:13.371
+We named her money X sub n.
+
+45
+00:02:13.371 --> 00:02:15.036
+We listed the five states.
+
+46
+00:02:15.036 --> 00:02:18.943
+And we saw that the next money depends only on the money now.
+
+47
+00:02:18.943 --> 00:02:20.416
+That is a Markov chain.
+
+48
+00:02:21.016 --> 00:02:21.953
+Now the table.
+
+49
+00:02:21.953 --> 00:02:25.034
+It is called the transition matrix, capital P.
+
+50
+00:02:25.034 --> 00:02:29.788
+Transition just means move, so it is a table of one round move chances.
+
+51
+00:02:29.788 --> 00:02:31.796
+Each row is where you are now.
+
+52
+00:02:31.796 --> 00:02:34.006
+Each column is where you go next.
+
+53
+00:02:34.606 --> 00:02:38.669
+The number in row i and column j is called p sub i j.
+
+54
+00:02:38.669 --> 00:02:42.349
+It is the chance to go from i to j in one round.
+
+55
+00:02:42.349 --> 00:02:44.036
+Read the bar as given.
+
+56
+00:02:44.036 --> 00:02:47.333
+So p sub i j means the chance of being at j
+
+57
+00:02:47.333 --> 00:02:49.556
+next, given you are at i now.
+
+58
+00:02:50.156 --> 00:02:52.271
+A tiny example, not our problem.
+
+59
+00:02:52.271 --> 00:02:53.064
+The weather.
+
+60
+00:02:53.064 --> 00:02:57.427
+If today is sunny, tomorrow is sunny with chance zero point eight,
+
+61
+00:02:57.427 --> 00:02:59.608
+rainy with chance zero point two.
+
+62
+00:02:59.608 --> 00:03:03.971
+If today is rainy, tomorrow is sunny with chance zero point three,
+
+63
+00:03:03.971 --> 00:03:06.284
+rainy with chance zero point seven.
+
+64
+00:03:06.884 --> 00:03:08.351
+Look at the sunny row.
+
+65
+00:03:08.351 --> 00:03:11.284
+Zero point eight plus zero point two is one.
+
+66
+00:03:11.284 --> 00:03:15.951
+Same for the rainy row, zero point three plus zero point seven is one.
+
+67
+00:03:15.951 --> 00:03:21.284
+Every row adds to one, because from where you are, something has to happen next.
+
+68
+00:03:21.884 --> 00:03:22.887
+Now our gambler.
+
+69
+00:03:22.887 --> 00:03:26.207
+We make a five by five table, with the states zero to
+
+70
+00:03:26.207 --> 00:03:29.591
+four, in that order, for the rows and for the columns.
+
+71
+00:03:29.591 --> 00:03:31.784
+Let's fill it in one row at a time.
+
+72
+00:03:32.384 --> 00:03:32.976
+Row zero.
+
+73
+00:03:32.976 --> 00:03:36.263
+When she has zero dollars, she is broke and stops.
+
+74
+00:03:36.263 --> 00:03:38.696
+So she stays at zero dollars forever.
+
+75
+00:03:38.696 --> 00:03:41.983
+The chance to go from zero to zero is one, and the
+
+76
+00:03:41.983 --> 00:03:44.284
+chance to go anywhere else is zero.
+
+77
+00:03:44.884 --> 00:03:46.558
+Row four is the same idea.
+
+78
+00:03:46.558 --> 00:03:49.841
+At four dollars she has reached her goal and stops.
+
+79
+00:03:49.841 --> 00:03:51.708
+So she stays at four forever.
+
+80
+00:03:51.708 --> 00:03:55.892
+The chance from four to four is one, and everything else is zero.
+
+81
+00:03:56.492 --> 00:04:00.602
+A state like that, that you can never leave, has a special name.
+
+82
+00:04:00.602 --> 00:04:03.685
+It is called absorbing, because it soaks her up.
+
+83
+00:04:03.685 --> 00:04:07.924
+Your cheat sheet, under Markov chains, says a state s is absorbing
+
+84
+00:04:07.924 --> 00:04:09.594
+when p sub s s equals one.
+
+85
+00:04:09.594 --> 00:04:11.392
+Zero and four are absorbing.
+
+86
+00:04:11.992 --> 00:04:12.536
+Row one.
+
+87
+00:04:12.536 --> 00:04:13.829
+She has one dollar.
+
+88
+00:04:13.829 --> 00:04:15.054
+She plays a round.
+
+89
+00:04:15.054 --> 00:04:18.592
+With chance two thirds she wins and has two dollars.
+
+90
+00:04:18.592 --> 00:04:22.197
+With chance one third she loses and has zero dollars.
+
+91
+00:04:22.197 --> 00:04:26.892
+One round moves her exactly one dollar, so every other entry is zero.
+
+92
+00:04:27.492 --> 00:04:28.016
+Row two.
+
+93
+00:04:28.016 --> 00:04:28.736
+Same story.
+
+94
+00:04:28.736 --> 00:04:32.467
+Win, and she goes up to three dollars, chance two thirds.
+
+95
+00:04:32.467 --> 00:04:36.132
+Lose, and she goes down to one dollar, chance one third.
+
+96
+00:04:36.732 --> 00:04:37.341
+Row three.
+
+97
+00:04:37.341 --> 00:04:40.750
+Win, and she goes up to four dollars, chance two thirds.
+
+98
+00:04:40.750 --> 00:04:44.220
+Lose, and she goes down to two dollars, chance one third.
+
+99
+00:04:44.820 --> 00:04:48.020
+Before we put it together, the check we learned.
+
+100
+00:04:48.020 --> 00:04:49.687
+Each row must add to one.
+
+101
+00:04:49.687 --> 00:04:51.887
+Row zero, one plus zeros, is one.
+
+102
+00:04:51.887 --> 00:04:56.220
+Row one, one third plus two thirds is three thirds, which is one.
+
+103
+00:04:56.820 --> 00:04:59.476
+Row two, one third plus two thirds, one.
+
+104
+00:04:59.476 --> 00:05:02.265
+Row three, one third plus two thirds, one.
+
+105
+00:05:02.265 --> 00:05:03.792
+Row four, just the one.
+
+106
+00:05:03.792 --> 00:05:04.390
+All good.
+
+107
+00:05:04.990 --> 00:05:07.245
+Now we put the five rows together.
+
+108
+00:05:07.245 --> 00:05:08.970
+Rows are where she is now.
+
+109
+00:05:08.970 --> 00:05:11.093
+Columns are where she goes next.
+
+110
+00:05:11.093 --> 00:05:12.154
+Look at row one.
+
+111
+00:05:12.154 --> 00:05:16.267
+It has one third in column zero, and two thirds in column two.
+
+112
+00:05:16.267 --> 00:05:18.390
+That matches what we just found.
+
+113
+00:05:18.990 --> 00:05:20.500
+So what did we just do?
+
+114
+00:05:20.500 --> 00:05:21.287
+Three moves.
+
+115
+00:05:21.287 --> 00:05:23.913
+Rows zero and four stay put, with a one.
+
+116
+00:05:23.913 --> 00:05:28.311
+Rows one, two, three go up with two thirds and down with one third.
+
+117
+00:05:28.311 --> 00:05:30.017
+And every row adds to one.
+
+118
+00:05:30.017 --> 00:05:31.987
+That is the transition matrix.
+
+119
+00:05:31.987 --> 00:05:33.890
+First half of Part A is done.
+
+120
+00:05:34.490 --> 00:05:36.117
+Second half of Part A.
+
+121
+00:05:36.117 --> 00:05:40.554
+Classify the states into two kinds, recurrent and transient.
+
+122
+00:05:40.554 --> 00:05:42.329
+First we need a picture.
+
+123
+00:05:42.329 --> 00:05:45.657
+We draw an arrow from i to j whenever p sub i
+
+124
+00:05:45.657 --> 00:05:47.284
+j is bigger than zero.
+
+125
+00:05:47.284 --> 00:05:49.724
+Zero has an arrow only to itself.
+
+126
+00:05:49.724 --> 00:05:50.390
+Four too.
+
+127
+00:05:50.990 --> 00:05:53.555
+From one, arrows go to zero and to two.
+
+128
+00:05:53.555 --> 00:05:56.185
+From two, arrows go to one and to three.
+
+129
+00:05:56.185 --> 00:05:58.882
+From three, arrows go to two and to four.
+
+130
+00:05:58.882 --> 00:06:01.249
+Here is the whole picture in a line.
+
+131
+00:06:01.249 --> 00:06:06.050
+Arrows pointing both ways between one and two, and between two and three.
+
+132
+00:06:06.650 --> 00:06:07.489
+Now the idea.
+
+133
+00:06:07.489 --> 00:06:10.778
+Capital A of i is the group of states you can reach
+
+134
+00:06:10.778 --> 00:06:14.132
+from i, by following arrows, in any number of steps.
+
+135
+00:06:14.132 --> 00:06:17.938
+Example, A of three includes two and four, and also one and
+
+136
+00:06:17.938 --> 00:06:21.550
+zero, because you can walk there through several arrows.
+
+137
+00:06:22.150 --> 00:06:25.992
+Here is the test, from your cheat sheet under Markov chains.
+
+138
+00:06:25.992 --> 00:06:29.513
+State i is recurrent if, for every j you can reach from
+
+139
+00:06:29.513 --> 00:06:31.882
+i, you can also get back to i from j.
+
+140
+00:06:31.882 --> 00:06:35.211
+Think of a two way street, you can always come home.
+
+141
+00:06:35.211 --> 00:06:38.285
+If some j has no way back, state i is transient.
+
+142
+00:06:38.285 --> 00:06:41.550
+That is a one way road, you leave and never return.
+
+143
+00:06:42.150 --> 00:06:43.241
+Let's test them.
+
+144
+00:06:43.241 --> 00:06:43.992
+State zero.
+
+145
+00:06:43.992 --> 00:06:47.675
+The only place you can reach from zero is zero itself.
+
+146
+00:06:47.675 --> 00:06:50.336
+And from zero you can get back to zero.
+
+147
+00:06:50.336 --> 00:06:51.973
+So zero passes the test.
+
+148
+00:06:51.973 --> 00:06:56.270
+It is recurrent, and its group, called its class, is just zero.
+
+149
+00:06:56.870 --> 00:06:58.258
+State four is the same.
+
+150
+00:06:58.258 --> 00:07:01.999
+From four you can only reach four, and four gets back to four.
+
+151
+00:07:01.999 --> 00:07:04.955
+So four is recurrent, and its class is just four.
+
+152
+00:07:05.555 --> 00:07:06.227
+State one.
+
+153
+00:07:06.227 --> 00:07:09.383
+From one, she can lose a dollar and reach zero.
+
+154
+00:07:09.383 --> 00:07:10.928
+So zero is in A of one.
+
+155
+00:07:10.928 --> 00:07:16.234
+But from zero, she can never get back to one, because zero only goes to itself.
+
+156
+00:07:16.234 --> 00:07:17.779
+That is a one way road.
+
+157
+00:07:17.779 --> 00:07:19.525
+So state one is transient.
+
+158
+00:07:20.125 --> 00:07:20.799
+State two.
+
+159
+00:07:20.799 --> 00:07:24.845
+She can lose twice in a row, and go from two to one to zero.
+
+160
+00:07:24.845 --> 00:07:27.677
+And from zero there is no way back to two.
+
+161
+00:07:27.677 --> 00:07:29.025
+So two is transient.
+
+162
+00:07:29.625 --> 00:07:30.436
+State three.
+
+163
+00:07:30.436 --> 00:07:34.152
+Lose three times in a row, three to two to one to zero.
+
+164
+00:07:34.152 --> 00:07:35.908
+And no way back from zero.
+
+165
+00:07:35.908 --> 00:07:37.665
+So three is transient too.
+
+166
+00:07:38.265 --> 00:07:39.766
+So what did we just do?
+
+167
+00:07:39.766 --> 00:07:40.745
+We drew arrows.
+
+168
+00:07:40.745 --> 00:07:44.792
+We asked, can I always come back from every place I can reach?
+
+169
+00:07:44.792 --> 00:07:46.293
+For zero and four, yes.
+
+170
+00:07:46.293 --> 00:07:48.904
+For one, two, three, no, zero is a trap.
+
+171
+00:07:48.904 --> 00:07:50.275
+That finishes Part A.
+
+172
+00:07:50.875 --> 00:07:51.350
+Part B.
+
+173
+00:07:51.350 --> 00:07:54.339
+What is the chance she reaches four dollars?
+
+174
+00:07:54.339 --> 00:07:55.969
+First, three tiny tools.
+
+175
+00:07:55.969 --> 00:07:58.142
+Tool one, multiplying fractions.
+
+176
+00:07:58.142 --> 00:08:01.606
+You multiply top times top and bottom times bottom.
+
+177
+00:08:01.606 --> 00:08:05.681
+One third times two thirds is one times two over three times
+
+178
+00:08:05.681 --> 00:08:07.515
+three, which is two ninths.
+
+179
+00:08:08.115 --> 00:08:10.001
+Tool two, adding fractions.
+
+180
+00:08:10.001 --> 00:08:13.283
+If the bottoms are the same, just add the tops.
+
+181
+00:08:13.283 --> 00:08:16.216
+Two ninths plus two ninths is four ninths.
+
+182
+00:08:16.216 --> 00:08:18.660
+Tool three, dividing by a fraction.
+
+183
+00:08:18.660 --> 00:08:20.406
+You multiply by its flip.
+
+184
+00:08:20.406 --> 00:08:25.015
+Dividing by five ninths is the same as multiplying by nine fifths.
+
+185
+00:08:25.615 --> 00:08:28.653
+Now first step analysis, with an everyday example.
+
+186
+00:08:28.653 --> 00:08:32.298
+Say it rains tomorrow with chance one half, and then you are
+
+187
+00:08:32.298 --> 00:08:34.303
+late with chance zero point four.
+
+188
+00:08:34.303 --> 00:08:38.009
+If it does not rain, you are late with chance zero point one.
+
+189
+00:08:38.009 --> 00:08:40.075
+What is your chance of being late?
+
+190
+00:08:40.675 --> 00:08:43.261
+Split by the first thing, the weather.
+
+191
+00:08:43.261 --> 00:08:47.548
+Chance of late equals the chance of rain times late given rain,
+
+192
+00:08:47.548 --> 00:08:51.087
+plus the chance of no rain times late given no rain.
+
+193
+00:08:51.087 --> 00:08:55.306
+That is zero point five times zero point four, plus zero point
+
+194
+00:08:55.306 --> 00:08:57.075
+five times zero point one.
+
+195
+00:08:57.675 --> 00:09:01.535
+That rule is the law of total probability, LoTP, on your cheat
+
+196
+00:09:01.535 --> 00:09:03.652
+sheet under Probability of events.
+
+197
+00:09:03.652 --> 00:09:06.890
+For our gambler, the first thing is the first round.
+
+198
+00:09:06.890 --> 00:09:10.190
+It takes her to a new amount of money, and from there
+
+199
+00:09:10.190 --> 00:09:12.245
+we need her chance to reach four.
+
+200
+00:09:12.845 --> 00:09:13.916
+Let's name things.
+
+201
+00:09:13.916 --> 00:09:16.951
+Let a sub i be the chance she ends at four dollars,
+
+202
+00:09:16.951 --> 00:09:18.677
+if she starts with i dollars.
+
+203
+00:09:18.677 --> 00:09:21.890
+We want a sub one, because she starts with one dollar.
+
+204
+00:09:22.490 --> 00:09:23.812
+Two easy ones first.
+
+205
+00:09:23.812 --> 00:09:28.176
+If she starts at four, she is already there, so a sub four is one.
+
+206
+00:09:28.176 --> 00:09:33.134
+If she starts at zero, she is broke and stops, so she can never reach four.
+
+207
+00:09:33.134 --> 00:09:34.390
+A sub zero is zero.
+
+208
+00:09:34.990 --> 00:09:40.875
+Your cheat sheet, under Markov chains, has this as the absorption probability.
+
+209
+00:09:40.875 --> 00:09:44.723
+For a state i that is not absorbing, a sub i equals
+
+210
+00:09:44.723 --> 00:09:47.891
+the sum over j of p sub i j times a sub j.
+
+211
+00:09:47.891 --> 00:09:51.890
+Sum over j just means, add one term for each state j.
+
+212
+00:09:52.490 --> 00:09:55.920
+In words, that is exactly the first step idea.
+
+213
+00:09:55.920 --> 00:09:59.872
+The first round takes her to j with chance p sub i j.
+
+214
+00:09:59.872 --> 00:10:03.153
+From j, her chance to reach four is a sub j.
+
+215
+00:10:03.153 --> 00:10:05.390
+Multiply, then add over all j.
+
+216
+00:10:05.990 --> 00:10:07.754
+Let's use it for state one.
+
+217
+00:10:07.754 --> 00:10:10.890
+We write one term for each j, from zero to four.
+
+218
+00:10:11.490 --> 00:10:13.920
+Now put in row one of the matrix.
+
+219
+00:10:13.920 --> 00:10:16.130
+Only two entries are not zero.
+
+220
+00:10:16.130 --> 00:10:20.622
+P sub one zero is one third, and p sub one two is two thirds.
+
+221
+00:10:20.622 --> 00:10:22.390
+The zero terms drop out.
+
+222
+00:10:22.990 --> 00:10:24.513
+And a sub zero is zero.
+
+223
+00:10:24.513 --> 00:10:28.023
+So one third times zero is zero, and we are left with
+
+224
+00:10:28.023 --> 00:10:30.540
+a sub one equals two thirds a sub two.
+
+225
+00:10:31.140 --> 00:10:31.790
+State two.
+
+226
+00:10:31.790 --> 00:10:35.297
+Row two of the matrix says she goes to one with chance
+
+227
+00:10:35.297 --> 00:10:38.349
+one third, and to three with chance two thirds.
+
+228
+00:10:38.349 --> 00:10:42.766
+So a sub two equals one third a sub one plus two thirds a sub three.
+
+229
+00:10:43.366 --> 00:10:44.074
+State three.
+
+230
+00:10:44.074 --> 00:10:47.437
+Row three says she goes to two with chance one third, and
+
+231
+00:10:47.437 --> 00:10:49.266
+to four with chance two thirds.
+
+232
+00:10:49.866 --> 00:10:51.230
+And a sub four is one.
+
+233
+00:10:51.230 --> 00:10:53.896
+So two thirds times one is just two thirds.
+
+234
+00:10:54.496 --> 00:10:56.233
+Here are our three equations.
+
+235
+00:10:56.233 --> 00:10:59.466
+Three unknowns, three equations, so we can solve them.
+
+236
+00:11:00.066 --> 00:11:00.637
+The plan.
+
+237
+00:11:00.637 --> 00:11:03.999
+The first and the last equation tell us a sub one and
+
+238
+00:11:03.999 --> 00:11:06.092
+a sub three using only a sub two.
+
+239
+00:11:06.092 --> 00:11:10.723
+So we put them into the middle equation, and then only a sub two is left.
+
+240
+00:11:10.723 --> 00:11:12.055
+Then we solve for it.
+
+241
+00:11:12.655 --> 00:11:16.633
+Start with the piece one third a sub one in the middle equation.
+
+242
+00:11:16.633 --> 00:11:19.555
+We replace a sub one with two thirds a sub two.
+
+243
+00:11:20.155 --> 00:11:21.794
+Multiply the fractions.
+
+244
+00:11:21.794 --> 00:11:24.358
+Top times top, one times two is two.
+
+245
+00:11:24.358 --> 00:11:27.707
+Bottom times bottom, three times three is nine.
+
+246
+00:11:27.707 --> 00:11:31.055
+So one third a sub one is two ninths a sub two.
+
+247
+00:11:31.655 --> 00:11:34.127
+Next, the piece two thirds a sub three.
+
+248
+00:11:34.127 --> 00:11:38.183
+We replace a sub three with one third a sub two plus two thirds.
+
+249
+00:11:38.183 --> 00:11:42.620
+We keep the brackets, because two thirds multiplies everything inside.
+
+250
+00:11:43.220 --> 00:11:46.116
+Multiply two thirds into each piece inside.
+
+251
+00:11:46.116 --> 00:11:50.224
+Two thirds times one third a sub two is two ninths a sub two.
+
+252
+00:11:50.224 --> 00:11:53.120
+Two thirds times two thirds is four ninths.
+
+253
+00:11:53.720 --> 00:11:56.947
+Now put both pieces back into the middle equation.
+
+254
+00:11:56.947 --> 00:11:58.690
+Now only a sub two is left.
+
+255
+00:11:59.290 --> 00:12:01.058
+Add the two a sub two terms.
+
+256
+00:12:01.058 --> 00:12:03.774
+They have the same bottom, so add the tops.
+
+257
+00:12:03.774 --> 00:12:05.101
+Two plus two is four.
+
+258
+00:12:05.101 --> 00:12:08.890
+So a sub two equals four ninths a sub two, plus four ninths.
+
+259
+00:12:09.490 --> 00:12:12.223
+We want all the a sub two terms on the left.
+
+260
+00:12:12.223 --> 00:12:15.390
+So take four ninths a sub two away from both sides.
+
+261
+00:12:15.990 --> 00:12:19.607
+On the left, write a sub two as nine ninths a sub two.
+
+262
+00:12:19.607 --> 00:12:22.621
+Nine ninths minus four ninths is five ninths.
+
+263
+00:12:22.621 --> 00:12:25.568
+So five ninths a sub two equals four ninths.
+
+264
+00:12:26.168 --> 00:12:29.443
+To get a sub two alone, we divide by five ninths.
+
+265
+00:12:29.443 --> 00:12:34.457
+Dividing by a fraction means multiplying by its flip, which is nine fifths.
+
+266
+00:12:34.457 --> 00:12:38.534
+On the left, nine fifths times five ninths is forty five over
+
+267
+00:12:38.534 --> 00:12:40.205
+forty five, which is one.
+
+268
+00:12:40.805 --> 00:12:44.387
+Multiply the tops, four times nine is thirty six.
+
+269
+00:12:44.387 --> 00:12:48.188
+Multiply the bottoms, nine times five is forty five.
+
+270
+00:12:48.188 --> 00:12:51.770
+Then simplify by dividing top and bottom by nine.
+
+271
+00:12:51.770 --> 00:12:55.205
+Thirty six over forty five becomes four fifths.
+
+272
+00:12:55.805 --> 00:12:58.323
+Now we go back to the first equation.
+
+273
+00:12:58.323 --> 00:13:01.657
+A sub one is two thirds times a sub two, which is
+
+274
+00:13:01.657 --> 00:13:03.631
+two thirds times four fifths.
+
+275
+00:13:03.631 --> 00:13:07.374
+Top times top is eight, bottom times bottom is fifteen.
+
+276
+00:13:07.374 --> 00:13:09.415
+A sub one is eight fifteenths.
+
+277
+00:13:10.015 --> 00:13:11.588
+Let's check our answer.
+
+278
+00:13:11.588 --> 00:13:14.666
+First get a sub three from the last equation.
+
+279
+00:13:14.666 --> 00:13:17.881
+One third times four fifths is four fifteenths.
+
+280
+00:13:17.881 --> 00:13:19.249
+Then add two thirds.
+
+281
+00:13:19.249 --> 00:13:24.243
+Two thirds is ten fifteenths, because we multiply top and bottom by five.
+
+282
+00:13:24.243 --> 00:13:26.021
+Four plus ten is fourteen.
+
+283
+00:13:26.021 --> 00:13:28.415
+A sub three is fourteen fifteenths.
+
+284
+00:13:29.015 --> 00:13:32.305
+Now the middle equation should give back four fifths.
+
+285
+00:13:32.305 --> 00:13:35.720
+One third times eight fifteenths is eight forty fifths.
+
+286
+00:13:35.720 --> 00:13:39.818
+Two thirds times fourteen fifteenths is twenty eight forty fifths.
+
+287
+00:13:39.818 --> 00:13:43.294
+Add them, thirty six forty fifths, which is four fifths.
+
+288
+00:13:43.294 --> 00:13:43.915
+It checks.
+
+289
+00:13:44.515 --> 00:13:45.973
+So what did we just do?
+
+290
+00:13:45.973 --> 00:13:46.734
+Three moves.
+
+291
+00:13:46.734 --> 00:13:49.904
+One, write a sub i for each state, with a sub four
+
+292
+00:13:49.904 --> 00:13:52.567
+equal to one and a sub zero equal to zero.
+
+293
+00:13:52.567 --> 00:13:56.117
+Two, write the first step equation for the other states.
+
+294
+00:13:56.117 --> 00:13:57.702
+Three, plug in and solve.
+
+295
+00:13:57.702 --> 00:14:00.872
+The answer is eight fifteenths, a bit over a half.
+
+296
+00:14:00.872 --> 00:14:03.915
+Makes sense, she wins more often than she loses.
+
+297
+00:14:04.515 --> 00:14:04.975
+Part C.
+
+298
+00:14:04.975 --> 00:14:07.601
+The expected number of rounds she plays.
+
+299
+00:14:07.601 --> 00:14:09.374
+First, what expected means.
+
+300
+00:14:09.374 --> 00:14:11.738
+It is the average over many repeats.
+
+301
+00:14:11.738 --> 00:14:16.137
+Example, say a number is two half the time, and four half the time.
+
+302
+00:14:16.137 --> 00:14:20.011
+The average is two times one half plus four times one half,
+
+303
+00:14:20.011 --> 00:14:21.915
+which is one plus two, three.
+
+304
+00:14:22.515 --> 00:14:26.208
+Let capital T be the number of rounds she plays, the first
+
+305
+00:14:26.208 --> 00:14:28.182
+time her money is zero or four.
+
+306
+00:14:28.182 --> 00:14:31.366
+Let mu sub i, mu is a Greek letter, be the average
+
+307
+00:14:31.366 --> 00:14:34.295
+number of rounds if she starts with i dollars.
+
+308
+00:14:34.295 --> 00:14:35.505
+We want mu sub one.
+
+309
+00:14:36.105 --> 00:14:37.245
+Easy ones first.
+
+310
+00:14:37.245 --> 00:14:41.376
+If she starts at zero or at four, she has already stopped.
+
+311
+00:14:41.376 --> 00:14:42.800
+So zero more rounds.
+
+312
+00:14:42.800 --> 00:14:46.005
+Mu sub zero is zero, and mu sub four is zero.
+
+313
+00:14:46.605 --> 00:14:51.409
+For the other states, your cheat sheet, under Markov chains, says mu
+
+314
+00:14:51.409 --> 00:14:54.588
+sub i equals one plus the sum over j of p sub
+
+315
+00:14:54.588 --> 00:14:55.930
+i j times mu sub j.
+
+316
+00:14:55.930 --> 00:14:57.767
+The first step idea again.
+
+317
+00:14:57.767 --> 00:15:00.946
+The one counts the round she plays right now.
+
+318
+00:15:00.946 --> 00:15:05.185
+Then she is at j, and needs mu sub j more rounds on average.
+
+319
+00:15:05.785 --> 00:15:09.724
+This is the tower rule, from the cheat sheet under Conditioning.
+
+320
+00:15:09.724 --> 00:15:12.616
+It is the same as part B, except we add one for
+
+321
+00:15:12.616 --> 00:15:14.216
+the round she just played.
+
+322
+00:15:14.216 --> 00:15:16.185
+Let's write the three equations.
+
+323
+00:15:16.785 --> 00:15:17.484
+State one.
+
+324
+00:15:17.484 --> 00:15:22.584
+She goes to zero with chance one third and to two with chance two thirds.
+
+325
+00:15:22.584 --> 00:15:24.261
+And mu sub zero is zero.
+
+326
+00:15:24.261 --> 00:15:27.685
+So mu sub one is one, plus two thirds mu sub two.
+
+327
+00:15:28.285 --> 00:15:28.862
+State two.
+
+328
+00:15:28.862 --> 00:15:33.185
+She goes to one with chance one third, and to three with chance two thirds.
+
+329
+00:15:33.785 --> 00:15:34.553
+State three.
+
+330
+00:15:34.553 --> 00:15:39.289
+She goes to two with chance one third, and to four with chance two thirds.
+
+331
+00:15:39.289 --> 00:15:42.745
+And mu sub four is zero, so that last term disappears.
+
+332
+00:15:43.345 --> 00:15:44.679
+Same plan as before.
+
+333
+00:15:44.679 --> 00:15:48.214
+Put the first and last equations into the middle one.
+
+334
+00:15:48.214 --> 00:15:50.348
+Start with one third mu sub one.
+
+335
+00:15:50.348 --> 00:15:55.483
+Replace mu sub one with one plus two thirds mu sub two, keeping the brackets.
+
+336
+00:15:56.083 --> 00:15:58.471
+Multiply one third into each piece.
+
+337
+00:15:58.471 --> 00:16:00.723
+One third times one is one third.
+
+338
+00:16:00.723 --> 00:16:05.021
+One third times two thirds mu sub two is two ninths mu sub two.
+
+339
+00:16:05.621 --> 00:16:07.391
+Now two thirds mu sub three.
+
+340
+00:16:07.391 --> 00:16:12.701
+Replace mu sub three with one plus one third mu sub two, again keeping the brackets.
+
+341
+00:16:13.301 --> 00:16:15.743
+Multiply two thirds into each piece.
+
+342
+00:16:15.743 --> 00:16:18.116
+Two thirds times one is two thirds.
+
+343
+00:16:18.116 --> 00:16:22.389
+Two thirds times one third mu sub two is two ninths mu sub two.
+
+344
+00:16:22.989 --> 00:16:25.638
+Put both pieces into the middle equation.
+
+345
+00:16:25.638 --> 00:16:27.447
+Now only mu sub two is left.
+
+346
+00:16:28.047 --> 00:16:29.428
+Add the plain numbers.
+
+347
+00:16:29.428 --> 00:16:31.060
+Write one as three thirds.
+
+348
+00:16:31.060 --> 00:16:35.579
+Three thirds plus one third plus two thirds is six thirds, which is two.
+
+349
+00:16:35.579 --> 00:16:40.036
+And the mu sub two terms, two ninths plus two ninths, make four ninths.
+
+350
+00:16:40.636 --> 00:16:44.005
+Take four ninths mu sub two away from both sides.
+
+351
+00:16:44.005 --> 00:16:47.992
+On the left, nine ninths minus four ninths is five ninths.
+
+352
+00:16:47.992 --> 00:16:50.536
+So five ninths mu sub two equals two.
+
+353
+00:16:51.136 --> 00:16:54.313
+Multiply both sides by the flip, nine fifths.
+
+354
+00:16:54.313 --> 00:16:57.207
+Two times nine fifths is eighteen fifths.
+
+355
+00:16:57.207 --> 00:16:59.536
+So mu sub two is eighteen fifths.
+
+356
+00:17:00.136 --> 00:17:02.467
+Now go back to the first equation.
+
+357
+00:17:02.467 --> 00:17:05.962
+Mu sub one is one plus two thirds times mu sub two.
+
+358
+00:17:05.962 --> 00:17:07.196
+First the product.
+
+359
+00:17:07.196 --> 00:17:11.309
+Two thirds times eighteen fifths is thirty six over fifteen.
+
+360
+00:17:11.309 --> 00:17:15.216
+Divide top and bottom by three, and we get twelve fifths.
+
+361
+00:17:15.816 --> 00:17:16.828
+Now add the one.
+
+362
+00:17:16.828 --> 00:17:18.409
+Write one as five fifths.
+
+363
+00:17:18.409 --> 00:17:21.635
+Five fifths plus twelve fifths is seventeen fifths.
+
+364
+00:17:21.635 --> 00:17:23.216
+That is three point four.
+
+365
+00:17:23.816 --> 00:17:25.317
+So what did we just do?
+
+366
+00:17:25.317 --> 00:17:27.079
+Same three moves as part B.
+
+367
+00:17:27.079 --> 00:17:29.233
+Mu is zero where she has stopped.
+
+368
+00:17:29.233 --> 00:17:31.778
+Otherwise, one plus the first step sum.
+
+369
+00:17:31.778 --> 00:17:33.279
+Then plug in and solve.
+
+370
+00:17:33.279 --> 00:17:36.216
+She plays three point four rounds on average.
+
+371
+00:17:36.816 --> 00:17:38.794
+How to spot this on the exam.
+
+372
+00:17:38.794 --> 00:17:43.024
+Someone moves one step at a time, and stops at certain places,
+
+373
+00:17:43.024 --> 00:17:44.457
+like broke or a goal.
+
+374
+00:17:44.457 --> 00:17:47.527
+That is a Markov chain with absorbing states.
+
+375
+00:17:47.527 --> 00:17:49.846
+Here is the recipe, in five steps.
+
+376
+00:17:50.446 --> 00:17:54.710
+Step one, list the states and fill the matrix row by row, ends first.
+
+377
+00:17:54.710 --> 00:17:58.727
+Step two, absorbing states are recurrent, the rest are transient.
+
+378
+00:17:58.727 --> 00:18:02.003
+Step three, for a chance of ending at a target, use a
+
+379
+00:18:02.003 --> 00:18:05.154
+equals the sum of p times a, with one at the target
+
+380
+00:18:05.154 --> 00:18:06.761
+and zero at the other end.
+
+381
+00:18:06.761 --> 00:18:10.407
+Step four, for average time, use mu equals one plus the sum
+
+382
+00:18:10.407 --> 00:18:12.694
+of p times mu, with zero at the ends.
+
+383
+00:18:12.694 --> 00:18:14.486
+Step five, plug in and solve.
+
+384
+00:18:15.086 --> 00:18:16.160
+A common mistake.
+
+385
+00:18:16.160 --> 00:18:19.002
+Forgetting the plus one in the time equation.
+
+386
+00:18:19.002 --> 00:18:22.286
+Without it you get a chance, not a number of rounds.
+
+387
+00:18:22.286 --> 00:18:25.633
+Also remember, a is one at the target and zero at the
+
+388
+00:18:25.633 --> 00:18:28.096
+other end, but mu is zero at both ends.
+

@@ -1,0 +1,1150 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.496
+Okay, let's go slowly.
+
+2
+00:00:01.496 --> 00:00:06.598
+Problem sixteen is about a game between two players, player A and player B.
+
+3
+00:00:06.598 --> 00:00:08.639
+They play one point at a time.
+
+4
+00:00:08.639 --> 00:00:11.155
+Think of a tennis game, or ping pong.
+
+5
+00:00:11.155 --> 00:00:13.400
+The score starts at zero to zero.
+
+6
+00:00:14.000 --> 00:00:17.396
+The game stops as soon as one player is two points ahead.
+
+7
+00:00:17.396 --> 00:00:20.792
+So three to one ends the game, because that is two ahead.
+
+8
+00:00:20.792 --> 00:00:24.069
+But two to one does not end it, that is only one ahead.
+
+9
+00:00:24.669 --> 00:00:26.913
+Now who is likely to win each point.
+
+10
+00:00:26.913 --> 00:00:30.029
+The points are numbered one, two, three and so on.
+
+11
+00:00:30.029 --> 00:00:34.953
+Player A serves, which means starts, the odd numbered points, one, three, five.
+
+12
+00:00:34.953 --> 00:00:38.069
+On those, A wins the point with chance two thirds.
+
+13
+00:00:38.669 --> 00:00:42.264
+Player B serves the even numbered points, two, four, six.
+
+14
+00:00:42.264 --> 00:00:46.175
+On those, player A wins the point with chance only two fifths.
+
+15
+00:00:46.175 --> 00:00:51.789
+The points are independent, which means one point does not change the chances of another.
+
+16
+00:00:52.389 --> 00:00:53.241
+Two questions.
+
+17
+00:00:53.241 --> 00:00:56.588
+Part A, what is the chance that player A wins the game?
+
+18
+00:00:56.588 --> 00:00:59.449
+Part B, on average, how many points are played?
+
+19
+00:01:00.049 --> 00:01:00.886
+The big idea.
+
+20
+00:01:00.886 --> 00:01:05.197
+The chances keep switching, from two thirds to two fifths and back.
+
+21
+00:01:05.197 --> 00:01:06.098
+That is messy.
+
+22
+00:01:06.098 --> 00:01:09.058
+But if we look at the points two at a time, in
+
+23
+00:01:09.058 --> 00:01:11.697
+pairs, every pair looks exactly the same.
+
+24
+00:01:11.697 --> 00:01:13.949
+So we study one pair, and reuse it.
+
+25
+00:01:14.549 --> 00:01:17.140
+First job, which we use in both parts.
+
+26
+00:01:17.140 --> 00:01:19.731
+We keep track of the score difference.
+
+27
+00:01:19.731 --> 00:01:20.958
+Call it capital D.
+
+28
+00:01:20.958 --> 00:01:24.231
+It is player A's points minus player B's points.
+
+29
+00:01:24.231 --> 00:01:26.072
+So D is how far ahead A is.
+
+30
+00:01:26.072 --> 00:01:28.049
+If B is ahead, D is negative.
+
+31
+00:01:28.649 --> 00:01:31.850
+The game starts at zero to zero, so D is zero.
+
+32
+00:01:31.850 --> 00:01:34.703
+The game stops when someone is two ahead.
+
+33
+00:01:34.703 --> 00:01:37.417
+If A is two ahead, D is two and A wins.
+
+34
+00:01:37.417 --> 00:01:40.549
+If B is two ahead, D is minus two and B wins.
+
+35
+00:01:41.149 --> 00:01:43.603
+Each point moves D by exactly one.
+
+36
+00:01:43.603 --> 00:01:46.347
+If A wins the point, D goes up by one.
+
+37
+00:01:46.347 --> 00:01:49.234
+If B wins the point, D goes down by one.
+
+38
+00:01:49.834 --> 00:01:51.955
+Now we cut the points into pairs.
+
+39
+00:01:51.955 --> 00:01:54.011
+Points one and two are pair one.
+
+40
+00:01:54.011 --> 00:01:56.260
+Points three and four are pair two.
+
+41
+00:01:56.260 --> 00:01:58.509
+Points five and six are pair three.
+
+42
+00:01:58.509 --> 00:01:59.151
+And so on.
+
+43
+00:01:59.151 --> 00:01:59.794
+Why pairs?
+
+44
+00:01:59.794 --> 00:02:03.714
+Because in every pair, A serves first and B serves second, so
+
+45
+00:02:03.714 --> 00:02:05.770
+every pair has the same chances.
+
+46
+00:02:06.370 --> 00:02:09.689
+So in every pair, A wins the first point with chance two
+
+47
+00:02:09.689 --> 00:02:12.770
+thirds, and the second point with chance two fifths.
+
+48
+00:02:13.370 --> 00:02:14.894
+Let's follow pair one.
+
+49
+00:02:14.894 --> 00:02:16.764
+It starts at D equals zero.
+
+50
+00:02:16.764 --> 00:02:19.882
+After its first point, D is one or minus one.
+
+51
+00:02:19.882 --> 00:02:22.514
+Nobody is two ahead, so no winner yet.
+
+52
+00:02:22.514 --> 00:02:25.770
+The game must go on to the pair's second point.
+
+53
+00:02:26.370 --> 00:02:29.480
+So the game can never end in the middle of a pair.
+
+54
+00:02:29.480 --> 00:02:32.840
+It can only end after the second point of a pair, that
+
+55
+00:02:32.840 --> 00:02:35.390
+is after point two, four, six, and so on.
+
+56
+00:02:35.990 --> 00:02:40.232
+After the pair's second point, only three things can have happened.
+
+57
+00:02:40.232 --> 00:02:42.574
+A won both points, we write that A A.
+
+58
+00:02:42.574 --> 00:02:44.031
+B won both points, B B.
+
+59
+00:02:44.031 --> 00:02:45.930
+Or they split, one point each.
+
+60
+00:02:46.530 --> 00:02:50.630
+If A won both, D is zero plus one plus one, which is two.
+
+61
+00:02:50.630 --> 00:02:51.781
+A wins the game.
+
+62
+00:02:51.781 --> 00:02:55.809
+If B won both, D is zero minus one minus one, minus two.
+
+63
+00:02:55.809 --> 00:02:56.960
+B wins the game.
+
+64
+00:02:57.560 --> 00:03:01.690
+If they split, D is zero plus one minus one, which is zero.
+
+65
+00:03:01.690 --> 00:03:04.770
+The score is tied again, and nobody has won.
+
+66
+00:03:04.770 --> 00:03:05.960
+The game goes on.
+
+67
+00:03:06.560 --> 00:03:07.926
+Here is the key point.
+
+68
+00:03:07.926 --> 00:03:09.975
+After a split, the score is tied.
+
+69
+00:03:09.975 --> 00:03:11.216
+Which point is next?
+
+70
+00:03:11.216 --> 00:03:14.941
+Every pair ends on an even numbered point, so the next point
+
+71
+00:03:14.941 --> 00:03:16.990
+is odd numbered, and A serves it.
+
+72
+00:03:17.590 --> 00:03:18.991
+Tied, with A to serve.
+
+73
+00:03:18.991 --> 00:03:21.602
+That is exactly how the whole game began.
+
+74
+00:03:21.602 --> 00:03:24.659
+So after a split, we say the game starts afresh.
+
+75
+00:03:24.659 --> 00:03:28.990
+From that moment, all the chances are the same as at the very start.
+
+76
+00:03:29.590 --> 00:03:31.035
+So what did we just do?
+
+77
+00:03:31.035 --> 00:03:31.790
+Three moves.
+
+78
+00:03:31.790 --> 00:03:33.549
+We tracked the difference D.
+
+79
+00:03:33.549 --> 00:03:35.120
+We cut points into pairs.
+
+80
+00:03:35.120 --> 00:03:38.011
+And we saw a pair can end the game only with A
+
+81
+00:03:38.011 --> 00:03:40.651
+A or B B, while a split restarts the game.
+
+82
+00:03:40.651 --> 00:03:43.730
+Next, the chance of each of those three outcomes.
+
+83
+00:03:44.330 --> 00:03:45.417
+Two quick tools.
+
+84
+00:03:45.417 --> 00:03:46.028
+Tool one.
+
+85
+00:03:46.028 --> 00:03:52.210
+When two things are independent, the chance that both happen is the two chances multiplied.
+
+86
+00:03:52.210 --> 00:03:56.422
+And to multiply fractions, top times top, bottom times bottom.
+
+87
+00:03:56.422 --> 00:04:02.740
+Example, two thirds times two fifths is two times two over three times five, four fifteenths.
+
+88
+00:04:03.340 --> 00:04:03.894
+Tool two.
+
+89
+00:04:03.894 --> 00:04:08.142
+The chance something does not happen is one minus the chance it does.
+
+90
+00:04:08.142 --> 00:04:11.590
+Your cheat sheet says this, under Probability of events.
+
+91
+00:04:11.590 --> 00:04:14.729
+If A wins a point with chance two thirds, B wins it
+
+92
+00:04:14.729 --> 00:04:16.330
+with one minus two thirds.
+
+93
+00:04:16.930 --> 00:04:17.989
+Now B's chances.
+
+94
+00:04:17.989 --> 00:04:21.696
+On the point A serves, B wins with one minus two thirds,
+
+95
+00:04:21.696 --> 00:04:25.006
+which is three thirds minus two thirds, one third.
+
+96
+00:04:25.006 --> 00:04:28.713
+On the point B serves, B wins with one minus two fifths,
+
+97
+00:04:28.713 --> 00:04:31.560
+five fifths minus two fifths, three fifths.
+
+98
+00:04:32.160 --> 00:04:33.104
+Chance of A A.
+
+99
+00:04:33.104 --> 00:04:37.349
+A wins the first point, two thirds, and the second, two fifths.
+
+100
+00:04:37.349 --> 00:04:40.045
+The points are independent, so multiply.
+
+101
+00:04:40.045 --> 00:04:43.482
+Two times two is four, three times five is fifteen.
+
+102
+00:04:43.482 --> 00:04:44.560
+Four fifteenths.
+
+103
+00:04:45.160 --> 00:04:46.097
+Chance of B B.
+
+104
+00:04:46.097 --> 00:04:50.383
+B wins the first point, one third, and the second, three fifths.
+
+105
+00:04:50.383 --> 00:04:50.985
+Multiply.
+
+106
+00:04:50.985 --> 00:04:54.601
+One times three is three, three times five is fifteen.
+
+107
+00:04:54.601 --> 00:04:55.739
+Three fifteenths.
+
+108
+00:04:55.739 --> 00:05:00.560
+We keep it as three fifteenths, not one fifth, so all our bottoms match.
+
+109
+00:05:01.160 --> 00:05:01.968
+Now a split.
+
+110
+00:05:01.968 --> 00:05:03.516
+It can happen two ways.
+
+111
+00:05:03.516 --> 00:05:08.969
+Way one, A wins the first point, two thirds, and B wins the second, three fifths.
+
+112
+00:05:08.969 --> 00:05:13.277
+Multiply, two times three over three times five, six fifteenths.
+
+113
+00:05:13.877 --> 00:05:14.418
+Way two.
+
+114
+00:05:14.418 --> 00:05:19.084
+B wins the first point, one third, and A wins the second, two fifths.
+
+115
+00:05:19.084 --> 00:05:23.277
+Multiply, one times two over three times five, two fifteenths.
+
+116
+00:05:23.877 --> 00:05:25.763
+A split is way one or way two.
+
+117
+00:05:25.763 --> 00:05:27.963
+They cannot both happen, so we add.
+
+118
+00:05:27.963 --> 00:05:32.614
+Your cheat sheet, under Probability of events, says chances of things that
+
+119
+00:05:32.614 --> 00:05:34.500
+cannot happen together add up.
+
+120
+00:05:34.500 --> 00:05:37.957
+Six fifteenths plus two fifteenths is eight fifteenths.
+
+121
+00:05:38.557 --> 00:05:41.229
+Here are all three pair chances together.
+
+122
+00:05:41.229 --> 00:05:46.115
+A A is four fifteenths, B B is three fifteenths, split is eight fifteenths.
+
+123
+00:05:46.115 --> 00:05:50.807
+Check, four plus three plus eight is fifteen, fifteen fifteenths is one.
+
+124
+00:05:50.807 --> 00:05:52.957
+The three cases cover everything.
+
+125
+00:05:53.557 --> 00:05:53.972
+Part A.
+
+126
+00:05:53.972 --> 00:05:56.163
+Find the chance that A wins the game.
+
+127
+00:05:56.163 --> 00:05:57.999
+Let lowercase p be that chance.
+
+128
+00:05:57.999 --> 00:06:00.487
+We want to write an equation with p in it.
+
+129
+00:06:01.087 --> 00:06:03.748
+First, the idea, with an everyday example.
+
+130
+00:06:03.748 --> 00:06:07.549
+Say it rains tomorrow with chance one half, and then you are
+
+131
+00:06:07.549 --> 00:06:09.640
+late with chance zero point four.
+
+132
+00:06:09.640 --> 00:06:13.505
+If it does not rain, you are late with chance zero point one.
+
+133
+00:06:13.505 --> 00:06:17.243
+The chance you are late is zero point five times zero point
+
+134
+00:06:17.243 --> 00:06:22.185
+four, plus zero point five times zero point one, which is zero point two five.
+
+135
+00:06:22.785 --> 00:06:25.521
+So you split by the first thing that happens.
+
+136
+00:06:25.521 --> 00:06:30.203
+Chance of the case, times the chance of what you want in that case, added up.
+
+137
+00:06:30.203 --> 00:06:35.493
+That is the law of total probability, on your cheat sheet, under Probability of events.
+
+138
+00:06:35.493 --> 00:06:37.803
+First step analysis is just that rule.
+
+139
+00:06:38.403 --> 00:06:41.753
+Here, the first thing is what the first pair does.
+
+140
+00:06:41.753 --> 00:06:42.557
+Three cases.
+
+141
+00:06:42.557 --> 00:06:43.829
+A A, B B, or split.
+
+142
+00:06:43.829 --> 00:06:46.509
+They cover everything and never overlap.
+
+143
+00:06:47.109 --> 00:06:50.401
+So p equals, case A A, chance A wins given A A,
+
+144
+00:06:50.401 --> 00:06:52.082
+times the chance of A A.
+
+145
+00:06:52.082 --> 00:06:56.565
+Plus case B B, chance A wins given B B, times the chance of B B.
+
+146
+00:06:56.565 --> 00:07:01.468
+Plus case split, chance A wins given split, times the chance of split.
+
+147
+00:07:01.468 --> 00:07:03.009
+Read the bar as given.
+
+148
+00:07:03.609 --> 00:07:04.951
+Now fill in each case.
+
+149
+00:07:04.951 --> 00:07:07.939
+If A won both points, A has already won the game.
+
+150
+00:07:07.939 --> 00:07:09.646
+So the chance A wins is one.
+
+151
+00:07:10.246 --> 00:07:12.943
+If B won both points, B has already won.
+
+152
+00:07:12.943 --> 00:07:14.021
+So A cannot win.
+
+153
+00:07:14.021 --> 00:07:15.302
+The chance is zero.
+
+154
+00:07:15.902 --> 00:07:18.294
+If they split, the game starts afresh.
+
+155
+00:07:18.294 --> 00:07:21.631
+So A's chance from there is the same as at the start.
+
+156
+00:07:21.631 --> 00:07:22.638
+That is p again.
+
+157
+00:07:22.638 --> 00:07:26.352
+This is the clever step, the answer shows up on both sides.
+
+158
+00:07:26.952 --> 00:07:29.244
+Put those three into the equation.
+
+159
+00:07:29.244 --> 00:07:32.953
+One times the chance of A A, plus zero times the chance
+
+160
+00:07:32.953 --> 00:07:35.852
+of B B, plus p times the chance of a split.
+
+161
+00:07:36.452 --> 00:07:37.438
+Now the numbers.
+
+162
+00:07:37.438 --> 00:07:42.062
+A A is four fifteenths, B B is three fifteenths, split is eight fifteenths.
+
+163
+00:07:42.662 --> 00:07:43.291
+Simplify.
+
+164
+00:07:43.291 --> 00:07:46.434
+One times four fifteenths is four fifteenths.
+
+165
+00:07:46.434 --> 00:07:48.391
+Zero times anything is zero.
+
+166
+00:07:48.391 --> 00:07:52.582
+And p times eight fifteenths we write as eight fifteenths p.
+
+167
+00:07:53.182 --> 00:07:54.260
+Now solve for p.
+
+168
+00:07:54.260 --> 00:07:56.416
+We want all the p's on the left.
+
+169
+00:07:56.416 --> 00:07:59.582
+So subtract eight fifteenths p from both sides.
+
+170
+00:08:00.182 --> 00:08:01.819
+Pull out p on the left.
+
+171
+00:08:01.819 --> 00:08:04.522
+Remember p is the same as one times p.
+
+172
+00:08:04.522 --> 00:08:07.582
+So one minus eight fifteenths, all times p.
+
+173
+00:08:08.182 --> 00:08:09.533
+Work out the bracket.
+
+174
+00:08:09.533 --> 00:08:11.592
+Write one as fifteen fifteenths.
+
+175
+00:08:11.592 --> 00:08:15.582
+Fifteen fifteenths minus eight fifteenths is seven fifteenths.
+
+176
+00:08:16.182 --> 00:08:19.122
+So seven fifteenths p equals four fifteenths.
+
+177
+00:08:19.722 --> 00:08:23.457
+To get p alone, divide both sides by seven fifteenths.
+
+178
+00:08:23.457 --> 00:08:28.991
+Dividing by a fraction means multiplying by its flip, which is fifteen sevenths.
+
+179
+00:08:28.991 --> 00:08:32.242
+So p is four fifteenths times fifteen sevenths.
+
+180
+00:08:32.842 --> 00:08:35.399
+Multiply the tops, four times fifteen.
+
+181
+00:08:35.399 --> 00:08:38.225
+Multiply the bottoms, fifteen times seven.
+
+182
+00:08:38.225 --> 00:08:41.656
+The fifteen is on top and on bottom, so it cancels.
+
+183
+00:08:41.656 --> 00:08:43.742
+We are left with four sevenths.
+
+184
+00:08:44.342 --> 00:08:49.207
+As a decimal, four divided by seven is about zero point five seven one.
+
+185
+00:08:49.207 --> 00:08:51.742
+A is a bit more likely to win than B.
+
+186
+00:08:52.342 --> 00:08:54.671
+A quick check, a nice way to see it.
+
+187
+00:08:54.671 --> 00:08:56.547
+Splits only restart the game.
+
+188
+00:08:56.547 --> 00:09:00.169
+So the game is really decided by the last pair, which is
+
+189
+00:09:00.169 --> 00:09:01.334
+either A A or B B.
+
+190
+00:09:01.334 --> 00:09:05.021
+A A has chance four fifteenths, B B has three fifteenths.
+
+191
+00:09:05.021 --> 00:09:08.320
+So A gets four out of those four plus three, seven.
+
+192
+00:09:08.920 --> 00:09:10.440
+So what did we just do?
+
+193
+00:09:10.440 --> 00:09:11.166
+Four moves.
+
+194
+00:09:11.166 --> 00:09:12.686
+One, name the answer p.
+
+195
+00:09:12.686 --> 00:09:15.461
+Two, split by the first pair, three cases.
+
+196
+00:09:15.461 --> 00:09:19.623
+Three, in the split case the game restarts, so p appears again.
+
+197
+00:09:19.623 --> 00:09:21.737
+Four, solve the little equation.
+
+198
+00:09:21.737 --> 00:09:23.917
+A wins with chance four sevenths.
+
+199
+00:09:24.517 --> 00:09:24.984
+Part B.
+
+200
+00:09:24.984 --> 00:09:27.450
+The expected number of points played.
+
+201
+00:09:27.450 --> 00:09:29.250
+First, what expected means.
+
+202
+00:09:29.250 --> 00:09:31.650
+It is the average over many repeats.
+
+203
+00:09:31.650 --> 00:09:36.050
+Example, say a number is two half the time and four half the time.
+
+204
+00:09:36.050 --> 00:09:39.984
+The average is two times one half plus four times one half,
+
+205
+00:09:39.984 --> 00:09:41.917
+which is one plus two, three.
+
+206
+00:09:42.517 --> 00:09:45.157
+Let capital N be the number of pairs played.
+
+207
+00:09:45.157 --> 00:09:49.417
+For example N is three if the third pair is the one that ends the game.
+
+208
+00:09:50.017 --> 00:09:54.278
+Each pair is two points, and the game ends only at the end of a pair.
+
+209
+00:09:54.278 --> 00:09:57.119
+So the number of points played is two times N.
+
+210
+00:09:57.119 --> 00:09:59.527
+For example, three pairs is six points.
+
+211
+00:10:00.127 --> 00:10:00.456
+Plan.
+
+212
+00:10:00.456 --> 00:10:05.121
+First find the distribution of N, which means how likely each value is.
+
+213
+00:10:05.121 --> 00:10:07.421
+Then use a formula for its average.
+
+214
+00:10:07.421 --> 00:10:10.773
+We start with the chance that a pair ends the game.
+
+215
+00:10:10.773 --> 00:10:14.716
+It ends the game on A A or on B B, so add those two chances.
+
+216
+00:10:14.716 --> 00:10:18.527
+Four fifteenths plus three fifteenths is seven fifteenths.
+
+217
+00:10:19.127 --> 00:10:22.739
+The chance a pair does not end the game is one minus that.
+
+218
+00:10:22.739 --> 00:10:26.600
+Fifteen fifteenths minus seven fifteenths is eight fifteenths.
+
+219
+00:10:26.600 --> 00:10:29.527
+It matches the chance of a split, as it should.
+
+220
+00:10:30.127 --> 00:10:34.376
+Every pair has the same two chances, because every pair starts afresh.
+
+221
+00:10:34.376 --> 00:10:40.931
+And the pairs are independent, because different pairs use different points, and the points are independent.
+
+222
+00:10:40.931 --> 00:10:44.027
+What pair one does tells us nothing about pair two.
+
+223
+00:10:44.627 --> 00:10:46.942
+So we are repeating independent tries.
+
+224
+00:10:46.942 --> 00:10:49.501
+Call a pair a success if it ends the game.
+
+225
+00:10:49.501 --> 00:10:52.059
+The chance of success is seven fifteenths.
+
+226
+00:10:52.059 --> 00:10:55.775
+And N is the number of the try where the first success comes.
+
+227
+00:10:55.775 --> 00:11:00.527
+Think of flipping a coin until you get the first head, and counting the flips.
+
+228
+00:11:01.127 --> 00:11:02.731
+Example, N equals three.
+
+229
+00:11:02.731 --> 00:11:05.739
+Split, split, then a pair that ends the game.
+
+230
+00:11:05.739 --> 00:11:08.346
+The pairs are independent, so multiply.
+
+231
+00:11:08.346 --> 00:11:12.557
+Eight fifteenths times eight fifteenths times seven fifteenths.
+
+232
+00:11:13.157 --> 00:11:14.532
+Same idea for any n.
+
+233
+00:11:14.532 --> 00:11:19.071
+The first n minus one pairs are splits, then pair n ends the game.
+
+234
+00:11:19.071 --> 00:11:24.779
+So the chance is eight fifteenths to the power n minus one, times seven fifteenths.
+
+235
+00:11:24.779 --> 00:11:28.217
+This works for n equal one, two, three, and so on.
+
+236
+00:11:28.817 --> 00:11:33.609
+Now find this on your cheat sheet, under Common discrete distributions.
+
+237
+00:11:33.609 --> 00:11:35.161
+It is called Geometric.
+
+238
+00:11:35.161 --> 00:11:39.818
+If each try succeeds with chance lowercase p, independently, and X is
+
+239
+00:11:39.818 --> 00:11:45.217
+the number of the first successful try, then X has the Geometric p distribution.
+
+240
+00:11:45.817 --> 00:11:50.082
+Its chance formula is p times one minus p, to the power
+
+241
+00:11:50.082 --> 00:11:53.572
+x minus one, for x equal one, two, and so on.
+
+242
+00:11:53.572 --> 00:11:57.217
+Here p x of x means the chance that X equals x.
+
+243
+00:11:57.817 --> 00:11:59.124
+Compare with ours.
+
+244
+00:11:59.124 --> 00:12:03.841
+Use p equal seven fifteenths, so one minus p is eight fifteenths.
+
+245
+00:12:03.841 --> 00:12:07.398
+Then p times one minus p to the power x minus one
+
+246
+00:12:07.398 --> 00:12:12.914
+is exactly seven fifteenths times eight fifteenths to the power n minus one.
+
+247
+00:12:12.914 --> 00:12:13.857
+Same formula.
+
+248
+00:12:14.457 --> 00:12:17.798
+So N is Geometric with chance seven fifteenths.
+
+249
+00:12:17.798 --> 00:12:20.357
+N can be one, two, three, and so on.
+
+250
+00:12:20.957 --> 00:12:25.272
+The same cheat sheet section gives the average of a Geometric.
+
+251
+00:12:25.272 --> 00:12:27.916
+The expected value of X is one over p.
+
+252
+00:12:27.916 --> 00:12:28.751
+Makes sense.
+
+253
+00:12:28.751 --> 00:12:32.857
+If success has chance one in ten, you wait about ten tries.
+
+254
+00:12:33.457 --> 00:12:35.542
+For us, p is seven fifteenths.
+
+255
+00:12:35.542 --> 00:12:37.767
+One divided by seven fifteenths.
+
+256
+00:12:37.767 --> 00:12:41.451
+Dividing by a fraction means multiplying by its flip.
+
+257
+00:12:41.451 --> 00:12:46.247
+So it is one times fifteen sevenths, which is fifteen sevenths, about
+
+258
+00:12:46.247 --> 00:12:47.985
+two point one four pairs.
+
+259
+00:12:48.585 --> 00:12:50.680
+But we want points, not pairs.
+
+260
+00:12:50.680 --> 00:12:51.867
+Points are two N.
+
+261
+00:12:51.867 --> 00:12:58.362
+Your cheat sheet has linearity of expectation, under Random variables, expectation, variance.
+
+262
+00:12:58.362 --> 00:13:02.343
+With one variable it says, the expected value of a X plus
+
+263
+00:13:02.343 --> 00:13:05.485
+b is a times the expected value of X, plus b.
+
+264
+00:13:06.085 --> 00:13:09.983
+Use it with X equal N, a equal two, and b equal zero.
+
+265
+00:13:09.983 --> 00:13:14.985
+So the expected value of two N is two times the expected value of N.
+
+266
+00:13:15.585 --> 00:13:17.200
+Put in fifteen sevenths.
+
+267
+00:13:17.200 --> 00:13:21.507
+Two times fifteen is thirty, so the answer is thirty over seven.
+
+268
+00:13:21.507 --> 00:13:26.015
+As a decimal, thirty divided by seven is about four point two nine.
+
+269
+00:13:26.615 --> 00:13:28.123
+So what did we just do?
+
+270
+00:13:28.123 --> 00:13:28.844
+Four moves.
+
+271
+00:13:28.844 --> 00:13:30.156
+One, count pairs, N.
+
+272
+00:13:30.156 --> 00:13:35.663
+Two, find that a pair ends the game with chance seven fifteenths, so N is Geometric.
+
+273
+00:13:35.663 --> 00:13:38.810
+Three, the average of a Geometric is one over p.
+
+274
+00:13:38.810 --> 00:13:41.695
+Four, double it, since a pair is two points.
+
+275
+00:13:42.295 --> 00:13:44.162
+How to spot this on the exam.
+
+276
+00:13:44.162 --> 00:13:47.638
+A game that must be won by two points, or chances that
+
+277
+00:13:47.638 --> 00:13:52.208
+alternate between two values, is a hint to group the points into pairs.
+
+278
+00:13:52.208 --> 00:13:53.431
+Here is the recipe.
+
+279
+00:13:54.031 --> 00:13:58.098
+Step one, find the three outcomes of one pair, and their chances.
+
+280
+00:13:58.098 --> 00:14:01.790
+Step two, a split restarts the game, so for a chance, write
+
+281
+00:14:01.790 --> 00:14:04.481
+an equation with p on both sides and solve.
+
+282
+00:14:04.481 --> 00:14:08.110
+Step three, for the length, a pair ends the game with some
+
+283
+00:14:08.110 --> 00:14:13.053
+chance, so the number of pairs is Geometric, with average one over that chance.
+
+284
+00:14:13.053 --> 00:14:15.431
+Step four, multiply by two for points.
+
+285
+00:14:16.031 --> 00:14:18.578
+A common mistake is forgetting to double.
+
+286
+00:14:18.578 --> 00:14:21.808
+Fifteen sevenths is the number of pairs, not points.
+
+287
+00:14:21.808 --> 00:14:24.479
+The answer for points is thirty over seven.
+

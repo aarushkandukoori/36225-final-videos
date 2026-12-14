@@ -1,0 +1,1426 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.578
+Okay, problem seventeen.
+
+2
+00:00:01.578 --> 00:00:02.498
+Take a breath.
+
+3
+00:00:02.498 --> 00:00:05.653
+We are going to do this one tiny step at a time,
+
+4
+00:00:05.653 --> 00:00:08.020
+as if you have never seen it before.
+
+5
+00:00:08.020 --> 00:00:09.400
+That is totally fine.
+
+6
+00:00:10.000 --> 00:00:11.908
+First, what is this problem about?
+
+7
+00:00:11.908 --> 00:00:14.042
+Picture a bus that comes to your stop.
+
+8
+00:00:14.042 --> 00:00:15.669
+You do not know its schedule.
+
+9
+00:00:15.669 --> 00:00:19.037
+All you know is that on average you wait twenty minutes, and
+
+10
+00:00:19.037 --> 00:00:21.900
+the waits are usually within a few minutes of that.
+
+11
+00:00:22.500 --> 00:00:26.299
+From just that, can we say anything sure about the chance that
+
+12
+00:00:26.299 --> 00:00:27.586
+the bus is very late?
+
+13
+00:00:27.586 --> 00:00:27.831
+Yes!
+
+14
+00:00:27.831 --> 00:00:31.139
+We can't get the exact chance, but we can get a number
+
+15
+00:00:31.139 --> 00:00:33.958
+that the chance is guaranteed not to go above.
+
+16
+00:00:33.958 --> 00:00:36.470
+That guaranteed number is called a bound.
+
+17
+00:00:37.070 --> 00:00:38.675
+Here is the real problem.
+
+18
+00:00:38.675 --> 00:00:40.537
+Capital X is a random number.
+
+19
+00:00:40.537 --> 00:00:44.389
+A random number is a number that comes out a bit differently
+
+20
+00:00:44.389 --> 00:00:46.187
+each time, like a dice roll.
+
+21
+00:00:46.187 --> 00:00:48.049
+We do not know its full rule.
+
+22
+00:00:48.049 --> 00:00:49.590
+We only know two things.
+
+23
+00:00:50.190 --> 00:00:50.464
+One.
+
+24
+00:00:50.464 --> 00:00:52.452
+Its expected value is twenty.
+
+25
+00:00:52.452 --> 00:00:55.674
+Expected value just means the long run average.
+
+26
+00:00:55.674 --> 00:01:01.090
+Roll it a million times, and the average of what you see would be about twenty.
+
+27
+00:01:01.690 --> 00:01:01.949
+Two.
+
+28
+00:01:01.949 --> 00:01:03.309
+Its variance is nine.
+
+29
+00:01:03.309 --> 00:01:08.618
+Variance measures the spread: how far the numbers usually wander from the average.
+
+30
+00:01:08.618 --> 00:01:12.243
+A small variance means the numbers stay close to twenty.
+
+31
+00:01:12.243 --> 00:01:14.639
+A big variance means they wander far.
+
+32
+00:01:15.239 --> 00:01:20.372
+Before we start, let me teach you five little words, so nothing surprises you later.
+
+33
+00:01:20.372 --> 00:01:21.533
+First, upper bound.
+
+34
+00:01:21.533 --> 00:01:25.139
+An upper bound is a number that the chance cannot go above.
+
+35
+00:01:25.739 --> 00:01:26.268
+Example.
+
+36
+00:01:26.268 --> 00:01:29.576
+If I say the chance of rain is at most one fourth,
+
+37
+00:01:29.576 --> 00:01:33.214
+then it could be one fourth, or one tenth, or zero, but
+
+38
+00:01:33.214 --> 00:01:35.000
+never more than one fourth.
+
+39
+00:01:35.000 --> 00:01:40.159
+The little symbol like a sideways V pointing left means less than or equal to.
+
+40
+00:01:40.759 --> 00:01:42.526
+A lower bound is the opposite.
+
+41
+00:01:42.526 --> 00:01:44.999
+It is a number the chance cannot go below.
+
+42
+00:01:44.999 --> 00:01:48.180
+If the chance of A is at least three fourths, it could
+
+43
+00:01:48.180 --> 00:01:50.359
+be three fourths or more, never less.
+
+44
+00:01:50.959 --> 00:01:51.700
+Second word.
+
+45
+00:01:51.700 --> 00:01:54.788
+A bound is called tight if it is close to the true
+
+46
+00:01:54.788 --> 00:01:57.011
+chance, and loose if it is far away.
+
+47
+00:01:57.011 --> 00:02:01.519
+Keep that in mind, because the end of this problem is about exactly that.
+
+48
+00:02:02.119 --> 00:02:02.833
+Third word.
+
+49
+00:02:02.833 --> 00:02:06.790
+The symbol with two straight bars, like this, means distance.
+
+50
+00:02:06.790 --> 00:02:07.764
+Absolute value.
+
+51
+00:02:07.764 --> 00:02:11.332
+It just throws away the minus sign, so it tells you how
+
+52
+00:02:11.332 --> 00:02:13.019
+far a number is from zero.
+
+53
+00:02:13.619 --> 00:02:17.849
+So when you see capital X minus twenty inside bars, that is
+
+54
+00:02:17.849 --> 00:02:20.000
+the distance from X to twenty.
+
+55
+00:02:20.000 --> 00:02:23.513
+It does not matter if X is above or below twenty.
+
+56
+00:02:23.513 --> 00:02:25.019
+It only asks how far.
+
+57
+00:02:25.619 --> 00:02:26.214
+Example.
+
+58
+00:02:26.214 --> 00:02:31.867
+If X is fourteen, then X minus twenty is minus six, and the distance is six.
+
+59
+00:02:31.867 --> 00:02:35.660
+If X is twenty six, then X minus twenty is six, and
+
+60
+00:02:35.660 --> 00:02:37.519
+the distance is also six.
+
+61
+00:02:38.119 --> 00:02:41.579
+So the distance being at least six means X is at most
+
+62
+00:02:41.579 --> 00:02:44.060
+fourteen, or X is at least twenty six.
+
+63
+00:02:44.060 --> 00:02:46.019
+It is far away on either side.
+
+64
+00:02:46.619 --> 00:02:47.437
+Fourth word.
+
+65
+00:02:47.437 --> 00:02:51.728
+An event is a statement that either happens or does not happen.
+
+66
+00:02:51.728 --> 00:02:55.339
+For example, X lands between fourteen and twenty six.
+
+67
+00:02:55.339 --> 00:02:57.519
+We write events in curly braces.
+
+68
+00:02:58.119 --> 00:03:01.504
+The complement of an event A means A does not happen.
+
+69
+00:03:01.504 --> 00:03:04.059
+We write it as A with a little c up top.
+
+70
+00:03:04.059 --> 00:03:07.316
+Every outcome is either in A, or in the complement.
+
+71
+00:03:07.316 --> 00:03:08.019
+Never both.
+
+72
+00:03:08.619 --> 00:03:09.397
+Fifth word.
+
+73
+00:03:09.397 --> 00:03:12.581
+Chance of an event is written P of the event.
+
+74
+00:03:12.581 --> 00:03:14.350
+P stands for probability.
+
+75
+00:03:14.350 --> 00:03:16.614
+It is a number from zero to one.
+
+76
+00:03:16.614 --> 00:03:17.816
+Zero means never.
+
+77
+00:03:17.816 --> 00:03:19.019
+One means always.
+
+78
+00:03:19.619 --> 00:03:21.274
+Now the two tools for today.
+
+79
+00:03:21.274 --> 00:03:25.411
+They are both on your cheat sheet, under the heading, Inequalities and
+
+80
+00:03:25.411 --> 00:03:27.183
+the weak law of large numbers.
+
+81
+00:03:27.183 --> 00:03:28.129
+Let's meet them.
+
+82
+00:03:28.729 --> 00:03:31.417
+The first tool is Chebyshev's inequality.
+
+83
+00:03:31.417 --> 00:03:35.286
+It says, for any number c bigger than zero, the chance that
+
+84
+00:03:35.286 --> 00:03:38.040
+X is c or more away from its mean mu is at
+
+85
+00:03:38.040 --> 00:03:40.269
+most sigma squared over c squared.
+
+86
+00:03:40.869 --> 00:03:43.084
+Mu is the Greek letter for the mean.
+
+87
+00:03:43.084 --> 00:03:44.930
+Sigma squared is the variance.
+
+88
+00:03:44.930 --> 00:03:48.252
+So mu is the average, and sigma squared is the spread.
+
+89
+00:03:48.252 --> 00:03:48.929
+Just names.
+
+90
+00:03:49.529 --> 00:03:52.257
+The second tool is Markov's inequality.
+
+91
+00:03:52.257 --> 00:03:56.803
+It works only if X is never negative, and a is a positive number.
+
+92
+00:03:56.803 --> 00:04:00.020
+Then the chance that X is a or more is at most
+
+93
+00:04:00.020 --> 00:04:01.559
+the mean divided by a.
+
+94
+00:04:02.159 --> 00:04:04.344
+Both give a sure cap on a chance.
+
+95
+00:04:04.344 --> 00:04:07.918
+We will use Chebyshev in part A, Markov in part B, and
+
+96
+00:04:07.918 --> 00:04:11.559
+the normal curve in part C to see how good the cap was.
+
+97
+00:04:12.159 --> 00:04:12.582
+Part A.
+
+98
+00:04:12.582 --> 00:04:13.729
+We want two things.
+
+99
+00:04:13.729 --> 00:04:16.869
+An upper bound for the chance that X is at least six
+
+100
+00:04:16.869 --> 00:04:20.311
+away from twenty, and a lower bound for the chance that X
+
+101
+00:04:20.311 --> 00:04:22.425
+is between fourteen and twenty six.
+
+102
+00:04:22.425 --> 00:04:24.297
+Let's do the upper bound first.
+
+103
+00:04:24.897 --> 00:04:25.440
+Step one.
+
+104
+00:04:25.440 --> 00:04:27.554
+Write down the two numbers we know.
+
+105
+00:04:27.554 --> 00:04:31.297
+The mean mu is twenty, and the variance sigma squared is nine.
+
+106
+00:04:31.897 --> 00:04:32.440
+Step two.
+
+107
+00:04:32.440 --> 00:04:33.284
+Pick the tool.
+
+108
+00:04:33.284 --> 00:04:36.722
+We know only the mean and the variance, and the chance is
+
+109
+00:04:36.722 --> 00:04:38.713
+about the distance from the mean.
+
+110
+00:04:38.713 --> 00:04:40.945
+That is exactly the job of Chebyshev.
+
+111
+00:04:40.945 --> 00:04:43.297
+Here it is again from your cheat sheet.
+
+112
+00:04:43.897 --> 00:04:44.578
+Step three.
+
+113
+00:04:44.578 --> 00:04:47.733
+Match our chance with the left side of the formula.
+
+114
+00:04:47.733 --> 00:04:49.775
+The twenty inside is the mean mu.
+
+115
+00:04:49.775 --> 00:04:53.797
+The number after the greater-or-equal sign is c, and that is six.
+
+116
+00:04:54.397 --> 00:04:55.072
+Step four.
+
+117
+00:04:55.072 --> 00:04:56.423
+Check the condition.
+
+118
+00:04:56.423 --> 00:04:58.786
+Chebyshev needs c bigger than zero.
+
+119
+00:04:58.786 --> 00:05:00.406
+Six is bigger than zero.
+
+120
+00:05:00.406 --> 00:05:02.297
+So we are allowed to use it.
+
+121
+00:05:02.897 --> 00:05:03.600
+Step five.
+
+122
+00:05:03.600 --> 00:05:07.328
+The formula has c squared on the bottom, so square c.
+
+123
+00:05:07.328 --> 00:05:09.297
+Six times six is thirty six.
+
+124
+00:05:09.897 --> 00:05:10.463
+Step six.
+
+125
+00:05:10.463 --> 00:05:14.927
+Put the variance nine on top, and c squared, thirty six, on the bottom.
+
+126
+00:05:15.527 --> 00:05:16.334
+Step seven.
+
+127
+00:05:16.334 --> 00:05:17.948
+Simplify the fraction.
+
+128
+00:05:17.948 --> 00:05:20.736
+Divide the top and the bottom by nine.
+
+129
+00:05:20.736 --> 00:05:22.791
+Nine divided by nine is one.
+
+130
+00:05:22.791 --> 00:05:25.359
+Thirty six divided by nine is four.
+
+131
+00:05:25.359 --> 00:05:29.027
+So it is one fourth, which is zero point two five.
+
+132
+00:05:29.627 --> 00:05:32.830
+So the chance that X is six or more away from twenty
+
+133
+00:05:32.830 --> 00:05:34.186
+is at most one fourth.
+
+134
+00:05:34.186 --> 00:05:35.664
+That is our upper bound.
+
+135
+00:05:36.264 --> 00:05:37.168
+In plain words.
+
+136
+00:05:37.168 --> 00:05:40.844
+We knew almost nothing about X, and we still can promise that
+
+137
+00:05:40.844 --> 00:05:45.664
+the chance of being that far from twenty is never more than twenty five percent.
+
+138
+00:05:46.264 --> 00:05:51.012
+Now the lower bound, for the chance that X is between fourteen and twenty six.
+
+139
+00:05:51.012 --> 00:05:55.394
+The plan is to rewrite this event, so it looks like the one we just did.
+
+140
+00:05:55.994 --> 00:05:56.705
+Step eight.
+
+141
+00:05:56.705 --> 00:05:59.292
+We subtract twenty from all three parts.
+
+142
+00:05:59.292 --> 00:06:03.496
+If you do the same thing to every part, the statement stays true.
+
+143
+00:06:03.496 --> 00:06:06.536
+Now it talks about how far X is above the mean.
+
+144
+00:06:06.536 --> 00:06:07.894
+Negative means below.
+
+145
+00:06:08.494 --> 00:06:09.198
+Step nine.
+
+146
+00:06:09.198 --> 00:06:10.747
+Work out the two ends.
+
+147
+00:06:10.747 --> 00:06:13.211
+Fourteen minus twenty is minus six.
+
+148
+00:06:13.211 --> 00:06:15.394
+Twenty six minus twenty is six.
+
+149
+00:06:15.994 --> 00:06:16.599
+Step ten.
+
+150
+00:06:16.599 --> 00:06:21.504
+Being between minus six and six means being less than six away from zero.
+
+151
+00:06:21.504 --> 00:06:24.394
+That is exactly what the distance bars say.
+
+152
+00:06:24.994 --> 00:06:27.594
+So X lands less than six away from twenty.
+
+153
+00:06:28.194 --> 00:06:29.043
+Step eleven.
+
+154
+00:06:29.043 --> 00:06:30.529
+Here is the key idea.
+
+155
+00:06:30.529 --> 00:06:34.846
+Less than six away is the exact opposite of six or more away.
+
+156
+00:06:34.846 --> 00:06:38.101
+Every outcome is one or the other, never both.
+
+157
+00:06:38.101 --> 00:06:39.799
+So it is the complement.
+
+158
+00:06:40.399 --> 00:06:41.137
+Step twelve.
+
+159
+00:06:41.137 --> 00:06:45.199
+On your cheat sheet, under Probability of events, there is a rule.
+
+160
+00:06:45.199 --> 00:06:48.214
+The chance of not A is one minus the chance of A.
+
+161
+00:06:48.214 --> 00:06:50.799
+Let A be the event, distance at least six.
+
+162
+00:06:51.399 --> 00:06:52.465
+Put in our event.
+
+163
+00:06:52.465 --> 00:06:56.479
+The chance of being between fourteen and twenty six is one minus
+
+164
+00:06:56.479 --> 00:06:58.799
+the chance of being six or more away.
+
+165
+00:06:59.399 --> 00:07:00.208
+Step thirteen.
+
+166
+00:07:00.208 --> 00:07:04.135
+We already know the chance we are subtracting is at most one fourth.
+
+167
+00:07:04.135 --> 00:07:05.637
+Think about it with money.
+
+168
+00:07:05.637 --> 00:07:08.698
+If you take away at most a quarter from a dollar, you
+
+169
+00:07:08.698 --> 00:07:11.124
+are left with at least seventy five cents.
+
+170
+00:07:11.124 --> 00:07:12.799
+Taking away less leaves more.
+
+171
+00:07:13.399 --> 00:07:14.263
+Step fourteen.
+
+172
+00:07:14.263 --> 00:07:19.509
+The left side is the chance of being between fourteen and twenty six, by step twelve.
+
+173
+00:07:19.509 --> 00:07:21.299
+So we can write it like this.
+
+174
+00:07:21.899 --> 00:07:22.810
+Step fifteen.
+
+175
+00:07:22.810 --> 00:07:23.441
+Subtract.
+
+176
+00:07:23.441 --> 00:07:25.263
+Write one as four fourths.
+
+177
+00:07:25.263 --> 00:07:30.799
+Four fourths minus one fourth is three fourths, which is zero point seven five.
+
+178
+00:07:31.399 --> 00:07:36.554
+So X lands between fourteen and twenty six with chance at least seventy five percent.
+
+179
+00:07:36.554 --> 00:07:38.009
+That is our lower bound.
+
+180
+00:07:38.609 --> 00:07:39.816
+Let's recap part A.
+
+181
+00:07:39.816 --> 00:07:41.277
+So what did we just do?
+
+182
+00:07:41.277 --> 00:07:42.039
+Three moves.
+
+183
+00:07:42.639 --> 00:07:43.192
+Move one.
+
+184
+00:07:43.192 --> 00:07:47.243
+We matched our chance to Chebyshev, mean twenty, c equals six, and
+
+185
+00:07:47.243 --> 00:07:49.269
+got an upper bound of one fourth.
+
+186
+00:07:49.869 --> 00:07:50.393
+Move two.
+
+187
+00:07:50.393 --> 00:07:54.349
+We turned the between event into the opposite of the far away event.
+
+188
+00:07:54.949 --> 00:07:55.578
+Move three.
+
+189
+00:07:55.578 --> 00:07:58.895
+We used one minus, and got a lower bound of three fourths.
+
+190
+00:07:59.495 --> 00:07:59.926
+Part B.
+
+191
+00:07:59.926 --> 00:08:02.513
+Now we also know that X is never negative.
+
+192
+00:08:02.513 --> 00:08:03.867
+Think of the bus wait.
+
+193
+00:08:03.867 --> 00:08:06.577
+You can't wait a negative number of minutes.
+
+194
+00:08:06.577 --> 00:08:10.395
+We want an upper bound for the chance that X is fifty or more.
+
+195
+00:08:10.995 --> 00:08:11.606
+Step one.
+
+196
+00:08:11.606 --> 00:08:15.343
+Markov's inequality, from the same cheat sheet section.
+
+197
+00:08:15.343 --> 00:08:19.895
+It only works if X is never negative, and the number a is positive.
+
+198
+00:08:20.495 --> 00:08:21.064
+Step two.
+
+199
+00:08:21.064 --> 00:08:23.341
+Match our chance with the left side.
+
+200
+00:08:23.341 --> 00:08:26.377
+The number after the greater-or-equal sign is a.
+
+201
+00:08:26.377 --> 00:08:27.895
+So lowercase a is fifty.
+
+202
+00:08:28.495 --> 00:08:29.257
+Step three.
+
+203
+00:08:29.257 --> 00:08:30.782
+Check both conditions.
+
+204
+00:08:30.782 --> 00:08:33.208
+X is at least zero, that was given.
+
+205
+00:08:33.208 --> 00:08:35.911
+And a equals fifty is bigger than zero.
+
+206
+00:08:35.911 --> 00:08:38.475
+Both are fine, so Markov can be used.
+
+207
+00:08:39.075 --> 00:08:39.703
+Step four.
+
+208
+00:08:39.703 --> 00:08:42.780
+Put the mean, E of X equals twenty, on top, and a
+
+209
+00:08:42.780 --> 00:08:44.475
+equals fifty on the bottom.
+
+210
+00:08:45.075 --> 00:08:45.851
+Step five.
+
+211
+00:08:45.851 --> 00:08:46.550
+Simplify.
+
+212
+00:08:46.550 --> 00:08:49.421
+Divide the top and the bottom by ten.
+
+213
+00:08:49.421 --> 00:08:51.672
+Twenty divided by ten is two.
+
+214
+00:08:51.672 --> 00:08:53.923
+Fifty divided by ten is five.
+
+215
+00:08:53.923 --> 00:08:55.475
+So it is two fifths.
+
+216
+00:08:56.075 --> 00:08:56.720
+Step six.
+
+217
+00:08:56.720 --> 00:08:57.653
+As a decimal.
+
+218
+00:08:57.653 --> 00:09:01.525
+Multiply the top and the bottom by two, to get tenths.
+
+219
+00:09:01.525 --> 00:09:04.752
+Two times two is four, five times two is ten.
+
+220
+00:09:04.752 --> 00:09:06.975
+Four tenths is zero point four.
+
+221
+00:09:07.575 --> 00:09:11.889
+So the chance that X is fifty or more is at most forty percent.
+
+222
+00:09:11.889 --> 00:09:17.025
+Recap: Markov needs X at least zero, then it is just the mean divided by a.
+
+223
+00:09:17.625 --> 00:09:18.097
+Part C.
+
+224
+00:09:18.097 --> 00:09:19.512
+Now we are told more.
+
+225
+00:09:19.512 --> 00:09:22.747
+X is normal, with mean twenty and variance nine.
+
+226
+00:09:22.747 --> 00:09:24.566
+A normal is the bell curve.
+
+227
+00:09:24.566 --> 00:09:28.610
+Most values pile up near the middle, and fewer and fewer sit
+
+228
+00:09:28.610 --> 00:09:30.025
+far out on the sides.
+
+229
+00:09:30.625 --> 00:09:33.236
+The squiggle means, has the distribution.
+
+230
+00:09:33.236 --> 00:09:36.675
+And in N of twenty comma nine, the first number is the
+
+231
+00:09:36.675 --> 00:09:39.478
+mean, and the second number is the variance.
+
+232
+00:09:39.478 --> 00:09:41.197
+Not the standard deviation.
+
+233
+00:09:41.197 --> 00:09:42.025
+The variance.
+
+234
+00:09:42.625 --> 00:09:46.098
+Because we know the exact shape now, we can find the exact
+
+235
+00:09:46.098 --> 00:09:48.792
+chance of being six or more away from twenty.
+
+236
+00:09:48.792 --> 00:09:52.025
+Then we compare it with Chebyshev's bound from part A.
+
+237
+00:09:52.625 --> 00:09:55.492
+Let me teach you the standard normal first.
+
+238
+00:09:55.492 --> 00:09:59.092
+Capital Z is a normal with mean zero and variance one.
+
+239
+00:09:59.092 --> 00:10:03.025
+It is the basic bell curve that everybody made a table for.
+
+240
+00:10:03.625 --> 00:10:07.715
+Phi of z, written with the Greek letter Phi, means the chance
+
+241
+00:10:07.715 --> 00:10:10.196
+that Z comes out at most lowercase z.
+
+242
+00:10:10.196 --> 00:10:10.732
+Example.
+
+243
+00:10:10.732 --> 00:10:14.487
+If Phi of one is zero point eight four, that means there
+
+244
+00:10:14.487 --> 00:10:18.174
+is an eighty four percent chance that Z is one or less.
+
+245
+00:10:18.774 --> 00:10:24.519
+These Phi values are in a table on your cheat sheet, called Standard normal c.d.f.
+
+246
+00:10:24.519 --> 00:10:27.531
+The table only has z from zero up to three.
+
+247
+00:10:27.531 --> 00:10:31.174
+We will see how to handle minus numbers in a moment.
+
+248
+00:10:31.774 --> 00:10:32.351
+Step one.
+
+249
+00:10:32.351 --> 00:10:35.367
+Read the two numbers in N of twenty comma nine.
+
+250
+00:10:35.367 --> 00:10:39.344
+The mean mu is twenty, and the variance sigma squared is nine.
+
+251
+00:10:39.944 --> 00:10:40.505
+Step two.
+
+252
+00:10:40.505 --> 00:10:45.113
+Take the square root of the variance to get the standard deviation, sigma.
+
+253
+00:10:45.113 --> 00:10:49.348
+The square root of nine is three, because three times three is nine.
+
+254
+00:10:49.348 --> 00:10:50.344
+Be careful here.
+
+255
+00:10:50.344 --> 00:10:53.084
+We will divide by sigma, three, not by nine.
+
+256
+00:10:53.684 --> 00:10:54.439
+Step three.
+
+257
+00:10:54.439 --> 00:10:58.419
+We want to turn X into Z, because the table is only for Z.
+
+258
+00:10:58.419 --> 00:11:04.320
+On your cheat sheet, under Common continuous distributions, Normal: subtract the mean,
+
+259
+00:11:04.320 --> 00:11:06.584
+divide by the standard deviation.
+
+260
+00:11:07.184 --> 00:11:10.084
+Put in mu equals twenty and sigma equals three.
+
+261
+00:11:10.684 --> 00:11:11.333
+Step four.
+
+262
+00:11:11.333 --> 00:11:15.808
+Our chance is about the distance, X minus twenty, being at least six.
+
+263
+00:11:15.808 --> 00:11:19.245
+We want a Z to appear, so divide both sides by three.
+
+264
+00:11:19.245 --> 00:11:23.590
+Dividing by a positive number keeps the sign pointing the same way.
+
+265
+00:11:24.190 --> 00:11:24.900
+Step five.
+
+266
+00:11:24.900 --> 00:11:26.603
+Work out the right side.
+
+267
+00:11:26.603 --> 00:11:28.590
+Six divided by three is two.
+
+268
+00:11:29.190 --> 00:11:29.807
+Step six.
+
+269
+00:11:29.807 --> 00:11:32.411
+We can move the three inside the bars.
+
+270
+00:11:32.411 --> 00:11:35.221
+Three is positive, so it changes nothing.
+
+271
+00:11:35.221 --> 00:11:35.769
+Example.
+
+272
+00:11:35.769 --> 00:11:39.744
+If X minus twenty is minus six, then the distance six over
+
+273
+00:11:39.744 --> 00:11:44.130
+three is two, and minus six over three has distance two as well.
+
+274
+00:11:44.130 --> 00:11:45.638
+Same answer both ways.
+
+275
+00:11:46.238 --> 00:11:46.994
+Step seven.
+
+276
+00:11:46.994 --> 00:11:50.638
+The inside of the bars is exactly Z, from step three.
+
+277
+00:11:51.238 --> 00:11:51.921
+Step eight.
+
+278
+00:11:51.921 --> 00:11:53.969
+Put steps four to seven together.
+
+279
+00:11:53.969 --> 00:11:56.638
+The chance we want is now a chance about Z.
+
+280
+00:11:57.238 --> 00:11:57.864
+Step nine.
+
+281
+00:11:57.864 --> 00:12:00.558
+What does distance at least two mean for Z?
+
+282
+00:12:00.558 --> 00:12:03.125
+It means Z is two or more away from zero.
+
+283
+00:12:03.125 --> 00:12:06.570
+Either at the far left end, called the left tail, or at
+
+284
+00:12:06.570 --> 00:12:09.138
+the far right end, called the right tail.
+
+285
+00:12:09.738 --> 00:12:10.293
+Step ten.
+
+286
+00:12:10.293 --> 00:12:12.944
+Z cannot be in both tails at the same time.
+
+287
+00:12:12.944 --> 00:12:16.272
+When events cannot happen together, their chances add.
+
+288
+00:12:16.272 --> 00:12:19.786
+That is on your cheat sheet, under Probability of events.
+
+289
+00:12:20.386 --> 00:12:22.272
+Let's do the left tail first.
+
+290
+00:12:22.272 --> 00:12:23.053
+Step eleven.
+
+291
+00:12:23.053 --> 00:12:26.371
+By the meaning of Phi, the chance that Z is at most
+
+292
+00:12:26.371 --> 00:12:28.322
+minus two is Phi of minus two.
+
+293
+00:12:28.922 --> 00:12:29.772
+Step twelve.
+
+294
+00:12:29.772 --> 00:12:31.969
+The table has no minus numbers.
+
+295
+00:12:31.969 --> 00:12:33.316
+So we use symmetry.
+
+296
+00:12:33.316 --> 00:12:35.655
+The bell curve is a mirror image.
+
+297
+00:12:35.655 --> 00:12:40.332
+On your cheat sheet, under Normal, Symmetry: Phi of minus z equals
+
+298
+00:12:40.332 --> 00:12:41.678
+one minus Phi of z.
+
+299
+00:12:41.678 --> 00:12:43.450
+Use it with z equals two.
+
+300
+00:12:44.050 --> 00:12:45.291
+Now the right tail.
+
+301
+00:12:45.291 --> 00:12:46.205
+Step thirteen.
+
+302
+00:12:46.205 --> 00:12:49.601
+Z at least two is the complement of Z less than two.
+
+303
+00:12:49.601 --> 00:12:52.540
+Chance of not A is one minus the chance of A.
+
+304
+00:12:53.140 --> 00:12:54.034
+Step fourteen.
+
+305
+00:12:54.034 --> 00:12:57.547
+For a normal, less than and less than or equal give the
+
+306
+00:12:57.547 --> 00:13:00.805
+same chance, because one exact point has no chance.
+
+307
+00:13:00.805 --> 00:13:04.765
+That is on your cheat sheet under Continuous random variables.
+
+308
+00:13:04.765 --> 00:13:06.170
+So this is Phi of two.
+
+309
+00:13:06.770 --> 00:13:07.646
+Step fifteen.
+
+310
+00:13:07.646 --> 00:13:10.208
+Both tails equal one minus Phi of two.
+
+311
+00:13:10.208 --> 00:13:12.298
+Put them into step ten and add.
+
+312
+00:13:12.298 --> 00:13:14.320
+That is two times the bracket.
+
+313
+00:13:14.920 --> 00:13:15.832
+Step sixteen.
+
+314
+00:13:15.832 --> 00:13:18.007
+Read Phi of two from the table.
+
+315
+00:13:18.007 --> 00:13:20.392
+Find two point zero in a z column.
+
+316
+00:13:20.392 --> 00:13:24.390
+The number next to it is zero point nine seven seven two.
+
+317
+00:13:24.990 --> 00:13:26.107
+Step seventeen.
+
+318
+00:13:26.107 --> 00:13:28.491
+Subtract inside the parentheses.
+
+319
+00:13:28.491 --> 00:13:34.078
+One minus zero point nine seven seven two is zero point zero two two eight.
+
+320
+00:13:34.678 --> 00:13:35.761
+Step eighteen.
+
+321
+00:13:35.761 --> 00:13:36.998
+Multiply by two.
+
+322
+00:13:36.998 --> 00:13:42.644
+Two times zero point zero two two eight is zero point zero four five six.
+
+323
+00:13:42.644 --> 00:13:44.578
+That is the exact chance.
+
+324
+00:13:45.178 --> 00:13:46.179
+Step nineteen.
+
+325
+00:13:46.179 --> 00:13:46.752
+Compare.
+
+326
+00:13:46.752 --> 00:13:50.614
+Chebyshev's bound from part A was zero point two five.
+
+327
+00:13:50.614 --> 00:13:54.119
+The true chance is zero point zero four five six.
+
+328
+00:13:54.119 --> 00:13:56.766
+That is more than five times smaller.
+
+329
+00:13:56.766 --> 00:14:00.915
+Five times zero point zero four five six is zero point two
+
+330
+00:14:00.915 --> 00:14:04.634
+two eight, which is still below zero point two five.
+
+331
+00:14:05.234 --> 00:14:06.312
+Why so far apart?
+
+332
+00:14:06.312 --> 00:14:11.068
+Chebyshev has to work for every possible shape with this mean and variance.
+
+333
+00:14:11.068 --> 00:14:13.858
+So it must be safe even for the worst shape.
+
+334
+00:14:13.858 --> 00:14:15.634
+That makes it a loose bound.
+
+335
+00:14:16.234 --> 00:14:17.018
+Step twenty.
+
+336
+00:14:17.018 --> 00:14:19.891
+The same goes for the lower bound in part A.
+
+337
+00:14:19.891 --> 00:14:25.180
+The chance of being between fourteen and twenty six is one minus the true chance.
+
+338
+00:14:25.180 --> 00:14:30.143
+That is zero point nine five four four, far above Chebyshev's three fourths.
+
+339
+00:14:30.743 --> 00:14:32.214
+Let's recap part C.
+
+340
+00:14:32.214 --> 00:14:33.143
+Three moves.
+
+341
+00:14:33.743 --> 00:14:37.917
+Move one, turn X into Z by subtracting the mean and dividing
+
+342
+00:14:37.917 --> 00:14:40.143
+by the standard deviation three.
+
+343
+00:14:40.743 --> 00:14:44.711
+Move two, split into two tails, and use symmetry and one minus.
+
+344
+00:14:45.311 --> 00:14:50.211
+Move three, read the table, and finish, zero point zero four five six.
+
+345
+00:14:50.811 --> 00:14:52.935
+How to spot this type on the exam.
+
+346
+00:14:52.935 --> 00:14:56.495
+If you are told only the mean and the variance, and asked
+
+347
+00:14:56.495 --> 00:14:59.992
+for a bound on how far from the mean, that is Chebyshev.
+
+348
+00:14:59.992 --> 00:15:04.801
+If X is never negative and the question is about X being big, that is Markov.
+
+349
+00:15:05.401 --> 00:15:08.430
+Here is the recipe, for Chebyshev, in four steps.
+
+350
+00:15:09.030 --> 00:15:10.309
+One common mistake.
+
+351
+00:15:10.309 --> 00:15:13.135
+Mixing up variance and standard deviation.
+
+352
+00:15:13.135 --> 00:15:16.365
+In N of twenty comma nine, nine is the variance.
+
+353
+00:15:16.365 --> 00:15:20.066
+When you standardize, divide by the square root, three.
+
+354
+00:15:20.066 --> 00:15:23.430
+And in Chebyshev, use sigma squared, nine, on top.
+
+355
+00:15:24.030 --> 00:15:24.830
+You did great.
+
+356
+00:15:24.830 --> 00:15:28.430
+Take it one step at a time, and this problem is just a pattern.
+

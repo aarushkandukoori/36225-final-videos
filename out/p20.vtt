@@ -1,0 +1,1338 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.200
+Hi.
+
+2
+00:00:00.200 --> 00:00:03.933
+We will do this one from zero, one small step at a time.
+
+3
+00:00:03.933 --> 00:00:05.533
+First, what is it about?
+
+4
+00:00:05.533 --> 00:00:07.067
+Picture a quiet street.
+
+5
+00:00:07.067 --> 00:00:09.267
+Each day some cars drive down it.
+
+6
+00:00:09.267 --> 00:00:11.400
+Some days a few, some days more.
+
+7
+00:00:12.000 --> 00:00:14.987
+The number of cars in one day is a random count, and
+
+8
+00:00:14.987 --> 00:00:19.065
+it follows something called a Poisson distribution with parameter four.
+
+9
+00:00:19.065 --> 00:00:21.477
+We will learn what that means in a minute.
+
+10
+00:00:21.477 --> 00:00:23.430
+The days do not affect each other.
+
+11
+00:00:24.030 --> 00:00:25.711
+We watch four hundred days.
+
+12
+00:00:25.711 --> 00:00:28.700
+Then we take the average number of cars per day.
+
+13
+00:00:28.700 --> 00:00:30.505
+That average is called X bar.
+
+14
+00:00:30.505 --> 00:00:33.930
+Add up the four hundred counts, divide by four hundred.
+
+15
+00:00:34.530 --> 00:00:35.934
+There are four parts.
+
+16
+00:00:35.934 --> 00:00:38.874
+Part A, find the mean and variance of X bar.
+
+17
+00:00:38.874 --> 00:00:42.483
+Part B, find a chance using the central limit theorem.
+
+18
+00:00:42.483 --> 00:00:47.095
+Part C, the same kind of chance, plus a second tool called Chebyshev.
+
+19
+00:00:47.095 --> 00:00:50.570
+Part D, what happens if we watch more and more days.
+
+20
+00:00:51.170 --> 00:00:52.833
+The big idea for all of it.
+
+21
+00:00:52.833 --> 00:00:55.667
+First find the middle and the spread of X bar.
+
+22
+00:00:55.667 --> 00:00:58.070
+Everything else uses those two numbers.
+
+23
+00:00:58.670 --> 00:00:59.118
+Part A.
+
+24
+00:00:59.118 --> 00:01:01.614
+We want the mean and variance of X bar.
+
+25
+00:01:01.614 --> 00:01:03.278
+First, a few tiny lessons.
+
+26
+00:01:03.278 --> 00:01:07.758
+The mean of a number, written E of something, is its long run average.
+
+27
+00:01:07.758 --> 00:01:13.070
+If you repeated the day many times, the mean is where the counts would average out.
+
+28
+00:01:13.670 --> 00:01:17.816
+The variance, written V of Y, tells how spread out the number is.
+
+29
+00:01:17.816 --> 00:01:20.049
+Big variance means it jumps around.
+
+30
+00:01:20.049 --> 00:01:23.174
+Small variance means it sticks close to its mean.
+
+31
+00:01:23.174 --> 00:01:24.961
+It is written sigma squared.
+
+32
+00:01:24.961 --> 00:01:26.619
+Sigma is the Greek letter.
+
+33
+00:01:27.219 --> 00:01:31.597
+The S D, or standard deviation, is the square root of the variance.
+
+34
+00:01:31.597 --> 00:01:34.276
+It is the typical distance from the mean.
+
+35
+00:01:34.276 --> 00:01:39.307
+On your cheat sheet, under Random variables, expectation, variance, it is the
+
+36
+00:01:39.307 --> 00:01:40.744
+square root of V of X.
+
+37
+00:01:41.344 --> 00:01:42.142
+Now Poisson.
+
+38
+00:01:42.142 --> 00:01:45.935
+A Poisson is a random count, zero, one, two, three and so
+
+39
+00:01:45.935 --> 00:01:47.399
+on, like cars per day.
+
+40
+00:01:47.399 --> 00:01:49.594
+It has one setting called lambda.
+
+41
+00:01:49.594 --> 00:01:54.851
+On your cheat sheet, under Common discrete distributions, for a Poisson lambda,
+
+42
+00:01:54.851 --> 00:01:58.244
+the mean is lambda and the variance is also lambda.
+
+43
+00:01:58.844 --> 00:02:00.130
+Let us name things.
+
+44
+00:02:00.130 --> 00:02:02.769
+X sub i is the number of cars on day i.
+
+45
+00:02:02.769 --> 00:02:04.663
+There are four hundred days.
+
+46
+00:02:04.663 --> 00:02:10.144
+And the days are i i d, which means independent, and all following the same rule.
+
+47
+00:02:10.144 --> 00:02:11.430
+Here, Poisson four.
+
+48
+00:02:12.030 --> 00:02:12.577
+Step one.
+
+49
+00:02:12.577 --> 00:02:13.794
+The mean of one day.
+
+50
+00:02:13.794 --> 00:02:16.957
+For Poisson, the mean is lambda, and lambda is four.
+
+51
+00:02:16.957 --> 00:02:17.930
+We call this mu.
+
+52
+00:02:18.530 --> 00:02:19.103
+Step two.
+
+53
+00:02:19.103 --> 00:02:20.631
+The variance of one day.
+
+54
+00:02:20.631 --> 00:02:25.280
+Same line of the cheat sheet, the variance is also lambda, which is four.
+
+55
+00:02:25.280 --> 00:02:26.999
+We call this sigma squared.
+
+56
+00:02:27.599 --> 00:02:28.669
+Now the average.
+
+57
+00:02:28.669 --> 00:02:33.954
+Remember, X bar is the sum of the four hundred counts, divided by four hundred.
+
+58
+00:02:33.954 --> 00:02:37.499
+The number of days is called n, so n is four hundred.
+
+59
+00:02:38.099 --> 00:02:38.854
+Step three.
+
+60
+00:02:38.854 --> 00:02:40.090
+The mean of X bar.
+
+61
+00:02:40.090 --> 00:02:44.073
+On your cheat sheet, under Sums of i i d random variables,
+
+62
+00:02:44.073 --> 00:02:47.712
+C L T, the mean of an average of n values is just mu.
+
+63
+00:02:47.712 --> 00:02:51.558
+The average of many days has the same middle as one day.
+
+64
+00:02:51.558 --> 00:02:52.519
+So it is four.
+
+65
+00:02:53.119 --> 00:02:53.803
+Step four.
+
+66
+00:02:53.803 --> 00:02:55.306
+The variance of X bar.
+
+67
+00:02:55.306 --> 00:02:56.195
+Same section.
+
+68
+00:02:56.195 --> 00:03:00.159
+The variance of the average is sigma squared divided by n.
+
+69
+00:03:00.159 --> 00:03:05.149
+Averages wobble less than single days, because highs and lows cancel out.
+
+70
+00:03:05.749 --> 00:03:09.226
+Put in sigma squared equals four, and n equals four hundred.
+
+71
+00:03:09.826 --> 00:03:10.465
+Simplify.
+
+72
+00:03:10.465 --> 00:03:13.163
+Divide the top and the bottom by four.
+
+73
+00:03:13.163 --> 00:03:15.150
+Four divided by four is one.
+
+74
+00:03:15.150 --> 00:03:18.274
+Four hundred divided by four is one hundred.
+
+75
+00:03:18.874 --> 00:03:22.372
+One over one hundred, as a decimal, is point zero one.
+
+76
+00:03:22.972 --> 00:03:24.289
+That answers part A.
+
+77
+00:03:24.289 --> 00:03:28.372
+The mean of X bar is four, and the variance is point zero one.
+
+78
+00:03:28.972 --> 00:03:31.968
+Parts B and C will need the S D of X bar.
+
+79
+00:03:31.968 --> 00:03:34.891
+It is the square root of point zero one.
+
+80
+00:03:34.891 --> 00:03:38.618
+Check, point one times point one is point zero one.
+
+81
+00:03:38.618 --> 00:03:40.372
+So the S D is point one.
+
+82
+00:03:40.972 --> 00:03:43.265
+So what did we just do in part A?
+
+83
+00:03:43.265 --> 00:03:43.682
+Recap.
+
+84
+00:03:43.682 --> 00:03:47.572
+One day is Poisson four, so mean four and variance four.
+
+85
+00:03:47.572 --> 00:03:49.865
+The average keeps the mean, four.
+
+86
+00:03:49.865 --> 00:03:53.825
+The average divides the variance by n, so point zero one.
+
+87
+00:03:53.825 --> 00:03:55.562
+And its S D is point one.
+
+88
+00:03:56.162 --> 00:03:56.636
+Part B.
+
+89
+00:03:56.636 --> 00:04:01.109
+We want the chance that X bar is less than three point eight five.
+
+90
+00:04:01.109 --> 00:04:02.939
+A little mini lesson first.
+
+91
+00:04:02.939 --> 00:04:06.733
+The central limit theorem says, an average of many i i d
+
+92
+00:04:06.733 --> 00:04:08.902
+numbers is roughly a bell curve.
+
+93
+00:04:08.902 --> 00:04:12.290
+A bell curve is also called a normal distribution.
+
+94
+00:04:12.890 --> 00:04:15.692
+A normal is written N of mean comma variance.
+
+95
+00:04:15.692 --> 00:04:19.803
+The first number is the middle, the second number is the variance.
+
+96
+00:04:19.803 --> 00:04:23.290
+Careful, the second number is the variance, not the S D.
+
+97
+00:04:23.890 --> 00:04:25.423
+First check it applies.
+
+98
+00:04:25.423 --> 00:04:29.157
+The rule of thumb is we need at least thirty values, and
+
+99
+00:04:29.157 --> 00:04:30.423
+they must be i i d.
+
+100
+00:04:30.423 --> 00:04:34.957
+We have four hundred days, far above thirty, and the days are i i d.
+
+101
+00:04:34.957 --> 00:04:35.290
+Good.
+
+102
+00:04:35.890 --> 00:04:39.937
+On your cheat sheet, same section, for large n the average is
+
+103
+00:04:39.937 --> 00:04:43.917
+about normal with mean mu and variance sigma squared over n.
+
+104
+00:04:43.917 --> 00:04:47.831
+Put in mu equals four and sigma squared over n equals point
+
+105
+00:04:47.831 --> 00:04:49.290
+zero one, from part A.
+
+106
+00:04:49.890 --> 00:04:53.919
+Because the second number is the variance, we take its square root
+
+107
+00:04:53.919 --> 00:04:54.835
+to get the S D.
+
+108
+00:04:54.835 --> 00:04:55.934
+That is point one.
+
+109
+00:04:55.934 --> 00:04:57.826
+This is what we will divide by.
+
+110
+00:04:58.426 --> 00:05:00.513
+Mini lesson on standardizing.
+
+111
+00:05:00.513 --> 00:05:05.478
+The table only knows one bell curve, the standard normal, with middle
+
+112
+00:05:05.478 --> 00:05:06.702
+zero and S D one.
+
+113
+00:05:06.702 --> 00:05:07.781
+It is called Z.
+
+114
+00:05:07.781 --> 00:05:10.588
+To use the table, we turn X bar into Z.
+
+115
+00:05:10.588 --> 00:05:13.826
+We subtract the mean, then divide by the S D.
+
+116
+00:05:14.426 --> 00:05:16.122
+Let us do it on our event.
+
+117
+00:05:16.122 --> 00:05:18.665
+X bar less than three point eight five.
+
+118
+00:05:18.665 --> 00:05:21.730
+First subtract the mean, four, from both sides.
+
+119
+00:05:21.730 --> 00:05:25.903
+We do the same thing to both sides, so the statement stays true.
+
+120
+00:05:26.503 --> 00:05:28.057
+Work out the right side.
+
+121
+00:05:28.057 --> 00:05:32.588
+Four is bigger than three point eight five, so the answer is negative.
+
+122
+00:05:32.588 --> 00:05:35.954
+Four minus three point eight five is point one five.
+
+123
+00:05:35.954 --> 00:05:39.903
+So three point eight five minus four is minus point one five.
+
+124
+00:05:40.503 --> 00:05:43.860
+Second, divide both sides by the S D, point one.
+
+125
+00:05:43.860 --> 00:05:46.308
+Not by the variance point zero one.
+
+126
+00:05:46.308 --> 00:05:51.063
+Dividing by a positive number keeps the less than sign the same way.
+
+127
+00:05:51.663 --> 00:05:53.320
+Work out the right side.
+
+128
+00:05:53.320 --> 00:05:57.533
+Multiply top and bottom by one hundred to clear the decimals.
+
+129
+00:05:57.533 --> 00:06:01.400
+Minus point one five times one hundred is minus fifteen.
+
+130
+00:06:01.400 --> 00:06:03.817
+Point one times one hundred is ten.
+
+131
+00:06:03.817 --> 00:06:07.063
+Minus fifteen over ten is minus one point five.
+
+132
+00:06:07.663 --> 00:06:12.111
+So the two statements say the same thing, and they have the same chance.
+
+133
+00:06:12.111 --> 00:06:15.817
+The chance that X bar is below three point eight five equals
+
+134
+00:06:15.817 --> 00:06:20.203
+the chance that the standardized average is below minus one point five.
+
+135
+00:06:20.803 --> 00:06:23.396
+Now swap the standardized average for Z.
+
+136
+00:06:23.396 --> 00:06:26.379
+That is allowed because X bar is about normal.
+
+137
+00:06:26.379 --> 00:06:29.166
+From here on, we write approximately equal.
+
+138
+00:06:29.166 --> 00:06:33.315
+Also, we are told to use no continuity correction in this class,
+
+139
+00:06:33.315 --> 00:06:35.779
+so no plus or minus one half anywhere.
+
+140
+00:06:36.379 --> 00:06:37.340
+One small fact.
+
+141
+00:06:37.340 --> 00:06:42.467
+For a continuous bell curve, the chance of landing exactly on one point is zero.
+
+142
+00:06:42.467 --> 00:06:45.415
+So less than and at most give the same chance.
+
+143
+00:06:45.415 --> 00:06:46.761
+We can write at most.
+
+144
+00:06:46.761 --> 00:06:52.336
+This is on your cheat sheet under Continuous random variables, endpoints do not matter.
+
+145
+00:06:52.936 --> 00:06:54.719
+Now a mini lesson on Phi.
+
+146
+00:06:54.719 --> 00:06:58.570
+Capital Phi of z means the chance that Z is at most z.
+
+147
+00:06:58.570 --> 00:07:02.492
+Example, if Phi of one is point eight four, there is an
+
+148
+00:07:02.492 --> 00:07:05.630
+eighty four percent chance Z is at most one.
+
+149
+00:07:05.630 --> 00:07:10.336
+The table at the end of your cheat sheet is Standard normal c d f.
+
+150
+00:07:10.936 --> 00:07:14.532
+So the chance Z is at most minus one point five is
+
+151
+00:07:14.532 --> 00:07:16.546
+Phi of minus one point five.
+
+152
+00:07:17.146 --> 00:07:17.730
+Problem.
+
+153
+00:07:17.730 --> 00:07:20.209
+The table only has z from zero up.
+
+154
+00:07:20.209 --> 00:07:21.668
+Not negative values.
+
+155
+00:07:21.668 --> 00:07:23.127
+The fix is symmetry.
+
+156
+00:07:23.127 --> 00:07:26.263
+A bell curve is a mirror image around zero.
+
+157
+00:07:26.263 --> 00:07:32.025
+On your cheat sheet, under Common continuous distributions, Normal, it says Phi
+
+158
+00:07:32.025 --> 00:07:34.724
+of minus z equals one minus Phi of z.
+
+159
+00:07:35.324 --> 00:07:37.734
+Use it with z equal to one point five.
+
+160
+00:07:38.334 --> 00:07:39.595
+Now read the table.
+
+161
+00:07:39.595 --> 00:07:41.850
+Find one point five in a z column.
+
+162
+00:07:41.850 --> 00:07:45.234
+The number beside it is point nine three three two.
+
+163
+00:07:45.834 --> 00:07:46.441
+Subtract.
+
+164
+00:07:46.441 --> 00:07:50.824
+One minus point nine three three two is point zero six six eight.
+
+165
+00:07:51.424 --> 00:07:53.746
+So what did we just do in part B?
+
+166
+00:07:53.746 --> 00:07:54.169
+Recap.
+
+167
+00:07:54.169 --> 00:07:55.998
+Say X bar is about normal.
+
+168
+00:07:55.998 --> 00:07:59.728
+Standardize, subtract the mean and divide by the S D.
+
+169
+00:07:59.728 --> 00:08:02.824
+Use Phi, and fix the negative with symmetry.
+
+170
+00:08:03.424 --> 00:08:03.897
+Part C.
+
+171
+00:08:03.897 --> 00:08:08.760
+We want the chance that X bar is at least point one five away from four.
+
+172
+00:08:08.760 --> 00:08:10.922
+A mini lesson on absolute value.
+
+173
+00:08:10.922 --> 00:08:15.447
+The bars around a number mean its distance from zero, with no sign.
+
+174
+00:08:15.447 --> 00:08:18.960
+So the absolute value of X bar minus four is how far
+
+175
+00:08:18.960 --> 00:08:21.324
+X bar is from four, on either side.
+
+176
+00:08:21.924 --> 00:08:26.838
+So the event says the average is at least point one five away from four.
+
+177
+00:08:26.838 --> 00:08:28.066
+That is two sided.
+
+178
+00:08:28.066 --> 00:08:29.499
+First find the edges.
+
+179
+00:08:29.499 --> 00:08:33.048
+Four minus point one five is three point eight five.
+
+180
+00:08:33.048 --> 00:08:36.324
+Four plus point one five is four point one five.
+
+181
+00:08:36.924 --> 00:08:40.486
+So the average is too low, three point eight five or less,
+
+182
+00:08:40.486 --> 00:08:43.004
+or too high, four point one five or more.
+
+183
+00:08:43.604 --> 00:08:44.732
+Now standardize.
+
+184
+00:08:44.732 --> 00:08:48.045
+The four is already subtracted inside the bars.
+
+185
+00:08:48.045 --> 00:08:50.865
+Divide both sides by the S D, point one.
+
+186
+00:08:50.865 --> 00:08:56.504
+Dividing by a positive number keeps the greater than or equal sign the same way.
+
+187
+00:08:57.104 --> 00:08:58.693
+Work out the right side.
+
+188
+00:08:58.693 --> 00:09:01.805
+Multiply the top and the bottom by one hundred.
+
+189
+00:09:01.805 --> 00:09:04.122
+Fifteen over ten is one point five.
+
+190
+00:09:04.722 --> 00:09:10.216
+Point one is positive, so we can move it inside the bars without changing anything.
+
+191
+00:09:10.216 --> 00:09:14.122
+The inside is exactly the standardized average from part B.
+
+192
+00:09:14.722 --> 00:09:18.327
+So the two statements say the same thing, and the chance is the same.
+
+193
+00:09:18.927 --> 00:09:22.283
+By the C L T, swap in Z, the standard normal.
+
+194
+00:09:22.283 --> 00:09:23.327
+Approximately.
+
+195
+00:09:23.927 --> 00:09:25.916
+Now split into the two tails.
+
+196
+00:09:25.916 --> 00:09:29.002
+The tails are the far ends of the bell curve.
+
+197
+00:09:29.002 --> 00:09:32.637
+Absolute Z at least one point five means Z is at most
+
+198
+00:09:32.637 --> 00:09:36.341
+minus one point five, or Z is at least one point five.
+
+199
+00:09:36.341 --> 00:09:39.564
+They cannot both happen, so we add the chances.
+
+200
+00:09:40.164 --> 00:09:43.269
+The left tail is Phi of minus one point five.
+
+201
+00:09:43.269 --> 00:09:44.925
+We found that in part B.
+
+202
+00:09:44.925 --> 00:09:47.064
+It is point zero six six eight.
+
+203
+00:09:47.664 --> 00:09:48.627
+The right tail.
+
+204
+00:09:48.627 --> 00:09:52.990
+At least one point five is the opposite of less than one point five.
+
+205
+00:09:52.990 --> 00:09:57.289
+On your cheat sheet, under Probability of events, the chance of the
+
+206
+00:09:57.289 --> 00:09:59.406
+opposite is one minus the chance.
+
+207
+00:09:59.406 --> 00:10:02.614
+So one minus the chance Z is below one point five.
+
+208
+00:10:03.214 --> 00:10:07.954
+Put in Phi of one point five, point nine three three two, from the table.
+
+209
+00:10:07.954 --> 00:10:12.174
+One minus point nine three three two is point zero six six eight.
+
+210
+00:10:12.774 --> 00:10:13.810
+Add both tails.
+
+211
+00:10:13.810 --> 00:10:17.333
+They are equal because the bell curve is symmetric.
+
+212
+00:10:17.333 --> 00:10:21.270
+Point zero six six eight plus point zero six six eight is
+
+213
+00:10:21.270 --> 00:10:26.174
+two times point zero six six eight, which is point one three three six.
+
+214
+00:10:26.774 --> 00:10:29.627
+So what did we just do in the CLT half?
+
+215
+00:10:29.627 --> 00:10:30.066
+Recap.
+
+216
+00:10:30.066 --> 00:10:32.480
+Turn the distance into two edges.
+
+217
+00:10:32.480 --> 00:10:33.358
+Standardize.
+
+218
+00:10:33.358 --> 00:10:35.333
+Split into two equal tails.
+
+219
+00:10:35.333 --> 00:10:35.992
+Add them.
+
+220
+00:10:35.992 --> 00:10:37.674
+About thirteen percent.
+
+221
+00:10:38.274 --> 00:10:41.463
+Now the second half of part C, the Chebyshev bound.
+
+222
+00:10:41.463 --> 00:10:42.213
+Mini lesson.
+
+223
+00:10:42.213 --> 00:10:47.778
+Chebyshev's inequality gives a guaranteed cap on the chance of landing far from the mean.
+
+224
+00:10:47.778 --> 00:10:51.842
+It needs only the mean and the variance, nothing about the shape.
+
+225
+00:10:52.442 --> 00:10:57.073
+On your cheat sheet, under Inequalities and the weak law of large numbers.
+
+226
+00:10:57.073 --> 00:11:00.827
+If a number has mean mu and variance sigma squared, then for
+
+227
+00:11:00.827 --> 00:11:04.081
+any c above zero, the chance of being c or more away
+
+228
+00:11:04.081 --> 00:11:07.460
+from the mean is at most sigma squared over c squared.
+
+229
+00:11:08.060 --> 00:11:10.460
+We use it on X bar, in place of X.
+
+230
+00:11:10.460 --> 00:11:14.554
+So mu becomes the mean of X bar, and sigma squared becomes
+
+231
+00:11:14.554 --> 00:11:16.107
+the variance of X bar.
+
+232
+00:11:16.107 --> 00:11:20.625
+Careful, that is point zero one, not one day's variance of four.
+
+233
+00:11:21.225 --> 00:11:25.372
+Put in the mean four and the variance point zero one from part A.
+
+234
+00:11:25.372 --> 00:11:28.625
+And c is point one five, the distance in our event.
+
+235
+00:11:29.225 --> 00:11:30.784
+Square point one five.
+
+236
+00:11:30.784 --> 00:11:33.689
+Fifteen times fifteen is two twenty five.
+
+237
+00:11:33.689 --> 00:11:38.082
+Point one five has two decimal places, so the square has four.
+
+238
+00:11:38.082 --> 00:11:41.625
+Point one five squared is point zero two two five.
+
+239
+00:11:42.225 --> 00:11:43.647
+Put it in the bottom.
+
+240
+00:11:43.647 --> 00:11:46.625
+Point zero one over point zero two two five.
+
+241
+00:11:47.225 --> 00:11:48.602
+Clear the decimals.
+
+242
+00:11:48.602 --> 00:11:53.241
+Point zero two two five has four decimal places, so multiply the
+
+243
+00:11:53.241 --> 00:11:55.777
+top and the bottom by ten thousand.
+
+244
+00:11:55.777 --> 00:11:59.329
+Point zero one times ten thousand is one hundred.
+
+245
+00:11:59.329 --> 00:12:03.822
+Point zero two two five times ten thousand is two twenty five.
+
+246
+00:12:04.422 --> 00:12:05.049
+Simplify.
+
+247
+00:12:05.049 --> 00:12:08.182
+Divide the top and the bottom by twenty five.
+
+248
+00:12:08.182 --> 00:12:11.176
+One hundred divided by twenty five is four.
+
+249
+00:12:11.176 --> 00:12:14.448
+Two twenty five divided by twenty five is nine.
+
+250
+00:12:15.048 --> 00:12:19.464
+As a decimal, four divided by nine is point four four four, repeating.
+
+251
+00:12:20.064 --> 00:12:21.146
+Compare the two.
+
+252
+00:12:21.146 --> 00:12:24.324
+The C L T says about point one three three six.
+
+253
+00:12:24.324 --> 00:12:27.300
+Chebyshev says at most point four four four.
+
+254
+00:12:27.300 --> 00:12:28.449
+Both are correct.
+
+255
+00:12:28.449 --> 00:12:32.845
+Chebyshev is much weaker, because it has to work for every shape,
+
+256
+00:12:32.845 --> 00:12:35.144
+and the C L T uses the bell shape.
+
+257
+00:12:35.744 --> 00:12:36.206
+Part D.
+
+258
+00:12:36.206 --> 00:12:39.110
+What happens as we watch more and more days?
+
+259
+00:12:39.110 --> 00:12:42.608
+Let the number of days be n, instead of four hundred.
+
+260
+00:12:42.608 --> 00:12:45.644
+Write X bar sub n for the average over n days.
+
+261
+00:12:46.244 --> 00:12:50.367
+The weak law of large numbers, W L L N, needs two things.
+
+262
+00:12:50.367 --> 00:12:51.741
+The days are i i d.
+
+263
+00:12:51.741 --> 00:12:54.996
+And one day has a mean and a finite variance.
+
+264
+00:12:54.996 --> 00:12:57.238
+Finite just means not infinite.
+
+265
+00:12:57.238 --> 00:13:01.144
+We have mean four and variance four, so both are fine.
+
+266
+00:13:01.744 --> 00:13:06.016
+On your cheat sheet, same section as Chebyshev, the weak law line.
+
+267
+00:13:06.016 --> 00:13:10.417
+For every epsilon above zero, the chance that the average is epsilon
+
+268
+00:13:10.417 --> 00:13:15.660
+or more away from the mean is at most sigma squared over n times epsilon squared.
+
+269
+00:13:15.660 --> 00:13:17.343
+Epsilon is a Greek letter.
+
+270
+00:13:17.343 --> 00:13:20.644
+It is any distance you choose, like point one five.
+
+271
+00:13:21.244 --> 00:13:24.314
+Put in mu equals four and sigma squared equals four.
+
+272
+00:13:24.914 --> 00:13:26.000
+Why is it true?
+
+273
+00:13:26.000 --> 00:13:28.604
+It is just Chebyshev on X bar sub n.
+
+274
+00:13:28.604 --> 00:13:32.150
+Its mean is four and its variance is four over n.
+
+275
+00:13:32.150 --> 00:13:33.814
+Put c equal to epsilon.
+
+276
+00:13:34.414 --> 00:13:35.103
+Clean up.
+
+277
+00:13:35.103 --> 00:13:40.540
+Dividing by epsilon squared is multiplying by one over epsilon squared.
+
+278
+00:13:40.540 --> 00:13:46.206
+Four over n times one over epsilon squared is four over n epsilon squared.
+
+279
+00:13:46.206 --> 00:13:47.814
+Same bound as before.
+
+280
+00:13:48.414 --> 00:13:50.135
+Now see it with numbers.
+
+281
+00:13:50.135 --> 00:13:54.795
+Take n equal to four hundred and epsilon equal to point one five.
+
+282
+00:13:54.795 --> 00:13:57.377
+First the bottom, n epsilon squared.
+
+283
+00:13:57.377 --> 00:14:01.320
+Epsilon squared is point zero two two five from part C.
+
+284
+00:14:01.920 --> 00:14:04.928
+Four hundred times point zero two two five.
+
+285
+00:14:04.928 --> 00:14:09.685
+Think of it as four times one hundred times point zero two two five.
+
+286
+00:14:09.685 --> 00:14:14.162
+One hundred times point zero two two five is two point two five.
+
+287
+00:14:14.162 --> 00:14:16.820
+Four times two point two five is nine.
+
+288
+00:14:17.420 --> 00:14:19.419
+So the bound is four over nine.
+
+289
+00:14:19.419 --> 00:14:24.320
+That is exactly the Chebyshev bound from part C, about point four four four.
+
+290
+00:14:24.920 --> 00:14:28.887
+Now watch ten times more days, n equal to four thousand.
+
+291
+00:14:28.887 --> 00:14:31.224
+The bottom gets ten times bigger.
+
+292
+00:14:31.224 --> 00:14:36.820
+Four thousand times point zero two two five is ten times nine, which is ninety.
+
+293
+00:14:37.420 --> 00:14:39.768
+So the bound is four over ninety.
+
+294
+00:14:39.768 --> 00:14:43.539
+Four divided by ninety is about point zero four four.
+
+295
+00:14:43.539 --> 00:14:44.820
+Ten times smaller.
+
+296
+00:14:45.420 --> 00:14:47.395
+Now let n grow without end.
+
+297
+00:14:47.395 --> 00:14:49.444
+We write n goes to infinity.
+
+298
+00:14:49.444 --> 00:14:50.834
+The top stays four.
+
+299
+00:14:50.834 --> 00:14:54.418
+The bottom, n epsilon squared, grows without end.
+
+300
+00:14:54.418 --> 00:14:56.320
+So the bound goes to zero.
+
+301
+00:14:56.920 --> 00:14:58.927
+A chance can never be below zero.
+
+302
+00:14:58.927 --> 00:15:02.820
+So the chance we care about is stuck between zero and the bound.
+
+303
+00:15:03.420 --> 00:15:07.801
+Both ends go to zero, so the chance in the middle goes to zero too.
+
+304
+00:15:07.801 --> 00:15:10.417
+The limit as n goes to infinity is zero.
+
+305
+00:15:11.017 --> 00:15:13.750
+This holds for every epsilon above zero.
+
+306
+00:15:13.750 --> 00:15:18.668
+On your cheat sheet, that is the definition of converges in probability.
+
+307
+00:15:18.668 --> 00:15:21.878
+We write an arrow and the words in probability.
+
+308
+00:15:21.878 --> 00:15:25.157
+So X bar sub n converges in probability to four.
+
+309
+00:15:25.757 --> 00:15:29.426
+In plain words, if we watch many days, the average number of
+
+310
+00:15:29.426 --> 00:15:32.667
+cars per day is very likely to be very close to four.
+
+311
+00:15:33.267 --> 00:15:35.425
+So what did we just do in part D?
+
+312
+00:15:35.425 --> 00:15:35.817
+Recap.
+
+313
+00:15:35.817 --> 00:15:37.452
+Write the weak law bound.
+
+314
+00:15:37.452 --> 00:15:39.217
+Check that it goes to zero.
+
+315
+00:15:39.217 --> 00:15:42.225
+Squeeze the chance between zero and the bound.
+
+316
+00:15:42.225 --> 00:15:45.167
+And say converges in probability to the mean.
+
+317
+00:15:45.767 --> 00:15:47.764
+How to spot this on the exam.
+
+318
+00:15:47.764 --> 00:15:49.279
+Look at the key words.
+
+319
+00:15:49.279 --> 00:15:53.273
+An average of many i i d values and the word approximately
+
+320
+00:15:53.273 --> 00:15:54.374
+means the C L T.
+
+321
+00:15:54.374 --> 00:15:58.368
+The word bound, or at most, or guarantee, means Chebyshev.
+
+322
+00:15:58.368 --> 00:16:03.257
+The words as n grows, or converges, mean the weak law of large numbers.
+
+323
+00:16:03.857 --> 00:16:06.603
+Here is the recipe for the C L T parts.
+
+324
+00:16:06.603 --> 00:16:10.124
+Step one, find the mean and variance of one value.
+
+325
+00:16:10.124 --> 00:16:14.842
+Step two, the average has the same mean, and variance divided by n.
+
+326
+00:16:14.842 --> 00:16:18.222
+Step three, take the square root to get the S D.
+
+327
+00:16:18.222 --> 00:16:20.757
+Step four, standardize and read Phi.
+
+328
+00:16:21.357 --> 00:16:22.662
+One common mistake.
+
+329
+00:16:22.662 --> 00:16:26.644
+For Poisson four, the variance of one day is four, but the
+
+330
+00:16:26.644 --> 00:16:31.176
+variance of the average is four over four hundred, point zero one.
+
+331
+00:16:31.176 --> 00:16:36.257
+And you divide by the S D, point one, not by the variance, point zero one.
+
+332
+00:16:36.857 --> 00:16:37.560
+You did it.
+
+333
+00:16:37.560 --> 00:16:40.118
+Same steps work for any average problem.
+
+334
+00:16:40.118 --> 00:16:40.757
+Well done.
+
