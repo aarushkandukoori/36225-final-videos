@@ -1,54 +1,185 @@
 TITLE: Problem 19 - counting sunny days (CLT)
-## Intro
+## What is this about
 CLEAR
-SAY: Okay, problem nineteen. Each day is sunny with chance point four, and days are independent. A year has three sixty five days. We want the chance of more than one sixty sunny days, using the central limit theorem.
-+ $P(\mathrm{sunny}) = 0.4$,  365 days
-+ Want $P(\mathrm{more\ than\ 160\ sunny})$
-SAY: The big idea. Turn each day into a zero or one, add them up to count sunny days, and a sum of many i.i.d. numbers is roughly normal. So we need the mean and S D of the count first.
-## First job
+SAY: Hi. We are going to do this one together, from zero. No background needed. First, what is this problem about? It is about weather. Each day is either sunny or not sunny.
++ Each day: sunny or not sunny
+SAY: The chance a day is sunny is point four. That means if you looked at lots of days, about forty out of every hundred would be sunny. And one day's weather does not change another day's. We call that independent.
++ $P(\mathrm{sunny}) = 0.4$
++ Days are independent
+SAY: A year has three hundred sixty five days. The question, how likely is it that more than one hundred sixty of them are sunny? We are told to use something called the central limit theorem, or C L T. Do not worry, we will learn it step by step.
++ 365 days in a year
++ Want: $P(\mathrm{more\ than\ 160\ sunny})$
+SAY: Here is the plan in one breath. One, count the sunny days with a total. Two, find the middle and the spread of that total. Three, use a bell curve to get the chance. Let us go.
 CLEAR
-SAY: Give each day a number B sub i. It is one if the day is sunny, zero if not. That is a Bernoulli with p equal to point four, and the days are i.i.d.
-+ $B_i = 1$ if sunny, $0$ if not
-+ $B_i \sim \mathrm{Bern}(0.4)$,  i.i.d.
-SAY: Add them up and call the total S. A sunny day adds one, so S counts the sunny days.
++ Plan:
++ 1. Count sunny days (a total)
++ 2. Find its middle and its spread
++ 3. Use a bell curve for the chance
+## First job: count the sunny days
+CLEAR
+SAY: First job, a tiny mini lesson. A Bernoulli is a number that is only ever one or zero. Think of a coin. Heads gives you one point, tails gives you zero points.
++ Bernoulli: a number that is 1 or 0
++ Coin: heads $\to$ 1, tails $\to$ 0
+SAY: The chance of getting the one is called lowercase p. The chance of getting the zero is whatever is left over, one minus p. For a fair coin, p is one half.
++ chance of 1 is $p$, chance of 0 is $1-p$
++ Fair coin: $p = \dfrac{1}{2}$
+SAY: Now our days. Number the days one, two, three, up to three hundred sixty five. Give day number i a number called B sub i. It is one if that day is sunny, and zero if not. We use lowercase i just to mean any day.
+CLEAR
++ $B_i = 1$ if day $i$ is sunny
++ $B_i = 0$ if day $i$ is not sunny
+SAY: What is the chance that B sub i is one? That is the chance of sunny, point four. And the chance of zero is one minus point four, which is point six. So p is point four.
++ $P(B_i = 1) = 0.4$
++ $P(B_i = 0) = 1 - 0.4 = 0.6$
+SAY: Look on your cheat sheet, under Common discrete distributions. A one or zero number with chance p of the one is called Bernoulli p. We write it with a little wiggle that means has the distribution. So B sub i is Bernoulli point four.
++ $B_i \sim \mathrm{Bern}(0.4)$
+SAY: Another small word, i i d. It stands for independent and identically distributed. Independent means the days do not affect each other. Identically distributed means every day follows the same rule. Both are true here.
+CLEAR
++ i.i.d. = independent + same rule
++ $B_1, B_2, \ldots, B_{365}$ are i.i.d. $\mathrm{Bern}(0.4)$
+SAY: Next, add them all up. Call the total capital S. S is B sub one plus B sub two, and so on, up to B sub three sixty five.
 + $S = B_1 + B_2 + \cdots + B_{365}$
-SAY: On your cheat sheet, under Common discrete distributions, the number of successes in n independent Bernoulli tries is a Binomial. Here n is three sixty five and p is point four.
+SAY: Why add them? A sunny day adds one. A not sunny day adds zero. Tiny example with three days, sunny, cloudy, sunny. One plus zero plus one is two sunny days.
++ Example: $1 + 0 + 1 = 2$ sunny days
+SAY: So the total S counts the sunny days. That is exactly what the question is about.
++ So $S$ = number of sunny days
+SAY: So what did we just do? Three moves. We turned every day into a one or a zero. We said they are i i d Bernoulli point four. And we added them to get S, the count of sunny days.
+CLEAR
++ Recap:
++ 1. Day $\to$ 1 or 0
++ 2. i.i.d. $\mathrm{Bern}(0.4)$
++ 3. Add up: $S$ = sunny days
+## Binomial and the mean
+CLEAR
+SAY: Mini lesson. If you add up n independent Bernoulli p numbers, the total has a name, Binomial. It counts successes. Like counting heads in n coin flips.
++ Add up $n$ i.i.d. $\mathrm{Bern}(p)$ numbers
+SAY: On your cheat sheet, under Common discrete distributions, it is written Bin of n and p.
++ Total $\sim \mathrm{Bin}(n, p)$
+SAY: For us, each day is one try, and a success is a sunny day. So n is three sixty five and p is point four.
 + $S \sim \mathrm{Bin}(365,\ 0.4)$
-SAY: The same line gives the mean, n times p. Three sixty five times point four is one forty six.
+SAY: Mini lesson on the mean, also called expected value. It means the long run average, the value you would see on average if you repeated the year again and again. We write it E of S.
 CLEAR
-+ $\mathrm{E}(S) = np = 365 \times 0.4 = 146$
-SAY: And the variance, n p times one minus p. One minus point four is point six. One forty six times point six is eighty seven point six.
-+ $V(S) = np(1-p) = 146 \times 0.6 = 87.6$
-SAY: Take the square root for the S D, about nine point three six. The CLT divides by the S D, not the variance.
-+ANS $\mathrm{SD}(S) = \sqrt{87.6} \approx 9.36$
-## Use the CLT
++ Mean $\mathrm{E}(S)$ = long run average
+SAY: Same line of your cheat sheet gives the mean of a binomial, n times p. The sheet calls the variable X, ours is S. It makes sense, forty percent of three sixty five days.
++ $\mathrm{E}(S) = np$
+SAY: Put in n equals three sixty five and p equals point four.
++ $\mathrm{E}(S) = 365 \times 0.4$
+SAY: To multiply by point four, think of it as four tenths. Multiply by four, then divide by ten. Three sixty five times four is fourteen sixty.
++ $365 \times 0.4 = \dfrac{365 \times 4}{10}$
++ $= \dfrac{1460}{10}$
+SAY: Fourteen sixty divided by ten is one hundred forty six. So on average we expect one hundred forty six sunny days. Notice, one sixty is a bit above that.
++ Expect about 146 sunny days
++ANS $\mathrm{E}(S) = 146$
+## Variance and S D
 CLEAR
-SAY: Now the CLT. Check it applies. We have many numbers, much more than thirty, and they are i.i.d. Good.
-+ $n = 365 \geq 30$,  i.i.d.
-SAY: The chance we want is S greater than one sixty. The formula on your cheat sheet is for less than or equal, so we use the complement. One minus the chance that S is at most one sixty.
-+ $P(S > 160) = 1 - P(S \leq 160)$
-SAY: The CLT formula, last line of that section, says the chance S is at most s is about Phi of s minus n mu, over sigma root n. And n mu is the mean, one forty six. Sigma root n is the S D, nine point three six.
+SAY: Mini lesson. The mean tells you the middle. But how far from the middle do things usually land? That is the variance, written V of S. A big variance means the count jumps around a lot. A small variance means it stays close to the mean.
++ Variance $V(S)$ = how spread out
+SAY: Variance has a cousin, the S D, or standard deviation. It is the square root of the variance. It is the typical distance from the mean.
++ $\mathrm{SD}(S) = \sqrt{V(S)}$
++ SD = typical distance from the mean
+SAY: You can find it on your cheat sheet, under Random variables, expectation, variance. S D of X is the square root of V of X.
+SAY: The Binomial line on your cheat sheet gives the variance, n times p times one minus p. First work out one minus p. One minus point four is point six.
 CLEAR
++ $V(S) = np(1-p)$
++ $1 - p = 1 - 0.4 = 0.6$
+SAY: Put in n, p and one minus p. Three sixty five times point four is one forty six, we just did that. So we have one forty six times point six.
++ $V(S) = 365 \times 0.4 \times 0.6$
++ $= 146 \times 0.6$
+SAY: Same trick. Point six is six tenths. Multiply by six, then divide by ten. One forty six times six is eight seventy six.
++ $146 \times 0.6 = \dfrac{146 \times 6}{10}$
++ $= \dfrac{876}{10}$
+SAY: Eight seventy six over ten is eighty seven point six. That is the variance.
++ $V(S) = 87.6$
+SAY: Now the S D. Take the square root of eighty seven point six on a calculator. It is about nine point three five nine four. Round to two places, nine point three six.
+CLEAR
++ $\mathrm{SD}(S) = \sqrt{87.6}$
++ $= 9.3594\ldots$
+SAY: Remember this number. The C L T will divide by the S D, not by the variance. That is a very common slip.
++ANS $\mathrm{SD}(S) \approx 9.36$
+SAY: So what did we just do? Recap. S is Binomial. Its mean is n times p, one forty six. Its variance is n p times one minus p, eighty seven point six. Its S D is the square root, nine point three six.
+CLEAR
++ Recap: $S \sim \mathrm{Bin}(365, 0.4)$
++ Mean $= np = 146$
++ Variance $= np(1-p) = 87.6$
++ SD $= \sqrt{87.6} \approx 9.36$
+## The central limit theorem
+CLEAR
+SAY: Now the big idea, the central limit theorem. It says this. If you add up lots of i i d numbers, the total looks like a bell curve. A bell curve is a hump in the middle that falls off evenly on both sides. It is called the normal distribution.
++ CLT: sum of many i.i.d. numbers
++ looks like a bell curve (normal)
+SAY: We need to check it applies. The rule of thumb is that we need at least thirty numbers, and they must be i i d. We have three sixty five, which is far above thirty. And they are i i d from before. Good.
++ $n = 365 \geq 30$
++ i.i.d.: yes
+SAY: Mini lesson on Phi. Capital Phi of z means the chance that a standard normal lands at or below z. A standard normal is the bell curve with middle zero and S D one.
+CLEAR
++ $\Phi(z)$ = chance of landing at most $z$
++ Standard normal: middle 0, SD 1
+SAY: Tiny example. If Phi of one is point eight four, then there is an eighty four percent chance of landing at or below one.
++ Example: $\Phi(1) = 0.84$ means 84 percent
+SAY: You look up Phi in the table at the end of your cheat sheet, called Standard normal c d f. You find z in a z column, and the number beside it is Phi of z. The table goes up in steps of point one.
++ Table: end of cheat sheet
++ Find $z$, read $\Phi(z)$
++ Table goes in steps of 0.1
+## Using the C L T formula
+CLEAR
+SAY: Here is the C L T formula. On your cheat sheet, under Sums of i i d random variables, C L T, it is the last formula, after the letters e g. For a sum S, the chance S is at most lowercase s is about Phi of s minus n mu, all over sigma root n.
 + $P(S \leq s) \approx \Phi\left(\dfrac{s - n\mu}{\sigma\sqrt{n}}\right)$
-+ $n\mu = 146$,  $\sigma\sqrt{n} = 9.36$
-SAY: Put in s equal to one sixty. Remember, there is no continuity correction in this class, so we use one sixty exactly, not one sixty and a half.
-+ $P(S > 160) \approx 1 - \Phi\left(\dfrac{160-146}{9.36}\right)$
-SAY: One sixty minus one forty six is fourteen. Fourteen divided by nine point three six is about one point four nine six.
+SAY: What are those pieces? N mu is the mean of the sum. That is the one forty six we found.
 CLEAR
++ $n\mu$ = mean of the sum $= 146$
+SAY: Sigma root n is the S D of the sum. That is the nine point three six we found.
++ $\sigma\sqrt{n}$ = SD of the sum $\approx 9.36$
+SAY: In words, the fraction says take s, subtract the mean, then divide by the S D. That tells you how many S Ds s sits above the mean. This step is called standardizing, and it turns any bell curve into the standard one that the table uses.
++ $\dfrac{s - \mathrm{mean}}{\mathrm{SD}}$ = how many SDs above the mean
+SAY: Why is that the S D? The same section says the variance of the sum is n sigma squared. Take the square root, and you get sigma root n. So it is just our S D in disguise.
++ $V(S_n) = n\sigma^2$
++ $\sqrt{n\sigma^2} = \sigma\sqrt{n}$
+SAY: One more thing. This formula is for at most s. But we want more than one sixty. Mini lesson. The opposite of an event is called its complement. On your cheat sheet, under Probability of events, the chance of the opposite is one minus the chance of the event.
+CLEAR
++ Complement: $P(A^c) = 1 - P(A)$
++ $A^c$ means $A$ does not happen
+SAY: The opposite of more than one sixty is one sixty or fewer. So the chance of more than one sixty is one minus the chance of at most one sixty.
++ $P(S > 160) = 1 - P(S \leq 160)$
+SAY: Now use the formula on at most one sixty. Put s equal to one sixty, the mean one forty six, and the S D nine point three six. Note, in this class there is no continuity correction, so we use one sixty exactly, no plus or minus one half.
++ $P(S \leq 160) \approx \Phi\left(\dfrac{160 - 146}{9.36}\right)$
+SAY: Put that into the line above. The chance of more than one sixty is about one minus Phi of one sixty minus one forty six over nine point three six.
+CLEAR
++ $P(S > 160) \approx 1 - \Phi\left(\dfrac{160 - 146}{9.36}\right)$
+SAY: Work out the top. One sixty minus one forty six is fourteen.
 + $160 - 146 = 14$
+SAY: Now divide on a calculator. Fourteen over nine point three six is about one point four nine five seven. That says one sixty is about one and a half S Ds above the mean.
 + $\dfrac{14}{9.36} \approx 1.4957$
-SAY: Now read the table. It goes up in steps of point one, so round to the nearest step. One point four nine six is closest to one point five. Find one point five in a z column, and the number next to it is point nine three three two.
+SAY: The table goes in steps of point one. One point four nine five seven is closest to one point five. So we round it to one point five.
+CLEAR
 + $1.4957 \approx 1.5$
+SAY: Find one point five in a z column of the table. The number beside it is point nine three three two. So Phi of one point five is point nine three three two.
 + $\Phi(1.5) = 0.9332$
-SAY: Subtract from one. One minus point nine three three two is point zero six six eight.
-+ANS $P(S > 160) \approx 1 - 0.9332 = 0.0668$
-SAY: Quick sanity check. One sixty is above the mean of one forty six, so more than one sixty should be unlikely. Point zero six seven is small. Good.
-+ Check: $160 > 146$ and $0.0668 < 0.5$
+SAY: Put it in. One minus Phi of one point five is one minus point nine three three two.
++ $P(S > 160) \approx 1 - 0.9332$
+SAY: Subtract. One point zero zero zero zero minus point nine three three two is point zero six six eight.
++ANS $P(S > 160) \approx 0.0668$
+SAY: Sanity check. One sixty is above the mean of one forty six, so more than one sixty should be less likely than not. Point zero six six eight is below one half. Makes sense. About a six point seven percent chance.
+CLEAR
++ Check: $160 > 146$
++ So answer should be below 0.5
++ $0.0668 < 0.5$ OK
+SAY: So what did we just do? Recap of part two. Check the C L T applies. Flip to the complement, one minus. Plug in the mean and S D. Round, read Phi from the table, and subtract from one.
++ Recap:
++ 1. Complement: $1 - P(S \leq 160)$
++ 2. Standardize: $(160 - 146)/9.36$
++ 3. Round, read $\Phi$, subtract from 1
 ## How to spot it
 CLEAR
-SAY: How to spot this on the exam. Count of successes over many independent tries, with a chance asked: it's a binomial, and the CLT gives a normal approximation. Find the mean and S D, standardize, read Phi.
-+ Count over many tries: Binomial
-+ Mean $np$, SD $\sqrt{np(1-p)}$
-+ Standardize, read $\Phi$
-SAY: Common mistake. Do not divide by the variance eighty seven point six. Divide by its square root, nine point three six. And do not add one half.
+SAY: How to spot this on the exam. You see a count of successes over many independent tries, and the words central limit theorem or approximately. That is the signal. Here is the recipe.
++ Spot it: many independent tries,
++ a count, and "use the CLT"
+SAY: Recipe step one, write the count as a sum of ones and zeros. Step two, find the mean and S D. For a Binomial, mean n p and variance n p times one minus p.
+CLEAR
++ 1. Count = sum of 0/1 numbers
++ 2. Mean $np$, SD $\sqrt{np(1-p)}$
+SAY: Step three, if the question says more than, flip to at most using one minus. Step four, standardize, subtract the mean and divide by the S D. Step five, read Phi in the table.
++ 3. Flip to "at most" with $1 - $
++ 4. Standardize: $(s - \mathrm{mean})/\mathrm{SD}$
++ 5. Read $\Phi$ in the table
+SAY: One common mistake. Dividing by the variance, eighty seven point six, instead of the S D, nine point three six. Also, do not add or subtract one half here.
 +NOTE Divide by SD 9.36, not variance 87.6. No $\pm 0.5$!
+SAY: You did it. Take a breath. The same steps work for any problem like this.

@@ -1,87 +1,270 @@
 TITLE: Problem 20 - average number of cars (CLT, WLLN)
-## Intro
+## What is this about
 CLEAR
-SAY: Okay, problem twenty. Each day, the number of cars on a quiet street is Poisson with parameter four, and days are independent. X bar is the average number of cars per day over four hundred days.
-+ Cars per day $\sim \mathrm{Pois}(4)$, i.i.d.
+SAY: Hi. We will do this one from zero, one small step at a time. First, what is it about? Picture a quiet street. Each day some cars drive down it. Some days a few, some days more.
++ A quiet street, cars each day
+SAY: The number of cars in one day is a random count, and it follows something called a Poisson distribution with parameter four. We will learn what that means in a minute. The days do not affect each other.
++ Cars per day $\sim \mathrm{Pois}(4)$
++ Days are independent
+SAY: We watch four hundred days. Then we take the average number of cars per day. That average is called X bar. Add up the four hundred counts, divide by four hundred.
+CLEAR
 + $\bar{X}$ = average over 400 days
-SAY: Four parts. A, the mean and variance of X bar. B and C, chances using the CLT, and a Chebyshev bound. D, what the weak law of large numbers says. The big idea is the same as always. Find the mean and S D of X bar first.
++ $\bar{X} = \dfrac{X_1 + X_2 + \cdots + X_{400}}{400}$
+SAY: There are four parts. Part A, find the mean and variance of X bar. Part B, find a chance using the central limit theorem. Part C, the same kind of chance, plus a second tool called Chebyshev. Part D, what happens if we watch more and more days.
++ (a) Mean and variance of $\bar{X}$
++ (b) $P(\bar{X} < 3.85)$ by the CLT
++ (c) $P(|\bar{X} - 4| \geq 0.15)$: CLT and Chebyshev
++ (d) Weak law of large numbers
+SAY: The big idea for all of it. First find the middle and the spread of X bar. Everything else uses those two numbers.
 ## Part (a)
 CLEAR
-SAY: Part A. Each day, X sub i, is Poisson four. On your cheat sheet, under Common discrete distributions, a Poisson has mean lambda and variance lambda. So one day has mean four and variance four.
+SAY: Part A. We want the mean and variance of X bar. First, a few tiny lessons. The mean of a number, written E of something, is its long run average. If you repeated the day many times, the mean is where the counts would average out.
++ Mean $\mathrm{E}(Y)$ = long run average of $Y$
++ Written $\mu$ ("mu")
+SAY: The variance, written V of Y, tells how spread out the number is. Big variance means it jumps around. Small variance means it sticks close to its mean. It is written sigma squared. Sigma is the Greek letter.
++ Variance $V(Y) = \sigma^2$ = how spread out
+SAY: The S D, or standard deviation, is the square root of the variance. It is the typical distance from the mean. On your cheat sheet, under Random variables, expectation, variance, it is the square root of V of X.
+CLEAR
++ $\mathrm{SD}(Y) = \sqrt{V(Y)}$
++ typical distance from the mean
+SAY: Now Poisson. A Poisson is a random count, zero, one, two, three and so on, like cars per day. It has one setting called lambda. On your cheat sheet, under Common discrete distributions, for a Poisson lambda, the mean is lambda and the variance is also lambda.
++ $X \sim \mathrm{Pois}(\lambda)$: a count $0, 1, 2, \ldots$
++ $\mathrm{E}(X) = \lambda$,  $V(X) = \lambda$
+SAY: Let us name things. X sub i is the number of cars on day i. There are four hundred days. And the days are i i d, which means independent, and all following the same rule. Here, Poisson four.
+CLEAR
++ $X_i$ = cars on day $i$
++ $X_1, \ldots, X_{400}$ i.i.d. $\mathrm{Pois}(4)$
+SAY: Step one. The mean of one day. For Poisson, the mean is lambda, and lambda is four. We call this mu.
 + $\mu = \mathrm{E}(X_i) = 4$
+SAY: Step two. The variance of one day. Same line of the cheat sheet, the variance is also lambda, which is four. We call this sigma squared.
 + $\sigma^2 = V(X_i) = 4$
-SAY: Under Sums of i.i.d. random variables, the average has the same mean as one day, and its variance is sigma squared over n.
+SAY: Now the average. Remember, X bar is the sum of the four hundred counts, divided by four hundred. The number of days is called n, so n is four hundred.
+CLEAR
++ $\bar{X} = \dfrac{X_1 + \cdots + X_{400}}{400}$
++ $n = 400$
+SAY: Step three. The mean of X bar. On your cheat sheet, under Sums of i i d random variables, C L T, the mean of an average of n values is just mu. The average of many days has the same middle as one day. So it is four.
 + $\mathrm{E}(\bar{X}) = \mu = 4$
-SAY: Put in sigma squared equals four and n equals four hundred. Four over four hundred simplifies to one over one hundred, which is point zero one.
-+ $V(\bar{X}) = \dfrac{\sigma^2}{n} = \dfrac{4}{400} = 0.01$
-SAY: We will need the S D later. The square root of point zero one is point one.
+SAY: Step four. The variance of X bar. Same section. The variance of the average is sigma squared divided by n. Averages wobble less than single days, because highs and lows cancel out.
+CLEAR
++ $V(\bar{X}) = \dfrac{\sigma^2}{n}$
+SAY: Put in sigma squared equals four, and n equals four hundred.
++ $V(\bar{X}) = \dfrac{4}{400}$
+SAY: Simplify. Divide the top and the bottom by four. Four divided by four is one. Four hundred divided by four is one hundred.
++ $\dfrac{4}{400} = \dfrac{4 \div 4}{400 \div 4} = \dfrac{1}{100}$
+SAY: One over one hundred, as a decimal, is point zero one.
++ $\dfrac{1}{100} = 0.01$
+SAY: That answers part A. The mean of X bar is four, and the variance is point zero one.
 +ANS $\mathrm{E}(\bar{X}) = 4$,  $V(\bar{X}) = 0.01$
+SAY: Parts B and C will need the S D of X bar. It is the square root of point zero one. Check, point one times point one is point zero one. So the S D is point one.
+CLEAR
 + $\mathrm{SD}(\bar{X}) = \sqrt{0.01} = 0.1$
++ check: $0.1 \times 0.1 = 0.01$
+SAY: So what did we just do in part A? Recap. One day is Poisson four, so mean four and variance four. The average keeps the mean, four. The average divides the variance by n, so point zero one. And its S D is point one.
++ Recap:
++ one day: mean 4, variance 4
++ average: mean 4, variance 4/400 = 0.01
++ SD of average $= 0.1$
 ## Part (b)
 CLEAR
-SAY: Part B. We want the chance that X bar is less than three point eight five. The CLT applies, because n is four hundred and the days are i.i.d. So X bar is roughly normal, mean four, variance point zero one.
-+ $\bar{X} \approx N(4,\ 0.01)$
-+ $\mathrm{SD} = 0.1$
-SAY: Careful. The second number is the variance. We divide by the S D, point one, not by point zero one. And there is no continuity correction in this class, so no plus or minus one half.
-SAY: Standardize. Subtract the mean four from both sides. Three eighty five minus four is minus point one five.
+SAY: Part B. We want the chance that X bar is less than three point eight five. A little mini lesson first. The central limit theorem says, an average of many i i d numbers is roughly a bell curve. A bell curve is also called a normal distribution.
++ CLT: average of many i.i.d. numbers
++ is roughly a bell curve (normal)
+SAY: A normal is written N of mean comma variance. The first number is the middle, the second number is the variance. Careful, the second number is the variance, not the S D.
++ $N(\mathrm{mean},\ \mathrm{variance})$
+SAY: First check it applies. The rule of thumb is we need at least thirty values, and they must be i i d. We have four hundred days, far above thirty, and the days are i i d. Good.
 CLEAR
-+ $\bar{X} < 3.85 \Leftrightarrow \bar{X} - 4 < -0.15$
-SAY: Now divide both sides by point one. Minus point one five over point one is minus one point five.
-+ $\dfrac{-0.15}{0.1} = -1.5$
-+ $P(\bar{X} < 3.85) \approx P(Z < -1.5) = \Phi(-1.5)$
-SAY: The table only has positive z, so use symmetry from your cheat sheet. Phi of minus z is one minus Phi of z.
++ $n = 400 \geq 30$
++ $X_1, \ldots, X_{400}$ i.i.d.
+SAY: On your cheat sheet, same section, for large n the average is about normal with mean mu and variance sigma squared over n. Put in mu equals four and sigma squared over n equals point zero one, from part A.
++ $\bar{X} \approx N(4,\ 0.01)$
+SAY: Because the second number is the variance, we take its square root to get the S D. That is point one. This is what we will divide by.
++ $\mathrm{SD}(\bar{X}) = \sqrt{0.01} = 0.1$
+SAY: Mini lesson on standardizing. The table only knows one bell curve, the standard normal, with middle zero and S D one. It is called Z. To use the table, we turn X bar into Z. We subtract the mean, then divide by the S D.
+CLEAR
++ Standardize: subtract mean, divide by SD
++ $Z = \dfrac{\bar{X} - 4}{0.1}$
+SAY: Let us do it on our event. X bar less than three point eight five. First subtract the mean, four, from both sides. We do the same thing to both sides, so the statement stays true.
++ $\bar{X} < 3.85$
++ $\bar{X} - 4 < 3.85 - 4$
+SAY: Work out the right side. Four is bigger than three point eight five, so the answer is negative. Four minus three point eight five is point one five. So three point eight five minus four is minus point one five.
+CLEAR
++ $3.85 - 4 = -(4 - 3.85) = -0.15$
++ $\bar{X} - 4 < -0.15$
+SAY: Second, divide both sides by the S D, point one. Not by the variance point zero one. Dividing by a positive number keeps the less than sign the same way.
++ $\dfrac{\bar{X} - 4}{0.1} < \dfrac{-0.15}{0.1}$
+SAY: Work out the right side. Multiply top and bottom by one hundred to clear the decimals. Minus point one five times one hundred is minus fifteen. Point one times one hundred is ten. Minus fifteen over ten is minus one point five.
+CLEAR
++ $\dfrac{-0.15}{0.1} = \dfrac{-0.15 \times 100}{0.1 \times 100}$
++ $= \dfrac{-15}{10} = -1.5$
+SAY: So the two statements say the same thing, and they have the same chance. The chance that X bar is below three point eight five equals the chance that the standardized average is below minus one point five.
++ $P(\bar{X} < 3.85) = P\left(\dfrac{\bar{X} - 4}{0.1} < -1.5\right)$
+SAY: Now swap the standardized average for Z. That is allowed because X bar is about normal. From here on, we write approximately equal. Also, we are told to use no continuity correction in this class, so no plus or minus one half anywhere.
+CLEAR
++ $P\left(\dfrac{\bar{X} - 4}{0.1} < -1.5\right)$
++ $\approx P(Z < -1.5)$
+SAY: One small fact. For a continuous bell curve, the chance of landing exactly on one point is zero. So less than and at most give the same chance. We can write at most. This is on your cheat sheet under Continuous random variables, endpoints do not matter.
++ $P(Z < -1.5) = P(Z \leq -1.5)$
+SAY: Now a mini lesson on Phi. Capital Phi of z means the chance that Z is at most z. Example, if Phi of one is point eight four, there is an eighty four percent chance Z is at most one. The table at the end of your cheat sheet is Standard normal c d f.
+CLEAR
++ $\Phi(z) = P(Z \leq z)$
++ Example: $\Phi(1) = 0.84$
+SAY: So the chance Z is at most minus one point five is Phi of minus one point five.
++ $P(Z \leq -1.5) = \Phi(-1.5)$
+SAY: Problem. The table only has z from zero up. Not negative values. The fix is symmetry. A bell curve is a mirror image around zero. On your cheat sheet, under Common continuous distributions, Normal, it says Phi of minus z equals one minus Phi of z.
+CLEAR
++ Table: only $z \geq 0$
++ Symmetry: $\Phi(-z) = 1 - \Phi(z)$
+SAY: Use it with z equal to one point five.
 + $\Phi(-1.5) = 1 - \Phi(1.5)$
-SAY: To read the table, find one point five in a z column. The number beside it is point nine three three two.
+SAY: Now read the table. Find one point five in a z column. The number beside it is point nine three three two.
 CLEAR
 + $\Phi(1.5) = 0.9332$
-+ANS $P(\bar{X} < 3.85) \approx 1 - 0.9332 = 0.0668$
+SAY: Subtract. One minus point nine three three two is point zero six six eight.
++ $P(\bar{X} < 3.85) \approx 1 - 0.9332$
++ANS $P(\bar{X} < 3.85) \approx 0.0668$
+SAY: So what did we just do in part B? Recap. Say X bar is about normal. Standardize, subtract the mean and divide by the S D. Use Phi, and fix the negative with symmetry.
+CLEAR
++ Recap:
++ 1. $\bar{X} \approx N(4, 0.01)$, SD 0.1
++ 2. Standardize: $(3.85 - 4)/0.1 = -1.5$
++ 3. $\Phi(-1.5) = 1 - \Phi(1.5) = 0.0668$
 ## Part (c)
 CLEAR
-SAY: Part C. We want the chance that X bar is at least point one five away from four. That's two-sided. The edges are three eighty five and four fifteen.
+SAY: Part C. We want the chance that X bar is at least point one five away from four. A mini lesson on absolute value. The bars around a number mean its distance from zero, with no sign. So the absolute value of X bar minus four is how far X bar is from four, on either side.
++ $|a|$ = distance from zero, no sign
++ $|\bar{X} - 4|$ = distance of $\bar{X}$ from 4
+SAY: So the event says the average is at least point one five away from four. That is two sided. First find the edges. Four minus point one five is three point eight five. Four plus point one five is four point one five.
+CLEAR
++ $4 - 0.15 = 3.85$
++ $4 + 0.15 = 4.15$
+SAY: So the average is too low, three point eight five or less, or too high, four point one five or more.
 + $|\bar{X} - 4| \geq 0.15$
-+ $\bar{X} \leq 3.85$  or  $\bar{X} \geq 4.15$
-SAY: Divide both sides by the S D, point one. Point one five over point one is one point five. So the chance becomes the chance that absolute Z is at least one point five.
-+ $P(|\bar{X}-4| \geq 0.15) \approx P(|Z| \geq 1.5)$
-SAY: Split into two tails. They can't both happen, so add. The left tail is Phi of minus one point five, which we just found is point zero six six eight.
++ $\Leftrightarrow \bar{X} \leq 3.85$  or  $\bar{X} \geq 4.15$
+SAY: Now standardize. The four is already subtracted inside the bars. Divide both sides by the S D, point one. Dividing by a positive number keeps the greater than or equal sign the same way.
 CLEAR
-+ $P(|Z| \geq 1.5) = P(Z \leq -1.5) + P(Z \geq 1.5)$
++ $\dfrac{|\bar{X} - 4|}{0.1} \geq \dfrac{0.15}{0.1}$
+SAY: Work out the right side. Multiply the top and the bottom by one hundred. Fifteen over ten is one point five.
++ $\dfrac{0.15}{0.1} = \dfrac{15}{10} = 1.5$
+SAY: Point one is positive, so we can move it inside the bars without changing anything. The inside is exactly the standardized average from part B.
++ $\dfrac{|\bar{X} - 4|}{0.1} = \left|\dfrac{\bar{X} - 4}{0.1}\right|$
+SAY: So the two statements say the same thing, and the chance is the same.
+CLEAR
++ $P(|\bar{X} - 4| \geq 0.15)$
++ $= P\left(\left|\dfrac{\bar{X} - 4}{0.1}\right| \geq 1.5\right)$
+SAY: By the C L T, swap in Z, the standard normal. Approximately.
++ $\approx P(|Z| \geq 1.5)$
+SAY: Now split into the two tails. The tails are the far ends of the bell curve. Absolute Z at least one point five means Z is at most minus one point five, or Z is at least one point five. They cannot both happen, so we add the chances.
+CLEAR
++ $P(|Z| \geq 1.5)$
++ $= P(Z \leq -1.5) + P(Z \geq 1.5)$
+SAY: The left tail is Phi of minus one point five. We found that in part B. It is point zero six six eight.
 + $P(Z \leq -1.5) = \Phi(-1.5) = 0.0668$
-SAY: The right tail is one minus Phi of one point five, also point zero six six eight. Both tails are equal, because the bell curve is symmetric.
-+ $P(Z \geq 1.5) = 1 - 0.9332 = 0.0668$
-+ANS CLT: $2(0.0668) = 0.1336$
-SAY: Now the Chebyshev bound. On your cheat sheet, under Inequalities and the weak law of large numbers. Use it on X bar, so we need the variance of X bar, point zero one, not one day's variance. And c is point one five.
+SAY: The right tail. At least one point five is the opposite of less than one point five. On your cheat sheet, under Probability of events, the chance of the opposite is one minus the chance. So one minus the chance Z is below one point five.
 CLEAR
-+ $P(|X-\mu| \geq c) \leq \dfrac{\sigma^2}{c^2}$
-+ $P(|\bar{X}-4| \geq 0.15) \leq \dfrac{0.01}{0.15^2}$
-SAY: Point one five squared is point zero two two five. So we have point zero one over point zero two two five. Multiply top and bottom by ten thousand to get one hundred over two twenty five.
-+ $0.15^2 = 0.0225$
-+ $\dfrac{0.01}{0.0225} = \dfrac{100}{225}$
-SAY: Divide top and bottom by twenty five. That's four ninths, about point four four four.
-+ANS Chebyshev: $\leq \dfrac{4}{9} \approx 0.444$
-SAY: Compare. The CLT says about point one three. Chebyshev says at most point four four. Chebyshev is true, but much weaker, since it has to work for every shape.
-+NOTE CLT 0.1336 vs Chebyshev cap 0.444
++ $P(Z \geq 1.5) = 1 - P(Z < 1.5)$
++ $= 1 - \Phi(1.5)$
+SAY: Put in Phi of one point five, point nine three three two, from the table. One minus point nine three three two is point zero six six eight.
++ $= 1 - 0.9332 = 0.0668$
+SAY: Add both tails. They are equal because the bell curve is symmetric. Point zero six six eight plus point zero six six eight is two times point zero six six eight, which is point one three three six.
+CLEAR
++ $0.0668 + 0.0668 = 2(0.0668)$
++ANS CLT: $P(|\bar{X} - 4| \geq 0.15) \approx 0.1336$
+SAY: So what did we just do in the CLT half? Recap. Turn the distance into two edges. Standardize. Split into two equal tails. Add them. About thirteen percent.
++ Recap: standardize, two tails, add: 0.1336
+## Part (c), Chebyshev
+CLEAR
+SAY: Now the second half of part C, the Chebyshev bound. Mini lesson. Chebyshev's inequality gives a guaranteed cap on the chance of landing far from the mean. It needs only the mean and the variance, nothing about the shape.
++ Chebyshev: a guaranteed upper bound
++ needs only mean and variance
+SAY: On your cheat sheet, under Inequalities and the weak law of large numbers. If a number has mean mu and variance sigma squared, then for any c above zero, the chance of being c or more away from the mean is at most sigma squared over c squared.
++ $P(|X - \mu| \geq c) \leq \dfrac{\sigma^2}{c^2}$
+SAY: We use it on X bar, in place of X. So mu becomes the mean of X bar, and sigma squared becomes the variance of X bar. Careful, that is point zero one, not one day's variance of four.
+CLEAR
++ $P\left(|\bar{X} - \mathrm{E}(\bar{X})| \geq c\right) \leq \dfrac{V(\bar{X})}{c^2}$
+SAY: Put in the mean four and the variance point zero one from part A. And c is point one five, the distance in our event.
++ $P(|\bar{X} - 4| \geq 0.15) \leq \dfrac{0.01}{0.15^2}$
+SAY: Square point one five. Fifteen times fifteen is two twenty five. Point one five has two decimal places, so the square has four. Point one five squared is point zero two two five.
+CLEAR
++ $0.15^2 = 0.15 \times 0.15 = 0.0225$
+SAY: Put it in the bottom. Point zero one over point zero two two five.
++ $\dfrac{0.01}{0.15^2} = \dfrac{0.01}{0.0225}$
+SAY: Clear the decimals. Point zero two two five has four decimal places, so multiply the top and the bottom by ten thousand. Point zero one times ten thousand is one hundred. Point zero two two five times ten thousand is two twenty five.
++ $\dfrac{0.01 \times 10000}{0.0225 \times 10000}$
++ $= \dfrac{100}{225}$
+SAY: Simplify. Divide the top and the bottom by twenty five. One hundred divided by twenty five is four. Two twenty five divided by twenty five is nine.
+CLEAR
++ $\dfrac{100}{225} = \dfrac{100 \div 25}{225 \div 25} = \dfrac{4}{9}$
+SAY: As a decimal, four divided by nine is point four four four, repeating.
++ $\dfrac{4}{9} \approx 0.444$
++ANS Chebyshev: $P(|\bar{X} - 4| \geq 0.15) \leq \dfrac{4}{9} \approx 0.444$
+SAY: Compare the two. The C L T says about point one three three six. Chebyshev says at most point four four four. Both are correct. Chebyshev is much weaker, because it has to work for every shape, and the C L T uses the bell shape.
+CLEAR
++ CLT: $\approx 0.1336$
++ Chebyshev: $\leq 0.444$
++NOTE Chebyshev is true but much weaker than CLT
 ## Part (d)
 CLEAR
-SAY: Part D. What happens as we watch more and more days? Call the number of days n, and the average X bar sub n. The days are i.i.d., with mean four and finite variance four. So the weak law applies.
-+ $\bar{X}_n$ = average over $n$ days
-+ $\mu = 4$,  $\sigma^2 = 4 < \infty$
-SAY: The cheat sheet's weak law line says that for every epsilon above zero, the chance of missing the mean by epsilon or more is at most sigma squared over n epsilon squared.
-+ $P(|\bar{X}_n - 4| \geq \epsilon) \leq \dfrac{4}{n\epsilon^2}$
-SAY: This is just Chebyshev on X bar sub n, whose variance is four over n. Check with numbers. For n equals four hundred and epsilon point one five, the bottom is four hundred times point zero two two five, which is nine. The bound is four ninths, same as part C.
+SAY: Part D. What happens as we watch more and more days? Let the number of days be n, instead of four hundred. Write X bar sub n for the average over n days.
++ $\bar{X}_n = \dfrac{X_1 + \cdots + X_n}{n}$
+SAY: The weak law of large numbers, W L L N, needs two things. The days are i i d. And one day has a mean and a finite variance. Finite just means not infinite. We have mean four and variance four, so both are fine.
 CLEAR
-+ $n = 400$:  $n\epsilon^2 = 9$,  bound $= \dfrac{4}{9}$
-SAY: With ten times more days, n equals four thousand, the bottom is ninety, and the bound is four over ninety, about point zero four four. Ten times smaller.
-+ $n = 4000$:  $n\epsilon^2 = 90$,  bound $\approx 0.044$
-SAY: As n grows without end, the bound goes to zero. A chance is never below zero, so it is squeezed between zero and the bound. So the chance goes to zero.
-+ $0 \leq P(|\bar{X}_n - 4| \geq \epsilon) \leq \dfrac{4}{n\epsilon^2} \to 0$
-SAY: That is what converges in probability means. The average converges in probability to four.
-+ANS $\bar{X}_n \rightarrow 4\ \mathrm{in\ probability}$
-SAY: In plain words, with many days, the average is very likely to be very close to four.
++ $X_1, X_2, \ldots$ i.i.d.
++ $\mu = 4$,  $\sigma^2 = 4 < \infty$
+SAY: On your cheat sheet, same section as Chebyshev, the weak law line. For every epsilon above zero, the chance that the average is epsilon or more away from the mean is at most sigma squared over n times epsilon squared. Epsilon is a Greek letter. It is any distance you choose, like point one five.
++ $P(|\bar{X}_n - \mu| \geq \epsilon) \leq \dfrac{\sigma^2}{n\epsilon^2}$
+SAY: Put in mu equals four and sigma squared equals four.
++ $P(|\bar{X}_n - 4| \geq \epsilon) \leq \dfrac{4}{n\epsilon^2}$
+SAY: Why is it true? It is just Chebyshev on X bar sub n. Its mean is four and its variance is four over n. Put c equal to epsilon.
+CLEAR
++ $P(|\bar{X}_n - 4| \geq \epsilon) \leq \dfrac{V(\bar{X}_n)}{\epsilon^2}$
++ $V(\bar{X}_n) = \dfrac{4}{n}$
+SAY: Clean up. Dividing by epsilon squared is multiplying by one over epsilon squared. Four over n times one over epsilon squared is four over n epsilon squared. Same bound as before.
++ $\dfrac{4/n}{\epsilon^2} = \dfrac{4}{n} \times \dfrac{1}{\epsilon^2} = \dfrac{4}{n\epsilon^2}$
+SAY: Now see it with numbers. Take n equal to four hundred and epsilon equal to point one five. First the bottom, n epsilon squared. Epsilon squared is point zero two two five from part C.
+CLEAR
++ $n\epsilon^2 = 400 \times 0.0225$
+SAY: Four hundred times point zero two two five. Think of it as four times one hundred times point zero two two five. One hundred times point zero two two five is two point two five. Four times two point two five is nine.
++ $= 4 \times (100 \times 0.0225)$
++ $= 4 \times 2.25 = 9$
+SAY: So the bound is four over nine. That is exactly the Chebyshev bound from part C, about point four four four.
++ $\dfrac{4}{n\epsilon^2} = \dfrac{4}{9} \approx 0.444$
+SAY: Now watch ten times more days, n equal to four thousand. The bottom gets ten times bigger. Four thousand times point zero two two five is ten times nine, which is ninety.
+CLEAR
++ $n = 4000$
++ $n\epsilon^2 = 4000 \times 0.0225$
++ $= 10 \times 9 = 90$
+SAY: So the bound is four over ninety. Four divided by ninety is about point zero four four. Ten times smaller.
++ $\dfrac{4}{90} \approx 0.044$
+SAY: Now let n grow without end. We write n goes to infinity. The top stays four. The bottom, n epsilon squared, grows without end. So the bound goes to zero.
+CLEAR
++ $\dfrac{4}{n\epsilon^2} \to 0$  as $n \to \infty$
+SAY: A chance can never be below zero. So the chance we care about is stuck between zero and the bound.
++ $0 \leq P(|\bar{X}_n - 4| \geq \epsilon) \leq \dfrac{4}{n\epsilon^2}$
+SAY: Both ends go to zero, so the chance in the middle goes to zero too. The limit as n goes to infinity is zero.
++ $\lim_{n \to \infty} P(|\bar{X}_n - 4| \geq \epsilon) = 0$
+SAY: This holds for every epsilon above zero. On your cheat sheet, that is the definition of converges in probability. We write an arrow and the words in probability. So X bar sub n converges in probability to four.
+CLEAR
++ANS $\bar{X}_n \to 4$ in probability
+SAY: In plain words, if we watch many days, the average number of cars per day is very likely to be very close to four.
++ Many days: average is very likely near 4
+SAY: So what did we just do in part D? Recap. Write the weak law bound. Check that it goes to zero. Squeeze the chance between zero and the bound. And say converges in probability to the mean.
+CLEAR
++ Recap:
++ 1. Bound: $4/(n\epsilon^2)$
++ 2. It goes to 0 as $n \to \infty$
++ 3. So the average $\to 4$ in probability
 ## How to spot it
 CLEAR
-SAY: How to spot this on the exam. An average of many i.i.d. values with an approximately chance: CLT. The word bound or guarantee: Chebyshev. The words as n grows, or converges: weak law of large numbers.
+SAY: How to spot this on the exam. Look at the key words. An average of many i i d values and the word approximately means the C L T. The word bound, or at most, or guarantee, means Chebyshev. The words as n grows, or converges, mean the weak law of large numbers.
 + Average, "approximately": CLT
-+ "Bound": Chebyshev
++ "Bound" or "guarantee": Chebyshev
 + "As $n$ grows": WLLN
-SAY: Common mistake. For Poisson four, the variance is four, but the variance of the average is four over four hundred. And divide by the S D point one, not point zero one.
+SAY: Here is the recipe for the C L T parts. Step one, find the mean and variance of one value. Step two, the average has the same mean, and variance divided by n. Step three, take the square root to get the S D. Step four, standardize and read Phi.
+CLEAR
++ 1. One value: mean $\mu$, variance $\sigma^2$
++ 2. Average: mean $\mu$, variance $\sigma^2/n$
++ 3. SD $= \sqrt{\sigma^2/n}$
++ 4. Standardize, read $\Phi$ (use symmetry)
+SAY: One common mistake. For Poisson four, the variance of one day is four, but the variance of the average is four over four hundred, point zero one. And you divide by the S D, point one, not by the variance, point zero one.
 +NOTE Divide by SD 0.1, not variance 0.01!
+SAY: You did it. Same steps work for any average problem. Well done.

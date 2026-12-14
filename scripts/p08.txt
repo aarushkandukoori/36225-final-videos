@@ -1,84 +1,301 @@
 TITLE: Problem 8 - profit from 10 clients
 ## Intro
 CLEAR
-SAY: Okay, a salesperson contacts ten clients. Each client makes a deal with chance zero point two. If there's a deal, the profit, in thousands of dollars, is exponential with rate two. If there's no deal, the profit is zero. Clients are independent. Y is the total profit, and we want its average and its variance.
-+ 10 clients, deal with chance $0.2$
-+ Deal: profit $\sim \mathrm{Exp}(2)$.  No deal: $0$
-+ $Y$ = total profit. Find $E(Y)$ and $V(Y)$
-SAY: The big idea: one client at a time is easier. Find the average and variance for one client, using the tower rule and the variance decomposition, split by deal or no deal. Then add up ten clients.
-+ Idea: do ONE client, then add up 10
+SAY: Okay. We are going to do this one from the very beginning, super slowly. No rush. If you missed every class, that is completely fine. By the end, you will be able to do it yourself.
++ Problem 8: profit from 10 clients
++ We go slowly. One tiny step at a time.
+SAY: First, what is this problem about? Picture a salesperson who phones ten clients. Some clients say yes and make a deal. Some say no. If a client says yes, the salesperson earns some money. If a client says no, the salesperson earns nothing.
++ A salesperson calls 10 clients
++ Yes: earn some money.  No: earn nothing
+SAY: The numbers. Each client says yes with chance zero point two. That is one in five. If there is a deal, the profit is random. It is something called exponential, with rate two, measured in thousands of dollars. If there is no deal, the profit is zero. And the clients are independent, so one client's answer does not change another's.
++ Chance of a deal: $0.2$
++ Deal: profit $\sim$ exponential, rate $2$ (in thousands of dollars)
++ No deal: profit $= 0$
+SAY: Capital Y is the total profit from all ten clients. The question: find the average of Y, and the variance of Y. Do not worry about the word variance yet. We will explain it.
++ $Y$ = total profit from all 10 clients
++ Find: $E(Y)$ and $V(Y)$
+SAY: The big idea. Ten clients at once is hard. One client is easy. So we find the average and the variance for just one client. Then we add up ten clients. Along the way, we will learn a handful of tools, each from scratch.
++ Big idea: do ONE client first
++ Then add up 10 clients
+## Mini-lesson 1
+CLEAR
+SAY: Tool one: a switch. A switch is a number that is only zero or one. For one client, we make a switch called D sub i. It is one if that client makes a deal, and zero if not. This is called an indicator. It just records, did it happen, yes or no.
++ $D_i = 1$ if client $i$ makes a deal
++ $D_i = 0$ if no deal
++ A 0/1 "switch" is called an indicator
+SAY: A switch that is one with chance p, and zero otherwise, has a name. It is called Bernoulli with p. Think of a coin that lands heads with chance p. Heads is one, tails is zero. Our switch is Bernoulli with p equal to zero point two.
++ $D_i \sim \mathrm{Bern}(p)$ means: $D_i = 1$ with chance $p$
++ Here: $D_i \sim \mathrm{Bern}(0.2)$
+SAY: That wavy symbol just means, has the distribution. So D sub i has the Bernoulli distribution with p equal zero point two. The chance of a deal is zero point two. The chance of no deal is one minus zero point two, which is zero point eight. The two chances add up to one.
++ $P(D_i = 1) = 0.2$
++ $P(D_i = 0) = 1 - 0.2 = 0.8$
+## Mini-lesson 2
+CLEAR
+SAY: Tool two: exponential. It describes a random amount that is always above zero. Like how long you wait for a bus, or here, how much profit a deal brings. It has one setting, called lambda, the rate. We write exponential with rate lambda.
++ Exponential: a random amount above $0$
++ Rate $\lambda$ (lambda) is its one setting
++ Write: $X \sim \mathrm{Exp}(\lambda)$
+SAY: You do not need to know where it comes from. You just need two facts, and they are both on your cheat sheet, under Exponential. The average of an exponential is one over lambda. The variance is one over lambda squared.
++ On your cheat sheet: Exponential
++ Average: $E(X) = \frac{1}{\lambda}$
++ Variance: $V(X) = \frac{1}{\lambda^2}$
+SAY: A tiny example. If lambda is two, then the average is one over two, which is one half. And the variance is one over two squared, which is one over four. Keep those, we will use them.
++ $\lambda = 2$:  average $\frac{1}{2}$
++ variance $\frac{1}{2^2} = \frac{1}{4}$
+## Mini-lesson 3
+CLEAR
+SAY: Tool three: what are average and variance? The average, also called expected value, is the long-run average of a random number. We write it E of X. A die is a good example. Roll it many times, and the average of all rolls gets close to three point five.
++ $E(X)$ = expected value = long-run average
++ Die: $E(X) = 3.5$
+SAY: The variance says how spread out the number is around its average. We write it V of X. A number that is always five has no spread, so its variance is zero. A number that is either zero or ten, half and half, has a big spread.
++ $V(X)$ = variance = how spread out
++ Always 5: $V = 0$   (no spread)
++ Either 0 or 10: big spread
+SAY: Here is how to compute that last one. The average is five. Each value is five away from the average. Squared, that is twenty five. Average the squared distances, and you get twenty five. So the variance is twenty five. Remember this tiny example, it comes back soon.
++ $X = 0$ or $10$, half and half
++ $E(X) = 5$.  Distance from 5: always $5$
++ $V(X) = 5^2 = 25$
+## Mini-lesson 4
+CLEAR
+SAY: Tool four: the bar. A bar in the middle of an expression means, given. So E of P sub i, given D sub i equals one, means, the average profit of client i, when we know there is a deal. It is the average inside one case.
++ $E(P_i \mid D_i = 1)$
++ = average profit of client $i$, given a deal
+SAY: Same for variance. V of P sub i, given D sub i equals one, is the spread of the profit, when there is a deal. Now notice, if you leave off the equals one, like E of P sub i given D sub i, it is a formula in D sub i. Put in D sub i equals one, or zero, to get each case. So it is random too, because D sub i is random.
++ $V(P_i \mid D_i = 1)$ = spread when there is a deal
++ $E(P_i \mid D_i)$ = a formula in $D_i$ (random!)
+## Mini-lesson 5
+CLEAR
+SAY: Tool five: the tower rule. Idea: when something acts differently in different cases, average it case by case. Tiny example. Flip a coin. Heads, you win ten dollars. Tails, you win nothing. What is the overall average?
++ Flip a coin: heads win 10 dollars, tails win nothing
++ Overall average?
+SAY: The average given heads is ten, and heads has chance one half. The average given tails is zero, and tails has chance one half. Ten times one half is five, plus zero times one half is zero. So the overall average is five.
++ $E(X) = 10 \cdot \frac{1}{2} + 0 \cdot \frac{1}{2}$
++ $E(X) = 5 + 0 = 5$
+SAY: That is the tower rule. It is on your cheat sheet, under Conditioning. The average of X is the sum, over the cases, of the average of X given the case, times the chance of the case. The cases are called a partition: a list where exactly one case happens.
++ $E(X) = \sum_i E(X \mid A_i)\,P(A_i)$
++ Cases $A_i$: exactly one happens
++ (cheat sheet: Conditioning)
+## Mini-lesson 6
+CLEAR
+SAY: Tool six: the variance decomposition. Same idea, for the spread. It is on your cheat sheet, under Conditioning. Variance of X equals two pieces. Piece one: the average of the spread inside each case. Piece two: the spread of the case averages. The letter Y here is just the cheat sheet's name for the cases. It is not our total profit.
++ $V(X) = E[V(X \mid Y)] + V(E(X \mid Y))$
++ 1st piece: average spread inside the cases
++ 2nd piece: spread of the case averages
+SAY: Let's test it on the coin. Heads, you win exactly ten, so inside the heads case there is no spread: variance zero. Tails, you win exactly zero: variance zero. So the first piece, the average spread inside the cases, is zero.
++ Heads: always $10$, so $V = 0$
++ Tails: always $0$, so $V = 0$
++ 1st piece $= 0$
+SAY: The case averages are ten and zero, half and half. That is the zero or ten example from before, and its variance was twenty five. That is the second piece. Add the two pieces: zero plus twenty five is twenty five. That matches the twenty five we found directly. So the rule works.
++ Case averages: $10$ or $0$, so $V = 25$
++ $V(X) = 0 + 25 = 25$
++ Matches the direct answer!
+## Mini-lesson 7
+CLEAR
+SAY: Tool seven: pulling constants out. Two rules from your cheat sheet, under Random variables, expectation, variance. Here a and b are fixed numbers. First, the average of a times X plus b equals a times the average of X, plus b. A constant multiplier comes straight out.
++ On your cheat sheet: Random variables, expectation, variance
++ $E(aX + b) = a\,E(X) + b$
+SAY: Second, the variance of a times X plus b equals a squared times the variance of X. Two things. The constant comes out squared. And adding b does nothing, because shifting everything does not change the spread.
++ $V(aX + b) = a^2\,V(X)$
++ Constant comes out squared. Adding $b$ does nothing.
+SAY: Tiny example. Let X be the coin: zero or ten. Take half of X. The average is half of five, so two and a half. The variance is one half squared, which is one quarter, times twenty five. That is six and a quarter. Check by hand: half of X is zero or five, spread from two and a half by two and a half, squared is six and a quarter. It works.
++ $\frac{X}{2}$ is $0$ or $5$
++ $E = \frac{1}{2}\cdot 5 = 2.5$
++ $V = \left(\frac{1}{2}\right)^2 \cdot 25 = 6.25$
+## Mini-lesson 8
+CLEAR
+SAY: Last two tools, for adding up pieces. First, the average of a sum is the sum of the averages. This always works. No conditions at all. It is on your cheat sheet, under Random variables, expectation, variance.
++ $E(X_1 + X_2) = E(X_1) + E(X_2)$
++ Always true. No conditions.
+SAY: Second, the variance of a sum is the sum of the variances, but only if the pieces are independent. Independent means one tells you nothing about the other. It is on your cheat sheet, under Independence of random variables.
++ $V(X_1 + X_2) = V(X_1) + V(X_2)$
++ Only if independent!
++ (cheat sheet: Independence of random variables)
+SAY: One more small tool, from your cheat sheet, the shortcut for variance. Variance of X equals the average of X squared, minus the square of the average of X. We will use it at the end to double check our answer.
++ $V(X) = E(X^2) - (E X)^2$
++ We use it at the end, as a check
 ## First job
 CLEAR
-SAY: Call P i the profit from client i. Be careful, P i is a profit, but P with brackets is a chance. The total is the ten pieces added up.
-+ $P_i$ = profit from client $i$
+SAY: Now we are ready. First job: split the total profit into ten pieces. One client at a time is easier. Number the clients one, two, up to ten. Call P sub i the profit from client number i, in thousands of dollars. Careful: P sub i with a little i is a profit. But P with brackets is a chance. Different things.
++ $P_i$ = profit from client $i$, in thousands of dollars
++ $i = 1, 2, \dots, 10$
++ $P(\dots)$ with brackets = a chance
+SAY: The total profit is the ten pieces added up. That big sigma just means, add up, for i equals one up to ten.
++ $Y = \sum_{i=1}^{10} P_i$
 + $Y = P_1 + P_2 + \cdots + P_{10}$
-SAY: Give each client a zero one switch, D i. It's one if there's a deal and zero if not. A deal has chance zero point two, no deal has chance zero point eight. A switch that's one with chance p is Bernoulli, and here p is zero point two.
-+ $D_i = 1$ if deal, $0$ if no deal
+SAY: Next, give each client a switch D sub i, as we learned. One if there is a deal, zero if not. A deal has chance zero point two. No deal has chance zero point eight. And so D sub i is Bernoulli with p equal zero point two.
++ $D_i = 1$ (deal) or $0$ (no deal)
 + $P(D_i = 1) = 0.2$,  $P(D_i = 0) = 0.8$
 + $D_i \sim \mathrm{Bern}(0.2)$
-SAY: Now what P i is in each case. With a deal, it's exponential with rate two. With no deal, it's zero. The clients are independent, so their profits are independent. And every client follows the same rule, so we can work out one client first.
-+ Deal: $P_i \sim \mathrm{Exp}(2)$.  No deal: $P_i = 0$
-+ $P_1, \dots, P_{10}$ independent, same rule
+SAY: Now write what P sub i is in each case. If there is a deal, P sub i is exponential with rate two. If there is no deal, P sub i is zero for sure.
++ Given $D_i = 1$ (deal): $P_i \sim \mathrm{Exp}(2)$
++ Given $D_i = 0$ (no deal): $P_i = 0$
+SAY: The clients are independent, so their profits are independent. We will need that at the very end. And every client follows the same rule, same chance, same exponential. So every P sub i has the same average and the same variance. So we can work out one client, and then copy.
++ $P_1, \dots, P_{10}$ independent
++ Same rule for every client
++ So $E(P_1) = \cdots = E(P_{10})$,  same for $V$
+SAY: So what did we just do? Three moves. Split the total into ten client pieces. Give each client a deal switch. Say what a client's profit is, with a deal and without. Now we find the average of one client.
++ 1. Total = 10 pieces
++ 2. Each client: a switch $D_i$
++ 3. Profit: $\mathrm{Exp}(2)$ or $0$
 ## Second job
 CLEAR
-SAY: The average. The profit acts differently with and without a deal, so average it case by case. That's the tower rule, on your cheat sheet under Conditioning. Our two cases are deal and no deal.
-+ $E(P_i) = E(P_i|D_i{=}1)\,P(D_i{=}1)$
-+ $\qquad + E(P_i|D_i{=}0)\,P(D_i{=}0)$
-SAY: With a deal, the profit is exponential with rate two. On your cheat sheet under Exponential, the average is one over lambda. That's one half. With no deal, the profit is zero for sure, so its average is zero.
-+ $E(P_i|D_i{=}1) = 1/\lambda = 1/2$
-+ $E(P_i|D_i{=}0) = 0$
-SAY: Put in the chances. One half times zero point two is zero point one. Zero times zero point eight is zero. So one client brings in zero point one thousand dollars on average, which is a hundred dollars.
-+ $E(P_i) = \frac{1}{2}(0.2) + 0 \cdot (0.8)$
+SAY: Second job: the average profit from one client, E of P sub i. The profit acts differently with a deal and without one. So average it case by case. That is the tower rule, from your cheat sheet, under Conditioning.
++ Second job: $E(P_i)$
++ Tower rule: $E(X) = \sum_i E(X \mid A_i)\,P(A_i)$
+SAY: Our two cases are deal, D sub i equals one, and no deal, D sub i equals zero. Put P sub i in place of X, and write out both cases.
++ $E(P_i) = E(P_i \mid D_i = 1)\,P(D_i = 1)$
++ $\qquad\ + E(P_i \mid D_i = 0)\,P(D_i = 0)$
+SAY: Case deal: P sub i is exponential with rate two. The cheat sheet, under Exponential, says the average is one over lambda. Put in lambda equals two. That is one half. One half thousand dollars is five hundred dollars. A deal brings five hundred dollars on average.
++ $E(P_i \mid D_i = 1) = \frac{1}{\lambda} = \frac{1}{2}$
+SAY: Case no deal: the profit is zero for sure, so its average is zero. And the chances of the two cases come from the first job. Zero point two, and zero point eight.
++ $E(P_i \mid D_i = 0) = 0$
++ $P(D_i = 1) = 0.2$,  $P(D_i = 0) = 0.8$
+SAY: Put those into the tower rule. One half times zero point two, plus zero times zero point eight.
++ $E(P_i) = \frac{1}{2} \cdot 0.2 + 0 \cdot 0.8$
+SAY: First piece. Half of zero point two is zero point two over two, which is zero point one. Second piece. Anything times zero is zero.
++ $\frac{1}{2} \cdot 0.2 = \frac{0.2}{2} = 0.1$
++ $0 \cdot 0.8 = 0$
+SAY: Add the two pieces. Zero point one plus zero is zero point one. So one client brings in zero point one thousand dollars on average. That is a hundred dollars.
 +ANS $E(P_i) = 0.1 + 0 = 0.1$
+SAY: So what did we just do? Three moves. Use the tower rule with the two cases. Find the average inside each case: one half for a deal, zero for no deal. Weight each by its chance and add. The average is zero point one.
++ 1. Tower rule, two cases
++ 2. Average inside each: $\frac{1}{2}$ and $0$
++ 3. Weight and add: $0.1$
 ## Third job
 CLEAR
-SAY: Now the variance. Split the spread case by case too. The variance decomposition on your cheat sheet says: variance equals the average of the conditional variance, plus the variance of the conditional average. We use D i as the thing we condition on.
-+ $V(P_i) = E\,[V(P_i|D_i)] + V\,(E(P_i|D_i))$
-SAY: The second piece needs the average in each case. One half for a deal, zero for no deal. Write that as one formula: one half times the switch. When the switch is one you get one half, and when it's zero you get zero.
-+ $E(P_i|D_i) = \frac{1}{2}\, D_i = D_i/2$
-SAY: The first piece needs the variance in each case. With a deal, exponential has variance one over lambda squared, which is one over four. With no deal, zero is fixed, so no spread at all. Same trick: one quarter times the switch.
-+ $V(P_i|D_i{=}1) = 1/\lambda^2 = 1/4$
-+ $V(P_i|D_i{=}0) = 0$
-+ $V(P_i|D_i) = D_i/4$
-SAY: Put those into the decomposition.
-+ $V(P_i) = E\,[D_i/4] + V\,(D_i/2)$
+SAY: Third job: the variance of one client's profit, V of P sub i. We split the spread case by case too. That is the variance decomposition, from your cheat sheet, under Conditioning. Remember, the letter Y there is only the cheat sheet's letter, not our total profit.
++ Third job: $V(P_i)$
++ $V(X) = E[V(X \mid Y)] + V(E(X \mid Y))$
+SAY: Put P sub i in place of X, and our switch D sub i in place of the cheat sheet's Y. We get two pieces. The first is the average spread inside the two cases. The second is the spread of the two case averages.
++ $V(P_i) = E[V(P_i \mid D_i)]$
++ $\qquad\ + V(E(P_i \mid D_i))$
+SAY: Let's get the second piece's ingredient first. We need E of P sub i given D sub i, the average in each case. From the second job, one half for a deal and zero for no deal.
++ $E(P_i \mid D_i = 1) = \frac{1}{2}$
++ $E(P_i \mid D_i = 0) = 0$
+SAY: Write both cases as one formula in D sub i. Multiply the deal answer, one half, by the switch. When the switch is one, you keep the one half. When the switch is zero, you get zero.
++ $E(P_i \mid D_i) = \frac{1}{2} \cdot D_i = \frac{D_i}{2}$
+SAY: Check the formula. Put in D sub i equals one: one over two. Good. Put in D sub i equals zero: zero over two is zero. Good. Both cases match.
++ $D_i = 1$:  $\frac{1}{2}$, matches
++ $D_i = 0$:  $\frac{0}{2} = 0$, matches
+CLEAR
+SAY: Now the first piece's ingredient: V of P sub i given D sub i, the variance in each case. Case deal: exponential with rate two. The cheat sheet says variance is one over lambda squared. Lambda is two, two squared is two times two, which is four. So one quarter.
++ $V(P_i \mid D_i = 1) = \frac{1}{\lambda^2}$
++ $= \frac{1}{2^2} = \frac{1}{2 \cdot 2} = \frac{1}{4}$
+SAY: Case no deal: the profit is zero for sure. It never changes, so it has no spread at all. The variance is zero.
++ $V(P_i \mid D_i = 0) = 0$
+SAY: Same trick as before, write both as one formula. Multiply the deal answer, one quarter, by the switch. So V of P sub i given D sub i is D sub i over four.
++ $V(P_i \mid D_i) = \frac{1}{4} \cdot D_i = \frac{D_i}{4}$
+SAY: Put both formulas into the decomposition. First piece: the average of D sub i over four. Second piece: the variance of D sub i over two.
++ $V(P_i) = E\left(\frac{D_i}{4}\right) + V\left(\frac{D_i}{2}\right)$
+SAY: So what did we just do? Three moves. Write the variance decomposition with our switch. Turn each case's average and variance into one formula using the switch. Put them in. Now we have two small jobs left, one for each piece.
++ 1. Decomposition with $D_i$
++ 2. Case average: $\frac{D_i}{2}$.  Case variance: $\frac{D_i}{4}$
++ 3. Two pieces left to compute
 ## Fourth job
 CLEAR
-SAY: First piece. By linearity, the one quarter comes out in front of the average. The average of a Bernoulli is p, here zero point two. So one quarter times zero point two. That's zero point two over four, which is zero point zero five.
-+ $E(D_i/4) = \frac{1}{4}\, E(D_i)$
-+ $E(D_i) = p = 0.2$
-+ANS $E(D_i/4) = 0.2/4 = 0.05$
+SAY: Fourth job: the first piece, the average of D sub i over four. We want to pull the one quarter out of the average. Use the rule for E of a X plus b, from before.
++ Fourth job: $E\left(\frac{D_i}{4}\right)$
++ $E(aX + b) = a\,E(X) + b$
+SAY: Dividing by four is the same as multiplying by one quarter. So D sub i over four is one quarter times D sub i, plus zero. That is a equals one quarter, X equals D sub i, and b equals zero.
++ $\frac{D_i}{4} = \frac{1}{4}\,D_i + 0$
++ $a = \frac{1}{4}$,  $X = D_i$,  $b = 0$
+SAY: Use the rule. The one quarter comes out in front of the average.
++ $E\left(\frac{D_i}{4}\right) = \frac{1}{4}\,E(D_i) + 0$
+SAY: The cheat sheet, under Bernoulli, says the average of a Bernoulli is p. Here p is zero point two. So the average of D sub i is zero point two.
++ Bernoulli: $E(X) = p$
++ $E(D_i) = 0.2$
+SAY: Put it in. One quarter times zero point two is zero point two over four.
++ $E\left(\frac{D_i}{4}\right) = \frac{1}{4} \cdot 0.2 = \frac{0.2}{4}$
+SAY: Divide. Zero point two is twenty hundredths, which is zero point two zero. Twenty divided by four is five. So five hundredths, which is zero point zero five.
++ $\frac{0.2}{4} = \frac{0.20}{4}$
++ANS $E\left(\frac{D_i}{4}\right) = 0.05$
+SAY: So what did we just do? Three moves. Write the divide as a multiply, so the rule applies. Pull the one quarter out in front. Use the Bernoulli average, p, which is zero point two. The first piece is zero point zero five.
++ 1. $\frac{D_i}{4} = \frac{1}{4} D_i$
++ 2. Pull $\frac{1}{4}$ out
++ 3. $E(D_i) = p = 0.2$
 ## Fifth job
 CLEAR
-SAY: Second piece. A constant comes out of a variance squared. So the variance of D i over two is one half squared, which is one quarter, times the variance of D i.
-+ $V(D_i/2) = (1/2)^2\, V(D_i) = \frac{1}{4}\, V(D_i)$
-SAY: On the cheat sheet, a Bernoulli has variance p times one minus p. That's zero point two times zero point eight, which is zero point one six.
-+ $V(D_i) = p(1 - p) = 0.2 \times 0.8 = 0.16$
-SAY: So the second piece is one quarter times zero point one six, which is zero point zero four.
-+ANS $V(D_i/2) = 0.16/4 = 0.04$
-SAY: Add the two pieces: zero point zero five plus zero point zero four is zero point zero nine. That's the variance of one client's profit.
+SAY: Fifth job: the second piece, the variance of D sub i over two. Now we pull the one half out of a variance. Use the other rule: V of a X plus b equals a squared times V of X. The constant comes out squared.
++ Fifth job: $V\left(\frac{D_i}{2}\right)$
++ $V(aX + b) = a^2\,V(X)$
+SAY: Same step as before. D sub i over two is one half times D sub i, plus zero. So a is one half, X is D sub i, and b is zero.
++ $\frac{D_i}{2} = \frac{1}{2}\,D_i + 0$
+SAY: Use the rule. The one half comes out in front of V, but squared.
++ $V\left(\frac{D_i}{2}\right) = \left(\frac{1}{2}\right)^2 V(D_i)$
+SAY: Square the one half. One half times one half is one times one over two times two, which is one quarter.
++ $\left(\frac{1}{2}\right)^2 = \frac{1}{2} \cdot \frac{1}{2}$
++ $= \frac{1 \cdot 1}{2 \cdot 2} = \frac{1}{4}$
+SAY: Now we need the variance of D sub i. The cheat sheet, under Bernoulli, says variance is p times one minus p. Here p is zero point two, so one minus p is zero point eight. So the variance is zero point two times zero point eight.
++ Bernoulli: $V(X) = p(1 - p)$
++ $1 - p = 1 - 0.2 = 0.8$
++ $V(D_i) = 0.2 \cdot 0.8$
+SAY: Multiply. Write the decimals as tenths. Two tenths times eight tenths is two times eight, over ten times ten. That is sixteen over one hundred, which is zero point one six.
++ $0.2 \cdot 0.8 = \frac{2}{10} \cdot \frac{8}{10}$
++ $= \frac{2 \cdot 8}{10 \cdot 10} = \frac{16}{100} = 0.16$
+SAY: Put the one quarter and the zero point one six together. One quarter times zero point one six is zero point one six over four.
++ $V\left(\frac{D_i}{2}\right) = \frac{1}{4} \cdot 0.16 = \frac{0.16}{4}$
+SAY: Divide. Zero point one six is sixteen hundredths. Sixteen divided by four is four. So four hundredths, which is zero point zero four. That is the second piece.
++ANS $V\left(\frac{D_i}{2}\right) = 0.04$
+SAY: So what did we just do? The same three moves as the fourth job, with one change. Pull the constant out, but squared, because it is a variance. Use the Bernoulli variance, p times one minus p. Then multiply and divide. The second piece is zero point zero four.
++ 1. $\frac{D_i}{2} = \frac{1}{2} D_i$
++ 2. Pull out $\left(\frac{1}{2}\right)^2$ (squared!)
++ 3. $V(D_i) = p(1-p) = 0.16$
+## Fifth job: V of one client
+CLEAR
+SAY: Now put the two pieces together. Go back to the third job. The variance of P sub i is the first piece plus the second piece. The first piece is zero point zero five, from the fourth job. The second piece is zero point zero four.
++ $V(P_i) = E\left(\frac{D_i}{4}\right) + V\left(\frac{D_i}{2}\right)$
 + $V(P_i) = 0.05 + 0.04$
+SAY: Add. Zero point zero five plus zero point zero four is zero point zero nine. So the variance of one client's profit is zero point zero nine.
 +ANS $V(P_i) = 0.09$
-SAY: Let's double check with the shortcut formula: variance is the average of the square, minus the square of the average. In the deal case, the average of the square is the variance plus the mean squared, one quarter plus one quarter, which is one half. In the no deal case it's zero.
+SAY: Notice something. If we had only used the exponential's variance, one quarter, we would be wrong. The deal might not even happen, and that adds extra spread. The decomposition includes it.
++NOTE $V(P_i) = 0.09$, not $\frac{1}{4}$
+## Check (optional)
+CLEAR
+SAY: Let's double check with the shortcut formula. Variance equals the average of the square, minus the square of the average. For P sub i, we need the average of P sub i squared, and the average of P sub i, squared.
 + $V(X) = E(X^2) - (E X)^2$
-+ Deal: $E(P_i^2) = 1/4 + (1/2)^2 = 1/2$
-SAY: The average of the square for one client is one half times zero point two, which is zero point one. The square of the average is zero point one squared, zero point zero one. Zero point one minus zero point zero one is zero point zero nine. It matches.
-+ $E(P_i^2) = \frac{1}{2}(0.2) + 0 = 0.1$
-+ $V(P_i) = 0.1 - 0.01 = 0.09$ (matches)
++ $V(P_i) = E(P_i^2) - (E P_i)^2$
+SAY: To get the average of P sub i squared in the deal case, turn the shortcut around. Add the square of the average to both sides. So the average of X squared equals the variance plus the average squared.
++ $E(X^2) = V(X) + (E X)^2$
+SAY: Case deal: variance is one quarter, average is one half. So the average of P sub i squared, given a deal, is one quarter plus one half squared.
++ $E(P_i^2 \mid D_i = 1) = \frac{1}{4} + \left(\frac{1}{2}\right)^2$
+SAY: Square the one half: one quarter. Add the two quarters: one plus one over four is two over four, which is one half.
++ $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$
++ $E(P_i^2 \mid D_i = 1) = \frac{1}{4} + \frac{1}{4} = \frac{2}{4} = \frac{1}{2}$
+SAY: Case no deal: P sub i is zero, so P sub i squared is zero squared, which is zero. Its average is zero.
++ $E(P_i^2 \mid D_i = 0) = 0$
+SAY: Now the tower rule again, for P sub i squared. One half times zero point two, plus zero times zero point eight. Half of zero point two is zero point one. Anything times zero is zero. So zero point one.
++ $E(P_i^2) = \frac{1}{2} \cdot 0.2 + 0 \cdot 0.8$
++ $E(P_i^2) = 0.1 + 0 = 0.1$
+SAY: The square of the average. The average of P sub i is zero point one, from the second job. Zero point one is one tenth. Squared, it is one over a hundred, which is zero point zero one.
++ $(E P_i)^2 = 0.1^2 = \frac{1}{10} \cdot \frac{1}{10}$
++ $= \frac{1}{100} = 0.01$
+SAY: Subtract. Zero point one minus zero point zero one is zero point zero nine. It matches the fifth job. 
++ANS $V(P_i) = 0.1 - 0.01 = 0.09$
 ## Last job
 CLEAR
-SAY: Now the total. The average of a sum is the sum of the averages. That needs no independence. Ten clients, each zero point one, so the average total is one. That's one thousand dollars.
-+ $E(Y) = 10 \times 0.1 = 1$
-+ 1 thousand dollars is one thousand dollars
-SAY: For the variance, the clients are independent, so the variances add up. That's on your cheat sheet under Independence of random variables. Ten clients, each zero point zero nine, so the variance of the total is zero point nine.
+SAY: Last job: add up the ten clients. First the average of the total. The average of a sum is the sum of the averages. This needs no independence. So E of Y is the average of P sub one, up to the average of P sub ten.
++ $E(Y) = E(P_1) + \cdots + E(P_{10})$
+SAY: Each of the ten averages is zero point one, from the second job. So it is ten times zero point one, which is one. The profit is in thousands of dollars, so that is one thousand dollars.
++ $E(Y) = 10 \cdot 0.1 = 1$
++ 1 thousand dollars = 1,000 dollars
+SAY: Now the variance of the total. The clients are independent, from the first job. So the variances add up. That is on your cheat sheet, under Independence of random variables. Here every constant a is one, and one squared is one.
 + Independent, so variances add
-+ $V(Y) = 10 \times 0.09 = 0.9$
-+ANS $E(Y) = 1$ thousand dollars,  $V(Y) = 0.9$
++ Every $a_i = 1$, and $1^2 = 1$
++ $V(Y) = V(P_1) + \cdots + V(P_{10})$
+SAY: Each of the ten variances is zero point zero nine, from the fifth job. So ten times zero point zero nine is zero point nine zero. That is zero point nine.
++ $V(Y) = 10 \cdot 0.09 = 0.90 = 0.9$
++ANS $E(Y) = 1$ (thousand dollars),  $V(Y) = 0.9$
+SAY: So what did we just do? Two moves. Average of a sum: add the averages, always. Variance of a sum: add the variances, because the clients are independent. Both are ten times the one-client answer.
++ $E(Y) = 10 \cdot E(P_i) = 1$
++ $V(Y) = 10 \cdot V(P_i) = 0.9$
 ## Wrap-up
 CLEAR
-SAY: How to spot this on the exam. Whenever each piece is a random amount that happens only sometimes, like a deal that may not happen, write it as a switch times an amount. Find the mean and variance of one piece with the tower rule and the variance decomposition, then multiply by the number of pieces. Variances add only because the pieces are independent.
-+ Spot it: "maybe it happens, and if so, a random amount"
-+ One piece: tower rule + variance decomposition
-+ $n$ independent pieces: multiply by $n$
-SAY: One common mistake. Using only the exponential's variance, one quarter, and forgetting that the deal might not happen. The spread of the switch itself adds the second piece.
-+NOTE $V(P_i)$ is $0.09$, NOT $1/4$. Don't forget $V(E(P_i|D_i))$!
+SAY: How to spot this on the exam. Look for pieces where something may or may not happen, and if it does, there is a random amount. Like a deal that may not happen, and then a random profit. Words like, each one has chance p of working, and if it does, the amount is random.
++ Spot it: "maybe it happens; if so, a random amount"
+SAY: Here is the recipe. One, write each piece as a switch times an amount, and give the switch its chance. Two, find the average of one piece with the tower rule. Three, find the variance of one piece with the variance decomposition. Four, for n independent pieces, multiply both answers by n.
++ 1. Switch $D_i$ and its chance $p$
++ 2. Average of one piece: tower rule
++ 3. Variance of one piece: decomposition
++ 4. $n$ independent pieces: multiply by $n$
+SAY: One common mistake. Using only the exponential's variance, one quarter, and forgetting that the deal might not happen. The spread of the switch adds a second piece.
++NOTE $V(P_i)$ is $0.09$, NOT $1/4$. Don't forget $V(E(P_i \mid D_i))$!

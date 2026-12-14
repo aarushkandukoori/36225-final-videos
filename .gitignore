@@ -5,3 +5,7 @@ work/
 __pycache__/
 .DS_Store
 WRITER_BRIEF.md
+scripts_v2_backup/
+REWRITE_BRIEF.md
+AUDIT_BRIEF.md
+rw_*

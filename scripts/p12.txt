@@ -1,94 +1,294 @@
 TITLE: Problem 12 - weather Markov chain (long run, wait for rain)
 ## Intro
 CLEAR
-SAY: Okay, problem twelve. Each day the weather is sunny, cloudy or rainy, and it changes day to day as a Markov chain. We are given the transition matrix. Rows are today, columns are tomorrow, in the order sunny, cloudy, rainy.
+SAY: Hi! Let's do problem twelve together, slowly, from zero. You do not need to remember anything from class. First question: what is this problem about? It is about the weather. Each day is sunny, cloudy, or rainy. Today's weather changes the chances for tomorrow's weather.
++ Each day: sunny, cloudy, or rainy
++ Today's weather changes tomorrow's chances
+SAY: To keep the notes short, we use one letter each. Capital S is sunny. Capital C is cloudy. Capital R is rainy. These are called the states. A state is just what the weather is on a given day. The list of states is S, C, R. And capital X sub n is the weather on day n. X sub zero is day zero, X sub one is the next day, and so on.
+CLEAR
++ $S$ = sunny,  $C$ = cloudy,  $R$ = rainy
++ $X_n$ = the weather on day $n$
+SAY: The problem says the weather changes like a Markov chain. Big name, simple idea. Tomorrow's weather depends only on today's weather. It does not care about yesterday, or last week. The chances of tomorrow, given today, are collected in a table called the transition matrix. Transition just means a switch from one day to the next.
+CLEAR
++ Markov chain:
++ tomorrow depends only on today
++ Not on yesterday or last week
+SAY: Here is the table we are given. It is called capital P. A matrix is just a table of numbers. Each row is today's weather. Each column is tomorrow's weather. The order is sunny, cloudy, rainy, for both rows and columns.
+CLEAR
 +MATRIX label=$P =$ | rows=S,C,R | cols=S,C,R | 0.6 ; 0.3 ; 0.1 // 0.3 ; 0.4 ; 0.3 // 0.4 ; 0.4 ; 0.2
-SAY: Two questions. Part a, the stationary distribution, meaning the long run share of each kind of day. Part b, starting on a sunny day, how many days on average until the first rain? The big idea for part a is balance equations. For part b, make rain a trap state and set up equations for the average wait.
-SAY: Quick check first. Each row adds to one. Zero point six plus point three plus point one is one. The other two rows work too.
-+ Row sums: $1,\ 1,\ 1$
++ Row = today,  column = tomorrow
+SAY: Let's practice reading one entry. Row S, column C. That is the number in the top row, middle spot. It is point three. It means: if today is sunny, tomorrow is cloudy with chance point three, thirty percent. We write that as p sub S C. The bar in the middle means given that. So it reads: the chance tomorrow is C, given that today is S.
+CLEAR
++ $p_{SC} = P(X_{n+1} = C \mid X_n = S) = 0.3$
++ $\mid$ means "given that"
+SAY: One more fact, from your cheat sheet, under Markov chains. Each row of the table adds up to one. Why? Because tomorrow is surely sunny, cloudy, or rainy, and one means one hundred percent. Check row S. Point six plus point three is point nine. Plus point one is one.
+CLEAR
++ Row $S$:  $0.6 + 0.3 + 0.1 = 0.9 + 0.1 = 1$
+SAY: Row C. Point three plus point four is point seven. Plus point three is one. Row R. Point four plus point four is point eight. Plus point two is one. All good.
++ Row $C$:  $0.3 + 0.4 + 0.3 = 0.7 + 0.3 = 1$
++ Row $R$:  $0.4 + 0.4 + 0.2 = 0.8 + 0.2 = 1$
+SAY: There are two questions. Part a, find the stationary distribution, which means the long run share of sunny, cloudy and rainy days. Part b, starting on a sunny day, how many days on average until the first rain?
+CLEAR
++ (a) long-run share of each kind of day
++ (b) average wait for the first rain
 ## Part (a)
 CLEAR
-SAY: Part a. The main result on your cheat sheet, under Markov chains, gives pi, but only if the chain is irreducible and aperiodic. Every entry in the matrix is bigger than zero. So from any weather, any weather can come next.
-+ All entries $> 0$
-SAY: That means all three states reach each other, one single group, so irreducible. And the one day chances are all positive, so it is aperiodic too. Good, so the main result applies.
+SAY: Part a. We need the stationary distribution, written with the Greek letter pi. Here pi is just a name, it is not three point one four. Pi has three numbers: pi sub S, pi sub C, pi sub R. Think of watching the weather for many years. Pi sub S is the share of days that are sunny, and so on. Those shares settle down to fixed numbers.
++ $\pi = (\pi_S,\ \pi_C,\ \pi_R)$
++ $\pi_S$ = long-run share of sunny days
+SAY: The main result on your cheat sheet, under Markov chains, gives us pi. But it only works if the chain passes two checks. It must be irreducible and aperiodic. Let's learn what those words mean and check them.
+CLEAR
++ Main result needs two checks:
 + irreducible and aperiodic
-+ so $\pi_j$ = long-run share of days
-SAY: The balance equation for sunny. Pi S equals pi S times point six, plus pi C times point three, plus pi R times point four. That is column S of the matrix, read down.
-+ $\pi_S = 0.6\,\pi_S + 0.3\,\pi_C + 0.4\,\pi_R$
-SAY: And for cloudy, column C. Point three, point four, point four.
-+ $\pi_C = 0.3\,\pi_S + 0.4\,\pi_C + 0.4\,\pi_R$
-SAY: We skip the equation for rainy, since one balance equation is always redundant. We use the add to one equation instead.
+SAY: Look at the table. Every entry is bigger than zero. So from any weather, any weather can come the next day. Sunny can be followed by sunny, cloudy, or rainy. The same for the other two.
++MATRIX label=$P =$ | rows=S,C,R | cols=S,C,R | 0.6 ; 0.3 ; 0.1 // 0.3 ; 0.4 ; 0.3 // 0.4 ; 0.4 ; 0.2
++ Every entry $> 0$
+SAY: Recurrent. On your cheat sheet, capital A of i is the list of states you can reach from i. A state i is recurrent if, whenever you can go from i to some j, you can also come back from j to i. In plain words: no one-way streets. Every state you can leave, you can return to.
+CLEAR
++ $A(i)$ = states you can reach from $i$
++ Recurrent: if you can go there, you can come back
+SAY: Here, every entry is bigger than zero. So from sunny you can reach sunny, cloudy, and rainy. The same from cloudy, and from rainy. So A of each state is the whole list S, C, R. That means every state can come back, so all three are recurrent.
++ $A(S) = A(C) = A(R) = \{S, C, R\}$
++ so $S$, $C$, $R$ are all recurrent
+SAY: All three reach each other, so they form one single group, called a recurrent class. The cheat sheet says: irreducible means a single recurrent class. So our chain is irreducible. First check done.
+CLEAR
++ One recurrent class $\{S, C, R\}$
++ so the chain is irreducible
+SAY: Now aperiodic. It means there is no forced rhythm, like sunny, cloudy, sunny, cloudy, forever. The cheat sheet test: if for some number of days k, every k day chance is bigger than zero, then the chain is aperiodic. Here P sub i j of k is the chance of going from i to j in exactly k days.
++ Aperiodic: no forced rhythm ($S, C, S, C, \dots$)
++ Test: for some $k$, every $P_{ij}(k) > 0$
+SAY: Try k equals one. A one day chance is just the table entry itself. And every entry is bigger than zero. So the test passes. The chain is aperiodic. Second check done.
+CLEAR
++ $P_{ij}(1) = p_{ij} > 0$ for all $i, j$
++ so the chain is aperiodic
+SAY: Both checks pass, so the main result applies. It says: pi solves one balance equation for each state, and its parts add up to one. Let's understand a balance equation.
++ Both checks pass, so the main result applies
+SAY: The idea is this. In the long run, the share of sunny days must stay the same. A sunny day comes from yesterday being sunny, or cloudy, or rainy. So the sunny share is: add up, over yesterday's weather r, the share of days of weather r, times the chance to move from r to sunny.
+CLEAR
++ $\pi_j = \sum_{r} \pi_r\, p_{rj}$
++ add up one term for each $r = S, C, R$
+SAY: That big sigma sign just means add up. On the sheet the sum is over r in capital S, where capital S here means the set of all states, not the word sunny. So we add three terms, r equals sunny, cloudy, rainy. The second part is that the three shares add to one, because every day has some weather.
 + $\pi_S + \pi_C + \pi_R = 1$
----
+SAY: Write the balance equation for j equals S. The share of sunny days equals: pi sub S times p sub S S, plus pi sub C times p sub C S, plus pi sub R times p sub R S. Each p says: from that weather, into sunny.
 CLEAR
-SAY: Clear the decimals by multiplying by ten. The sunny equation becomes ten pi S equals six pi S plus three pi C plus four pi R. Subtract six pi S. Four pi S equals three pi C plus four pi R. Call that equation one.
++ $\pi_S = \pi_S\, p_{SS} + \pi_C\, p_{CS} + \pi_R\, p_{RS}$
+SAY: Put in the numbers. They are column S of the table, read down. Point six, point three, point four.
++ $\pi_S = 0.6\,\pi_S + 0.3\,\pi_C + 0.4\,\pi_R$
+SAY: Now the same for j equals C. Pi sub C equals pi sub S times p sub S C, plus pi sub C times p sub C C, plus pi sub R times p sub R C.
+CLEAR
++ $\pi_C = \pi_S\, p_{SC} + \pi_C\, p_{CC} + \pi_R\, p_{RC}$
+SAY: Column C of the table, read down. Point three, point four, point four.
++ $\pi_C = 0.3\,\pi_S + 0.4\,\pi_C + 0.4\,\pi_R$
+SAY: We skip the equation for rainy. One balance equation is always extra, because it follows from the others. We use the adds to one equation instead. Now we have three equations for three unknowns.
+CLEAR
++ Skip the $R$ equation (it is extra)
++ $\pi_S + \pi_C + \pi_R = 1$
+SAY: Let's solve. The sunny equation has decimals. To clear them, multiply every term on both sides by ten. Ten times point six is six. Ten times point three is three. Ten times point four is four.
+CLEAR
++ $10\pi_S = 10 \cdot 0.6\,\pi_S + 10 \cdot 0.3\,\pi_C + 10 \cdot 0.4\,\pi_R$
++ $10\pi_S = 6\pi_S + 3\pi_C + 4\pi_R$
+SAY: Subtract six pi sub S from both sides. Ten pi sub S minus six pi sub S is four pi sub S. We call this equation one.
 + $4\pi_S = 3\pi_C + 4\pi_R$   (1)
-SAY: Same for cloudy. Ten pi C equals three pi S plus four pi C plus four pi R. Subtract four pi C. Six pi C equals three pi S plus four pi R. Equation two.
+SAY: Same for the cloudy equation. Multiply every term by ten. Ten times point three is three, ten times point four is four, ten times point four is four.
+CLEAR
++ $10\pi_C = 10 \cdot 0.3\,\pi_S + 10 \cdot 0.4\,\pi_C + 10 \cdot 0.4\,\pi_R$
++ $10\pi_C = 3\pi_S + 4\pi_C + 4\pi_R$
+SAY: Subtract four pi sub C from both sides. Ten pi sub C minus four pi sub C is six pi sub C. We call this equation two.
 + $6\pi_C = 3\pi_S + 4\pi_R$   (2)
-SAY: Both have four pi R on the right, so subtract equation two from equation one. The pi R terms cancel.
+SAY: Now we have equation one and equation two. We want to get rid of pi sub R. Both have four pi sub R on the right side. So subtract equation two from equation one. Left minus left, right minus right.
+CLEAR
++ $4\pi_S = 3\pi_C + 4\pi_R$   (1)
++ $6\pi_C = 3\pi_S + 4\pi_R$   (2)
++ $4\pi_S - 6\pi_C = (3\pi_C + 4\pi_R) - (3\pi_S + 4\pi_R)$
+SAY: Remove the brackets. The minus sign in front of the second bracket flips both signs inside it. So minus three pi sub S, and minus four pi sub R.
+CLEAR
++ $4\pi_S - 6\pi_C = 3\pi_C + 4\pi_R - 3\pi_S - 4\pi_R$
+SAY: The four pi sub R and the minus four pi sub R cancel. They make zero. So four pi sub S minus six pi sub C equals three pi sub C minus three pi sub S.
 + $4\pi_S - 6\pi_C = 3\pi_C - 3\pi_S$
-SAY: Add three pi S and six pi C to both sides. Seven pi S equals nine pi C.
+SAY: Add three pi sub S to both sides. Four pi sub S plus three pi sub S is seven pi sub S. The right side loses its minus three pi sub S.
+CLEAR
++ $4\pi_S - 6\pi_C = 3\pi_C - 3\pi_S$
++ $7\pi_S - 6\pi_C = 3\pi_C$
+SAY: Add six pi sub C to both sides. Three pi sub C plus six pi sub C is nine pi sub C. So seven pi sub S equals nine pi sub C.
 + $7\pi_S = 9\pi_C$
-SAY: Divide by nine. So pi C is seven ninths of pi S.
-+ $\pi_C = \dfrac{7}{9}\, \pi_S$
----
+SAY: We want pi sub C alone. So divide both sides by nine. Nine over nine is one. So pi sub C equals seven ninths pi sub S. Now pi sub C is written in terms of pi sub S.
 CLEAR
-SAY: Now pi R. From equation one, four pi R equals four pi S minus three pi C. And three pi C is three times seven ninths pi S, which is twenty one ninths, simplified to seven thirds pi S.
++ $\frac{7}{9}\,\pi_S = \frac{9}{9}\,\pi_C = \pi_C$
++ $\pi_C = \frac{7}{9}\,\pi_S$
+SAY: Now we need pi sub R in terms of pi sub S. Go back to equation one. Subtract three pi sub C from both sides. We get four pi sub R equals four pi sub S minus three pi sub C.
++ $4\pi_S - 3\pi_C = 4\pi_R$
 + $4\pi_R = 4\pi_S - 3\pi_C$
-+ $3\pi_C = \dfrac{21}{9}\, \pi_S = \dfrac{7}{3}\, \pi_S$
-SAY: Four minus seven thirds is twelve thirds minus seven thirds, which is five thirds. So four pi R is five thirds pi S. Divide by four. Pi R is five twelfths pi S.
-+ $4\pi_R = \dfrac{5}{3}\, \pi_S$
-+ $\pi_R = \dfrac{5}{12}\, \pi_S$
-SAY: Now normalize. Put both into the add to one equation. Pi S times the bracket, one plus seven ninths plus five twelfths, equals one.
-+ $\pi_S \left(1 + \dfrac{7}{9} + \dfrac{5}{12}\right) = 1$
-SAY: Common bottom thirty six. Thirty six over thirty six plus twenty eight over thirty six plus fifteen over thirty six. Add the tops, thirty six plus twenty eight plus fifteen is seventy nine. So seventy nine over thirty six.
-+ $\dfrac{36}{36} + \dfrac{28}{36} + \dfrac{15}{36} = \dfrac{79}{36}$
----
+SAY: Work out three pi sub C. Use pi sub C equals seven ninths pi sub S. Three times seven ninths is twenty one ninths.
 CLEAR
-SAY: So pi S times seventy nine thirty sixths is one. Multiply by the flip. Pi S is thirty six seventy ninths.
-+ $\pi_S = \dfrac{36}{79}$
-SAY: Pi C is seven ninths times thirty six over seventy nine. Nine goes into thirty six four times. So twenty eight seventy ninths.
-+ $\pi_C = \dfrac{7}{9} \cdot \dfrac{36}{79} = \dfrac{28}{79}$
-SAY: Pi R is five twelfths times thirty six over seventy nine. Twelve goes into thirty six three times. So fifteen seventy ninths.
-+ $\pi_R = \dfrac{5}{12} \cdot \dfrac{36}{79} = \dfrac{15}{79}$
-SAY: Check with the equation we skipped, column R, point one, point three, point two. Point one times thirty six is three point six, point three times twenty eight is eight point four, point two times fifteen is three. Total fifteen, over seventy nine. That equals pi R. 
-+ $\dfrac{3.6 + 8.4 + 3}{79} = \dfrac{15}{79}$ ok
----
++ $3\pi_C = 3 \cdot \frac{7}{9}\,\pi_S$
++ $= \frac{3 \cdot 7}{9}\,\pi_S = \frac{21}{9}\,\pi_S$
+SAY: Simplify twenty one ninths. Divide the top and the bottom by three. Twenty one divided by three is seven. Nine divided by three is three. So seven thirds.
++ $\frac{21}{9} = \frac{21 \div 3}{9 \div 3} = \frac{7}{3}$
++ so $3\pi_C = \frac{7}{3}\,\pi_S$
+SAY: Put that into four pi sub R equals four pi sub S minus three pi sub C.
 CLEAR
-SAY: In decimals, about point four five six, point three five four, point one nine. What does it mean? In the long run, about forty six percent of days are sunny, thirty five percent cloudy, and nineteen percent rainy. And it does not depend on today's weather.
-+ $\pi = \left(\dfrac{36}{79},\ \dfrac{28}{79},\ \dfrac{15}{79}\right)$
++ $4\pi_R = 4\pi_S - \frac{7}{3}\,\pi_S$
+SAY: Subtract the numbers in front of pi sub S. To subtract fractions we need the same bottom. Write four as twelve thirds. Twelve thirds minus seven thirds is five thirds. So four pi sub R equals five thirds pi sub S.
++ $4 - \frac{7}{3} = \frac{12}{3} - \frac{7}{3} = \frac{5}{3}$
++ $4\pi_R = \frac{5}{3}\,\pi_S$
+SAY: Divide both sides by four. That is the same as multiplying by one fourth. Five thirds times one fourth is five over twelve. So pi sub R equals five twelfths pi sub S.
+CLEAR
++ $\pi_R = \frac{5}{3} \cdot \frac{1}{4}\,\pi_S = \frac{5 \cdot 1}{3 \cdot 4}\,\pi_S$
++ $\pi_R = \frac{5}{12}\,\pi_S$
+SAY: So what did we just do? We used the two balance equations to write pi sub C and pi sub R using pi sub S only. Pi sub C is seven ninths pi sub S. Pi sub R is five twelfths pi sub S. Now only one unknown is left, pi sub S.
+CLEAR
++ $\pi_C = \frac{7}{9}\,\pi_S$
++ $\pi_R = \frac{5}{12}\,\pi_S$
++ Only one unknown left: $\pi_S$
+SAY: Now normalize. That means make the shares add to one. Put pi sub C and pi sub R into the adds to one equation.
+CLEAR
++ $\pi_S + \pi_C + \pi_R = 1$
++ $\pi_S + \frac{7}{9}\,\pi_S + \frac{5}{12}\,\pi_S = 1$
+SAY: Pull out the common pi sub S. The first term, pi sub S, is one times pi sub S. So it leaves a one in the bracket.
++ $\pi_S \left( 1 + \frac{7}{9} + \frac{5}{12} \right) = 1$
+SAY: Give every number in the bracket the bottom thirty six. That is the smallest number that both nine and twelve go into. One is thirty six over thirty six. Seven ninths times four over four is twenty eight over thirty six. Five twelfths times three over three is fifteen over thirty six.
+CLEAR
++ $1 = \frac{36}{36}$
++ $\frac{7}{9} = \frac{7 \cdot 4}{9 \cdot 4} = \frac{28}{36}$
++ $\frac{5}{12} = \frac{5 \cdot 3}{12 \cdot 3} = \frac{15}{36}$
+SAY: Add the tops. Thirty six plus twenty eight is sixty four. Plus fifteen is seventy nine. So the bracket is seventy nine over thirty six.
+CLEAR
++ $\frac{36}{36} + \frac{28}{36} + \frac{15}{36} = \frac{36+28+15}{36}$
++ $= \frac{79}{36}$
+SAY: So pi sub S times seventy nine over thirty six equals one. Divide both sides by seventy nine over thirty six. Dividing by a fraction is multiplying by its flip. The flip is thirty six over seventy nine. So pi sub S is thirty six over seventy nine.
++ $\pi_S \cdot \frac{79}{36} = 1$
++ $\pi_S = 1 \cdot \frac{36}{79} = \frac{36}{79}$
+SAY: Pi sub C is seven ninths times pi sub S. Seven ninths times thirty six over seventy nine. Nine goes into thirty six four times. So seven times four over seventy nine. That is twenty eight over seventy nine.
+CLEAR
++ $\pi_C = \frac{7}{9} \cdot \frac{36}{79}$
++ $= \frac{7 \cdot 36}{9 \cdot 79} = \frac{7 \cdot 4}{79} = \frac{28}{79}$
+SAY: Pi sub R is five twelfths times thirty six over seventy nine. Twelve goes into thirty six three times. So five times three over seventy nine. That is fifteen over seventy nine.
++ $\pi_R = \frac{5}{12} \cdot \frac{36}{79}$
++ $= \frac{5 \cdot 36}{12 \cdot 79} = \frac{5 \cdot 3}{79} = \frac{15}{79}$
+SAY: Let's check with the equation we skipped, for rainy. It uses column R of the table, read down. Point one, point three, point two. The right side should come out to pi sub R.
+CLEAR
++ $0.1\,\pi_S + 0.3\,\pi_C + 0.2\,\pi_R$
++ $= 0.1 \cdot \frac{36}{79} + 0.3 \cdot \frac{28}{79} + 0.2 \cdot \frac{15}{79}$
+SAY: Work out the tops. Point one times thirty six is three point six. Point three times twenty eight is eight point four. Point two times fifteen is three. Add. Three point six plus eight point four is twelve. Plus three is fifteen. So fifteen over seventy nine, which is pi sub R. It works.
++ $= \frac{3.6 + 8.4 + 3}{79} = \frac{12 + 3}{79}$
++ $= \frac{15}{79} = \pi_R$  ok
+SAY: Turn each share into a decimal. Thirty six divided by seventy nine is about point four five six. Twenty eight divided by seventy nine is about point three five four. Fifteen divided by seventy nine is about point one nine zero.
+CLEAR
++ $\pi = \left(\frac{36}{79},\ \frac{28}{79},\ \frac{15}{79}\right)$
++ $\approx (0.456,\ 0.354,\ 0.190)$
+SAY: What does it mean? Pi sub j is the long run fraction of time in state j. Point four five six is forty five point six percent, about forty six percent. So in the long run, about forty six percent of days are sunny, thirty five percent cloudy, and nineteen percent rainy.
++ sunny: about $46\%$ of days
++ cloudy: about $35\%$
++ rainy: about $19\%$
+SAY: One more thing from the main result. This does not depend on today's weather. Far in the future, the chance of each weather is pi, whatever the weather is today. As n gets very big, the n day chance from i to j gets close to pi sub j.
+CLEAR
++ $\lim_{n \to \infty} P_{ij}(n) = \pi_j$
++ for every starting weather $i$
 +ANS Long run: about 46% sunny, 35% cloudy, 19% rainy
+SAY: So what did we just do? Five moves. One, check irreducible and aperiodic. Two, write balance equations, reading columns of the table. Three, skip one balance equation, and use the adds to one equation instead. Four, write everything in terms of one pi and solve. Five, put it back in and normalize.
+CLEAR
++ 1. Check irreducible and aperiodic
++ 2. Balance equations (columns of $P$), skip one
++ 3. Write all $\pi$'s using one of them
++ 4. Normalize: shares add to $1$
 ## Part (b)
 CLEAR
-SAY: Part b. Day zero is sunny. Find the average number of days until the first rain. The hint says make rain absorbing. Why? Because T stops at the first rainy day, so what happens after that does not matter. We change the rainy row so once it rains, it stays rain.
-+ Make $R$ absorbing: $p_{RR} = 1$
+SAY: Part b. Day zero is sunny. Let capital T be the first day it rains. We want the average value of T. Let's learn what "average" means here. The fancy word is expected value, written capital E. Say it rained for the first time on day three in one lucky run of weather, and on day five in another. The average of those two is three plus five, divided by two, which is four.
++ $T$ = the first day it rains
++ $\mathrm{E}(T)$ = average of $T$
++ Example: $T = 3$ once, $T = 5$ once
++ average $= \frac{3 + 5}{2} = 4$
+SAY: And the bar means given that. So E of T given X sub zero equals S means: the average first rainy day, given that day zero is sunny. That is the number we want. The hint says to make rain absorbing.
+CLEAR
++ $\mathrm{E}(T \mid X_0 = S)$
++ = average first rainy day, given day $0$ is sunny
+SAY: Why does the hint help? Because T only looks at the days up to the first rain. What happens after the first rain does not matter. So we are free to change the rainy row of the table, without changing T.
++ $T$ only looks at the days up to the first $R$
++ Day $0$ is sunny, so $T \geq 1$
+SAY: Absorbing means: once you get to a state, you stay there forever. So the chance of staying is one. We set p sub R R equal to one. The row must still add to one, so the other two entries in that row are zero.
+CLEAR
 +MATRIX label=new $P =$ | rows=S,C,R | cols=S,C,R | 0.6 ; 0.3 ; 0.1 // 0.3 ; 0.4 ; 0.3 // 0 ; 0 ; 1
-SAY: Now T is the time to absorption. Let mu sub i be the average wait starting from weather i. We want mu S. The cheat sheet rule, under Markov chains: mu is zero at an absorbing state, and otherwise mu i is one, for the first day, plus the sum over j of p i j times mu j.
-+ $\mu_i = \mathrm{E}(T \mid X_0 = i)$,  $\mu_R = 0$
-+ $\mu_i = 1 + \sum_j p_{ij}\, \mu_j$
----
++ Absorbing $R$: $p_{RR} = 1$
+SAY: With rain absorbing, capital T is the time to absorption. It is the first day the chain is in R. The cheat sheet, under Markov chains, writes it as T equals the smallest n, starting from zero, where X sub n is absorbing. Here that means X sub n equals R.
 CLEAR
-SAY: For sunny, use row S, where you go from S. Mu S is one plus point six mu S plus point three mu C plus point one mu R. Since mu R is zero, that last term vanishes.
++ $T = \min\{n \geq 0 : X_n = R\}$
+SAY: A small detail. The sheet counts from day zero, the question counts from day one. Day zero is sunny, not rainy, so both give the same T. Nothing changes.
++ $X_0 = S \neq R$, so same $T$
+SAY: Give names to the average wait from each starting weather. The Greek letter mu, written like a curvy u, is just a name. Mu sub i is the average wait for rain, given that day zero is weather i. We want mu sub S.
+CLEAR
++ $\mu_i = \mathrm{E}(T \mid X_0 = i)$
++ for $i = S, C, R$.  We want $\mu_S$
+SAY: Now the rule from your cheat sheet, under Markov chains, expected time to absorption. Mu sub i is zero if i is absorbing, because the wait is already over. Otherwise, mu sub i equals one, plus the sum over j of p sub i j times mu sub j.
++ $\mu_i = 0$ if $i$ is absorbing
++ $\mu_i = 1 + \sum_j p_{ij}\, \mu_j$ otherwise
+SAY: Why does that make sense? The one counts the first day. After that day we land in some weather j with chance p sub i j, and then we still have an average wait of mu sub j left. We add up over all j. This idea is called the tower rule, and the sum goes over j equals S, C, R.
+CLEAR
++ 1 = the first day
++ $p_{ij}$ = chance we land in $j$
++ $\mu_j$ = average wait still left
+SAY: R is absorbing, so its wait is zero. If it already rains, the wait is over.
+CLEAR
++ $\mu_R = 0$
+SAY: Write the rule for i equals S. It uses row S of the new table, because we look at where we go from S. This is different from part a, where we read columns.
++ $\mu_S = 1 + p_{SS}\,\mu_S + p_{SC}\,\mu_C + p_{SR}\,\mu_R$
+SAY: Put in row S. Point six, point three, point one. After day one it is sunny with chance point six, cloudy with point three, rainy with point one.
+CLEAR
++ $\mu_S = 1 + 0.6\,\mu_S + 0.3\,\mu_C + 0.1\,\mu_R$
+SAY: Put in mu sub R equals zero. Point one times zero is zero. That last term disappears.
 + $\mu_S = 1 + 0.6\,\mu_S + 0.3\,\mu_C$
-SAY: For cloudy, row C. Mu C is one plus point three mu S plus point four mu C plus point three times zero.
-+ $\mu_C = 1 + 0.3\,\mu_S + 0.4\,\mu_C$
-SAY: Now solve. In the first, subtract point six mu S, and point three mu C. Point four mu S minus point three mu C equals one. Equation three.
-+ $0.4\,\mu_S - 0.3\,\mu_C = 1$   (3)
-SAY: In the second, subtract point four mu C and point three mu S. Minus point three mu S plus point six mu C equals one. Equation four.
-+ $-0.3\,\mu_S + 0.6\,\mu_C = 1$   (4)
----
+SAY: The rule for i equals C, using row C. Mu sub C equals one, plus p sub C S times mu sub S, plus p sub C C times mu sub C, plus p sub C R times mu sub R.
 CLEAR
-SAY: Double equation three, so its mu C part is minus point six, the opposite of equation four's. Point eight mu S minus point six mu C equals two.
++ $\mu_C = 1 + p_{CS}\,\mu_S + p_{CC}\,\mu_C + p_{CR}\,\mu_R$
+SAY: Put in row C. Point three, point four, point three.
++ $\mu_C = 1 + 0.3\,\mu_S + 0.4\,\mu_C + 0.3\,\mu_R$
+SAY: Mu sub R is zero. Point three times zero is zero.
++ $\mu_C = 1 + 0.3\,\mu_S + 0.4\,\mu_C$
+SAY: Now we have two equations with two unknowns. Let's solve. In the sunny equation, subtract point six mu sub S from both sides. One minus point six is point four.
+CLEAR
++ $\mu_S = 1 + 0.6\,\mu_S + 0.3\,\mu_C$
++ $0.4\,\mu_S = 1 + 0.3\,\mu_C$
+SAY: Subtract point three mu sub C from both sides. We call this equation three.
++ $0.4\,\mu_S - 0.3\,\mu_C = 1$   (3)
+SAY: In the cloudy equation, subtract point four mu sub C from both sides. One minus point four is point six.
+CLEAR
++ $\mu_C = 1 + 0.3\,\mu_S + 0.4\,\mu_C$
++ $0.6\,\mu_C = 1 + 0.3\,\mu_S$
+SAY: Subtract point three mu sub S from both sides. Then swap the order on the left, so mu sub S comes first, like in equation three. We call this equation four.
++ $0.6\,\mu_C - 0.3\,\mu_S = 1$
++ $-0.3\,\mu_S + 0.6\,\mu_C = 1$   (4)
+SAY: Equation three has minus point three mu sub C. Equation four has plus point six mu sub C. If we double equation three, its mu sub C part becomes minus point six, the opposite of equation four's. Then they cancel when we add. So multiply every term of equation three by two.
+CLEAR
++ $0.4\,\mu_S - 0.3\,\mu_C = 1$   (3)
++ $2 \cdot 0.4\,\mu_S - 2 \cdot 0.3\,\mu_C = 2 \cdot 1$
 + $0.8\,\mu_S - 0.6\,\mu_C = 2$
-SAY: Add it to equation four. The mu C terms cancel. Point eight minus point three is point five. Two plus one is three. So point five mu S equals three.
+SAY: Add this to equation four. Left plus left, right plus right.
+CLEAR
++ $(0.8\,\mu_S - 0.6\,\mu_C) + (-0.3\,\mu_S + 0.6\,\mu_C)$
++ $= 2 + 1$
+SAY: Group like terms. Minus point six mu sub C plus point six mu sub C is zero. And point eight minus point three is point five. Two plus one is three. So point five mu sub S equals three.
++ $(0.8\,\mu_S - 0.3\,\mu_S) + (-0.6\,\mu_C + 0.6\,\mu_C) = 3$
 + $0.5\,\mu_S = 3$
-SAY: Dividing by point five is multiplying by two. So mu S is six.
+SAY: Divide both sides by point five. Point five is one half. Dividing by one half is the same as multiplying by its flip, which is two. Three times two is six.
+CLEAR
++ $\mu_S = \frac{3}{0.5} = 3 \cdot 2 = 6$
 +ANS $\mathrm{E}(T \mid X_0 = S) = 6$ days
-SAY: So starting from a sunny day, the average wait for rain is six days.
+SAY: So starting from a sunny day, the average wait for the first rain is six days.
+SAY: So what did we just do? Four moves. One, make the target state absorbing, so rain stays rain. Two, set mu to zero at the absorbing state, and write mu sub i equals one plus the sum of p sub i j times mu sub j for the others, reading rows of the table. Three, put in the zero and tidy up. Four, solve the small system of equations.
+CLEAR
++ 1. Make the target state absorbing
++ 2. $\mu_{\mathrm{abs}} = 0$, others: $\mu_i = 1 + \sum_j p_{ij}\mu_j$
++ 3. Put in the zero, tidy up
++ 4. Solve the small system
 ## Wrap up
 CLEAR
-SAY: How to spot this on the exam. If it asks for the long run share or the fraction of time, solve balance equations plus add to one. If it asks for the average time until something first happens, make that state absorbing and solve the equations mu i equals one plus the sum of p i j mu j.
-+ "Long run share" $\Rightarrow$ $\pi$
-+ "Average time until first..." $\Rightarrow$ absorbing + $\mu$ equations
-SAY: Common mistake. In part a you read columns of the matrix, in part b you read rows. Mixing those up gives wrong equations, so check which one you need.
+SAY: How to spot this type on the exam. A weather style Markov chain gives you a table. Then look at what is asked. If it says long run share, or fraction of time, or stationary distribution, solve balance equations plus adds to one.
++ "Long run share / fraction of time"
++ $\Rightarrow$ balance equations $+$ adds to $1$
+SAY: If it says the average time until something first happens, make that state absorbing and solve the mu equations. Here is the recipe, step by step.
+CLEAR
++ 1. Check irreducible and aperiodic
++ 2. Long run: balance equations (columns) $+$ sum to $1$
++ 3. Average wait: make the state absorbing, $\mu = 0$ there
++ 4. $\mu_i = 1 + \sum_j p_{ij}\,\mu_j$ (rows), solve
+SAY: Common mistake. In part a, you read columns of the table. In part b, you read rows. Mixing those up gives wrong equations. Before you write each equation, ask: am I adding up where we come from, or where we go to?
 +NOTE Balance equations use COLUMNS, wait-time equations use ROWS!

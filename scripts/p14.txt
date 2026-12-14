@@ -1,107 +1,378 @@
 TITLE: Problem 14 - a chain that ends up stuck at 1 or at 4
 ## Intro
-SAY: Problem fourteen. A chain hops between four states. Two of them are traps, where the chain gets stuck forever. We find which states are traps, the chance of getting stuck in state 1, what the matrix settles to, and the average time to get stuck.
-+MATRIX label=$P =$ | rows=1,2,3,4 | cols=1,2,3,4 | 1 ; 0 ; 0 ; 0 // \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} // 0 ; \frac{1}{2} ; 0 ; \frac{1}{2} // 0 ; 0 ; 0 ; 1
-SAY: Row is where you are, column is where you hop next. The big idea is first step analysis. Split into cases by where the first hop lands, then add up the chance of each case times the answer from there.
-+ Idea: first-step analysis
+SAY: Okay. This is problem fourteen. We will go very slowly, one tiny step at a time. I will explain every word before we use it, so you do not need to remember anything from class.
++ Problem 14
++ A chain that ends up stuck
 ---
 CLEAR
-SAY: Let's read the rows. From state 1 the only hop is back to 1. From 2, you go to any of the four states, each with chance one quarter. From 3, you go to 2 or 4, each one half. From 4, the only hop is back to 4.
+SAY: First, what is this problem about? Picture a frog on lily pads. Every second it hops to a pad, chosen by chance. But two of the pads are sticky traps. Once the frog lands on a sticky pad, it stays there forever.
++ Frog on lily pads
++ Each hop - lands on a pad by chance
++ Two pads are sticky traps
+SAY: This is called a Markov chain. The pads are called states. Here we have four states, named one, two, three and four. We will find which pads are traps, the chance the frog ends up stuck on a particular trap, where the whole table settles, and how long it takes to get stuck.
++ States: $S = \{1,2,3,4\}$
++ Questions: traps? chance stuck at 1? long run table? time to get stuck?
+---
+CLEAR
+SAY: How do we write down the chances? In a table called the transition matrix, capital P. Here is a tiny example with two pads. Row means where you are now. Column means where you hop next.
++MATRIX label=$P =$ | rows=1,2 | cols=1,2 | 0.7 ; 0.3 // 0.4 ; 0.6
+SAY: Row one says, from pad one, the chance to hop to pad one is zero point seven, and the chance to hop to pad two is zero point three. We write that as p sub one two equals zero point three. The small p, with the row number first and the column number second, is the chance to hop from that row to that column.
++ $p_{12} = 0.3$ - from 1 to 2
++ $p_{11} = 0.7$ - from 1 to 1
+SAY: A row lists every place the next hop can go, so each row adds up to one. Check row one. Zero point seven plus zero point three is one.
++ Row 1: $0.7 + 0.3 = 1$
+---
+CLEAR
+SAY: Now the real matrix for our problem. Row one is one, zero, zero, zero. Row two is one quarter in every spot. Row three is zero, one half, zero, one half. Row four is zero, zero, zero, one.
++MATRIX label=$P =$ | rows=1,2,3,4 | cols=1,2,3,4 | 1 ; 0 ; 0 ; 0 // \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} // 0 ; \frac{1}{2} ; 0 ; \frac{1}{2} // 0 ; 0 ; 0 ; 1
+---
+CLEAR
+SAY: First, a safety check. Each row must add to one. Row one is one plus zero plus zero plus zero, which is one. Row two is one quarter four times. Four quarters is four fourths, which is one.
++ Row 1: $1 + 0 + 0 + 0 = 1$
++ Row 2: $\frac{1}{4} + \frac{1}{4} + \frac{1}{4} + \frac{1}{4} = \frac{4}{4} = 1$
+SAY: Row three is zero plus one half plus zero plus one half. Two halves is one. Row four is zero, zero, zero, one, which is one. All four rows pass.
++ Row 3: $0 + \frac{1}{2} + 0 + \frac{1}{2} = \frac{2}{2} = 1$
++ Row 4: $0 + 0 + 0 + 1 = 1$
+---
+CLEAR
+SAY: Now we read each row as a story. Row one has a one in the first spot. So from state one, the only hop is back to one. We draw that as an arrow from one to one, with chance one.
++ Row 1: $p_{11} = 1$
 + $1 \to 1$ (chance 1)
-+ $2 \to 1,2,3,4$ (each $\dfrac{1}{4}$)
-+ $3 \to 2, 4$ (each $\dfrac{1}{2}$)
+SAY: Row two has one quarter in every spot. So from two, the frog hops to one, two, three or four, each with chance one quarter. It can even stay at two.
++ Row 2: every $p_{2j} = \frac{1}{4}$
++ $2 \to 1,\ 2 \to 2,\ 2 \to 3,\ 2 \to 4$
+---
+CLEAR
+SAY: Row three has one half at column two, and one half at column four. So from three, the frog hops to two or to four, each with chance one half. It never stays at three, because that spot is zero.
++ Row 3: $p_{32} = \frac{1}{2}$, $p_{34} = \frac{1}{2}$
++ $3 \to 2,\ 3 \to 4$
+SAY: Row four has a one in the last spot. So from four, the only hop is back to four. An arrow from four to four, chance one.
++ Row 4: $p_{44} = 1$
 + $4 \to 4$ (chance 1)
 ## Part (a)
 CLEAR
-SAY: Part a. Which states are absorbing? On your cheat sheet, under Markov chains, a state s is absorbing when the chance to hop back to itself is one. Look along the diagonal of P.
+SAY: Part A. Which states are absorbing, and which are transient? Let me explain both words.
++ Absorbing - a sticky trap
++ Transient - the frog leaves it for good
+SAY: Absorbing means once you are there, you never leave. The chance of hopping from the state back to itself is one. On your cheat sheet, under Markov chains, it says state s is absorbing when p sub s s equals one.
 + Absorbing: $p_{ss} = 1$
-+ $p_{11} = 1$, $p_{22} = \dfrac{1}{4}$, $p_{33} = 0$, $p_{44} = 1$
+SAY: To check this, look at the diagonal of the matrix. That is row one column one, row two column two, row three column three, and row four column four. The line from top left to bottom right.
++MATRIX label=$P =$ | rows=1,2,3,4 | cols=1,2,3,4 | 1 ; 0 ; 0 ; 0 // \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} // 0 ; \frac{1}{2} ; 0 ; \frac{1}{2} // 0 ; 0 ; 0 ; 1
+---
+CLEAR
+SAY: Read the diagonal. p sub one one is one. p sub two two is one quarter. p sub three three is zero. p sub four four is one.
++ $p_{11} = 1$
++ $p_{22} = \frac{1}{4}$
++ $p_{33} = 0$
++ $p_{44} = 1$
+SAY: Only p sub one one and p sub four four equal one. So states one and four are absorbing. These are the two sticky traps.
 + Absorbing: states 1 and 4
-SAY: Now the transient ones. A state is transient if it can reach some state that never gets back to it. Take state 2. It can reach 1 in one hop. But from 1 you only stay at 1, so you never return to 2. So 2 is transient.
-+ $p_{21} = \dfrac{1}{4} > 0$, so $1 \in A(2)$
-+ $A(1) = \{1\}$, so $2 \notin A(1)$
+---
+CLEAR
+SAY: Now transient. First a new word, reachable. State j is reachable from i if you can follow arrows from i to j. The set of all states reachable from i is called capital A of i.
++ $A(i)$ = states reachable from $i$
+SAY: Two small symbols. This one means is in. So j in A of i reads j is in the set A of i. The crossed out version means is not in. And the double arrow means then.
++ $j \in A(i)$ - "j is in $A(i)$"
++ $i \notin A(j)$ - "i is not in $A(j)$"
++ $\Rightarrow$ - "then"
+---
+CLEAR
+SAY: The come back rule is on your cheat sheet, under Markov chains. A state i is recurrent, meaning the frog always can get back to it, if everything reachable from i can get back to i. If this fails for some j, then i is transient.
++ $i$ recurrent if $j \in A(i) \Rightarrow i \in A(j)$
+SAY: So state i is transient if it reaches some state j that never gets back to i. Think of a one way slide. You can slide down, but you cannot climb back up.
++ $i$ transient if $j \in A(i)$ but $i \notin A(j)$
+---
+CLEAR
+SAY: Test state two. Can it reach state one? Yes, in one hop, because p sub two one is one quarter, bigger than zero. So one is in A of two.
++ $p_{21} = \frac{1}{4} > 0$
++ So $1 \in A(2)$
+SAY: Can state one get back to two? From one the only hop is back to one. So A of one is just the set containing one. Two is not in A of one.
++ $A(1) = \{1\}$
++ So $2 \notin A(1)$
+---
+CLEAR
+SAY: Put it together. State two reaches one, but one never comes back to two. That is a one way slide. So state two is transient.
++ $1 \in A(2)$ but $2 \notin A(1)$
 + So 2 is transient
-SAY: Same for state 3. It reaches 4 in one hop, and 4 never comes back to 3. So 3 is transient.
-+ $p_{34} = \dfrac{1}{2} > 0$, so $4 \in A(3)$
-+ $A(4) = \{4\}$, so $3 \notin A(4)$
+SAY: Same test for state three. It can reach state four in one hop, because p sub three four is one half, bigger than zero. So four is in A of three.
++ $p_{34} = \frac{1}{2} > 0$
++ So $4 \in A(3)$
+---
+CLEAR
+SAY: Can state four get back to three? From four the only hop is back to four. So A of four is just the set containing four. Three is not in A of four.
++ $A(4) = \{4\}$
++ So $3 \notin A(4)$
+SAY: So three reaches four, but four never comes back to three. State three is transient too.
++ $4 \in A(3)$ but $3 \notin A(4)$
++ So 3 is transient
 +ANS Absorbing: 1 and 4. Transient: 2 and 3.
+SAY: So what did we just do in part A? Two moves. Look at the diagonal, and a one means absorbing. For each other state, find a state it can reach that never comes back, and that makes it transient.
++ Recap: diagonal 1 = absorbing
++ Reaches a place with no way back = transient
 ## Part (b)
 CLEAR
-SAY: Part b. For each start, the chance of getting stuck in state 1. Call it a i. On your cheat sheet there is the absorption probability rule. For the target state it is one. For the other absorbing states it is zero. For transient states, use first step analysis.
-+ $a_i$ = P(absorbed in 1 from $i$)
-+ $a_1 = 1$ (already stuck at 1)
-+ $a_4 = 0$ (stuck at 4 forever)
-+ $a_i = \sum_j p_{ij}\,a_j$ for transient $i$
-SAY: For state 2, each hop has chance one quarter, and we get a one, a two, a three, and a four.
-+ $a_2 = \dfrac{1}{4}a_1 + \dfrac{1}{4}a_2 + \dfrac{1}{4}a_3 + \dfrac{1}{4}a_4$
-+ $a_2 = \dfrac{1}{4} \cdot 1 + \dfrac{1}{4}a_2 + \dfrac{1}{4}a_3 + 0$
-SAY: For state 3, the hops go to 2 or 4, each one half. With a four equal to zero, a three is one half of a two.
-+ $a_3 = \dfrac{1}{2}a_2 + \dfrac{1}{2}a_4$
-+ $a_3 = \dfrac{1}{2}a_2$
+SAY: Part B. For each starting state, find the chance of getting stuck in state one. Starting at one, two, three, and four. Let me name these chances.
++ Chance of being stuck at 1
++ Start at each of 1, 2, 3, 4
+SAY: Little a sub i is the chance the chain ends stuck at one, if it starts at i. We want a sub one, a sub two, a sub three, and a sub four.
++ $a_i = P(\mathrm{absorbed\ at\ 1} \mid X_0 = i)$
 ---
 CLEAR
-SAY: Put one half a two in place of a three, so only one unknown is left. One quarter times one half is one eighth.
-+ $a_2 = \dfrac{1}{4} + \dfrac{1}{4}a_2 + \dfrac{1}{4}\cdot\dfrac{1}{2}a_2$
-+ $a_2 = \dfrac{1}{4} + \dfrac{1}{4}a_2 + \dfrac{1}{8}a_2$
-SAY: Move the a two terms to the left. Over a bottom of eight, that is eight eighths minus two eighths minus one eighth, which is five eighths.
-+ $a_2 - \dfrac{1}{4}a_2 - \dfrac{1}{8}a_2 = \dfrac{1}{4}$
-+ $\dfrac{5}{8}a_2 = \dfrac{1}{4}$
-SAY: Multiply by the flip, eight fifths. One quarter times eight fifths is eight twentieths, which reduces to two fifths.
-+ $a_2 = \dfrac{1}{4} \cdot \dfrac{8}{5} = \dfrac{8}{20} = \dfrac{2}{5}$
-SAY: Then a three is one half of two fifths, which is one fifth.
-+ $a_3 = \dfrac{1}{2} \cdot \dfrac{2}{5} = \dfrac{1}{5}$
-SAY: Quick check in the a two equation. One quarter plus one quarter times two fifths plus one quarter times one fifth. That is five twentieths plus two twentieths plus one twentieth, which is eight twentieths, two fifths. It works.
-+ Check: $\dfrac{5}{20} + \dfrac{2}{20} + \dfrac{1}{20} = \dfrac{8}{20} = \dfrac{2}{5}$
-+ANS $a_1 = 1$, $a_2 = \dfrac{2}{5}$, $a_3 = \dfrac{1}{5}$, $a_4 = 0$
+SAY: Before the rules, a tiny lesson on a trick called first step analysis. Say you play a game. With chance one half, your first move lands on a winning square, where your win chance is one. With chance one half, it lands on a losing square, where your win chance is zero.
++ Tiny game: first move lands on
++ chance $\frac{1}{2}$ - winning square (win chance 1)
++ chance $\frac{1}{2}$ - losing square (win chance 0)
+SAY: Your overall win chance is, for each case, the chance of the case times the win chance from there, all added up. One half times one, plus one half times zero, is one half. That is the idea. Split by where the first hop lands, then add chance of case times answer from there. This is called LoTP on your cheat sheet, under Probability of events.
++ Win chance $= \frac{1}{2} \cdot 1 + \frac{1}{2} \cdot 0 = \frac{1}{2}$
++ Add up: (chance of case) $\times$ (answer from there)
+---
+CLEAR
+SAY: Now the rules from your cheat sheet, under Markov chains, called absorption probability. Here the target is state one, because that is the state we want to end in. Rule one, for the target, the chance is one. Rule two, for the other absorbing states, the chance is zero. Rule three, for a transient state, use first step analysis.
++ Target $s = 1$: $a_s = 1$
++ Other absorbing $i \neq s$: $a_i = 0$
++ Transient $i$: $a_i = \sum_j p_{ij}\, a_j$
+SAY: The big sigma sign just means add up one term for each state j.
++ $\sum_j$ = add one term for each state $j$
+---
+CLEAR
+SAY: Start at one. The frog is already stuck at one. So that chance is one. That is rule one.
++ $a_1 = 1$
+SAY: Start at four. The frog is stuck at four forever, so it never gets to one. That is rule two, and the chance is zero.
++ $a_4 = 0$
+---
+CLEAR
+SAY: State two is transient, so use rule three. The first hop lands on j with chance p sub two j. From j, the chance to end at one is a sub j. We write one term for each j from one to four.
++ $a_2 = \sum_j p_{2j}\, a_j$
++ $a_2 = p_{21}a_1 + p_{22}a_2 + p_{23}a_3 + p_{24}a_4$
+SAY: Put in the numbers from row two. Every p sub two j is one quarter. Notice a sub two shows up on the right side too, because the frog can hop from two back to two.
++ $a_2 = \frac{1}{4}a_1 + \frac{1}{4}a_2 + \frac{1}{4}a_3 + \frac{1}{4}a_4$
+---
+CLEAR
+SAY: Put in a sub one equals one, and a sub four equals zero.
++ $a_2 = \frac{1}{4} \cdot 1 + \frac{1}{4}a_2 + \frac{1}{4}a_3 + \frac{1}{4} \cdot 0$
+SAY: Clean up. One quarter times one is one quarter. One quarter times zero is zero, so that term drops out.
++ $a_2 = \frac{1}{4} + \frac{1}{4}a_2 + \frac{1}{4}a_3$
+---
+CLEAR
+SAY: State three is transient too, so use rule three with i equal to three. Row three of the matrix.
++ $a_3 = p_{31}a_1 + p_{32}a_2 + p_{33}a_3 + p_{34}a_4$
+SAY: Put in the numbers from row three. p sub three one is zero, p sub three two is one half, p sub three three is zero, and p sub three four is one half.
++ $a_3 = 0 \cdot a_1 + \frac{1}{2}a_2 + 0 \cdot a_3 + \frac{1}{2}a_4$
+---
+CLEAR
+SAY: Zero times anything is zero, so the zero terms drop out.
++ $a_3 = \frac{1}{2}a_2 + \frac{1}{2}a_4$
+SAY: Put in a sub four equals zero. One half times zero is zero. So a sub three is one half of a sub two.
++ $a_3 = \frac{1}{2}a_2 + \frac{1}{2} \cdot 0$
++ $a_3 = \frac{1}{2}a_2$
+---
+CLEAR
+SAY: Now we have two equations with two unknowns. Let's get down to just one unknown. Put one half a sub two in place of a sub three in the equation for a sub two.
++ $a_2 = \frac{1}{4} + \frac{1}{4}a_2 + \frac{1}{4}a_3$
++ $a_2 = \frac{1}{4} + \frac{1}{4}a_2 + \frac{1}{4} \cdot \frac{1}{2}a_2$
+SAY: Multiply the fractions. Top times top, bottom times bottom. One times one is one. Four times two is eight. So one quarter times one half is one eighth.
++ $\frac{1}{4} \cdot \frac{1}{2} = \frac{1 \cdot 1}{4 \cdot 2} = \frac{1}{8}$
+---
+CLEAR
+SAY: Put the one eighth back into the equation.
++ $a_2 = \frac{1}{4} + \frac{1}{4}a_2 + \frac{1}{8}a_2$
+SAY: Now we move the a sub two terms to the left side. We subtract them from both sides.
++ $a_2 - \frac{1}{4}a_2 - \frac{1}{8}a_2 = \frac{1}{4}$
+---
+CLEAR
+SAY: Combine the left side. Use a common bottom of eight. A sub two is eight eighths a sub two. One quarter is two eighths, top and bottom times two. And one eighth stays.
++ $a_2 = \frac{8}{8}a_2$
++ $\frac{1}{4}a_2 = \frac{2}{8}a_2$
+SAY: Eight minus two minus one is five. So the left side is five eighths a sub two.
++ $\frac{8}{8}a_2 - \frac{2}{8}a_2 - \frac{1}{8}a_2 = \frac{8-2-1}{8}a_2$
++ $= \frac{5}{8}a_2$
+---
+CLEAR
+SAY: So the equation is five eighths a sub two equals one quarter.
++ $\frac{5}{8}a_2 = \frac{1}{4}$
+SAY: To get a sub two alone, divide both sides by five eighths. Dividing by a fraction is the same as multiplying by its flip. The flip of five eighths is eight fifths.
++ $a_2 = \frac{1}{4} \cdot \frac{8}{5}$
++ $= \frac{1 \cdot 8}{4 \cdot 5} = \frac{8}{20}$
+---
+CLEAR
+SAY: Simplify. Divide top and bottom by four. Eight divided by four is two. Twenty divided by four is five. So a sub two is two fifths.
++ $a_2 = \frac{8}{20} = \frac{8 \div 4}{20 \div 4} = \frac{2}{5}$
+SAY: Now a sub three. Use a sub three equals one half a sub two, with a sub two equal to two fifths. One times two is two. Two times five is ten.
++ $a_3 = \frac{1}{2} \cdot \frac{2}{5} = \frac{1 \cdot 2}{2 \cdot 5} = \frac{2}{10}$
+---
+CLEAR
+SAY: Simplify. Divide top and bottom by two. Two tenths is one fifth.
++ $a_3 = \frac{2}{10} = \frac{2 \div 2}{10 \div 2} = \frac{1}{5}$
+SAY: Now let's check our work. Put a sub two equals two fifths and a sub three equals one fifth into the right side of the equation for a sub two. It should give back two fifths.
++ Check: $\frac{1}{4} + \frac{1}{4} \cdot \frac{2}{5} + \frac{1}{4} \cdot \frac{1}{5}$
+---
+CLEAR
+SAY: Multiply the pieces. One quarter times two fifths is two twentieths. One quarter times one fifth is one twentieth.
++ $= \frac{1}{4} + \frac{2}{20} + \frac{1}{20}$
+SAY: Now use a bottom of twenty for all of them. One quarter is five twentieths. Five plus two plus one is eight. Eight twentieths reduces to two fifths. It matches.
++ $= \frac{5}{20} + \frac{2}{20} + \frac{1}{20}$
++ $= \frac{8}{20} = \frac{2}{5}$
++ANS $a_1 = 1$, $a_2 = \frac{2}{5}$, $a_3 = \frac{1}{5}$, $a_4 = 0$
+SAY: So what did we just do in part B? Four moves. Set the trap values, one and zero. Write the first step equation for each transient state. Put one into the other so one unknown is left. Solve, and check.
++ Recap: 1) trap values  2) first-step equation per transient state
++ 3) substitute  4) solve and check
 ## Part (c)
 CLEAR
-SAY: Part c. The limit of P to the n. The entry in row i and column j of P to the n is the chance of being at j after n steps, starting at i. Transient states are left for good, so columns 2 and 3 go to zero.
+SAY: Part C. Find the limit of P to the n. First, what is P to the n? It is the same kind of table, but for n hops instead of one hop. The entry in row i and column j is the chance of being at j after n hops, starting from i.
++ $P^n$ = table of $n$-hop chances
 + $[P^n]_{ij} = P(X_n = j \mid X_0 = i)$
-+ Columns 2 and 3 $\to 0$ (transient)
-SAY: Row 1 stays at 1 forever, so it is one, zero, zero, zero. Row 4 stays at 4 forever, so it is zero, zero, zero, one.
-+ Row 1: $(1, 0, 0, 0)$
-+ Row 4: $(0, 0, 0, 1)$
-SAY: For start 2, the chain ends stuck at 1 with chance a two, two fifths, from part b. The rest of the chance, three fifths, is stuck at 4.
-+ Row 2: $\left(\dfrac{2}{5}, 0, 0, 1 - \dfrac{2}{5}\right)$
-+ $= \left(\dfrac{2}{5}, 0, 0, \dfrac{3}{5}\right)$
-SAY: Same for start 3, with a three, one fifth. So stuck at 1 with chance one fifth, and stuck at 4 with chance four fifths.
-+ Row 3: $\left(\dfrac{1}{5}, 0, 0, \dfrac{4}{5}\right)$
+SAY: Limit as n goes to infinity means what the table settles to when n is huge. So we are asking, after a very long time, where is the frog, starting from each state?
++ $\lim_{n\to\infty}P^n$ - what the table settles to
 ---
 CLEAR
-SAY: Stack the rows. Check that rows two and three add to one. Two fifths plus three fifths is one, and one fifth plus four fifths is one.
+SAY: Columns two and three first. States two and three are transient, so the frog leaves them for good. After a very long time, the chance of being at two or at three shrinks to zero, from any start. So columns two and three of the limit are all zeros.
++ Transient - left for good
++ $\lim P_{i2}(n) = 0$
++ $\lim P_{i3}(n) = 0$
+---
+CLEAR
+SAY: Row one. Start at one. The frog stays at one at every step, so the chance of being at one is always one. It is never at two, three or four. Row one of the limit is one, zero, zero, zero.
++ $P_{11}(n) = 1$ for every $n$
++ Row 1: $(1, 0, 0, 0)$
+SAY: Row four. Start at four. The frog stays at four at every step. It is never at one, two or three. Row four of the limit is zero, zero, zero, one.
++ $P_{44}(n) = 1$ for every $n$
++ Row 4: $(0, 0, 0, 1)$
+---
+CLEAR
+SAY: Row two. Start at two. In the end, the frog has left two and three, so it is stuck at one or at four. The chance it is stuck at one is exactly a sub two from part B, which is two fifths. So the limit of P sub two one of n is two fifths.
++ Start at 2: ends stuck at 1 or at 4
++ $\lim P_{21}(n) = a_2 = \frac{2}{5}$
+SAY: It is stuck at four with the rest of the chance. The two chances add to one. One minus two fifths. Write one as five fifths. Five fifths minus two fifths is three fifths.
++ $\lim P_{24}(n) = 1 - a_2$
++ $= 1 - \frac{2}{5} = \frac{5}{5} - \frac{2}{5} = \frac{3}{5}$
+---
+CLEAR
+SAY: Write row two of the limit. Column one is two fifths. Columns two and three are zero. Column four is three fifths.
++ Row 2: $\left(\frac{2}{5}, 0, 0, \frac{3}{5}\right)$
+SAY: Row three, in the same way. The chance of ending stuck at one is a sub three from part B, one fifth.
++ $\lim P_{31}(n) = a_3 = \frac{1}{5}$
+---
+CLEAR
+SAY: It ends stuck at four with the rest of the chance. One minus one fifth is five fifths minus one fifth, which is four fifths.
++ $\lim P_{34}(n) = 1 - a_3$
++ $= 1 - \frac{1}{5} = \frac{5}{5} - \frac{1}{5} = \frac{4}{5}$
+SAY: Write row three of the limit. One fifth, zero, zero, four fifths.
++ Row 3: $\left(\frac{1}{5}, 0, 0, \frac{4}{5}\right)$
+---
+CLEAR
+SAY: Now stack the four rows in order, one, two, three, four. Each row says where the frog ends up, starting from that row's state.
 +MATRIX label=$\lim P^n =$ | rows=1,2,3,4 | cols=1,2,3,4 | 1 ; 0 ; 0 ; 0 // \frac{2}{5} ; 0 ; 0 ; \frac{3}{5} // \frac{1}{5} ; 0 ; 0 ; \frac{4}{5} // 0 ; 0 ; 0 ; 1
-+ANS Rows 2 and 3 each add to 1. Done.
+---
+CLEAR
+SAY: Check that rows two and three add to one. Two fifths plus three fifths is five fifths, which is one. One fifth plus four fifths is five fifths, which is one. Rows one and four hold a single one.
++ Row 2: $\frac{2}{5} + \frac{3}{5} = \frac{5}{5} = 1$
++ Row 3: $\frac{1}{5} + \frac{4}{5} = \frac{5}{5} = 1$
++ANS Rows 2 and 3 each add to 1.
+SAY: So what did we just do in part C? Four moves. Transient columns become zero. Trap rows stay put. For other rows, the stuck at one chance comes from part B. And the rest of the chance is stuck at four.
++ Recap: transient columns = 0
++ trap rows stay  |  else use $a_i$ and $1 - a_i$
 ## Part (d)
 CLEAR
-SAY: Part d. Start at 2. The expected number of steps until we get stuck. Let T be the number of steps until the chain first sits at 1 or 4, and let mu i be the average of T starting from i. The cheat sheet rules are, mu is zero at absorbing states, and otherwise it is one plus the sum of p i j times mu j. The one is for the first hop.
-+ $\mu_i$ = average steps to absorption from $i$
-+ $\mu_1 = 0$, $\mu_4 = 0$
-+ $\mu_i = 1 + \sum_j p_{ij}\,\mu_j$ otherwise
-SAY: For state 2, each hop has chance one quarter. Mu one and mu four are zero, so they drop out.
-+ $\mu_2 = 1 + \dfrac{1}{4}\mu_1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4}\mu_3 + \dfrac{1}{4}\mu_4$
-+ $\mu_2 = 1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4}\mu_3$
-SAY: For state 3, the hops go to 2 or 4, each one half. So mu three is one plus one half mu two.
-+ $\mu_3 = 1 + \dfrac{1}{2}\mu_2 + \dfrac{1}{2}\mu_4$
-+ $\mu_3 = 1 + \dfrac{1}{2}\mu_2$
+SAY: Part D. The frog starts at state two. We want the expected number of steps until it gets stuck. Expected means the average over many repeats. For example, if half the time it takes two steps and half the time four steps, the average is three steps.
++ Start at 2
++ Expected = average over many repeats
++ Example: $\frac{1}{2} \cdot 2 + \frac{1}{2} \cdot 4 = 3$
+SAY: Let capital T be the number of steps until the chain first sits at one or at four. That is the first time it is stuck. Let mu sub i be the average of T, starting from state i.
++ $T$ = steps until stuck at 1 or 4
++ $\mu_i = E(T \mid X_0 = i)$
 ---
 CLEAR
-SAY: Put that in for mu three. Keep the brackets. Then multiply out. One quarter times one is one quarter. One quarter times one half mu two is one eighth mu two.
-+ $\mu_2 = 1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4}\left(1 + \dfrac{1}{2}\mu_2\right)$
-+ $\mu_2 = 1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4} + \dfrac{1}{8}\mu_2$
-SAY: Add the plain numbers. One plus one quarter is five quarters. Then move the mu two terms to the left. Eight eighths minus two eighths minus one eighth is five eighths.
-+ $\mu_2 = \dfrac{5}{4} + \dfrac{1}{4}\mu_2 + \dfrac{1}{8}\mu_2$
-+ $\mu_2 - \dfrac{1}{4}\mu_2 - \dfrac{1}{8}\mu_2 = \dfrac{5}{4}$
-+ $\dfrac{5}{8}\mu_2 = \dfrac{5}{4}$
-SAY: Multiply by eight fifths. Five fourths times eight fifths is forty over twenty, which is two.
-+ $\mu_2 = \dfrac{5}{4} \cdot \dfrac{8}{5} = \dfrac{40}{20} = 2$
-SAY: And mu three is one plus one half times two, which is two as well.
-+ $\mu_3 = 1 + \dfrac{1}{2} \cdot 2 = 2$
-+ANS From state 2, expected steps to absorption $= 2$
+SAY: The cheat sheet has two rules, under Markov chains, called expected time to absorption. Rule one, at an absorbing state, mu is zero. The frog is already stuck, so no steps are needed.
++ Absorbing $i$: $\mu_i = 0$
+SAY: Rule two, for every other state, mu sub i equals one plus the sum over j of p sub i j times mu sub j. The one is for the first hop. Then we add the chance of landing on j times the average steps still needed from j. This is the tower rule on your cheat sheet, under Conditioning.
++ Otherwise: $\mu_i = 1 + \sum_j p_{ij}\, \mu_j$
++ The 1 = the first hop
+---
+CLEAR
+SAY: Apply rule one. States one and four are absorbing, so mu sub one is zero and mu sub four is zero.
++ $\mu_1 = 0$
++ $\mu_4 = 0$
+SAY: State two is not absorbing, so use rule two with i equal to two. One term for each j from one to four.
++ $\mu_2 = 1 + \sum_j p_{2j}\, \mu_j$
++ $\mu_2 = 1 + p_{21}\mu_1 + p_{22}\mu_2 + p_{23}\mu_3 + p_{24}\mu_4$
+---
+CLEAR
+SAY: Put in the numbers from row two. Every p sub two j is one quarter.
++ $\mu_2 = 1 + \frac{1}{4}\mu_1 + \frac{1}{4}\mu_2 + \frac{1}{4}\mu_3 + \frac{1}{4}\mu_4$
+SAY: Put in mu sub one equals zero and mu sub four equals zero.
++ $\mu_2 = 1 + \frac{1}{4} \cdot 0 + \frac{1}{4}\mu_2 + \frac{1}{4}\mu_3 + \frac{1}{4} \cdot 0$
+---
+CLEAR
+SAY: Drop the zero terms.
++ $\mu_2 = 1 + \frac{1}{4}\mu_2 + \frac{1}{4}\mu_3$
+SAY: State three is not absorbing either. Use rule two with i equal to three, using row three of the matrix.
++ $\mu_3 = 1 + p_{31}\mu_1 + p_{32}\mu_2 + p_{33}\mu_3 + p_{34}\mu_4$
+---
+CLEAR
+SAY: Put in the numbers from row three. p sub three one is zero, p sub three two is one half, p sub three three is zero, p sub three four is one half.
++ $\mu_3 = 1 + 0 \cdot \mu_1 + \frac{1}{2}\mu_2 + 0 \cdot \mu_3 + \frac{1}{2}\mu_4$
+SAY: Drop the zero terms. Zero times anything is zero.
++ $\mu_3 = 1 + \frac{1}{2}\mu_2 + \frac{1}{2}\mu_4$
+---
+CLEAR
+SAY: Put in mu sub four equals zero. One half times zero is zero. So mu sub three is one plus one half mu sub two.
++ $\mu_3 = 1 + \frac{1}{2}\mu_2 + \frac{1}{2} \cdot 0$
++ $\mu_3 = 1 + \frac{1}{2}\mu_2$
+---
+CLEAR
+SAY: Now put one plus one half mu sub two in place of mu sub three, in the equation for mu sub two. Keep the brackets.
++ $\mu_2 = 1 + \frac{1}{4}\mu_2 + \frac{1}{4}\mu_3$
++ $\mu_2 = 1 + \frac{1}{4}\mu_2 + \frac{1}{4}\left(1 + \frac{1}{2}\mu_2\right)$
+SAY: Multiply out the bracket. One quarter times each piece inside. One quarter times one is one quarter.
++ $\frac{1}{4} \cdot 1 = \frac{1}{4}$
+---
+CLEAR
+SAY: And one quarter times one half mu sub two. Top times top, one times one is one. Bottom times bottom, four times two is eight. So one eighth mu sub two.
++ $\frac{1}{4} \cdot \frac{1}{2}\mu_2 = \frac{1 \cdot 1}{4 \cdot 2}\mu_2 = \frac{1}{8}\mu_2$
+SAY: Put these two pieces back into the equation.
++ $\mu_2 = 1 + \frac{1}{4}\mu_2 + \frac{1}{4} + \frac{1}{8}\mu_2$
+---
+CLEAR
+SAY: Add the plain numbers, one and one quarter. Write one as four fourths. Four fourths plus one fourth is five fourths.
++ $1 + \frac{1}{4} = \frac{4}{4} + \frac{1}{4} = \frac{5}{4}$
+SAY: Put five fourths into the equation.
++ $\mu_2 = \frac{5}{4} + \frac{1}{4}\mu_2 + \frac{1}{8}\mu_2$
+---
+CLEAR
+SAY: Move the mu sub two terms to the left side. Subtract them from both sides.
++ $\mu_2 - \frac{1}{4}\mu_2 - \frac{1}{8}\mu_2 = \frac{5}{4}$
+SAY: Combine the left side over a bottom of eight, just like in part B. Eight eighths minus two eighths minus one eighth. Eight minus two minus one is five. Five eighths mu sub two.
++ $\frac{8}{8}\mu_2 - \frac{2}{8}\mu_2 - \frac{1}{8}\mu_2 = \frac{5}{8}\mu_2$
+---
+CLEAR
+SAY: So the equation is five eighths mu sub two equals five fourths.
++ $\frac{5}{8}\mu_2 = \frac{5}{4}$
+SAY: Divide both sides by five eighths, which is the same as multiplying by its flip, eight fifths.
++ $\mu_2 = \frac{5}{4} \cdot \frac{8}{5}$
+---
+CLEAR
+SAY: Multiply top times top, five times eight is forty. Bottom times bottom, four times five is twenty. Forty over twenty is two.
++ $\mu_2 = \frac{5 \cdot 8}{4 \cdot 5} = \frac{40}{20} = 2$
++ANS From state 2, the expected steps to get stuck $= 2$
+SAY: We can also find mu sub three. Put mu sub two equals two into mu sub three equals one plus one half mu sub two. One plus one half times two is one plus one, which is two.
++ $\mu_3 = 1 + \frac{1}{2} \cdot 2 = 1 + 1 = 2$
+---
+CLEAR
+SAY: So what did we just do in part D? Four moves. Name the average time mu sub i. Set mu to zero at the traps. For the other states, write one plus the chances times the mu's. Then substitute and solve.
++ Recap: 1) $\mu = 0$ at traps  2) $\mu_i = 1 + \sum p_{ij}\mu_j$
++ 3) substitute  4) solve
 ## How to spot it
 CLEAR
-SAY: How to spot this on the exam. A state with a one on the diagonal is a trap. If you see the words absorbed, stuck, or eventually, write one unknown per state, set trap values, and use first step analysis. For chances, no extra one. For average steps, add one for the first hop.
-+ A 1 on the diagonal = absorbing
-+ Chance of absorption: $a_i = \sum_j p_{ij}a_j$
-+ Expected steps: $\mu_i = 1 + \sum_j p_{ij}\mu_j$
-SAY: A common mistake is to forget the plus one in the expected steps equation. Without it, you would get zero.
-+NOTE Expected time needs the +1 for each hop. Chances do not.
+SAY: How to spot this on the exam. A one on the diagonal of the matrix means a trap, an absorbing state. If you see words like absorbed, stuck, or eventually, here is the recipe.
++ 1) Find the traps (1 on the diagonal)
++ 2) One unknown per state
++ 3) Trap values: 1 or 0 for chances, 0 for time
+SAY: Then use first step analysis on each other state. For a chance, add up chance of landing times the answer from there. For an average number of steps, do the same and add one for the first hop. Finally substitute until one unknown is left, and solve.
++ 4) Chance: $a_i = \sum_j p_{ij}a_j$
++ 5) Steps: $\mu_i = 1 + \sum_j p_{ij}\mu_j$
+---
+CLEAR
+SAY: One common mistake. Do not forget the plus one in the expected steps equation. Every hop costs a step. Without the one, all the equations would give zero. Chances do not get a plus one.
++ Chance: no extra 1
++ Steps: add 1 per hop
++NOTE Expected steps need the +1 for each hop. Chances do not.

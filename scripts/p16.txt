@@ -1,88 +1,233 @@
 TITLE: Problem 16 - a game you must win by two points
 ## Intro
-SAY: Problem sixteen. Players A and B play a game point by point, starting at zero zero. The game stops as soon as someone is two points ahead. A serves the odd numbered points and wins each with chance two thirds. B serves the even numbered points, and A wins each of those with chance two fifths. Part a, find the chance A wins the game. Part b, find the expected number of points played.
-+ Stop when someone leads by 2
-+ Odd points: A wins with $\dfrac{2}{3}$
-+ Even points: A wins with $\dfrac{2}{5}$
-SAY: The big idea is to look at the points two at a time, in pairs. Every pair looks the same, so we only study one pair.
-+ Idea: look at points in pairs
----
-CLEAR
-SAY: Track the score difference D. That is A's points minus B's points. It starts at zero. The game stops when D reaches two or minus two. Each point moves D by exactly one.
-+ $D$ = (A's points) $-$ (B's points)
-+ Start $D = 0$. A wins at $D = 2$, B wins at $D = -2$
-+ Each point: $D \to D \pm 1$
-SAY: Pair one is points one and two. After the first point, D is one or minus one. Nobody leads by two yet, so the game cannot end there. So the game can only end after an even numbered point.
-+ After point 1: $D = 1$ or $-1$, no winner yet
-+ Game can end only after point 2, 4, 6, ...
----
-CLEAR
-SAY: In one pair, only three things can happen. A wins both, D is two, and A wins the game. B wins both, D is minus two, and B wins. Or they split, one point each, and D is zero, tied again.
-+ AA: $D = 2$, A wins the game
-+ BB: $D = -2$, B wins the game
-+ Split: $D = 0$, tied again
-SAY: After a split, the next point is odd numbered, so A serves it. Tied with A to serve is exactly how the game began. So the game starts afresh.
-+ Split: tied, A to serve = same as 0-0
-SAY: Now the chances. A wins the first point with two thirds, and B wins it with one minus two thirds, which is one third. On the second point, A wins with two fifths, and B wins with three fifths.
-+ A serves: A wins $\dfrac{2}{3}$, B wins $\dfrac{1}{3}$
-+ B serves: A wins $\dfrac{2}{5}$, B wins $\dfrac{3}{5}$
----
-CLEAR
-SAY: The points are independent, so we multiply. AA is two thirds times two fifths, which is four fifteenths. BB is one third times three fifths, three fifteenths.
-+ $P(AA) = \dfrac{2}{3} \times \dfrac{2}{5} = \dfrac{4}{15}$
-+ $P(BB) = \dfrac{1}{3} \times \dfrac{3}{5} = \dfrac{3}{15}$
-SAY: A split can happen two ways. A then B, two thirds times three fifths, six fifteenths. Or B then A, one third times two fifths, two fifteenths. Add them to get eight fifteenths.
-+ $P(AB) = \dfrac{2}{3} \times \dfrac{3}{5} = \dfrac{6}{15}$, $P(BA) = \dfrac{1}{3} \times \dfrac{2}{5} = \dfrac{2}{15}$
-+ $P(\mathrm{split}) = \dfrac{6}{15} + \dfrac{2}{15} = \dfrac{8}{15}$
----
-CLEAR
-SAY: Here are the three pair chances in one place. Four plus three plus eight is fifteen, so the three cases cover everything.
-+ AA, BB, split: $\dfrac{4}{15}$, $\dfrac{3}{15}$, $\dfrac{8}{15}$
-+ $\dfrac{4}{15} + \dfrac{3}{15} + \dfrac{8}{15} = \dfrac{15}{15} = 1$
+SAY: Okay, let's go slowly. Problem sixteen is about a game between two players, player A and player B. They play one point at a time. Think of a tennis game, or ping pong. The score starts at zero to zero.
++ Players $A$ and $B$, play point by point
++ Score starts at $0$ to $0$
+SAY: The game stops as soon as one player is two points ahead. So three to one ends the game, because that is two ahead. But two to one does not end it, that is only one ahead.
++ Stop when someone is $2$ points ahead
++ $3$ to $1$: game over
++ $2$ to $1$: keep playing
+SAY: Now who is likely to win each point. The points are numbered one, two, three and so on. Player A serves, which means starts, the odd numbered points, one, three, five. On those, A wins the point with chance two thirds.
++ Odd points $1, 3, 5, \ldots$: $A$ serves
++ $A$ wins with chance $\frac{2}{3}$
+SAY: Player B serves the even numbered points, two, four, six. On those, player A wins the point with chance only two fifths. The points are independent, which means one point does not change the chances of another.
++ Even points $2, 4, 6, \ldots$: $B$ serves
++ $A$ wins with chance $\frac{2}{5}$
+SAY: Two questions. Part A, what is the chance that player A wins the game? Part B, on average, how many points are played?
++ (a) P($A$ wins the game)
++ (b) expected number of points played
+SAY: The big idea. The chances keep switching, from two thirds to two fifths and back. That is messy. But if we look at the points two at a time, in pairs, every pair looks exactly the same. So we study one pair, and reuse it.
++ Big idea: look at points in pairs
 ## Part (a)
 CLEAR
-SAY: Part a. Let p be the chance A wins the game. The plan is first step analysis. Split by what the first pair does, using the law of total probability from your cheat sheet.
-+ $p = P(A\ \mathrm{wins})$
-+ Cases: AA, BB, split
-SAY: If the first pair is AA, A has already won, so the chance is one. If BB, A cannot win, so zero. If split, the game starts afresh, so A's chance is p again.
-+ $p = 1 \cdot P(AA) + 0 \cdot P(BB) + p \cdot P(\mathrm{split})$
-+ $p = \dfrac{4}{15} + 0 + \dfrac{8}{15}\,p$
+SAY: First job, which we use in both parts. We keep track of the score difference. Call it capital D. It is player A's points minus player B's points. So D is how far ahead A is. If B is ahead, D is negative.
++ $D = (A\mathrm{'s\ points}) - (B\mathrm{'s\ points})$
++ $D$ = how far ahead $A$ is
+SAY: The game starts at zero to zero, so D is zero. The game stops when someone is two ahead. If A is two ahead, D is two and A wins. If B is two ahead, D is minus two and B wins.
++ Start: $D = 0$
++ $A$ wins the game: $D = 2$
++ $B$ wins the game: $D = -2$
+SAY: Each point moves D by exactly one. If A wins the point, D goes up by one. If B wins the point, D goes down by one.
++ $A$ wins the point: $D \rightarrow D + 1$
++ $B$ wins the point: $D \rightarrow D - 1$
 ---
 CLEAR
-SAY: Get the p's on the left. Subtract eight fifteenths p from both sides. One minus eight fifteenths is fifteen fifteenths minus eight fifteenths, which is seven fifteenths.
-+ $p - \dfrac{8}{15}p = \dfrac{4}{15}$
-+ $\dfrac{7}{15}\,p = \dfrac{4}{15}$
-SAY: Multiply both sides by the flip, fifteen sevenths. The fifteens cancel, and p is four sevenths.
-+ $p = \dfrac{4}{15} \times \dfrac{15}{7} = \dfrac{4}{7} \approx 0.571$
-SAY: Quick check. Splits only restart the game, so the last pair decides it. It is AA with four fifteenths, or BB with three fifteenths. A gets four of those seven. Four sevenths. Good.
-+ Check: $\dfrac{4}{4+3} = \dfrac{4}{7}$
-+ANS $P(A\ \mathrm{wins}) = \dfrac{4}{7} \approx 0.571$
+SAY: Now we cut the points into pairs. Points one and two are pair one. Points three and four are pair two. Points five and six are pair three. And so on. Why pairs? Because in every pair, A serves first and B serves second, so every pair has the same chances.
++ pair 1 = points $1, 2$
++ pair 2 = points $3, 4$
++ pair 3 = points $5, 6$
+SAY: So in every pair, A wins the first point with chance two thirds, and the second point with chance two fifths.
++ Every pair: first point $\frac{2}{3}$, second point $\frac{2}{5}$
+SAY: Let's follow pair one. It starts at D equals zero. After its first point, D is one or minus one. Nobody is two ahead, so no winner yet. The game must go on to the pair's second point.
++ $D = 0 + 1 = 1$ or $D = 0 - 1 = -1$
++ not $2$ or $-2$: no winner yet
+SAY: So the game can never end in the middle of a pair. It can only end after the second point of a pair, that is after point two, four, six, and so on.
++ Game can end only after point $2, 4, 6, \ldots$
+---
+CLEAR
+SAY: After the pair's second point, only three things can have happened. A won both points, we write that A A. B won both points, B B. Or they split, one point each.
++ $AA$: $A$ won both points
++ $BB$: $B$ won both points
++ split: one point each
+SAY: If A won both, D is zero plus one plus one, which is two. A wins the game. If B won both, D is zero minus one minus one, minus two. B wins the game.
++ $AA$: $D = 0 + 1 + 1 = 2$, $A$ wins
++ $BB$: $D = 0 - 1 - 1 = -2$, $B$ wins
+SAY: If they split, D is zero plus one minus one, which is zero. The score is tied again, and nobody has won. The game goes on.
++ split: $D = 0 + 1 - 1 = 0$
++ tied again, game goes on
+---
+CLEAR
+SAY: Here is the key point. After a split, the score is tied. Which point is next? Every pair ends on an even numbered point, so the next point is odd numbered, and A serves it.
++ after pair 1: next is point $3$ (odd)
++ after pair 2: next is point $5$ (odd)
+SAY: Tied, with A to serve. That is exactly how the whole game began. So after a split, we say the game starts afresh. From that moment, all the chances are the same as at the very start.
++ split: tied, $A$ to serve
++ = same as at $0$ to $0$
++ "starts afresh"
+SAY: So what did we just do? Three moves. We tracked the difference D. We cut points into pairs. And we saw a pair can end the game only with A A or B B, while a split restarts the game. Next, the chance of each of those three outcomes.
++ Recap: track $D$, use pairs, split = fresh start
+---
+CLEAR
+SAY: Two quick tools. Tool one. When two things are independent, the chance that both happen is the two chances multiplied. And to multiply fractions, top times top, bottom times bottom. Example, two thirds times two fifths is two times two over three times five, four fifteenths.
++ Independent: both happen $=$ multiply
++ $\frac{2}{3} \cdot \frac{2}{5} = \frac{2 \cdot 2}{3 \cdot 5} = \frac{4}{15}$
+SAY: Tool two. The chance something does not happen is one minus the chance it does. Your cheat sheet says this, under Probability of events. If A wins a point with chance two thirds, B wins it with one minus two thirds.
++ $P(\mathrm{not\ } E) = 1 - P(E)$
+SAY: Now B's chances. On the point A serves, B wins with one minus two thirds, which is three thirds minus two thirds, one third. On the point B serves, B wins with one minus two fifths, five fifths minus two fifths, three fifths.
++ first point: $1 - \frac{2}{3} = \frac{3}{3} - \frac{2}{3} = \frac{1}{3}$
++ second point: $1 - \frac{2}{5} = \frac{5}{5} - \frac{2}{5} = \frac{3}{5}$
+---
+CLEAR
+SAY: Chance of A A. A wins the first point, two thirds, and the second, two fifths. The points are independent, so multiply. Two times two is four, three times five is fifteen. Four fifteenths.
++ $P(AA) = \frac{2}{3} \cdot \frac{2}{5} = \frac{4}{15}$
+SAY: Chance of B B. B wins the first point, one third, and the second, three fifths. Multiply. One times three is three, three times five is fifteen. Three fifteenths. We keep it as three fifteenths, not one fifth, so all our bottoms match.
++ $P(BB) = \frac{1}{3} \cdot \frac{3}{5} = \frac{3}{15}$
+SAY: Now a split. It can happen two ways. Way one, A wins the first point, two thirds, and B wins the second, three fifths. Multiply, two times three over three times five, six fifteenths.
++ $P(AB) = \frac{2}{3} \cdot \frac{3}{5} = \frac{6}{15}$
+SAY: Way two. B wins the first point, one third, and A wins the second, two fifths. Multiply, one times two over three times five, two fifteenths.
++ $P(BA) = \frac{1}{3} \cdot \frac{2}{5} = \frac{2}{15}$
+---
+CLEAR
+SAY: A split is way one or way two. They cannot both happen, so we add. Your cheat sheet, under Probability of events, says chances of things that cannot happen together add up. Six fifteenths plus two fifteenths is eight fifteenths.
++ $P(\mathrm{split}) = \frac{6}{15} + \frac{2}{15} = \frac{8}{15}$
+SAY: Here are all three pair chances together. A A is four fifteenths, B B is three fifteenths, split is eight fifteenths. Check, four plus three plus eight is fifteen, fifteen fifteenths is one. The three cases cover everything.
++ $P(AA) = \frac{4}{15}$, $P(BB) = \frac{3}{15}$
++ $P(\mathrm{split}) = \frac{8}{15}$
++ $\frac{4}{15} + \frac{3}{15} + \frac{8}{15} = 1$
+---
+CLEAR
+SAY: Part A. Find the chance that A wins the game. Let lowercase p be that chance. We want to write an equation with p in it.
++ $p = P(A \mathrm{\ wins\ the\ game})$
+SAY: First, the idea, with an everyday example. Say it rains tomorrow with chance one half, and then you are late with chance zero point four. If it does not rain, you are late with chance zero point one. The chance you are late is zero point five times zero point four, plus zero point five times zero point one, which is zero point two five.
++ $P(\mathrm{late}) = 0.5 \cdot 0.4 + 0.5 \cdot 0.1 = 0.25$
+SAY: So you split by the first thing that happens. Chance of the case, times the chance of what you want in that case, added up. That is the law of total probability, on your cheat sheet, under Probability of events. First step analysis is just that rule.
++ Split by the first thing that happens
++ chance of case $\times$ chance of goal in that case
+---
+CLEAR
+SAY: Here, the first thing is what the first pair does. Three cases. A A, B B, or split. They cover everything and never overlap.
++ First pair: $AA$, or $BB$, or split
+SAY: So p equals, case A A, chance A wins given A A, times the chance of A A. Plus case B B, chance A wins given B B, times the chance of B B. Plus case split, chance A wins given split, times the chance of split. Read the bar as given.
++ $p = P(A \mathrm{\ wins} \mid AA)\, P(AA)$
++ $\quad + P(A \mathrm{\ wins} \mid BB)\, P(BB)$
++ $\quad + P(A \mathrm{\ wins} \mid \mathrm{split})\, P(\mathrm{split})$
+---
+CLEAR
+SAY: Now fill in each case. If A won both points, A has already won the game. So the chance A wins is one.
++ $P(A \mathrm{\ wins} \mid AA) = 1$
+SAY: If B won both points, B has already won. So A cannot win. The chance is zero.
++ $P(A \mathrm{\ wins} \mid BB) = 0$
+SAY: If they split, the game starts afresh. So A's chance from there is the same as at the start. That is p again. This is the clever step, the answer shows up on both sides.
++ $P(A \mathrm{\ wins} \mid \mathrm{split}) = p$
+---
+CLEAR
+SAY: Put those three into the equation. One times the chance of A A, plus zero times the chance of B B, plus p times the chance of a split.
++ $p = 1 \cdot P(AA) + 0 \cdot P(BB) + p \cdot P(\mathrm{split})$
+SAY: Now the numbers. A A is four fifteenths, B B is three fifteenths, split is eight fifteenths.
++ $p = 1 \cdot \frac{4}{15} + 0 \cdot \frac{3}{15} + p \cdot \frac{8}{15}$
+SAY: Simplify. One times four fifteenths is four fifteenths. Zero times anything is zero. And p times eight fifteenths we write as eight fifteenths p.
++ $p = \frac{4}{15} + 0 + \frac{8}{15}\, p$
++ $p = \frac{4}{15} + \frac{8}{15}\, p$
+---
+CLEAR
+SAY: Now solve for p. We want all the p's on the left. So subtract eight fifteenths p from both sides.
++ $p - \frac{8}{15}\, p = \frac{4}{15}$
+SAY: Pull out p on the left. Remember p is the same as one times p. So one minus eight fifteenths, all times p.
++ $\left(1 - \frac{8}{15}\right) p = \frac{4}{15}$
+SAY: Work out the bracket. Write one as fifteen fifteenths. Fifteen fifteenths minus eight fifteenths is seven fifteenths.
++ $1 - \frac{8}{15} = \frac{15}{15} - \frac{8}{15} = \frac{7}{15}$
+SAY: So seven fifteenths p equals four fifteenths.
++ $\frac{7}{15}\, p = \frac{4}{15}$
+---
+CLEAR
+SAY: To get p alone, divide both sides by seven fifteenths. Dividing by a fraction means multiplying by its flip, which is fifteen sevenths. So p is four fifteenths times fifteen sevenths.
++ $p = \frac{4}{15} \cdot \frac{15}{7}$
+SAY: Multiply the tops, four times fifteen. Multiply the bottoms, fifteen times seven. The fifteen is on top and on bottom, so it cancels. We are left with four sevenths.
++ $p = \frac{4 \cdot 15}{15 \cdot 7} = \frac{4}{7}$
+SAY: As a decimal, four divided by seven is about zero point five seven one. A is a bit more likely to win than B.
++ $\frac{4}{7} = 4 \div 7 \approx 0.571$
+---
+CLEAR
+SAY: A quick check, a nice way to see it. Splits only restart the game. So the game is really decided by the last pair, which is either A A or B B. A A has chance four fifteenths, B B has three fifteenths. So A gets four out of those four plus three, seven.
++ Splits just restart the game
++ $\frac{4}{4 + 3} = \frac{4}{7}$
+SAY: So what did we just do? Four moves. One, name the answer p. Two, split by the first pair, three cases. Three, in the split case the game restarts, so p appears again. Four, solve the little equation. A wins with chance four sevenths.
++ Recap: name $p$, split by first pair, split case gives $p$, solve
++ANS $P(A \mathrm{\ wins}) = \frac{4}{7} \approx 0.571$
 ## Part (b)
 CLEAR
-SAY: Part b. The expected number of points. Let N be the number of pairs played. The game only ends at the end of a pair, and each pair is two points, so the points played is two N.
+SAY: Part B. The expected number of points played. First, what expected means. It is the average over many repeats. Example, say a number is two half the time and four half the time. The average is two times one half plus four times one half, which is one plus two, three.
++ Expected value $\mathrm{E}(X)$ = long-run average
++ $2 \cdot \frac{1}{2} + 4 \cdot \frac{1}{2} = 1 + 2 = 3$
+SAY: Let capital N be the number of pairs played. For example N is three if the third pair is the one that ends the game.
 + $N$ = number of pairs played
++ Example: $N = 3$ if pair 3 ends the game
+SAY: Each pair is two points, and the game ends only at the end of a pair. So the number of points played is two times N. For example, three pairs is six points.
 + Points played $= 2N$
-SAY: Each pair ends the game with chance four fifteenths plus three fifteenths, which is seven fifteenths. Otherwise it goes on, with chance eight fifteenths. Every pair starts afresh, and different pairs are independent.
-+ P(pair ends game) $= \dfrac{4}{15} + \dfrac{3}{15} = \dfrac{7}{15}$
-+ P(goes on) $= \dfrac{8}{15}$
++ 3 pairs $= 6$ points
 ---
 CLEAR
-SAY: So we keep trying pairs until the first one that ends the game. That is a geometric random variable. On your cheat sheet, under common discrete distributions, geometric with chance p has an expected value of one over p.
-+ $N$ = first pair that ends the game
-+ $N \sim \mathrm{Geom}\left(\dfrac{7}{15}\right)$
-SAY: Check with a pair count of three. Split, split, then ends. Eight fifteenths squared, times seven fifteenths. That is the geometric formula.
-+ $P(N=n) = \left(\dfrac{8}{15}\right)^{n-1}\dfrac{7}{15}$
+SAY: Plan. First find the distribution of N, which means how likely each value is. Then use a formula for its average. We start with the chance that a pair ends the game. It ends the game on A A or on B B, so add those two chances. Four fifteenths plus three fifteenths is seven fifteenths.
++ P(pair ends game) $= \frac{4}{15} + \frac{3}{15} = \frac{7}{15}$
+SAY: The chance a pair does not end the game is one minus that. Fifteen fifteenths minus seven fifteenths is eight fifteenths. It matches the chance of a split, as it should.
++ P(goes on) $= 1 - \frac{7}{15} = \frac{8}{15}$
+SAY: Every pair has the same two chances, because every pair starts afresh. And the pairs are independent, because different pairs use different points, and the points are independent. What pair one does tells us nothing about pair two.
++ Every pair: ends with $\frac{7}{15}$, goes on with $\frac{8}{15}$
++ Pairs are independent
 ---
 CLEAR
-SAY: The expected number of pairs is one over seven fifteenths, which is fifteen sevenths. Then by linearity of expectation, the expected number of points is two times that, thirty sevenths, which is about four point two nine.
-+ $\mathrm{E}(N) = \dfrac{1}{7/15} = \dfrac{15}{7}$
-+ $\mathrm{E}(2N) = 2\,\mathrm{E}(N) = 2 \times \dfrac{15}{7} = \dfrac{30}{7}$
-+ANS Expected points $= \dfrac{30}{7} \approx 4.29$
+SAY: So we are repeating independent tries. Call a pair a success if it ends the game. The chance of success is seven fifteenths. And N is the number of the try where the first success comes. Think of flipping a coin until you get the first head, and counting the flips.
++ Success = the pair ends the game
++ chance of success $= \frac{7}{15}$
++ $N$ = the try of the first success
+SAY: Example, N equals three. Split, split, then a pair that ends the game. The pairs are independent, so multiply. Eight fifteenths times eight fifteenths times seven fifteenths.
++ $P(N = 3) = \frac{8}{15} \cdot \frac{8}{15} \cdot \frac{7}{15}$
++ $= \left(\frac{8}{15}\right)^{2} \frac{7}{15}$
+SAY: Same idea for any n. The first n minus one pairs are splits, then pair n ends the game. So the chance is eight fifteenths to the power n minus one, times seven fifteenths. This works for n equal one, two, three, and so on.
++ $P(N = n) = \left(\frac{8}{15}\right)^{n-1} \frac{7}{15}$
++ for $n = 1, 2, 3, \ldots$
+---
+CLEAR
+SAY: Now find this on your cheat sheet, under Common discrete distributions. It is called Geometric. If each try succeeds with chance lowercase p, independently, and X is the number of the first successful try, then X has the Geometric p distribution.
++ $X \sim \mathrm{Geom}(p)$
++ $X$ = number of the first success
+SAY: Its chance formula is p times one minus p, to the power x minus one, for x equal one, two, and so on. Here p x of x means the chance that X equals x.
++ $p_X(x) = p\,(1 - p)^{x - 1}$
++ $x \in \{1, 2, 3, \ldots\}$
+SAY: Compare with ours. Use p equal seven fifteenths, so one minus p is eight fifteenths. Then p times one minus p to the power x minus one is exactly seven fifteenths times eight fifteenths to the power n minus one. Same formula.
++ $p = \frac{7}{15}$, $1 - p = \frac{8}{15}$
++ $p(1-p)^{n-1} = \frac{7}{15}\left(\frac{8}{15}\right)^{n-1}$
+SAY: So N is Geometric with chance seven fifteenths. N can be one, two, three, and so on.
++ $N \sim \mathrm{Geom}\left(\frac{7}{15}\right)$
+---
+CLEAR
+SAY: The same cheat sheet section gives the average of a Geometric. The expected value of X is one over p. Makes sense. If success has chance one in ten, you wait about ten tries.
++ $\mathrm{E}(X) = \frac{1}{p}$
++ chance $\frac{1}{10}$: wait about $10$ tries
+SAY: For us, p is seven fifteenths. One divided by seven fifteenths. Dividing by a fraction means multiplying by its flip. So it is one times fifteen sevenths, which is fifteen sevenths, about two point one four pairs.
++ $\mathrm{E}(N) = \frac{1}{7/15} = 1 \cdot \frac{15}{7} = \frac{15}{7}$
++ about $2.14$ pairs
+---
+CLEAR
+SAY: But we want points, not pairs. Points are two N. Your cheat sheet has linearity of expectation, under Random variables, expectation, variance. With one variable it says, the expected value of a X plus b is a times the expected value of X, plus b.
++ $\mathrm{E}(aX + b) = a\,\mathrm{E}(X) + b$
+SAY: Use it with X equal N, a equal two, and b equal zero. So the expected value of two N is two times the expected value of N.
++ $\mathrm{E}(2N) = 2\,\mathrm{E}(N) + 0$
+SAY: Put in fifteen sevenths. Two times fifteen is thirty, so the answer is thirty over seven. As a decimal, thirty divided by seven is about four point two nine.
++ $\mathrm{E}(2N) = 2 \cdot \frac{15}{7} = \frac{30}{7}$
++ $\frac{30}{7} = 30 \div 7 \approx 4.29$
+SAY: So what did we just do? Four moves. One, count pairs, N. Two, find that a pair ends the game with chance seven fifteenths, so N is Geometric. Three, the average of a Geometric is one over p. Four, double it, since a pair is two points.
++ Recap: $N \sim \mathrm{Geom}$, $\mathrm{E}(N) = \frac{15}{7}$, then $\times 2$
++ANS $\mathrm{E}(\mathrm{points}) = \frac{30}{7} \approx 4.29$
 ## How to spot it
 CLEAR
-SAY: How to spot this on the exam. A game that must be won by two points, or any chances that alternate, is a hint to group the points into pairs. Find the three outcomes of one pair. A split means the game starts afresh, so write an equation with p on both sides. For the length, the number of pairs is geometric.
-+ "Win by 2" or alternating chances: use pairs
-+ Split = fresh start, so $p$ is on both sides
-+ Number of pairs until the end: Geometric
-SAY: A common mistake is forgetting to double the pairs. Fifteen sevenths is the number of pairs, not points.
-+NOTE Expected pairs is 15/7. Points = 2 $\times$ pairs = 30/7.
+SAY: How to spot this on the exam. A game that must be won by two points, or chances that alternate between two values, is a hint to group the points into pairs. Here is the recipe.
++ "Win by 2", or chances that alternate
++ = group the points into pairs
+SAY: Step one, find the three outcomes of one pair, and their chances. Step two, a split restarts the game, so for a chance, write an equation with p on both sides and solve. Step three, for the length, a pair ends the game with some chance, so the number of pairs is Geometric, with average one over that chance. Step four, multiply by two for points.
++ 1. Find $P(AA)$, $P(BB)$, $P(\mathrm{split})$
++ 2. Chance: $p = \ldots + p \cdot P(\mathrm{split})$, solve
++ 3. Length: pairs are $\mathrm{Geom}$, $\mathrm{E} = \frac{1}{p}$
++ 4. Points $= 2 \times$ pairs
+SAY: A common mistake is forgetting to double. Fifteen sevenths is the number of pairs, not points. The answer for points is thirty over seven.
++NOTE Expected pairs is $\frac{15}{7}$. Points $= 2 \times$ pairs $= \frac{30}{7}$.

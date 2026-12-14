@@ -1,79 +1,290 @@
 TITLE: Problem 17 - bounds when we only know the mean and variance
 ## Intro
 CLEAR
-SAY: Okay, problem seventeen. We have a random number capital X. We do not know its full rule. All we know is that its average is twenty, and its variance is nine.
+SAY: Okay, problem seventeen. Take a breath. We are going to do this one tiny step at a time, as if you have never seen it before. That is totally fine.
++ Problem 17
++ Know only the mean and the variance
+SAY: First, what is this problem about? Picture a bus that comes to your stop. You do not know its schedule. All you know is that on average you wait twenty minutes, and the waits are usually within a few minutes of that.
++ Bus wait time: call it $X$
++ Average wait is 20 minutes
+SAY: From just that, can we say anything sure about the chance that the bus is very late? Yes! We can't get the exact chance, but we can get a number that the chance is guaranteed not to go above. That guaranteed number is called a bound.
++ We cannot get the exact chance
++ We can get a safe cap on it
+---
+CLEAR
+SAY: Here is the real problem. Capital X is a random number. A random number is a number that comes out a bit differently each time, like a dice roll. We do not know its full rule. We only know two things.
++ $X$ = a random number
++ We know only two facts:
+SAY: One. Its expected value is twenty. Expected value just means the long run average. Roll it a million times, and the average of what you see would be about twenty.
 + $\mathrm{E}(X) = 20$
++ E of X = the long run average
+SAY: Two. Its variance is nine. Variance measures the spread: how far the numbers usually wander from the average. A small variance means the numbers stay close to twenty. A big variance means they wander far.
 + $V(X) = 9$
-SAY: When you only know the mean and the variance, there are two tools on your cheat sheet. Chebyshev and Markov. They give a cap on a chance, without knowing the whole distribution.
-+ Only mean and variance known
-+ Tools: Chebyshev, Markov
++ V of X = the spread
+---
+CLEAR
+SAY: Before we start, let me teach you five little words, so nothing surprises you later. First, upper bound. An upper bound is a number that the chance cannot go above.
++ Upper bound: chance cannot go above
++ Example: $P(A) \leq \frac{1}{4}$
+SAY: Example. If I say the chance of rain is at most one fourth, then it could be one fourth, or one tenth, or zero, but never more than one fourth. The little symbol like a sideways V pointing left means less than or equal to.
++ $\leq$ means less than or equal to
+SAY: A lower bound is the opposite. It is a number the chance cannot go below. If the chance of A is at least three fourths, it could be three fourths or more, never less.
++ Lower bound: chance cannot go below
++ Example: $P(A) \geq \frac{3}{4}$
+SAY: Second word. A bound is called tight if it is close to the true chance, and loose if it is far away. Keep that in mind, because the end of this problem is about exactly that.
++ Tight = close to the true chance
++ Loose = far from the true chance
+---
+CLEAR
+SAY: Third word. The symbol with two straight bars, like this, means distance. Absolute value. It just throws away the minus sign, so it tells you how far a number is from zero.
++ $|{-3}| = 3$
++ $|3| = 3$
+SAY: So when you see capital X minus twenty inside bars, that is the distance from X to twenty. It does not matter if X is above or below twenty. It only asks how far.
++ $|X - 20|$ = distance from $X$ to 20
+SAY: Example. If X is fourteen, then X minus twenty is minus six, and the distance is six. If X is twenty six, then X minus twenty is six, and the distance is also six.
++ $X = 14$:  $|14 - 20| = 6$
++ $X = 26$:  $|26 - 20| = 6$
+SAY: So the distance being at least six means X is at most fourteen, or X is at least twenty six. It is far away on either side.
++ $|X-20| \geq 6$ means $X \leq 14$ or $X \geq 26$
+---
+CLEAR
+SAY: Fourth word. An event is a statement that either happens or does not happen. For example, X lands between fourteen and twenty six. We write events in curly braces.
++ Event: happens or it does not
++ Example: $\{14 < X < 26\}$
+SAY: The complement of an event A means A does not happen. We write it as A with a little c up top. Every outcome is either in A, or in the complement. Never both.
++ Complement: $A^c$ = A does not happen
+SAY: Fifth word. Chance of an event is written P of the event. P stands for probability. It is a number from zero to one. Zero means never. One means always.
++ $P(A)$ = chance that $A$ happens
++ Between 0 and 1
+---
+CLEAR
+SAY: Now the two tools for today. They are both on your cheat sheet, under the heading, Inequalities and the weak law of large numbers. Let's meet them.
++ Cheat sheet: Inequalities and the weak law of large numbers
+SAY: The first tool is Chebyshev's inequality. It says, for any number c bigger than zero, the chance that X is c or more away from its mean mu is at most sigma squared over c squared.
++ Chebyshev, for any $c > 0$:
++ $P(|X-\mu| \geq c) \leq \frac{\sigma^2}{c^2}$
+SAY: Mu is the Greek letter for the mean. Sigma squared is the variance. So mu is the average, and sigma squared is the spread. Just names.
++ $\mu$ = mean = $\mathrm{E}(X)$
++ $\sigma^2$ = variance = $V(X)$
+SAY: The second tool is Markov's inequality. It works only if X is never negative, and a is a positive number. Then the chance that X is a or more is at most the mean divided by a.
++ Markov, if $X \geq 0$ and $a > 0$:
++ $P(X \geq a) \leq \frac{\mathrm{E}(X)}{a}$
+SAY: Both give a sure cap on a chance. We will use Chebyshev in part A, Markov in part B, and the normal curve in part C to see how good the cap was.
++ A: Chebyshev
++ B: Markov
++ C: normal curve, compare
 ## Part (a)
 CLEAR
-SAY: Part A. We want an upper bound for the chance that X is at least six away from twenty. Chebyshev is made for exactly this. On your cheat sheet, under Inequalities and the weak law of large numbers.
-+ Chebyshev: for any $c > 0$
-+ $P(|X-\mu| \geq c) \leq \dfrac{\sigma^2}{c^2}$
-SAY: Match our chance to it. The twenty is the mean mu, and the six after the greater-or-equal sign is c.
-+ $\mu = 20$,  $c = 6$,  $\sigma^2 = 9$
-SAY: Square c. Six times six is thirty six. Then put in the variance, nine, on top.
-+ $c^2 = 6^2 = 36$
-+ $P(|X-20| \geq 6) \leq \dfrac{9}{36}$
-SAY: Nine over thirty six simplifies to one fourth. That's the upper bound.
-+ANS $P(|X-20| \geq 6) \leq \dfrac{1}{4}$
-SAY: Now the lower bound for the chance that X is between fourteen and twenty six. Subtract twenty from all three parts.
+SAY: Part A. We want two things. An upper bound for the chance that X is at least six away from twenty, and a lower bound for the chance that X is between fourteen and twenty six. Let's do the upper bound first.
++ Upper bound for $P(|X-20| \geq 6)$
++ Lower bound for $P(14 < X < 26)$
+SAY: Step one. Write down the two numbers we know. The mean mu is twenty, and the variance sigma squared is nine.
++ $\mu = \mathrm{E}(X) = 20$
++ $\sigma^2 = V(X) = 9$
+SAY: Step two. Pick the tool. We know only the mean and the variance, and the chance is about the distance from the mean. That is exactly the job of Chebyshev. Here it is again from your cheat sheet.
++ $P(|X-\mu| \geq c) \leq \frac{\sigma^2}{c^2}$
+SAY: Step three. Match our chance with the left side of the formula. The twenty inside is the mean mu. The number after the greater-or-equal sign is c, and that is six.
++ Ours: $P(|X-20| \geq 6)$
++ So $\mu = 20$ and $c = 6$
+SAY: Step four. Check the condition. Chebyshev needs c bigger than zero. Six is bigger than zero. So we are allowed to use it.
++ $c = 6 > 0$ ok
+---
 CLEAR
+SAY: Step five. The formula has c squared on the bottom, so square c. Six times six is thirty six.
++ $c^2 = 6^2 = 6 \times 6 = 36$
+SAY: Step six. Put the variance nine on top, and c squared, thirty six, on the bottom.
++ $P(|X-20| \geq 6) \leq \frac{\sigma^2}{c^2}$
++ $= \frac{9}{36}$
+SAY: Step seven. Simplify the fraction. Divide the top and the bottom by nine. Nine divided by nine is one. Thirty six divided by nine is four. So it is one fourth, which is zero point two five.
++ $\frac{9}{36} = \frac{9 \div 9}{36 \div 9} = \frac{1}{4} = 0.25$
+SAY: So the chance that X is six or more away from twenty is at most one fourth. That is our upper bound.
++ANS $P(|X-20| \geq 6) \leq \dfrac{1}{4}$
+SAY: In plain words. We knew almost nothing about X, and we still can promise that the chance of being that far from twenty is never more than twenty five percent.
++ At most 25 percent. Guaranteed.
+---
+CLEAR
+SAY: Now the lower bound, for the chance that X is between fourteen and twenty six. The plan is to rewrite this event, so it looks like the one we just did.
++ Now: $P(14 < X < 26)$
++ Plan: rewrite it using $X - 20$
+SAY: Step eight. We subtract twenty from all three parts. If you do the same thing to every part, the statement stays true. Now it talks about how far X is above the mean. Negative means below.
 + $14 < X < 26$
 + $14-20 < X-20 < 26-20$
+SAY: Step nine. Work out the two ends. Fourteen minus twenty is minus six. Twenty six minus twenty is six.
++ $14 - 20 = -6$
++ $26 - 20 = 6$
 + $-6 < X-20 < 6$
-SAY: Between minus six and six means less than six away from twenty. So this event is the exact opposite, the complement, of being six or more away.
+SAY: Step ten. Being between minus six and six means being less than six away from zero. That is exactly what the distance bars say.
 + $-6 < X-20 < 6 \Leftrightarrow |X-20| < 6$
-SAY: The complement rule on your cheat sheet says the chance of not A is one minus the chance of A.
+SAY: So X lands less than six away from twenty.
+---
+CLEAR
+SAY: Step eleven. Here is the key idea. Less than six away is the exact opposite of six or more away. Every outcome is one or the other, never both. So it is the complement.
++ Less than 6 away
++ is the opposite of 6 or more away
++ $\{14<X<26\} = \{|X-20| \geq 6\}^c$
+SAY: Step twelve. On your cheat sheet, under Probability of events, there is a rule. The chance of not A is one minus the chance of A. Let A be the event, distance at least six.
++ $P(A^c) = 1 - P(A)$
+SAY: Put in our event. The chance of being between fourteen and twenty six is one minus the chance of being six or more away.
 + $P(14<X<26) = 1 - P(|X-20| \geq 6)$
-SAY: We just showed that last chance is at most one fourth. Subtract at most one fourth from one, and you get at least one minus one fourth.
-+ $P(|X-20| \geq 6) \leq \dfrac{1}{4}$
-+ $P(14<X<26) \geq 1 - \dfrac{1}{4}$
-SAY: One minus one fourth is three fourths. That's the lower bound.
+---
+CLEAR
+SAY: Step thirteen. We already know the chance we are subtracting is at most one fourth. Think about it with money. If you take away at most a quarter from a dollar, you are left with at least seventy five cents. Taking away less leaves more.
++ $P(|X-20| \geq 6) \leq \frac{1}{4}$
++ So $1 - P(\ldots) \geq 1 - \frac{1}{4}$
+SAY: Step fourteen. The left side is the chance of being between fourteen and twenty six, by step twelve. So we can write it like this.
++ $P(14<X<26) \geq 1 - \frac{1}{4}$
+SAY: Step fifteen. Subtract. Write one as four fourths. Four fourths minus one fourth is three fourths, which is zero point seven five.
++ $1 - \frac{1}{4} = \frac{4}{4} - \frac{1}{4} = \frac{3}{4} = 0.75$
 +ANS $P(14<X<26) \geq \dfrac{3}{4}$
+SAY: So X lands between fourteen and twenty six with chance at least seventy five percent. That is our lower bound.
+---
+CLEAR
+SAY: Let's recap part A. So what did we just do? Three moves.
++ Recap of part A
+SAY: Move one. We matched our chance to Chebyshev, mean twenty, c equals six, and got an upper bound of one fourth.
++ 1. Chebyshev: $P(|X-20| \geq 6) \leq \frac{1}{4}$
+SAY: Move two. We turned the between event into the opposite of the far away event.
++ 2. Between = opposite of far away
+SAY: Move three. We used one minus, and got a lower bound of three fourths.
++ 3. $P(14<X<26) \geq \frac{3}{4}$
 ## Part (b)
 CLEAR
-SAY: Part B. Now we also know X is never negative. That unlocks Markov's inequality, same section of the cheat sheet. It needs X at least zero, and a positive.
-+ Markov: if $X \geq 0$ and $a > 0$
-+ $P(X \geq a) \leq \dfrac{\mathrm{E}(X)}{a}$
-SAY: Our chance is X at least fifty, so a is fifty. Both conditions hold. Put in the mean, twenty.
-+ $a = 50$
-+ $P(X \geq 50) \leq \dfrac{20}{50}$
-SAY: Twenty over fifty simplifies to two fifths, which is zero point four.
-+ANS $P(X \geq 50) \leq \dfrac{2}{5} = 0.4$
+SAY: Part B. Now we also know that X is never negative. Think of the bus wait. You can't wait a negative number of minutes. We want an upper bound for the chance that X is fifty or more.
++ New fact: $X \geq 0$
++ Want: upper bound for $P(X \geq 50)$
+SAY: Step one. Markov's inequality, from the same cheat sheet section. It only works if X is never negative, and the number a is positive.
++ if $X \geq 0$ and $a > 0$:
++ $P(X \geq a) \leq \frac{\mathrm{E}(X)}{a}$
+SAY: Step two. Match our chance with the left side. The number after the greater-or-equal sign is a. So lowercase a is fifty.
++ Ours: $P(X \geq 50)$
++ So $a = 50$
+SAY: Step three. Check both conditions. X is at least zero, that was given. And a equals fifty is bigger than zero. Both are fine, so Markov can be used.
++ $X \geq 0$ given ok
++ $a = 50 > 0$ ok
+---
+CLEAR
+SAY: Step four. Put the mean, E of X equals twenty, on top, and a equals fifty on the bottom.
++ $P(X \geq 50) \leq \frac{\mathrm{E}(X)}{50}$
++ $= \frac{20}{50}$
+SAY: Step five. Simplify. Divide the top and the bottom by ten. Twenty divided by ten is two. Fifty divided by ten is five. So it is two fifths.
++ $\frac{20}{50} = \frac{20 \div 10}{50 \div 10} = \frac{2}{5}$
+SAY: Step six. As a decimal. Multiply the top and the bottom by two, to get tenths. Two times two is four, five times two is ten. Four tenths is zero point four.
++ $\frac{2}{5} = \frac{2 \times 2}{5 \times 2} = \frac{4}{10} = 0.4$
++ANS $P(X \geq 50) \leq \dfrac{20}{50} = 0.4$
+SAY: So the chance that X is fifty or more is at most forty percent. Recap: Markov needs X at least zero, then it is just the mean divided by a.
++ Markov: mean divided by $a$
 ## Part (c)
 CLEAR
-SAY: Part C. Now X is normal, with mean twenty and variance nine. Careful. In a normal, the second number is the variance, not the S D. So sigma is the square root of nine, which is three.
-+ $X \sim N(20, 9)$
+SAY: Part C. Now we are told more. X is normal, with mean twenty and variance nine. A normal is the bell curve. Most values pile up near the middle, and fewer and fewer sit far out on the sides.
++ New: $X \sim N(20, 9)$
++ Bell curve
+SAY: The squiggle means, has the distribution. And in N of twenty comma nine, the first number is the mean, and the second number is the variance. Not the standard deviation. The variance.
++ First number = mean
++ Second number = variance
+SAY: Because we know the exact shape now, we can find the exact chance of being six or more away from twenty. Then we compare it with Chebyshev's bound from part A.
++ Find $P(|X-20| \geq 6)$ exactly
++ Compare with $\frac{1}{4}$
+---
+CLEAR
+SAY: Let me teach you the standard normal first. Capital Z is a normal with mean zero and variance one. It is the basic bell curve that everybody made a table for.
++ $Z \sim N(0, 1)$ = standard normal
+SAY: Phi of z, written with the Greek letter Phi, means the chance that Z comes out at most lowercase z. Example. If Phi of one is zero point eight four, that means there is an eighty four percent chance that Z is one or less.
++ $\Phi(z) = P(Z \leq z)$
++ Example: $\Phi(1) = 0.84$ means 84 percent
+SAY: These Phi values are in a table on your cheat sheet, called Standard normal c.d.f. The table only has z from zero up to three. We will see how to handle minus numbers in a moment.
++ Table: Standard normal c.d.f.
++ Only $z$ from 0 to 3
+---
+CLEAR
+SAY: Step one. Read the two numbers in N of twenty comma nine. The mean mu is twenty, and the variance sigma squared is nine.
++ $\mu = 20$
++ $\sigma^2 = 9$
+SAY: Step two. Take the square root of the variance to get the standard deviation, sigma. The square root of nine is three, because three times three is nine. Be careful here. We will divide by sigma, three, not by nine.
 + $\sigma = \sqrt{9} = 3$
-SAY: To use the table we need a standard normal Z. Subtract the mean, divide by the S D. Here we divide both sides of the inequality by three.
-+ $Z = \dfrac{X-20}{3}$
-+ $|X-20| \geq 6 \Leftrightarrow \left|\dfrac{X-20}{3}\right| \geq \dfrac{6}{3}$
-SAY: Six over three is two. So the chance is the chance that absolute Z is at least two.
-+ $P(|X-20| \geq 6) = P(|Z| \geq 2)$
-SAY: Absolute Z at least two means Z is in the left tail or the right tail. They can't both happen, so we add them.
+SAY: Step three. We want to turn X into Z, because the table is only for Z. On your cheat sheet, under Common continuous distributions, Normal: subtract the mean, divide by the standard deviation.
++ $Z = \frac{X - \mu}{\sigma} \sim N(0,1)$
+SAY: Put in mu equals twenty and sigma equals three.
++ $Z = \frac{X - 20}{3}$
+---
 CLEAR
+SAY: Step four. Our chance is about the distance, X minus twenty, being at least six. We want a Z to appear, so divide both sides by three. Dividing by a positive number keeps the sign pointing the same way.
++ $|X-20| \geq 6$
++ $\frac{|X-20|}{3} \geq \frac{6}{3}$
+SAY: Step five. Work out the right side. Six divided by three is two.
++ $\frac{6}{3} = 2$
+SAY: Step six. We can move the three inside the bars. Three is positive, so it changes nothing. Example. If X minus twenty is minus six, then the distance six over three is two, and minus six over three has distance two as well. Same answer both ways.
++ $\frac{|X-20|}{3} = \left| \frac{X-20}{3} \right|$
++ Check: $X-20=-6$ gives $\frac{6}{3}=2$ both ways
+SAY: Step seven. The inside of the bars is exactly Z, from step three.
++ $\left| \frac{X-20}{3} \right| = |Z|$
+---
+CLEAR
+SAY: Step eight. Put steps four to seven together. The chance we want is now a chance about Z.
++ $P(|X-20| \geq 6)$
++ $= P(|Z| \geq 2)$
+SAY: Step nine. What does distance at least two mean for Z? It means Z is two or more away from zero. Either at the far left end, called the left tail, or at the far right end, called the right tail.
++ $|Z| \geq 2$ means:
++ $Z \leq -2$  or  $Z \geq 2$
+SAY: Step ten. Z cannot be in both tails at the same time. When events cannot happen together, their chances add. That is on your cheat sheet, under Probability of events.
 + $P(|Z| \geq 2) = P(Z \leq -2) + P(Z \geq 2)$
-SAY: The left tail is Phi of minus two. The table only has positive values, so use symmetry from your cheat sheet. Phi of minus z is one minus Phi of z.
-+ $P(Z \leq -2) = \Phi(-2) = 1 - \Phi(2)$
-SAY: The right tail is one minus Phi of two. There is no continuity correction in this class, so we do not add or subtract one half anywhere. For a normal, less than and less than or equal give the same chance anyway.
-+ $P(Z \geq 2) = 1 - \Phi(2)$
-SAY: Both tails are the same, so the total is two times one minus Phi of two. This is a handy shortcut for any c.
-+ $P(|Z| \geq 2) = 2\,(1 - \Phi(2))$
-SAY: How to read Phi from the table. Find two point zero in a z column. The number next to it is Phi of two. It is point nine seven seven two.
-+ $\Phi(2) = 0.9772$
-SAY: One minus point nine seven seven two is point zero two two eight. Times two is point zero four five six.
-+ $1 - 0.9772 = 0.0228$
-+ANS $P(|X-20| \geq 6) = 2(0.0228) = 0.0456$
-SAY: Compare with part A. The bound was point two five. The true chance is more than five times smaller. Chebyshev has to work for every distribution with this mean and variance, so it is usually far from tight.
-+NOTE Chebyshev is safe but loose: 0.25 vs 0.0456
-## How to spot it
+---
 CLEAR
-SAY: How to spot this on the exam. If you know only the mean and variance and you are asked for a bound, use Chebyshev. If X is never negative and it's a one-sided at-least chance, use Markov. If the shape is given, like normal, compute exactly.
-+ Only mean + variance: Chebyshev
-+ $X \geq 0$, one-sided: Markov
-+ Shape given: compute exactly
-SAY: Common mistake. In N of twenty, nine, the nine is the variance. Divide by three, not by nine.
-+NOTE In $N(20,9)$ divide by $\sigma=3$, not 9!
+SAY: Let's do the left tail first. Step eleven. By the meaning of Phi, the chance that Z is at most minus two is Phi of minus two.
++ $P(Z \leq -2) = \Phi(-2)$
+SAY: Step twelve. The table has no minus numbers. So we use symmetry. The bell curve is a mirror image. On your cheat sheet, under Normal, Symmetry: Phi of minus z equals one minus Phi of z. Use it with z equals two.
++ $\Phi(-z) = 1 - \Phi(z)$
++ $P(Z \leq -2) = 1 - \Phi(2)$
+SAY: Now the right tail. Step thirteen. Z at least two is the complement of Z less than two. Chance of not A is one minus the chance of A.
++ $P(Z \geq 2) = 1 - P(Z < 2)$
+SAY: Step fourteen. For a normal, less than and less than or equal give the same chance, because one exact point has no chance. That is on your cheat sheet under Continuous random variables. So this is Phi of two.
++ $P(Z < 2) = P(Z \leq 2) = \Phi(2)$
++ $P(Z \geq 2) = 1 - \Phi(2)$
+---
+CLEAR
+SAY: Step fifteen. Both tails equal one minus Phi of two. Put them into step ten and add. That is two times the bracket.
++ $P(|Z| \geq 2)$
++ $= (1 - \Phi(2)) + (1 - \Phi(2))$
++ $= 2(1 - \Phi(2))$
+SAY: Step sixteen. Read Phi of two from the table. Find two point zero in a z column. The number next to it is zero point nine seven seven two.
++ $\Phi(2) = 0.9772$
+SAY: Step seventeen. Subtract inside the parentheses. One minus zero point nine seven seven two is zero point zero two two eight.
++ $1 - \Phi(2) = 1 - 0.9772 = 0.0228$
+SAY: Step eighteen. Multiply by two. Two times zero point zero two two eight is zero point zero four five six. That is the exact chance.
++ $2 \times 0.0228 = 0.0456$
++ANS $P(|X-20| \geq 6) = 2(0.0228) = 0.0456$
+---
+CLEAR
+SAY: Step nineteen. Compare. Chebyshev's bound from part A was zero point two five. The true chance is zero point zero four five six. That is more than five times smaller. Five times zero point zero four five six is zero point two two eight, which is still below zero point two five.
++ True chance: $0.0456$
++ Chebyshev bound: $0.25$
++ $5 \times 0.0456 = 0.228 < 0.25$
+SAY: Why so far apart? Chebyshev has to work for every possible shape with this mean and variance. So it must be safe even for the worst shape. That makes it a loose bound.
++ Chebyshev works for every shape
++ So it is loose
+SAY: Step twenty. The same goes for the lower bound in part A. The chance of being between fourteen and twenty six is one minus the true chance. That is zero point nine five four four, far above Chebyshev's three fourths.
++ $P(14<X<26) = 1 - 0.0456 = 0.9544$
++ $0.9544 \geq 0.75$
++ANS Normal: 0.0456 vs bound 0.25. Chebyshev is loose.
+---
+CLEAR
+SAY: Let's recap part C. Three moves.
++ Recap of part C
+SAY: Move one, turn X into Z by subtracting the mean and dividing by the standard deviation three.
++ 1. Divide by $\sigma = 3$, get $|Z| \geq 2$
+SAY: Move two, split into two tails, and use symmetry and one minus.
++ 2. Two tails: $2(1 - \Phi(2))$
+SAY: Move three, read the table, and finish, zero point zero four five six.
++ 3. $\Phi(2) = 0.9772$, answer $0.0456$
+## Wrap-up
+CLEAR
+SAY: How to spot this type on the exam. If you are told only the mean and the variance, and asked for a bound on how far from the mean, that is Chebyshev. If X is never negative and the question is about X being big, that is Markov.
++ Only mean and variance known: Chebyshev
++ $X \geq 0$ and X is big: Markov
+SAY: Here is the recipe, for Chebyshev, in four steps.
++ 1. Write $\mu$ and $\sigma^2$
++ 2. Match: the number after $\geq$ is $c$
++ 3. Put into $\frac{\sigma^2}{c^2}$ and simplify
++ 4. For between: use 1 minus
+SAY: One common mistake. Mixing up variance and standard deviation. In N of twenty comma nine, nine is the variance. When you standardize, divide by the square root, three. And in Chebyshev, use sigma squared, nine, on top.
++NOTE In N(20, 9) the 9 is the variance. Divide by $\sigma = 3$.
+SAY: You did great. Take it one step at a time, and this problem is just a pattern.

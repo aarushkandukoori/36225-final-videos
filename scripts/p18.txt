@@ -1,97 +1,308 @@
 TITLE: Problem 18 - average lifetime of light bulbs (CLT and Chebyshev)
 ## Intro
 CLEAR
-SAY: Okay, problem eighteen. A factory makes light bulbs. Each bulb lasts, on average, one thousand hours, with a standard deviation of one hundred fifty hours. We test a bunch of bulbs and look at their average lifetime, called X bar.
-+ $\mu = 1000$,  $\sigma = 150$
-+ $\bar{X}$ = average of $n$ bulbs
-SAY: The big idea. An average of many i.i.d. numbers is roughly normal. That's the central limit theorem. So first we need the mean and S D of X bar. Everything else uses them.
+SAY: Okay, problem eighteen. Take a breath. We will go one tiny step at a time, as if you have never seen this before. That is totally fine.
++ Problem 18
++ The average life of many light bulbs
+SAY: What is this problem about? A factory makes light bulbs. One bulb might last nine hundred hours, the next eleven hundred. They vary. But we test a whole bunch of bulbs and look at their average. The average of many bulbs behaves in a very predictable way.
++ One bulb: unpredictable
++ Average of many bulbs: predictable
+SAY: Think of coins. One coin flip is a coin toss. But flip a thousand coins and the fraction of heads is almost always very close to one half. Averages calm down. This problem measures exactly how much.
++ 1 coin: anything can happen
++ 1000 coins: about half heads
+---
+CLEAR
+SAY: Here is the real problem. Bulb lifetimes in hours. Each bulb has a mean of one thousand hours, and a standard deviation of one hundred fifty hours. We will explain those words in a second.
++ Mean $\mu = 1000$ hours
++ SD $\sigma = 150$ hours
+SAY: Part A. Test two hundred twenty five bulbs. Find the chance that their average is less than nine hundred eighty hours. Part B. How many bulbs do we need so that the average lands within ten hours of one thousand, with chance zero point nine five? Part C. Do the same using Chebyshev, and compare.
++ A: $n = 225$, find $P(\bar X < 980)$
++ B: $n$ for within 10 hours, chance 0.95
++ C: same with Chebyshev, compare
+---
+CLEAR
+SAY: Let me teach you the words first. Expected value, written E of X, just means the mean. The long run average. If you could test a million bulbs, their average life would be about one thousand.
++ $\mathrm{E}(X)$ = mean = long run average
+SAY: Standard deviation, S D for short, is the typical distance from the mean. Small S D, the bulbs all last about the same. Big S D, they vary a lot. Variance is the S D squared.
++ SD = typical distance from the mean
++ Variance $V = \mathrm{SD}^2$
+SAY: The letters. Mu is the mean. Sigma is the S D. Sigma squared is the variance. They are just names. Mu for the average, sigma for the spread.
++ $\mu$ = mean
++ $\sigma$ = SD,   $\sigma^2$ = variance
+---
+CLEAR
+SAY: The next word is i.i.d. It stands for independent and identically distributed. Independent means one bulb does not affect another. Identically distributed means all bulbs follow the same rule, same mean, same S D.
++ i.i.d. = independent, same rule
++ Bulbs $X_1, X_2, \ldots, X_n$
+SAY: We call the lifetimes X sub one, X sub two, all the way to X sub n. Lowercase n is how many bulbs we test.
++ $n$ = how many bulbs
+SAY: Now X bar, the sample mean. Add up the n lifetimes, then divide by n. It is the plain old average. Example with three bulbs. Nine hundred plus a thousand plus eleven hundred is three thousand. Divide by three. The average is one thousand.
++ $\bar X = \frac{X_1 + \cdots + X_n}{n}$
++ $\frac{900 + 1000 + 1100}{3} = \frac{3000}{3} = 1000$
+---
+CLEAR
+SAY: Two more tools. The first is the central limit theorem, C L T for short. It says that when n is large, the average X bar is roughly a normal curve. A normal is the bell curve. Most of the chance sits in the middle, and less and less out at the sides. A rule of thumb for large is n at least thirty.
++ CLT: for large $n$ ($n \geq 30$)
++ $\bar X$ is roughly normal (bell curve)
+SAY: Normal is written N of m comma v. M is the mean of the bell, and v is the variance. Not the S D. The variance goes in the second slot.
++ $N(m, v)$: mean $m$, variance $v$
+SAY: Standard normal, capital Z, is the plain bell with mean zero and variance one. Phi of z, written with the Greek letter Phi, means the chance that Z is at most lowercase z. Example. If Phi of one is zero point eight four, there is an eighty four percent chance that Z is one or less.
++ $Z \sim N(0, 1)$
++ $\Phi(z) = P(Z \leq z)$
+SAY: The values of Phi are in a table on your cheat sheet, called Standard normal c.d.f.
++ Table: Standard normal c.d.f.
+---
+CLEAR
+SAY: The second tool is Chebyshev's inequality. It is a sure cap on a chance. For any random number Y, and any c bigger than zero, the chance that Y misses its mean by c or more is at most the variance of Y over c squared.
++ Chebyshev, for any $c > 0$:
++ $P(|Y - \mathrm{E}(Y)| \geq c) \leq \frac{V(Y)}{c^2}$
+SAY: The two straight bars mean distance. Absolute value. It ignores the minus sign. Example. The distance of minus three is three.
++ $|{-3}| = 3$
+SAY: It works for any shape. That is its strength, and later we will see its weakness.
++ Works for any shape
 ## First job
 CLEAR
-SAY: Each bulb has mean one thousand and S D one hundred fifty. Square the S D to get the variance. One fifty times one fifty is twenty two thousand five hundred.
-+ $\mathrm{E}(X_i) = 1000$
-+ $\sigma^2 = 150^2 = 22500$
-SAY: On your cheat sheet, under Sums of i.i.d. random variables, the average has the same mean as one bulb, and its variance is sigma squared over n. We keep n as a letter, because part B asks for it.
-+ $\mathrm{E}(\bar{X}) = 1000$
-+ $V(\bar{X}) = \dfrac{22500}{n}$
-SAY: Take the square root for the S D. The root of twenty two thousand five hundred is one fifty.
-+ANS $\mathrm{SD}(\bar{X}) = \dfrac{150}{\sqrt{n}}$
+SAY: Now the first job. All three parts use it. We need the mean and the S D of the average X bar. Let's do it slowly.
++ First job: mean and SD of $\bar X$
+SAY: Step one. Write what we know about one bulb. Its mean is one thousand, and its S D is one hundred fifty.
++ $\mathrm{E}(X_i) = \mu = 1000$
++ $\mathrm{SD}(X_i) = \sigma = 150$
+SAY: Step two. Square the S D to get the variance. Careful. Sigma is the S D, sigma squared is the variance. One fifty times one fifty is twenty two thousand five hundred.
++ $\sigma^2 = 150^2 = 150 \times 150$
++ $\sigma^2 = 22500$
+---
+CLEAR
+SAY: Step three. Write X bar, the average of the n lifetimes. We keep n as a letter, because part B asks us to find it.
++ $\bar X = \frac{X_1 + X_2 + \cdots + X_n}{n}$
+SAY: Step four. On your cheat sheet, under Sums of i.i.d. random variables and C L T, the mean of the average equals mu. The sheet writes X bar sub n, for our X bar. In words, the average has the same mean as one bulb.
++ $\mathrm{E}(\bar X) = \mu = 1000$
+SAY: Step five. Same section. The variance of the average is sigma squared over n. Put in twenty two thousand five hundred.
++ $V(\bar X) = \frac{\sigma^2}{n}$
++ $= \frac{22500}{n}$
+SAY: This makes sense. More bulbs, bigger n, smaller variance. The average calms down. That is the coin idea from before.
++ More bulbs, smaller spread
+---
+CLEAR
+SAY: Step six. Take the square root of the variance, to get the S D. That is on your cheat sheet under Random variables, expectation, variance. The S D is the square root of the variance.
++ $\mathrm{SD}(\bar X) = \sqrt{V(\bar X)}$
++ $= \sqrt{\frac{22500}{n}}$
+SAY: Step seven. The square root of a fraction is the square root of the top over the square root of the bottom.
++ $\sqrt{\frac{22500}{n}} = \frac{\sqrt{22500}}{\sqrt{n}}$
+SAY: Step eight. Work out the top. The square root of twenty two thousand five hundred is one hundred fifty, because one fifty times one fifty is twenty two thousand five hundred, from step two.
++ $\sqrt{22500} = 150$
++ANS $\mathrm{SD}(\bar X) = \frac{150}{\sqrt{n}}$,  $\mathrm{E}(\bar X) = 1000$
+SAY: That is the first job. Recap. The average has the same mean, one thousand, and an S D of one hundred fifty over the square root of n. Remember these two.
++ Mean 1000, SD $\frac{150}{\sqrt{n}}$
 ## Part (a)
 CLEAR
-SAY: Part A. Here n is two hundred twenty five. First check the CLT can be used. The bulbs are i.i.d., and n is much bigger than thirty. Good.
-+ $n = 225 \geq 30$,  i.i.d.
-SAY: The square root of two twenty five is fifteen. So the S D of X bar is one fifty over fifteen, which is ten.
+SAY: Part A. We test two hundred twenty five bulbs. We want the chance that the average is less than nine hundred eighty. The plan has three moves. Get the S D of the average. Turn it into a Z. Read the table.
++ $n = 225$
++ Want $P(\bar X < 980)$
+SAY: Step one. Check that the C L T can be used. It needs i.i.d. values, which is given, and a large n, at least thirty. Two hundred twenty five is at least thirty. Good.
++ $n = 225 \geq 30$ ok
++ i.i.d. given ok
+SAY: Step two. Put n equals two hundred twenty five into the S D formula. First the square root of two hundred twenty five. Fifteen times fifteen is two hundred twenty five. So the square root is fifteen.
 + $\sqrt{225} = 15$
-+ $\mathrm{SD}(\bar{X}) = \dfrac{150}{15} = 10$
-SAY: By the CLT, X bar is roughly normal with mean one thousand and S D ten. Remember, there is no continuity correction in this class. We just use the normal directly, no plus or minus one half.
-+ $\bar{X} \approx N(1000,\ 10^2)$
-SAY: Now standardize. We want the chance that X bar is less than nine eighty. Subtract the mean, then divide by the S D, which is ten. Use ten, not one fifty.
+SAY: Step three. Divide. One fifty over fifteen is ten.
++ $\mathrm{SD}(\bar X) = \frac{150}{\sqrt{225}}$
++ $= \frac{150}{15} = 10$
+---
 CLEAR
-+ $P(\bar{X} < 980)$
-+ $= P\left(\dfrac{\bar{X}-1000}{10} < \dfrac{980-1000}{10}\right)$
-SAY: Nine eighty minus one thousand is minus twenty. Divided by ten is minus two.
-+ $\dfrac{980-1000}{10} = \dfrac{-20}{10} = -2$
-+ $P(\bar{X} < 980) \approx P(Z < -2) = \Phi(-2)$
-SAY: The table only has positive z, so use symmetry from your cheat sheet. Phi of minus z is one minus Phi of z.
+SAY: Step four. Write the chance we want.
++ $P(\bar X < 980)$
+SAY: Step five. Now standardize. That means turn X bar into a Z, because the table is only for Z. Part one. Subtract the mean one thousand from both sides. If you do the same thing to both sides, the statement stays true.
++ $\bar X < 980$
++ $\bar X - 1000 < 980 - 1000$
+SAY: Step six. Part two. Divide both sides by the S D, ten. Ten is positive, so the less than sign keeps pointing the same way.
++ $\frac{\bar X - 1000}{10} < \frac{980 - 1000}{10}$
+SAY: Step seven. Work out the right side. Nine eighty minus one thousand is minus twenty. Minus twenty over ten is minus two.
++ $\frac{980 - 1000}{10} = \frac{-20}{10} = -2$
+---
+CLEAR
+SAY: Step eight. Now use the C L T from your cheat sheet. For large n, X bar is roughly normal, with mean mu and variance sigma squared over n. The squiggly equals sign means, roughly. So X bar is roughly normal with mean one thousand and S D ten.
++ $\bar X_n \approx N(\mu, \sigma^2/n)$
++ $\bar X \approx N(1000, 10^2)$
++ second slot = variance = $\mathrm{SD}^2$
+SAY: Step nine. Subtracting the mean and dividing by the S D turns a normal into a Z. That is on your cheat sheet under Normal. Use the mean and S D of X bar. One thousand and ten. Not one fifty.
++ $\frac{\bar X - 1000}{10} \approx Z \sim N(0,1)$
+SAY: Step ten. Put this into the chance from steps four to seven. We write the roughly sign, because the C L T is only approximate.
++ $P(\bar X < 980)$
++ $= P\left(\frac{\bar X - 1000}{10} < -2\right)$
++ $\approx P(Z < -2)$
+---
+CLEAR
+SAY: Step eleven. The chance that Z is less than minus two is Phi of minus two. Phi means at most, but less than and at most give the same chance for a bell curve. A single point has no chance. That is on your cheat sheet, under Continuous random variables.
++ $P(Z < -2) = \Phi(-2)$
+SAY: Step twelve. The table only lists z from zero to three. So we turn minus two into two, using symmetry. The bell curve is a mirror image. On your cheat sheet, under Normal, Symmetry. Phi of minus z is one minus Phi of z. Use it with z equals two.
++ $\Phi(-z) = 1 - \Phi(z)$
 + $\Phi(-2) = 1 - \Phi(2)$
-SAY: How to read the table. Find two point zero in a z column. The number next to it is Phi of two, point nine seven seven two.
-CLEAR
+SAY: Step thirteen. Read Phi of two from the table. Find two point zero. The number next to it is point nine seven seven two.
 + $\Phi(2) = 0.9772$
+SAY: Step fourteen. Subtract. One minus zero point nine seven seven two is zero point zero two two eight.
 + $\Phi(-2) = 1 - 0.9772 = 0.0228$
-+ANS $P(\bar{X} < 980) \approx 0.0228$
++ANS $P(\bar X < 980) \approx 0.0228$
+SAY: So there is about a two point three percent chance that the average of the two hundred twenty five bulbs is below nine hundred eighty.
+---
+CLEAR
+SAY: Recap of part A. Three moves.
++ Recap of part A
+SAY: Move one. S D of X bar is one fifty over the square root of two twenty five, which is ten.
++ 1. $\mathrm{SD}(\bar X) = 10$
+SAY: Move two. Standardize. Subtract one thousand, divide by ten, and nine eighty becomes minus two.
++ 2. $980 \to \frac{980 - 1000}{10} = -2$
+SAY: Move three. Use the table and symmetry, and get zero point zero two two eight.
++ 3. $\Phi(-2) = 1 - \Phi(2) = 0.0228$
 ## Part (b)
 CLEAR
-SAY: Part B. How big must n be so that X bar is within ten hours of one thousand, with chance point nine five? Within ten hours means the distance is at most ten. That's two-sided.
-+ $|\bar{X} - 1000| \leq 10$
-+ $-10 \leq \bar{X}-1000 \leq 10$
-+ Goal: $P(|\bar{X}-1000| \leq 10) \geq 0.95$
-SAY: Divide all three parts by the S D, one fifty over root n. Ten divided by one fifty over root n is ten root n over one fifty, which simplifies to root n over fifteen. Call that c.
+SAY: Part B. Now we turn the question around. We want to find n. How many bulbs so that the average is within ten hours of one thousand, with chance zero point nine five?
++ Find $n$
++ Within 10 hours of 1000, chance 0.95
+SAY: Step one. Within ten hours of one thousand means the distance between X bar and one thousand is at most ten.
++ $|\bar X - 1000| \leq 10$
+SAY: Step two. A distance of at most ten means X bar minus one thousand is between minus ten and ten. It is two sided. X bar can miss low or high.
++ $-10 \leq \bar X - 1000 \leq 10$
+SAY: Step three. Write the goal. This chance must be at least zero point nine five. A bigger chance is fine too.
++ $P(|\bar X - 1000| \leq 10) \geq 0.95$
+---
 CLEAR
-+ $c = \dfrac{10}{150/\sqrt{n}} = \dfrac{\sqrt{n}}{15}$
-+ $P(\ldots) \approx P(-c \leq Z \leq c)$
-SAY: A chance between two numbers is Phi at the top minus Phi at the bottom. Replace Phi of minus c with one minus Phi of c.
-+ $= \Phi(c) - \Phi(-c)$
+SAY: Step four. Standardize the middle. The mean is already subtracted. So we divide all three parts by the S D of X bar, which is one fifty over the square root of n. It is positive, so the signs stay.
++ $-\frac{10}{150/\sqrt{n}} \leq \frac{\bar X - 1000}{150/\sqrt{n}} \leq \frac{10}{150/\sqrt{n}}$
+SAY: Step five. Clean up the right end. Dividing by a fraction is multiplying by its flip. Ten over one fifty over root n is ten times root n over one fifty.
++ $\frac{10}{150/\sqrt{n}} = 10 \times \frac{\sqrt{n}}{150}$
++ $= \frac{10\sqrt{n}}{150}$
+SAY: Step six. Cancel. Divide the top and the bottom by ten. That leaves root n over fifteen.
++ $\frac{10\sqrt{n}}{150} = \frac{\sqrt{n}}{15}$
+SAY: Step seven. To keep things short, call this number c. The left end is the same number with a minus sign. So the two ends are minus c and c.
++ $c = \frac{\sqrt{n}}{15}$
+---
+CLEAR
+SAY: Step eight. Write the chance with the standardized middle. The ends are minus c and c.
++ $P(|\bar X - 1000| \leq 10)$
++ $= P\left(-c \leq \frac{\bar X - 1000}{150/\sqrt{n}} \leq c\right)$
+SAY: Step nine. By the C L T, X bar is roughly normal with mean one thousand and S D one fifty over root n. So the standardized middle is roughly Z.
++ $\approx P(-c \leq Z \leq c)$
+SAY: Step ten. At an end, less than and at most give the same chance. So we can make the left one a strict less than, to match the next formula.
++ $P(-c \leq Z \leq c) = P(-c < Z \leq c)$
+---
+CLEAR
+SAY: Step eleven. A chance between two numbers is the c.d.f. at the top minus the c.d.f. at the bottom. On your cheat sheet, under Random variables, expectation, variance. For Z, the c.d.f. is Phi. Example. Chance of between one and two is Phi of two minus Phi of one.
++ $P(a < X \leq b) = F_X(b) - F_X(a)$
++ Example: $P(1 < Z \leq 2) = \Phi(2) - \Phi(1)$
++ $P(-c < Z \leq c) = \Phi(c) - \Phi(-c)$
+SAY: Step twelve. Replace Phi of minus c using symmetry. Phi of minus c is one minus Phi of c.
 + $= \Phi(c) - (1 - \Phi(c))$
-SAY: Open the bracket and add the two Phi's. We get two Phi of c minus one.
+SAY: Step thirteen. Open the bracket. A minus sign in front of a bracket flips the sign of each thing inside.
++ $= \Phi(c) - 1 + \Phi(c)$
+SAY: Step fourteen. Add the two Phi of c. That gives two Phi of c minus one.
 + $= 2\Phi(c) - 1$
-SAY: This must be at least point nine five. Add one to both sides, then divide by two.
+---
 CLEAR
-+ $2\Phi(c) - 1 \geq 0.95$
-+ $2\Phi(c) \geq 1.95$
-+ $\Phi(c) \geq 0.975$
-SAY: Now read the table backwards. Under the main table there is a small table. Find point nine seven five, and the z above it is one point nine six.
+SAY: Step fifteen. Put it together. The chance in step three is about two Phi of c minus one, and it must be at least zero point nine five. Put in c equals root n over fifteen.
++ $2\Phi\left(\frac{\sqrt{n}}{15}\right) - 1 \geq 0.95$
+SAY: Step sixteen. Add one to both sides. Zero point nine five plus one is one point nine five.
++ $2\Phi\left(\frac{\sqrt{n}}{15}\right) \geq 1.95$
+SAY: Step seventeen. Divide both sides by two. One point nine five over two is zero point nine seven five.
++ $\Phi\left(\frac{\sqrt{n}}{15}\right) \geq 0.975$
+---
+CLEAR
+SAY: Step eighteen. Now we go backwards in the table. Under the Phi table on your cheat sheet there is a small table. Find point nine seven five in the Phi of z row. The z under it is one point nine six zero.
 + $\Phi(1.96) = 0.975$
-SAY: Phi goes up as z goes up, so c must be at least one point nine six.
-+ $\dfrac{\sqrt{n}}{15} \geq 1.96$
-SAY: Multiply by fifteen. Fifteen times one point nine six is twenty nine point four.
+SAY: Step nineteen. Swap zero point nine seven five for Phi of one point nine six.
++ $\Phi\left(\frac{\sqrt{n}}{15}\right) \geq \Phi(1.96)$
+SAY: Step twenty. Phi goes up as z goes up. A bigger z leaves more room below it. So we can drop Phi on both sides, and the greater or equal sign stays.
++ $\frac{\sqrt{n}}{15} \geq 1.96$
+---
 CLEAR
-+ $\sqrt{n} \geq 15 \times 1.96 = 29.4$
-SAY: Square both sides. Twenty nine point four squared is eight sixty four point three six.
-+ $n \geq 29.4^2 = 864.36$
-SAY: n counts bulbs, so it must be a whole number. Eight sixty four is too small, so round up.
-+ANS $n = 865$
+SAY: Step twenty one. Multiply both sides by fifteen. Fifteen times one point nine six is twenty nine point four.
++ $\sqrt{n} \geq 15 \times 1.96$
++ $\sqrt{n} \geq 29.4$
+SAY: Step twenty two. Square both sides. Both are positive, so the sign stays. Squaring root n gives back n. Twenty nine point four times twenty nine point four is eight hundred sixty four point three six.
++ $n \geq 29.4^2 = 29.4 \times 29.4$
++ $n \geq 864.36$
+SAY: Step twenty three. n counts bulbs, so it is a whole number. Eight sixty four is below eight sixty four point three six. Too few. So round up, to eight sixty five.
++ $n = 865$
+SAY: Step twenty four. Check the C L T rule of thumb. Eight sixty five is at least thirty. Good.
++ $n = 865 \geq 30$ ok
++ANS $n \geq 864.36$, so take $n = 865$ bulbs
+---
+CLEAR
+SAY: Recap of part B. Four moves.
++ Recap of part B
+SAY: Move one. Turn within ten hours into minus c to c, with c equal root n over fifteen.
++ 1. $c = \frac{\sqrt{n}}{15}$
+SAY: Move two. The chance is two Phi of c minus one, and we need it at least zero point nine five.
++ 2. $2\Phi(c) - 1 \geq 0.95$
+SAY: Move three. Solve. Phi of c at least zero point nine seven five, so c at least one point nine six.
++ 3. $c \geq 1.96$
+SAY: Move four. Undo c, root n at least twenty nine point four, so n is eight sixty five.
++ 4. $n = 865$
 ## Part (c)
 CLEAR
-SAY: Part C. Now use Chebyshev instead. It works for any shape, so we do not need the CLT. Apply it to X bar, using the mean and variance of X bar, not of one bulb.
-+ $P(|\bar{X}-1000| \geq c) \leq \dfrac{V(\bar{X})}{c^2}$
-+ $V(\bar{X}) = \dfrac{22500}{n}$
-SAY: Our goal is ten hours, so c is ten. Ten squared is one hundred. Twenty two thousand five hundred over one hundred is two twenty five. So the cap is two twenty five over n.
-+ $P(|\bar{X}-1000| \geq 10) \leq \dfrac{22500/n}{100}$
-+ $= \dfrac{225}{n}$
-SAY: We want the chance of landing within ten to be at least point nine five. That means the chance of missing by ten or more is at most one minus point nine five, which is point zero five.
+SAY: Part C. Same goal, but now using Chebyshev instead of the normal curve. How many bulbs does Chebyshev say are enough?
++ Same goal, use Chebyshev
++ Find $n$
+SAY: Step one. Here is Chebyshev again, from the cheat sheet, under Inequalities and the weak law of large numbers. For any c bigger than zero, a new c, not the one from part B.
++ $P(|X - \mu| \geq c) \leq \frac{\sigma^2}{c^2}$
+SAY: Step two. Use it on X bar. Watch out. The mean and variance in the formula become those of X bar, not of one bulb.
++ $P(|\bar X - \mathrm{E}(\bar X)| \geq c) \leq \frac{V(\bar X)}{c^2}$
+---
 CLEAR
+SAY: Step three. Put in the mean of X bar, one thousand, and the variance of X bar, twenty two thousand five hundred over n, from the first job.
++ $P(|\bar X - 1000| \geq c) \leq \frac{22500/n}{c^2}$
+SAY: Step four. The goal is about ten hours, so take c equals ten. Then Chebyshev caps the chance of missing one thousand by ten or more.
++ $P(|\bar X - 1000| \geq 10) \leq \frac{22500/n}{10^2}$
+SAY: Step five. Work out the bottom. Ten squared is a hundred.
++ $10^2 = 10 \times 10 = 100$
+SAY: Step six. Dividing by a hundred is multiplying by one over a hundred. That puts the hundred on the bottom, next to n.
++ $\frac{22500/n}{100} = \frac{22500}{n} \times \frac{1}{100}$
++ $= \frac{22500}{100\,n}$
+---
+CLEAR
+SAY: Step seven. Cancel. Twenty two thousand five hundred over a hundred is two twenty five.
++ $\frac{22500}{100\,n} = \frac{225}{n}$
+SAY: Step eight. So Chebyshev says the chance that X bar misses one thousand by ten or more is at most two twenty five over n.
++ $P(|\bar X - 1000| \geq 10) \leq \frac{225}{n}$
+SAY: Step nine. Turn the goal around. The rule from your cheat sheet, under Probability of events, says the chance of not A is one minus the chance of A. If missing by ten or more has chance at most one minus zero point nine five, then landing within ten has chance at least zero point nine five. One minus zero point nine five is zero point zero five.
 + $1 - 0.95 = 0.05$
-+ $\dfrac{225}{n} \leq 0.05$
-SAY: Multiply both sides by n, then divide by point zero five. Dividing by point zero five is the same as multiplying by twenty. Two twenty five times twenty is forty five hundred.
-+ $225 \leq 0.05\,n$
-+ $n \geq \dfrac{225}{0.05} = 225 \times 20 = 4500$
-+ANS $n \geq 4500$
-SAY: Compare. Forty five hundred divided by eight sixty five is about five point two. Chebyshev needs about five times as many bulbs, because it does not use the normal shape.
-+ $\dfrac{4500}{865} \approx 5.2$
-+NOTE Chebyshev: 4500 bulbs. CLT: 865 bulbs.
-## How to spot it
+---
 CLEAR
-SAY: How to spot this on the exam. Many i.i.d. values and an average or sum, with a chance asked: use the CLT. The words guarantee or at least, with no shape given: use Chebyshev.
-+ Average of many i.i.d.: CLT
-+ "Guarantee", no shape: Chebyshev
-SAY: Common mistake. The S D of X bar is sigma over root n, not sigma. Divide by ten here, not by one fifty.
-+NOTE $\mathrm{SD}(\bar{X}) = \sigma/\sqrt{n}$, not $\sigma$!
+SAY: Step ten. So it is enough to make Chebyshev's cap at most zero point zero five.
++ $\frac{225}{n} \leq 0.05$
+SAY: Step eleven. Multiply both sides by n. n is positive, so the sign stays.
++ $225 \leq 0.05\,n$
+SAY: Step twelve. Divide both sides by zero point zero five. It is positive, so the sign stays.
++ $\frac{225}{0.05} \leq n$
+SAY: Step thirteen. Work out two twenty five over zero point zero five. Zero point zero five is five hundredths, which is one over twenty. Dividing by it is multiplying by its flip, twenty. Two twenty five times twenty is four thousand five hundred.
++ $\frac{225}{0.05} = 225 \times 20 = 4500$
++ $n \geq 4500$
+---
+CLEAR
+SAY: Step fourteen. Compare with part B. Divide the two numbers of bulbs, with a calculator. Four thousand five hundred over eight sixty five is about five point two.
++ $\frac{4500}{865} \approx 5.2$
+SAY: Step fifteen. Why so different? Chebyshev must hold for every possible shape with this mean and variance. So its cap is safe, but loose. The C L T uses the roughly normal shape of X bar, so it needs far fewer bulbs.
++ Chebyshev: $n = 4500$
++ CLT: $n = 865$
++ANS Chebyshev: $n \geq 4500$, about 5 times the 865 from (b)
+---
+CLEAR
+SAY: Recap of part C. Three moves.
++ Recap of part C
+SAY: Move one. Chebyshev for X bar, with c equal ten, gives a cap of two twenty five over n.
++ 1. Cap: $\frac{225}{n}$
+SAY: Move two. We want the cap at most zero point zero five.
++ 2. $\frac{225}{n} \leq 0.05$
+SAY: Move three. Solve, n at least four thousand five hundred.
++ 3. $n \geq 4500$
+## Wrap-up
+CLEAR
+SAY: How to spot this type on the exam. You see lots of i.i.d. values, and a question about their average. That means C L T and X bar. If it says, how big must n be, or asks about Chebyshev, it is the same setup with n as a letter.
++ Many i.i.d. values, question on the average
++ Use mean $\mu$ and SD $\frac{\sigma}{\sqrt{n}}$
+SAY: Here is the recipe, in four steps.
++ 1. Mean of $\bar X$ is $\mu$, SD is $\frac{\sigma}{\sqrt{n}}$
++ 2. Standardize: subtract mean, divide by SD
++ 3. Read $\Phi$, use symmetry if minus
++ 4. For $n$: solve with the table backwards
+SAY: One common mistake. Dividing by sigma, one fifty, instead of the S D of the average, one fifty over root n. The average is calmer than one bulb. Always use the S D of X bar.
++NOTE Standardize $\bar X$ with $\frac{150}{\sqrt{n}}$, not with 150.
+SAY: You did great. It is the same few moves every time.

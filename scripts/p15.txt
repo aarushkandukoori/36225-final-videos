@@ -1,97 +1,310 @@
 TITLE: Problem 15 - a gambler who stops at 0 or 4 dollars
 ## Intro
-SAY: Problem fifteen. A gambler starts with one dollar. Each round she wins a dollar with chance two thirds, or loses a dollar with chance one third. She stops when she hits zero dollars, or four dollars. We write the transition matrix, find the chance she reaches four dollars, and the average number of rounds.
-+ Start: $X_0 = 1$ (dollars)
-+ Win $\$1$: $\dfrac{2}{3}$, lose $\$1$: $\dfrac{1}{3}$
-+ Stops at $\$0$ or $\$4$
-SAY: The big idea is first step analysis. Her money is the state. Split into cases by what happens in the first round, then add up.
-+ Idea: first-step analysis
+SAY: Okay, let's take this slowly, one tiny step at a time. Problem fifteen is about a gambler. Picture a girl in a casino. She has exactly one dollar in her pocket. She is going to play a simple game, round after round.
++ She starts with $\$1$
+SAY: In each round, one of two things happens. She wins one dollar, with chance two thirds. Or she loses one dollar, with chance one third. Two thirds is bigger than one third, so she wins more often than she loses.
++ Win $\$1$: chance $\frac{2}{3}$
++ Lose $\$1$: chance $\frac{1}{3}$
+SAY: She keeps playing until her money hits zero dollars, then she is broke. Or until it hits four dollars, then she has reached her goal. As soon as either happens, she stops for good.
++ Broke at $\$0$: stop
++ Goal at $\$4$: stop
+SAY: There are three questions. Part A, write a table of chances for how her money moves, and sort the amounts of money into two kinds. Part B, what is the chance she reaches four dollars? Part C, on average, how many rounds does she play?
++ (a) table of chances, and sort the states
++ (b) chance she reaches $\$4$
++ (c) average number of rounds
+SAY: The one big idea is called first step analysis. It means, look only at the very first round, see where it takes her, and then use what we already know about that new place. Do not worry, we will learn it slowly when we get there.
++ Big idea: look at the first round only
 ## Part (a)
 CLEAR
-SAY: Part a. The states are her money, zero, one, two, three, four. Rows are where she is now, columns are where she goes next. At zero and at four she has stopped, so she stays there forever. Chance one.
-+ States: $S = \{0,1,2,3,4\}$
-+ $p_{00} = 1$ and $p_{44} = 1$
-SAY: From one, two, or three, she goes up a dollar with chance two thirds or down a dollar with chance one third. Everything else is zero.
-+ For $i = 1,2,3$:
-+ $p_{i,i+1} = \dfrac{2}{3}$ (up), $p_{i,i-1} = \dfrac{1}{3}$ (down)
+SAY: Part A. First, the words. We call her money after n rounds capital X sub n. So X sub zero is her money at the very start, which is one dollar. X sub one is her money after one round, and so on.
++ $X_n$ = her money after $n$ rounds
++ $X_0 = 1$ (the start)
++ $X_1$ = after round one
+SAY: The amounts her money can be are called the states. Her money moves one dollar at a time and she stops at zero and at four. So her money is always zero, one, two, three, or four. Five states. We write them in a set.
++ State = an amount of money she can have
++ $S = \{0, 1, 2, 3, 4\}$
+SAY: A list like X sub zero, X sub one, X sub two, where the next number depends only on the number right now, is called a Markov chain. Her next money depends only on her money now. If she has two dollars and wins, she has three. It does not matter how she got to two dollars.
++ Markov chain: the next step depends only on now
++ $X_{n+1} = X_n + 1$ (win) or $X_n - 1$ (lose)
+SAY: Another thing. The chances are the same in every round, two thirds to win and one third to lose. Your cheat sheet, under Markov chains, calls this time homogeneous. The big payoff is that one single table of chances works for every round.
++ Same chances in every round
++ So one table works for all rounds
+SAY: So what did we just do? Three small moves. We named her money X sub n. We listed the five states. And we saw that the next money depends only on the money now. That is a Markov chain.
++ Recap: $X_n$, states $0$ to $4$, Markov chain
 ---
 CLEAR
-SAY: Putting the rows together, each row adds to one. Check row one. One third plus two thirds is one.
+SAY: Now the table. It is called the transition matrix, capital P. Transition just means move, so it is a table of one round move chances. Each row is where you are now. Each column is where you go next.
++ $P$ = table of one-round chances
++ row = where you are now
++ column = where you go next
+SAY: The number in row i and column j is called p sub i j. It is the chance to go from i to j in one round. Read the bar as given. So p sub i j means the chance of being at j next, given you are at i now.
++ $p_{ij} = P(X_{n+1} = j \mid X_n = i)$
++ "chance of $j$ next, given $i$ now"
+SAY: A tiny example, not our problem. The weather. If today is sunny, tomorrow is sunny with chance zero point eight, rainy with chance zero point two. If today is rainy, tomorrow is sunny with chance zero point three, rainy with chance zero point seven.
++MATRIX label=$P =$ | rows=Sun,Rain | cols=Sun,Rain | 0.8 ; 0.2 // 0.3 ; 0.7
+SAY: Look at the sunny row. Zero point eight plus zero point two is one. Same for the rainy row, zero point three plus zero point seven is one. Every row adds to one, because from where you are, something has to happen next.
++ Row Sun: $0.8 + 0.2 = 1$
++ Row Rain: $0.3 + 0.7 = 1$
++ Every row adds to 1
+SAY: Now our gambler. We make a five by five table, with the states zero to four, in that order, for the rows and for the columns. Let's fill it in one row at a time.
++ 5 rows, 5 columns
++ order: $0, 1, 2, 3, 4$
+---
+CLEAR
+SAY: Row zero. When she has zero dollars, she is broke and stops. So she stays at zero dollars forever. The chance to go from zero to zero is one, and the chance to go anywhere else is zero.
++ From $0$: stays at $0$
++ $p_{00} = 1$
++ $p_{01} = p_{02} = p_{03} = p_{04} = 0$
+SAY: Row four is the same idea. At four dollars she has reached her goal and stops. So she stays at four forever. The chance from four to four is one, and everything else is zero.
++ From $4$: stays at $4$
++ $p_{44} = 1$
++ $p_{40} = p_{41} = p_{42} = p_{43} = 0$
+SAY: A state like that, that you can never leave, has a special name. It is called absorbing, because it soaks her up. Your cheat sheet, under Markov chains, says a state s is absorbing when p sub s s equals one. Zero and four are absorbing.
++ Absorbing: $p_{ss} = 1$
++ So $0$ and $4$ are absorbing
+---
+CLEAR
+SAY: Row one. She has one dollar. She plays a round. With chance two thirds she wins and has two dollars. With chance one third she loses and has zero dollars. One round moves her exactly one dollar, so every other entry is zero.
++ From $1$: win goes to $2$, lose goes to $0$
++ $p_{12} = \frac{2}{3}$, $p_{10} = \frac{1}{3}$
++ $p_{11} = p_{13} = p_{14} = 0$
+SAY: Row two. Same story. Win, and she goes up to three dollars, chance two thirds. Lose, and she goes down to one dollar, chance one third.
++ From $2$: up to $3$, down to $1$
++ $p_{23} = \frac{2}{3}$, $p_{21} = \frac{1}{3}$
++ $p_{20} = p_{22} = p_{24} = 0$
+SAY: Row three. Win, and she goes up to four dollars, chance two thirds. Lose, and she goes down to two dollars, chance one third.
++ From $3$: up to $4$, down to $2$
++ $p_{34} = \frac{2}{3}$, $p_{32} = \frac{1}{3}$
++ $p_{30} = p_{31} = p_{33} = 0$
+---
+CLEAR
+SAY: Before we put it together, the check we learned. Each row must add to one. Row zero, one plus zeros, is one. Row one, one third plus two thirds is three thirds, which is one.
++ row 0: $1 + 0 + 0 + 0 + 0 = 1$
++ row 1: $\frac{1}{3} + \frac{2}{3} = \frac{3}{3} = 1$
+SAY: Row two, one third plus two thirds, one. Row three, one third plus two thirds, one. Row four, just the one. All good.
++ row 2: $\frac{1}{3} + \frac{2}{3} = 1$
++ row 3: $\frac{1}{3} + \frac{2}{3} = 1$
++ row 4: $1 = 1$
+---
+CLEAR
+SAY: Now we put the five rows together. Rows are where she is now. Columns are where she goes next. Look at row one. It has one third in column zero, and two thirds in column two. That matches what we just found.
 +MATRIX label=$P =$ | rows=0,1,2,3,4 | cols=0,1,2,3,4 | 1 ; 0 ; 0 ; 0 ; 0 // \frac{1}{3} ; 0 ; \frac{2}{3} ; 0 ; 0 // 0 ; \frac{1}{3} ; 0 ; \frac{2}{3} ; 0 // 0 ; 0 ; \frac{1}{3} ; 0 ; \frac{2}{3} // 0 ; 0 ; 0 ; 0 ; 1
+SAY: So what did we just do? Three moves. Rows zero and four stay put, with a one. Rows one, two, three go up with two thirds and down with one third. And every row adds to one. That is the transition matrix. First half of Part A is done.
++ Recap: ends stay put, middle rows up $\frac{2}{3}$ and down $\frac{1}{3}$
++ANS $P$ = the matrix above
 ---
 CLEAR
-SAY: Now classify. On your cheat sheet, a state with p s s equal to one is absorbing. Reading the diagonal, that is zero and four. Absorbing states are recurrent, each a class by itself.
-+ $p_{00} = 1$, $p_{44} = 1$: absorbing
-+ Classes $\{0\}$ and $\{4\}$ are recurrent
-SAY: Now one, two, and three. From one she can lose a dollar and reach zero. But from zero she can never get back to one. So one is transient. Same for two, she can lose twice to reach zero. And three, she can lose three times.
-+ $0 \in A(1)$ but $1 \notin A(0) = \{0\}$
-+ Same for 2 and 3
-+ANS $\{0\}$, $\{4\}$ recurrent. 1, 2, 3 transient.
+SAY: Second half of Part A. Classify the states into two kinds, recurrent and transient. First we need a picture. We draw an arrow from i to j whenever p sub i j is bigger than zero. Zero has an arrow only to itself. Four too.
++ Arrow $i \rightarrow j$ when $p_{ij} > 0$
++ $0 \rightarrow 0$ and $4 \rightarrow 4$
+SAY: From one, arrows go to zero and to two. From two, arrows go to one and to three. From three, arrows go to two and to four. Here is the whole picture in a line. Arrows pointing both ways between one and two, and between two and three.
++ $1 \rightarrow 0$, $1 \rightarrow 2$
++ $2 \rightarrow 1$, $2 \rightarrow 3$
++ $3 \rightarrow 2$, $3 \rightarrow 4$
+---
+CLEAR
+SAY: Now the idea. Capital A of i is the group of states you can reach from i, by following arrows, in any number of steps. Example, A of three includes two and four, and also one and zero, because you can walk there through several arrows.
++ $A(i)$ = states you can reach from $i$
++ (any number of steps)
++ Example: $2, 4, 1, 0 \in A(3)$
+SAY: Here is the test, from your cheat sheet under Markov chains. State i is recurrent if, for every j you can reach from i, you can also get back to i from j. Think of a two way street, you can always come home. If some j has no way back, state i is transient. That is a one way road, you leave and never return.
++ $i$ recurrent: $j \in A(i) \Rightarrow i \in A(j)$
++ Otherwise $i$ is transient
+SAY: Let's test them. State zero. The only place you can reach from zero is zero itself. And from zero you can get back to zero. So zero passes the test. It is recurrent, and its group, called its class, is just zero.
++ $A(0) = \{0\}$
++ $0$ gets back to $0$: recurrent
++ class $\{0\}$
+SAY: State four is the same. From four you can only reach four, and four gets back to four. So four is recurrent, and its class is just four.
++ $A(4) = \{4\}$
++ $4$ is recurrent, class $\{4\}$
+---
+CLEAR
+SAY: State one. From one, she can lose a dollar and reach zero. So zero is in A of one. But from zero, she can never get back to one, because zero only goes to itself. That is a one way road. So state one is transient.
++ $0 \in A(1)$
++ but $1 \notin A(0) = \{0\}$
++ So $1$ is transient
+SAY: State two. She can lose twice in a row, and go from two to one to zero. And from zero there is no way back to two. So two is transient.
++ $0 \in A(2)$, but $2 \notin A(0)$
++ So $2$ is transient
+SAY: State three. Lose three times in a row, three to two to one to zero. And no way back from zero. So three is transient too.
++ $0 \in A(3)$, but $3 \notin A(0)$
++ So $3$ is transient
+SAY: So what did we just do? We drew arrows. We asked, can I always come back from every place I can reach? For zero and four, yes. For one, two, three, no, zero is a trap. That finishes Part A.
++ Recap: can you always come back?
++ANS Recurrent classes $\{0\}$ and $\{4\}$. Transient: $1, 2, 3$
 ## Part (b)
 CLEAR
-SAY: Part b. The chance she reaches four dollars. Let a i be that chance if she starts with i dollars. We want a one. From the cheat sheet, the absorption rule. The target, four, is one. The other absorbing state, zero, is zero. For transient states, first step analysis.
-+ $a_i$ = P(reach 4 from $i$), want $a_1$
-+ $a_4 = 1$, $a_0 = 0$
-+ $a_i = \sum_j p_{ij}\,a_j$ for $i = 1,2,3$
-SAY: For state one, she goes to zero with one third, or to two with two thirds. Zero contributes nothing. So a one is two thirds a two.
-+ $a_1 = \dfrac{1}{3}a_0 + \dfrac{2}{3}a_2 = \dfrac{2}{3}a_2$
-SAY: For state two, she goes to one or three. For state three, she goes to two or four, and a four is one.
-+ $a_2 = \dfrac{1}{3}a_1 + \dfrac{2}{3}a_3$
-+ $a_3 = \dfrac{1}{3}a_2 + \dfrac{2}{3}\cdot 1 = \dfrac{1}{3}a_2 + \dfrac{2}{3}$
+SAY: Part B. What is the chance she reaches four dollars? First, three tiny tools. Tool one, multiplying fractions. You multiply top times top and bottom times bottom. One third times two thirds is one times two over three times three, which is two ninths.
++ $\frac{1}{3} \cdot \frac{2}{3} = \frac{1 \cdot 2}{3 \cdot 3} = \frac{2}{9}$
+SAY: Tool two, adding fractions. If the bottoms are the same, just add the tops. Two ninths plus two ninths is four ninths. Tool three, dividing by a fraction. You multiply by its flip. Dividing by five ninths is the same as multiplying by nine fifths.
++ $\frac{2}{9} + \frac{2}{9} = \frac{4}{9}$
++ $\div \frac{5}{9}$ means $\times \frac{9}{5}$
 ---
 CLEAR
-SAY: Three equations. We plug the first and last into the middle one, so only a two is left. Put a one equals two thirds a two. One third times two thirds is two ninths.
-+ $a_1 = \dfrac{2}{3}a_2$
-+ $\dfrac{1}{3}a_1 = \dfrac{1}{3}\cdot\dfrac{2}{3}a_2 = \dfrac{2}{9}a_2$
-SAY: Now a three. Two thirds times the bracket, one third a two plus two thirds. That gives two ninths a two, plus four ninths.
-+ $\dfrac{2}{3}a_3 = \dfrac{2}{3}\left(\dfrac{1}{3}a_2 + \dfrac{2}{3}\right)$
-+ $= \dfrac{2}{9}a_2 + \dfrac{4}{9}$
-SAY: Put both pieces into the middle equation. Two ninths plus two ninths is four ninths.
-+ $a_2 = \dfrac{2}{9}a_2 + \dfrac{2}{9}a_2 + \dfrac{4}{9}$
-+ $a_2 = \dfrac{4}{9}a_2 + \dfrac{4}{9}$
+SAY: Now first step analysis, with an everyday example. Say it rains tomorrow with chance one half, and then you are late with chance zero point four. If it does not rain, you are late with chance zero point one. What is your chance of being late?
++ Rain: chance $0.5$, late with $0.4$
++ No rain: chance $0.5$, late with $0.1$
+SAY: Split by the first thing, the weather. Chance of late equals the chance of rain times late given rain, plus the chance of no rain times late given no rain. That is zero point five times zero point four, plus zero point five times zero point one.
++ $P(\mathrm{late}) = 0.5 \cdot 0.4 + 0.5 \cdot 0.1$
++ $= 0.20 + 0.05 = 0.25$
+SAY: That rule is the law of total probability, LoTP, on your cheat sheet under Probability of events. For our gambler, the first thing is the first round. It takes her to a new amount of money, and from there we need her chance to reach four.
++ Split by the first round
++ chance of case times chance from there
 ---
 CLEAR
-SAY: Move the a two terms left. Nine ninths minus four ninths is five ninths. Then multiply by the flip, nine fifths. Four ninths times nine fifths is thirty six over forty five, which reduces to four fifths.
-+ $\dfrac{5}{9}a_2 = \dfrac{4}{9}$
-+ $a_2 = \dfrac{4}{9}\cdot\dfrac{9}{5} = \dfrac{36}{45} = \dfrac{4}{5}$
-SAY: Now a one is two thirds times four fifths, which is eight fifteenths.
-+ $a_1 = \dfrac{2}{3}\cdot\dfrac{4}{5} = \dfrac{8}{15}$
-SAY: A quick check. A three is one third times four fifths plus two thirds, which is fourteen fifteenths. Then in the middle equation, one third times eight fifteenths plus two thirds times fourteen fifteenths is eight forty fifths plus twenty eight forty fifths, thirty six forty fifths, four fifths. It checks out.
-+ $a_3 = \dfrac{4}{15} + \dfrac{10}{15} = \dfrac{14}{15}$
-+ Check: $\dfrac{8}{45} + \dfrac{28}{45} = \dfrac{4}{5}$
-+ANS P(reach $\$4$) $= a_1 = \dfrac{8}{15} \approx 0.533$
+SAY: Let's name things. Let a sub i be the chance she ends at four dollars, if she starts with i dollars. We want a sub one, because she starts with one dollar.
++ $a_i$ = P(reach $\$4$ starting from $\$i$)
++ We want $a_1$
+SAY: Two easy ones first. If she starts at four, she is already there, so a sub four is one. If she starts at zero, she is broke and stops, so she can never reach four. A sub zero is zero.
++ $a_4 = 1$
++ $a_0 = 0$
+SAY: Your cheat sheet, under Markov chains, has this as the absorption probability. For a state i that is not absorbing, a sub i equals the sum over j of p sub i j times a sub j. Sum over j just means, add one term for each state j.
++ $a_i = \sum_j p_{ij}\, a_j$ for $i = 1, 2, 3$
+SAY: In words, that is exactly the first step idea. The first round takes her to j with chance p sub i j. From j, her chance to reach four is a sub j. Multiply, then add over all j.
++ $p_{ij}$ = chance first round goes to $j$
++ $a_j$ = chance to reach $4$ from $j$
+---
+CLEAR
+SAY: Let's use it for state one. We write one term for each j, from zero to four.
++ $a_1 = p_{10} a_0 + p_{11} a_1 + p_{12} a_2$
++ $\quad + p_{13} a_3 + p_{14} a_4$
+SAY: Now put in row one of the matrix. Only two entries are not zero. P sub one zero is one third, and p sub one two is two thirds. The zero terms drop out.
++ $a_1 = \frac{1}{3} a_0 + \frac{2}{3} a_2$
+SAY: And a sub zero is zero. So one third times zero is zero, and we are left with a sub one equals two thirds a sub two.
++ $a_1 = \frac{1}{3} \cdot 0 + \frac{2}{3} a_2$
++ $a_1 = \frac{2}{3}\, a_2$
+---
+CLEAR
+SAY: State two. Row two of the matrix says she goes to one with chance one third, and to three with chance two thirds. So a sub two equals one third a sub one plus two thirds a sub three.
++ $a_2 = \frac{1}{3} a_1 + \frac{2}{3} a_3$
+SAY: State three. Row three says she goes to two with chance one third, and to four with chance two thirds.
++ $a_3 = \frac{1}{3} a_2 + \frac{2}{3} a_4$
+SAY: And a sub four is one. So two thirds times one is just two thirds.
++ $a_3 = \frac{1}{3} a_2 + \frac{2}{3} \cdot 1$
++ $a_3 = \frac{1}{3} a_2 + \frac{2}{3}$
+---
+CLEAR
+SAY: Here are our three equations. Three unknowns, three equations, so we can solve them.
++ $a_1 = \frac{2}{3}\, a_2$
++ $a_2 = \frac{1}{3} a_1 + \frac{2}{3} a_3$
++ $a_3 = \frac{1}{3} a_2 + \frac{2}{3}$
+SAY: The plan. The first and the last equation tell us a sub one and a sub three using only a sub two. So we put them into the middle equation, and then only a sub two is left. Then we solve for it.
++ Plan: put $a_1$ and $a_3$ into the middle one
+---
+CLEAR
+SAY: Start with the piece one third a sub one in the middle equation. We replace a sub one with two thirds a sub two.
++ $\frac{1}{3} a_1 = \frac{1}{3} \cdot \frac{2}{3}\, a_2$
+SAY: Multiply the fractions. Top times top, one times two is two. Bottom times bottom, three times three is nine. So one third a sub one is two ninths a sub two.
++ $\frac{1}{3} \cdot \frac{2}{3} = \frac{1 \cdot 2}{3 \cdot 3} = \frac{2}{9}$
++ $\frac{1}{3} a_1 = \frac{2}{9}\, a_2$
+SAY: Next, the piece two thirds a sub three. We replace a sub three with one third a sub two plus two thirds. We keep the brackets, because two thirds multiplies everything inside.
++ $\frac{2}{3} a_3 = \frac{2}{3}\left(\frac{1}{3} a_2 + \frac{2}{3}\right)$
+SAY: Multiply two thirds into each piece inside. Two thirds times one third a sub two is two ninths a sub two. Two thirds times two thirds is four ninths.
++ $= \frac{2}{3} \cdot \frac{1}{3}\, a_2 + \frac{2}{3} \cdot \frac{2}{3}$
++ $= \frac{2}{9}\, a_2 + \frac{4}{9}$
+---
+CLEAR
+SAY: Now put both pieces back into the middle equation. Now only a sub two is left.
++ $a_2 = \frac{2}{9} a_2 + \frac{2}{9} a_2 + \frac{4}{9}$
+SAY: Add the two a sub two terms. They have the same bottom, so add the tops. Two plus two is four. So a sub two equals four ninths a sub two, plus four ninths.
++ $\frac{2}{9} a_2 + \frac{2}{9} a_2 = \frac{4}{9} a_2$
++ $a_2 = \frac{4}{9} a_2 + \frac{4}{9}$
+SAY: We want all the a sub two terms on the left. So take four ninths a sub two away from both sides.
++ $a_2 - \frac{4}{9} a_2 = \frac{4}{9}$
+SAY: On the left, write a sub two as nine ninths a sub two. Nine ninths minus four ninths is five ninths. So five ninths a sub two equals four ninths.
++ $\frac{9}{9} a_2 - \frac{4}{9} a_2 = \frac{5}{9} a_2$
++ $\frac{5}{9}\, a_2 = \frac{4}{9}$
+---
+CLEAR
+SAY: To get a sub two alone, we divide by five ninths. Dividing by a fraction means multiplying by its flip, which is nine fifths. On the left, nine fifths times five ninths is forty five over forty five, which is one.
++ $a_2 = \frac{4}{9} \cdot \frac{9}{5}$
+SAY: Multiply the tops, four times nine is thirty six. Multiply the bottoms, nine times five is forty five. Then simplify by dividing top and bottom by nine. Thirty six over forty five becomes four fifths.
++ $a_2 = \frac{36}{45}$
++ $a_2 = \frac{36 \div 9}{45 \div 9} = \frac{4}{5}$
+SAY: Now we go back to the first equation. A sub one is two thirds times a sub two, which is two thirds times four fifths. Top times top is eight, bottom times bottom is fifteen. A sub one is eight fifteenths.
++ $a_1 = \frac{2}{3} \cdot \frac{4}{5} = \frac{8}{15}$
+---
+CLEAR
+SAY: Let's check our answer. First get a sub three from the last equation. One third times four fifths is four fifteenths. Then add two thirds. Two thirds is ten fifteenths, because we multiply top and bottom by five. Four plus ten is fourteen. A sub three is fourteen fifteenths.
++ $a_3 = \frac{1}{3} \cdot \frac{4}{5} + \frac{2}{3}$
++ $= \frac{4}{15} + \frac{10}{15} = \frac{14}{15}$
+SAY: Now the middle equation should give back four fifths. One third times eight fifteenths is eight forty fifths. Two thirds times fourteen fifteenths is twenty eight forty fifths. Add them, thirty six forty fifths, which is four fifths. It checks.
++ $\frac{1}{3} \cdot \frac{8}{15} + \frac{2}{3} \cdot \frac{14}{15}$
++ $= \frac{8}{45} + \frac{28}{45} = \frac{36}{45} = \frac{4}{5}$
+SAY: So what did we just do? Three moves. One, write a sub i for each state, with a sub four equal to one and a sub zero equal to zero. Two, write the first step equation for the other states. Three, plug in and solve. The answer is eight fifteenths, a bit over a half. Makes sense, she wins more often than she loses.
++ Recap: name $a_i$, write 3 equations, solve
++ANS P(reach $\$4$) $= a_1 = \frac{8}{15} \approx 0.533$
 ## Part (c)
 CLEAR
-SAY: Part c. The expected number of rounds. Let mu i be the average number of rounds if she starts with i dollars. We want mu one. Cheat sheet rules. Mu is zero at absorbing states. Otherwise it is one plus the sum of p i j times mu j. The one is for the round she plays now.
-+ $\mu_i$ = average rounds from $i$, want $\mu_1$
-+ $\mu_0 = 0$, $\mu_4 = 0$
-+ $\mu_i = 1 + \sum_j p_{ij}\,\mu_j$
-SAY: Same three equations as before, with a one added in each.
-+ $\mu_1 = 1 + \dfrac{2}{3}\mu_2$
-+ $\mu_2 = 1 + \dfrac{1}{3}\mu_1 + \dfrac{2}{3}\mu_3$
-+ $\mu_3 = 1 + \dfrac{1}{3}\mu_2$
+SAY: Part C. The expected number of rounds she plays. First, what expected means. It is the average over many repeats. Example, say a number is two half the time, and four half the time. The average is two times one half plus four times one half, which is one plus two, three.
++ Expected value = long-run average
++ $2 \cdot \frac{1}{2} + 4 \cdot \frac{1}{2} = 1 + 2 = 3$
+SAY: Let capital T be the number of rounds she plays, the first time her money is zero or four. Let mu sub i, mu is a Greek letter, be the average number of rounds if she starts with i dollars. We want mu sub one.
++ $T$ = number of rounds played
++ $\mu_i$ = average rounds starting from $\$i$
++ We want $\mu_1$
 ---
 CLEAR
-SAY: Plug in. One third times the bracket one plus two thirds mu two gives one third plus two ninths mu two. Two thirds times the bracket one plus one third mu two gives two thirds plus two ninths mu two.
-+ $\dfrac{1}{3}\mu_1 = \dfrac{1}{3} + \dfrac{2}{9}\mu_2$
-+ $\dfrac{2}{3}\mu_3 = \dfrac{2}{3} + \dfrac{2}{9}\mu_2$
-SAY: Put both into the middle equation. The plain numbers are one plus one third plus two thirds, which is three thirds plus one third plus two thirds, six thirds, which is two. And the mu two terms add to four ninths.
-+ $\mu_2 = 1 + \dfrac{1}{3} + \dfrac{2}{3} + \dfrac{4}{9}\mu_2$
-+ $\mu_2 = 2 + \dfrac{4}{9}\mu_2$
+SAY: Easy ones first. If she starts at zero or at four, she has already stopped. So zero more rounds. Mu sub zero is zero, and mu sub four is zero.
++ $\mu_0 = 0$
++ $\mu_4 = 0$
+SAY: For the other states, your cheat sheet, under Markov chains, says mu sub i equals one plus the sum over j of p sub i j times mu sub j. The first step idea again. The one counts the round she plays right now. Then she is at j, and needs mu sub j more rounds on average.
++ $\mu_i = 1 + \sum_j p_{ij}\, \mu_j$
++ "1" = the round played now
+SAY: This is the tower rule, from the cheat sheet under Conditioning. It is the same as part B, except we add one for the round she just played. Let's write the three equations.
++ Same as part (b), plus the $1$
 ---
 CLEAR
-SAY: Move the mu two terms left. Five ninths mu two equals two. Multiply by nine fifths, so mu two is eighteen fifths.
-+ $\dfrac{5}{9}\mu_2 = 2$
-+ $\mu_2 = 2\cdot\dfrac{9}{5} = \dfrac{18}{5}$
-SAY: Now mu one is one plus two thirds times eighteen fifths. Two thirds times eighteen fifths is thirty six fifteenths, which is twelve fifths. Add the one, five fifths, and we get seventeen fifths.
-+ $\mu_1 = 1 + \dfrac{2}{3}\cdot\dfrac{18}{5} = 1 + \dfrac{12}{5}$
-+ $= \dfrac{5}{5} + \dfrac{12}{5} = \dfrac{17}{5}$
-+ANS Expected rounds $= \mu_1 = \dfrac{17}{5} = 3.4$
+SAY: State one. She goes to zero with chance one third and to two with chance two thirds. And mu sub zero is zero. So mu sub one is one, plus two thirds mu sub two.
++ $\mu_1 = 1 + \frac{1}{3} \mu_0 + \frac{2}{3} \mu_2$
++ $\mu_1 = 1 + \frac{2}{3}\, \mu_2$
+SAY: State two. She goes to one with chance one third, and to three with chance two thirds.
++ $\mu_2 = 1 + \frac{1}{3} \mu_1 + \frac{2}{3} \mu_3$
+SAY: State three. She goes to two with chance one third, and to four with chance two thirds. And mu sub four is zero, so that last term disappears.
++ $\mu_3 = 1 + \frac{1}{3} \mu_2 + \frac{2}{3} \mu_4$
++ $\mu_3 = 1 + \frac{1}{3}\, \mu_2$
+---
+CLEAR
+SAY: Same plan as before. Put the first and last equations into the middle one. Start with one third mu sub one. Replace mu sub one with one plus two thirds mu sub two, keeping the brackets.
++ $\frac{1}{3} \mu_1 = \frac{1}{3}\left(1 + \frac{2}{3} \mu_2\right)$
+SAY: Multiply one third into each piece. One third times one is one third. One third times two thirds mu sub two is two ninths mu sub two.
++ $= \frac{1}{3} + \frac{2}{9}\, \mu_2$
+SAY: Now two thirds mu sub three. Replace mu sub three with one plus one third mu sub two, again keeping the brackets.
++ $\frac{2}{3} \mu_3 = \frac{2}{3}\left(1 + \frac{1}{3} \mu_2\right)$
+SAY: Multiply two thirds into each piece. Two thirds times one is two thirds. Two thirds times one third mu sub two is two ninths mu sub two.
++ $= \frac{2}{3} + \frac{2}{9}\, \mu_2$
+---
+CLEAR
+SAY: Put both pieces into the middle equation. Now only mu sub two is left.
++ $\mu_2 = 1 + \frac{1}{3} + \frac{2}{9} \mu_2 + \frac{2}{3} + \frac{2}{9} \mu_2$
+SAY: Add the plain numbers. Write one as three thirds. Three thirds plus one third plus two thirds is six thirds, which is two. And the mu sub two terms, two ninths plus two ninths, make four ninths.
++ $1 + \frac{1}{3} + \frac{2}{3} = \frac{3 + 1 + 2}{3} = 2$
++ $\mu_2 = 2 + \frac{4}{9}\, \mu_2$
+SAY: Take four ninths mu sub two away from both sides. On the left, nine ninths minus four ninths is five ninths. So five ninths mu sub two equals two.
++ $\frac{9}{9} \mu_2 - \frac{4}{9} \mu_2 = 2$
++ $\frac{5}{9}\, \mu_2 = 2$
+---
+CLEAR
+SAY: Multiply both sides by the flip, nine fifths. Two times nine fifths is eighteen fifths. So mu sub two is eighteen fifths.
++ $\mu_2 = 2 \cdot \frac{9}{5} = \frac{18}{5}$
+SAY: Now go back to the first equation. Mu sub one is one plus two thirds times mu sub two. First the product. Two thirds times eighteen fifths is thirty six over fifteen. Divide top and bottom by three, and we get twelve fifths.
++ $\frac{2}{3} \cdot \frac{18}{5} = \frac{36}{15} = \frac{12}{5}$
+SAY: Now add the one. Write one as five fifths. Five fifths plus twelve fifths is seventeen fifths. That is three point four.
++ $\mu_1 = 1 + \frac{12}{5} = \frac{5}{5} + \frac{12}{5}$
++ $= \frac{17}{5} = 3.4$
+SAY: So what did we just do? Same three moves as part B. Mu is zero where she has stopped. Otherwise, one plus the first step sum. Then plug in and solve. She plays three point four rounds on average.
++ Recap: $\mu = 0$ at ends, else $1 + \sum$
++ANS $\mathrm{E}(\mathrm{rounds}) = \mu_1 = \frac{17}{5} = 3.4$
 ## How to spot it
 CLEAR
-SAY: How to spot this on the exam. Any story where something goes up or down one step until it hits a boundary, like a gambler or a game, is this problem. Write the matrix, mark the stopping states, then one unknown per state. For the chance of hitting a target, use the a equations. For average length, use the mu equations with the plus one.
-+ Up/down until a boundary: absorbing chain
-+ Chance to hit target: $a_i = \sum_j p_{ij}a_j$
-+ Average length: $\mu_i = 1 + \sum_j p_{ij}\mu_j$
-SAY: A common mistake. Setting the wrong boundary values. For the chance of reaching four, a four is one and a zero is zero. For the average rounds, both ends are zero.
-+NOTE Chance: $a_0 = 0$, $a_4 = 1$. Rounds: $\mu_0 = \mu_4 = 0$.
+SAY: How to spot this on the exam. Someone moves one step at a time, and stops at certain places, like broke or a goal. That is a Markov chain with absorbing states. Here is the recipe, in five steps.
++ Moves step by step, stops at some places
++ = Markov chain with absorbing states
+SAY: Step one, list the states and fill the matrix row by row, ends first. Step two, absorbing states are recurrent, the rest are transient. Step three, for a chance of ending at a target, use a equals the sum of p times a, with one at the target and zero at the other end. Step four, for average time, use mu equals one plus the sum of p times mu, with zero at the ends. Step five, plug in and solve.
++ 1. List states, fill $P$ (each row adds to 1)
++ 2. Absorbing: recurrent. Rest: transient
++ 3. Chance: $a_i = \sum_j p_{ij} a_j$
++ 4. Time: $\mu_i = 1 + \sum_j p_{ij} \mu_j$
++ 5. Plug in and solve
+SAY: A common mistake. Forgetting the plus one in the time equation. Without it you get a chance, not a number of rounds. Also remember, a is one at the target and zero at the other end, but mu is zero at both ends.
++NOTE Time: don't forget the $+1$. $\mu = 0$ at both ends.

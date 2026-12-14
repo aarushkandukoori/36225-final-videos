@@ -1,101 +1,334 @@
 TITLE: Problem 7 - good or bad driver (Bayes)
 ## Intro
 CLEAR
-SAY: Okay, this one is about car accidents. Each year, a driver has a Poisson number of accidents, with average lambda. But lambda depends on the driver. Sixty percent of drivers are good, with lambda two. Forty percent are bad, with lambda five. We pick a driver at random, and we don't know which type.
-+ Accidents per year $\sim \mathrm{Pois}(\lambda)$
-+ Good: $\lambda = 2$ (60%)   Bad: $\lambda = 5$ (40%)
-SAY: Part a asks for the chance of zero accidents this year. Part b, the chance of three accidents. Part c, the chance of three this year, given zero last year. The big idea: split into the two types. Use the law of total probability for a and b, and Bayes' rule for c.
-+ (a) $P(0 \text{ accidents})$  (b) $P(3 \text{ accidents})$
-+ (c) $P(3 \text{ this year} \mid 0 \text{ last year})$
-+ Idea: split into good and bad
-## First job: the two types
+SAY: Okay. We are going to do this one from the very beginning, super slowly. No rush. If you missed every class, that is totally fine. By the end you will be able to do it yourself.
++ Problem 7: good driver or bad driver?
++ We go slowly. One tiny step at a time.
+SAY: First, what is this problem about? Picture a town full of drivers. Some are careful, and some are a bit reckless. Every year, each driver has some number of accidents. Zero, one, two, maybe more. Careful drivers have few. Reckless drivers have more.
++ Town of drivers: careful and reckless
++ Each year: a count of accidents, $0, 1, 2, \dots$
+SAY: In this problem, careful drivers are called good drivers, and reckless ones are called bad drivers. Sixty percent of drivers are good, and forty percent are bad. A good driver has two accidents a year on average. A bad driver has five a year on average.
++ Good driver: 60% of drivers, average 2 per year
++ Bad driver: 40% of drivers, average 5 per year
+SAY: Now the catch. We pick one driver at random, and we do not know if that driver is good or bad. That is the whole difficulty. We have to work with both possibilities at once.
++ We pick one driver. Good or bad? We don't know!
+SAY: There are three questions. Part A. What is the chance this driver has zero accidents this year? Part B. What is the chance of exactly three accidents this year? Part C. We learn that the driver had zero accidents last year. Given that, what is the chance of three accidents this year?
++ (a) chance of 0 accidents this year
++ (b) chance of 3 accidents this year
++ (c) chance of 3 this year, given 0 last year
+SAY: The big idea for the whole problem is just this. When you do not know the type, split into the two types, work out each type separately, and then combine. Parts A and B use a tool called the law of total probability. Part C also uses something called Bayes' rule. We will learn both from scratch.
++ Big idea: split into good and bad
++ Parts (a), (b): law of total probability
++ Part (c): Bayes' rule too
+## Mini-lesson 1
 CLEAR
-SAY: Name the two types. G is a good driver, B is a bad driver. Every driver is exactly one of them, so they split everything into two cases. G has chance zero point six, and B has chance zero point four.
-+ $G$ = good driver, $B$ = bad driver
-+ $P(G) = 0.6$,  $P(B) = 0.4$
-SAY: Name the two counts. N zero is the number of accidents last year, and N one is the number this year. Once the type is known, the years are independent, and both have the same Poisson.
-+ $N_0$ = last year,  $N_1$ = this year
+SAY: Before any of that, a few small ideas. We need to know what each word and symbol means. First idea: Poisson. Poisson is just a name for a count. How many times does something happen in a year? Zero times, one time, two times, and so on. Think of how many buses pass your house in an hour.
++ Poisson = a count: how many times it happens
++ Example: number of buses in an hour: $0, 1, 2, 3, \dots$
+SAY: A Poisson count has one setting, called lambda. Lambda is the average. If lambda is two, then on average there are two accidents per year. Some years you get zero, some years four, but it averages out around two. We write it like this.
++ $X \sim \mathrm{Pois}(\lambda)$
++ $\lambda$ = the average count
++ $\lambda = 2$ means about 2 per year on average
+SAY: That little wavy symbol means, has the distribution. So X has the Poisson distribution with average lambda. Now, we also need the chance that the count equals a particular number, x. This is called the P M F, short for probability mass function. It just means, the chance that X equals x.
++ $\sim$ means "has the distribution"
++ P.M.F.: $p_X(x) = P(X = x)$
++ = the chance that the count equals $x$
+CLEAR
+SAY: For a Poisson, the P M F is on your cheat sheet, under Common discrete distributions, Poisson. It says: p of x equals e to the minus lambda, times lambda to the power x, divided by x factorial. This is a recipe. You put in lambda, you put in x, and out comes a chance.
++ On your cheat sheet: Common discrete distributions
++BIG $p_X(x) = e^{-\lambda}\,\dfrac{\lambda^x}{x!}$
++ for $x = 0, 1, 2, \dots$
+SAY: That recipe has three pieces we need to understand. The letter e, the little power x, and the exclamation mark. Let's do each one with a tiny number example.
++ Three pieces: $e$, powers, and $x!$
+## Mini-lesson 2
+CLEAR
+SAY: Piece one: the exclamation mark. It is called factorial. Three factorial means three times two times one. You start at the number and multiply down to one. So three factorial is six.
++ $3! = 3 \cdot 2 \cdot 1 = 6$
++ $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$
+SAY: There is one special case you just have to remember. Zero factorial equals one. It looks strange, but that is the rule. It is also on your cheat sheet, under Counting.
++ Special rule: $0! = 1$
++ (cheat sheet, under Counting)
+SAY: Piece two: powers. Two to the power three means two times two times two. That is eight. Five to the power three is five times five times five, which is one hundred twenty five.
++ $2^3 = 2 \cdot 2 \cdot 2 = 8$
++ $5^3 = 5 \cdot 5 \cdot 5 = 125$
+SAY: And a special rule. Any number to the power zero is one. Two to the power zero is one. Five to the power zero is one. We will use this a lot in Part A.
++ Any number to the power 0 is 1
++ $2^0 = 1$,  $5^0 = 1$
+SAY: Piece three: the letter e. It is just a fixed number on your calculator, about two point seven one eight. It is like pi, which is about three point one four. Nothing more to it. And e to the minus two just means one over e squared.
++ $e \approx 2.718$ (a fixed number, like $\pi \approx 3.14$)
++ $e^{-2} = \frac{1}{e^2}$
+SAY: You will not compute these by hand. On your calculator, you type e to the power minus two, and you get about zero point one three five three three five. And e to the minus five is about zero point zero zero six seven three seven nine. Write those down, we will need them.
++ $e^{-2} \approx 0.135335$
++ $e^{-5} \approx 0.0067379$
+## Mini-lesson 3
+CLEAR
+SAY: Next idea: conditional probability. This is the chance of something, when you already know something else happened. We write the chance of A, given C, as P of A, bar, C. The bar just means, given.
++ $P(A \mid C)$ = chance of $A$, given that $C$ happened
++ The bar $\mid$ means "given"
+SAY: Tiny example. Roll a die. What is the chance of rolling a six? One out of six. Now suppose I tell you the roll was even. Now only two, four, and six are possible. So the chance of a six, given even, is one out of three.
++ $P(6) = \frac{1}{6}$
++ $P(6 \mid \text{even}) = \frac{1}{3}$
+SAY: See what happened? The extra information changed the chance. That is the whole point of conditional probability. In this problem, knowing the driver is good will change the chance of accidents. And, later, knowing the accident count will change our belief about whether the driver is good.
++ New information changes the chance
+SAY: One more word: independent. Two things are independent if knowing one tells you nothing about the other. Two coin flips are independent. And i i d means independent and identically distributed. So independent, and following the same chances every time.
++ Independent: one tells you nothing about the other
++ i.i.d. = independent, same chances
+## Mini-lesson 4
+CLEAR
+SAY: Now the key tool: the law of total probability. Let's use a tiny example first, with no accidents at all. Say it is sunny half the days and rainy half the days. When it is sunny, you are late to class with chance zero point one. When it is rainy, you are late with chance zero point five. Overall, what is the chance you are late?
++ Half the days sunny, half rainy
++ Late if sunny: $0.1$.  Late if rainy: $0.5$
++ Overall chance of being late?
+SAY: Split into the two cases. Sunny and late is zero point one times zero point five, which is zero point zero five. Rainy and late is zero point five times zero point five, which is zero point two five. Add the two cases: zero point three. So you are late thirty percent of the time.
++ Sunny: $0.1 \times 0.5 = 0.05$
++ Rainy: $0.5 \times 0.5 = 0.25$
++ Total: $0.05 + 0.25 = 0.30$
+SAY: That is the law of total probability. It is on your cheat sheet, under Probability of events. In symbols: the chance of A equals the sum, over the cases, of the chance of A given the case, times the chance of the case. The big sigma just means, add up over all the cases.
++ $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$
++ $\sum_i$ = add up over all the cases
++ (cheat sheet: Probability of events)
+SAY: The cases must cover everything, with no overlap. Sunny or rainy, exactly one. In our problem the cases are, good driver or bad driver. Exactly one of them.
++ Cases: cover everything, no overlap
++ Our problem: good or bad
+## First job
+CLEAR
+SAY: Now we are ready. First job, which every part uses: set up the two types. Name them. Capital G is the event, the driver is good. Capital B is the event, the driver is bad. Every driver is exactly one of them.
++ $G$ = "good driver"
++ $B$ = "bad driver"
+SAY: Write the chance of each type. A random driver is good with chance sixty percent, which is zero point six. And bad with chance forty percent, which is zero point four. Notice they add to one.
++ $P(G) = 0.6$
++ $P(B) = 0.4$
+SAY: Part C talks about two years, so we need two counts. N sub zero is the number of accidents last year. N sub one is the number of accidents this year. Be careful, which is which.
++ $N_0$ = accidents last year
++ $N_1$ = accidents this year
+SAY: Now write what the problem says once the type is known. If the driver is good, each year's count is Poisson with lambda two. If the driver is bad, each year's count is Poisson with lambda five. And the two years are independent, so they are i i d.
 + Given $G$: $N_0, N_1$ i.i.d. $\mathrm{Pois}(2)$
 + Given $B$: $N_0, N_1$ i.i.d. $\mathrm{Pois}(5)$
-SAY: On your cheat sheet, under Common discrete distributions, the Poisson chance of x accidents is e to the minus lambda, times lambda to the x, over x factorial. So for a good driver, put in lambda two. For a bad driver, put in lambda five.
-+ $p(x) = e^{-\lambda}\, \lambda^x / x!$
-+ $P(N = x \mid G) = e^{-2}\, 2^x / x!$
-+ $P(N = x \mid B) = e^{-5}\, 5^x / x!$
-SAY: Now we don't know the type, so we use the law of total probability, from your cheat sheet under Probability of events. Chance of the event is the sum, over each case, of the chance given that case times the chance of the case. Two cases, so two terms.
-+ LoTP: $P(A) = \sum_i P(A|B_i)\,P(B_i)$
-+ $P(N_1 = x) = P(N_1 = x|G)\,P(G) + P(N_1 = x|B)\,P(B)$
-SAY: Put everything in. This one formula answers both part a and part b.
-+ $P(N_1 = x) = 0.6\, e^{-2}\, 2^x/x! + 0.4\, e^{-5}\, 5^x/x!$
+SAY: Let's recap what we have. Two types, with chances zero point six and zero point four. For each type, a Poisson count with its own lambda. Next, we turn this into actual chances.
++ Types: $G$ (0.6), $B$ (0.4)
++ Each type has its own Poisson
+## First job, continued
+CLEAR
+SAY: Copy the Poisson recipe from the cheat sheet. Common discrete distributions, Poisson. The chance of count x is e to the minus lambda, times lambda to the x, over x factorial. Here x is zero, one, two, and so on.
++BIG $p_X(x) = e^{-\lambda}\,\dfrac{\lambda^x}{x!}$
++ $x \in \{0, 1, 2, \dots\}$
+SAY: For a good driver, put in lambda equals two. So given good, the chance of x accidents is e to the minus two, times two to the x, over x factorial. This is true for last year and for this year, since both are the same Poisson.
++ Good: $P(N_1 = x \mid G) = e^{-2}\,\frac{2^x}{x!}$
++ Same for $N_0$
+SAY: For a bad driver, put in lambda equals five. So given bad, the chance of x accidents is e to the minus five, times five to the x, over x factorial.
++ Bad: $P(N_1 = x \mid B) = e^{-5}\,\frac{5^x}{x!}$
++ Same for $N_0$
+CLEAR
+SAY: Now we do not know the type. So we use the law of total probability, which we just practiced. Copy it from the cheat sheet, under Probability of events.
++ $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$
+SAY: Our event A is, this year's count equals x. Our cases are G and B. Two cases, so two terms. First term: chance of x given good, times the chance of good. Second term: chance of x given bad, times the chance of bad.
++ $P(N_1 = x) =$
++ $P(N_1 = x \mid G)\,P(G) + P(N_1 = x \mid B)\,P(B)$
+SAY: Now put in the pieces from before. The Poisson chances, and zero point six and zero point four.
++ $P(N_1 = x) = e^{-2}\,\frac{2^x}{x!} \cdot 0.6$
++ $\qquad\ + e^{-5}\,\frac{5^x}{x!} \cdot 0.4$
+SAY: Tidy up by moving each type's chance to the front. The order of multiplying does not matter. This one formula answers both Part A and Part B. Just put in the x you want.
++BIG $P(N_1 = x) = 0.6\,e^{-2}\dfrac{2^x}{x!} + 0.4\,e^{-5}\dfrac{5^x}{x!}$
++ This formula answers (a) and (b)
+CLEAR
+SAY: So what did we just do? Three moves. One, split into good and bad. Two, write each type's Poisson chance. Three, weight each by how common the type is, and add. Now we use it.
++ 1. Split into $G$ and $B$
++ 2. Each type's Poisson chance
++ 3. Weight by $0.6$ and $0.4$, add
 ## Part (a)
 CLEAR
-SAY: Part a. Zero accidents this year. Put x equals zero into the formula.
-+ $P(N_1 = 0) = 0.6\, e^{-2}\, \dfrac{2^0}{0!} + 0.4\, e^{-5}\, \dfrac{5^0}{0!}$
-SAY: Any number to the power zero is one, and zero factorial is one. So both fractions are just one. That's the exact answer.
-+ $2^0 = 5^0 = 0! = 1$
-+ $P(N_1 = 0) = 0.6\, e^{-2} + 0.4\, e^{-5}$
-SAY: For a decimal, use a calculator. E to the minus two is about zero point one three five three. E to the minus five is about zero point zero zero six seven four.
-+ $e^{-2} \approx 0.135335$,  $e^{-5} \approx 0.0067379$
-SAY: Multiply each by its chance. Zero point six times that is about zero point zero eight one two. Zero point four times that is about zero point zero zero two seven. Add them up: about zero point zero eight three nine.
+SAY: Part A. What is the chance of zero accidents this year? That means x equals zero. So we put zero in for x in our formula, everywhere we see x.
++ $P(N_1 = 0) =$
++BIG $0.6\,e^{-2}\dfrac{2^0}{0!} + 0.4\,e^{-5}\dfrac{5^0}{0!}$
+SAY: Now work out the small pieces. Any number to the power zero is one, so two to the zero is one, and five to the zero is one. And zero factorial is one.
++ $2^0 = 1$
++ $5^0 = 1$
++ $0! = 1$
+SAY: So both fractions become one over one, which is one. Multiplying by one changes nothing. We are left with zero point six e to the minus two, plus zero point four e to the minus five. This is the exact answer.
++ $P(N_1 = 0) = 0.6\,e^{-2} \cdot \frac{1}{1} + 0.4\,e^{-5} \cdot \frac{1}{1}$
++ $P(N_1 = 0) = 0.6\,e^{-2} + 0.4\,e^{-5}$
+CLEAR
+SAY: If you want a decimal, use the calculator values we wrote down. E to the minus two is about zero point one three five three three five. E to the minus five is about zero point zero zero six seven three seven nine. The exam also accepts the exact answer.
++ $e^{-2} \approx 0.135335$
++ $e^{-5} \approx 0.0067379$
+SAY: Multiply each one by its type's chance. Zero point six times zero point one three five three three five is about zero point zero eight one two. Zero point four times zero point zero zero six seven three seven nine is about zero point zero zero two seven.
 + $0.6 \times 0.135335 \approx 0.0812$
 + $0.4 \times 0.0067379 \approx 0.0027$
+SAY: Add them. Zero point zero eight one two, plus zero point zero zero two seven, is zero point zero eight three nine. So there is about an eight point four percent chance of zero accidents.
 +ANS $P(N_1 = 0) \approx 0.0812 + 0.0027 = 0.0839$
+SAY: So what did we just do? Three moves. Put x equals zero into the big formula. Simplify the powers and the factorial. Then multiply by the type chances and add. Keep those two numbers, zero point zero eight one two and zero point zero zero two seven. We will need them again in Part C.
++ 1. Put $x = 0$ into the formula
++ 2. $2^0 = 5^0 = 0! = 1$
++ 3. Weight, add: $0.0812 + 0.0027$
 ## Part (b)
 CLEAR
-SAY: Part b. Three accidents this year. Put x equals three into the same formula.
-+ $P(N_1 = 3) = 0.6\, e^{-2}\, \dfrac{2^3}{3!} + 0.4\, e^{-5}\, \dfrac{5^3}{3!}$
-SAY: Two cubed is eight. Five cubed is one hundred twenty-five. Three factorial is three times two times one, which is six. That's the exact answer.
-+ $2^3 = 8$,  $5^3 = 125$,  $3! = 6$
-+ $P(N_1 = 3) = 0.6\, e^{-2} \cdot 8/6 + 0.4\, e^{-5} \cdot 125/6$
-SAY: For decimals. The first term is zero point six, times zero point one three five three five, times eight over six. That's about zero point one zero eight three.
-+ $0.6 \times 0.135335 \times 8/6 \approx 0.1083$
-SAY: The second term is zero point four, times zero point zero zero six seven three seven nine, times one hundred twenty-five over six. That's about zero point zero five six one.
-+ $0.4 \times 0.0067379 \times 125/6 \approx 0.0561$
-SAY: Add them: about zero point one six four four, so roughly zero point one six four.
+SAY: Part B. Chance of exactly three accidents this year. Same formula, but now x equals three. Put three in for x everywhere.
++ $P(N_1 = 3) =$
++BIG $0.6\,e^{-2}\dfrac{2^3}{3!} + 0.4\,e^{-5}\dfrac{5^3}{3!}$
+SAY: First the powers. Two cubed is two times two times two, which is eight. Five cubed is five times five times five, which is one hundred twenty five.
++ $2^3 = 2 \cdot 2 \cdot 2 = 8$
++ $5^3 = 5 \cdot 5 \cdot 5 = 125$
+SAY: Now the factorial. Three factorial is three times two times one, which is six.
++ $3! = 3 \cdot 2 \cdot 1 = 6$
+SAY: Put those in. First term has eight over six, second term has one hundred twenty five over six. This is the exact answer.
++ $P(N_1 = 3) = 0.6\,e^{-2}\frac{8}{6} + 0.4\,e^{-5}\frac{125}{6}$
+CLEAR
+SAY: Now decimals. First term. Zero point six times zero point one three five three three five is about zero point zero eight one two. Times eight is about zero point six four nine six. Divide by six, and we get about zero point one zero eight three.
++ $0.6 \times 0.135335 \approx 0.0812$
++ $0.0812 \times 8 \approx 0.6496$
++ $0.6496 \div 6 \approx 0.1083$
+SAY: Second term. Start with e to the minus five, about zero point zero zero six seven three seven nine. Times one hundred twenty five is about zero point eight four two two. Times zero point four is about zero point three three six nine. Divide by six, and we get about zero point zero five six one.
++ $0.0067379 \times 125 \approx 0.8422$
++ $0.8422 \times 0.4 \approx 0.3369$
++ $0.3369 \div 6 \approx 0.0561$
+SAY: Add the two terms. Zero point one zero eight three, plus zero point zero five six one, is zero point one six four four. So about zero point one six four.
 +ANS $P(N_1 = 3) \approx 0.1083 + 0.0561 \approx 0.164$
+SAY: So what did we just do? The exact same three moves as Part A. Only the x changed. Put in x, simplify powers and factorial, weight by the type chances and add. Keep zero point one six four, because Part C compares to it.
++ 1. Put $x = 3$ into the formula
++ 2. $2^3 = 8$, $5^3 = 125$, $3! = 6$
++ 3. Weight, add: $0.1083 + 0.0561$
 ## Part (c)
 CLEAR
-SAY: Part c. Three accidents this year, given zero last year. The plan: last year's zero is a clue about the type, because zero accidents is much more likely for a good driver. So first update the chance of each type, using Bayes' rule. Then redo the part b sum with the new type chances.
-+ Plan: 1. update $P(G)$, $P(B)$ (Bayes)
-+ 2. redo the Part (b) sum with the new chances
-SAY: Bayes' rule is on your cheat sheet under Probability of events. The new chance of case B j given clue A is the chance of A given B j, times the chance of B j, divided by the sum of that same product over all cases.
-+ $P(B_j|A) = P(A|B_j)\,P(B_j) \,/\, \sum_i P(A|B_i)\,P(B_i)$
-SAY: Our clue is zero accidents last year, and the case we want is good. We need the chance of the clue in each case. For good, that's e to the minus two. For bad, e to the minus five, same as part a.
-+ $P(N_0 = 0|G) = e^{-2}$
-+ $P(N_0 = 0|B) = e^{-5}$
-SAY: Put in. Top is e to the minus two times zero point six. Bottom is the top plus e to the minus five times zero point four.
-+ $P(G|N_0 = 0) = \dfrac{0.6\, e^{-2}}{0.6\, e^{-2} + 0.4\, e^{-5}}$
-SAY: The top is zero point zero eight one two, and the bottom is the whole part a answer, zero point zero eight three nine. Divide, and we get about zero point nine six eight.
-+ $\approx 0.0812 / 0.0839 \approx 0.968$
-SAY: Bad driver is the same rule, with the bad term on top and the same bottom. Zero point zero zero two seven over zero point zero eight three nine is about zero point zero three two. Check: they add to one. The clue moved good from zero point six up to zero point nine six eight.
-+ $P(B|N_0 = 0) \approx 0.0027 / 0.0839 \approx 0.032$
-+ Check: $0.968 + 0.032 = 1$
-SAY: Now this year. With the clue, the law of total probability still works, if we put the clue after the bar in every chance. The weights become the new type chances.
-+ $P(N_1 = 3|N_0 = 0) = P(N_1 = 3|G, N_0 = 0)\,P(G|N_0 = 0)$
-+ $\qquad + P(N_1 = 3|B, N_0 = 0)\,P(B|N_0 = 0)$
-SAY: The years are independent once the type is known. So last year's zero adds nothing, and we can drop it from the first chance in each term.
-+ $P(N_1 = 3|G, N_0 = 0) = P(N_1 = 3|G)$
-+ $P(N_1 = 3|B, N_0 = 0) = P(N_1 = 3|B)$
-SAY: The two Poisson chances are the same as in part b. For good, e to the minus two times eight over six. For bad, e to the minus five times one hundred twenty-five over six. As decimals, about zero point one eight zero four, and zero point one four zero four.
-+ $P(N_1 = 3|G) = e^{-2} \cdot 8/6 \approx 0.1804$
-+ $P(N_1 = 3|B) = e^{-5} \cdot 125/6 \approx 0.1404$
-SAY: Multiply each by its new type chance. Zero point one eight zero four times zero point nine six eight is about zero point one seven four six. Zero point one four zero four times zero point zero three two is about zero point zero zero four five.
+SAY: Part C. We learn the driver had zero accidents last year. Given that, what is the chance of three accidents this year? Think about it first. Zero accidents last year is a clue. Zero accidents is much more likely for a good driver. So the clue makes us believe the driver is probably good.
++ $P(N_1 = 3 \mid N_0 = 0)$
++ Clue: 0 accidents last year
++ Clue says: probably a good driver!
+SAY: So we do it in two stages. Stage one: update our belief about the type, using the clue. That is Bayes' rule. Stage two: redo the Part B sum, but with the updated type chances in place of zero point six and zero point four.
++ Stage 1: update $P(G)$, $P(B)$ (Bayes' rule)
++ Stage 2: redo Part (b) with the new chances
+## Part (c): Bayes' rule
+CLEAR
+SAY: First, Bayes' rule. Let's go back to the late-for-class example. We found you are late thirty percent of the time. Now someone tells you, you were late today. What is the chance that today was rainy? The clue, late, changes what we believe about the weather.
++ Late 30% of days overall
++ You were late today. Was it rainy?
+SAY: Rainy and late together had chance zero point two five, as we saw. Out of all the late days, which total zero point three. So the chance of rainy, given late, is zero point two five over zero point three. That is five sixths, about eighty three percent. Before the clue it was fifty percent.
++ $P(\text{rainy} \mid \text{late}) = \frac{0.25}{0.30} = \frac{5}{6}$
++ Before the clue: $0.5$.  After: about $0.83$
+CLEAR
+SAY: That is Bayes' rule. The new chance of a case equals: the chance of the clue in that case, times the chance of the case, all divided by the total chance of the clue. And that total is just the law of total probability sum. It is on your cheat sheet, under Probability of events.
++BIG $P(B_j \mid A) = \dfrac{P(A \mid B_j)\,P(B_j)}{\sum_i P(A \mid B_i)\,P(B_i)}$
++ $\ $
++ Bottom = the law of total probability sum
+CLEAR
+SAY: Now use it for us. The clue A is, zero accidents last year. The case we want is good. So on top: the chance of zero accidents given good, times the chance of good. On the bottom: that same product for good, plus the same product for bad.
++ $P(G \mid N_0 = 0) =$
++BIG $\dfrac{P(N_0 = 0 \mid G)\,P(G)}{P(N_0 = 0 \mid G)\,P(G) + P(N_0 = 0 \mid B)\,P(B)}$
+CLEAR
+SAY: We need the chance of the clue in each case. Put x equals zero into the good and bad Poisson chances. Just like in Part A, the powers and the factorial are all one. So for good it is e to the minus two. For bad it is e to the minus five.
++ $P(N_0 = 0 \mid G) = e^{-2}\frac{2^0}{0!} = e^{-2}$
++ $P(N_0 = 0 \mid B) = e^{-5}\frac{5^0}{0!} = e^{-5}$
+## Part (c): new type chances
+CLEAR
+SAY: Put those into Bayes' rule. Along with zero point six for good and zero point four for bad. On top, e to the minus two times zero point six. On the bottom, that plus e to the minus five times zero point four.
++BIG $P(G \mid N_0 = 0) = \dfrac{e^{-2} \cdot 0.6}{e^{-2} \cdot 0.6 + e^{-5} \cdot 0.4}$
+CLEAR
+SAY: Tidy up by writing each number in front. Zero point six e to the minus two on top. And on the bottom, zero point six e to the minus two, plus zero point four e to the minus five.
++BIG $P(G \mid N_0 = 0) = \dfrac{0.6\,e^{-2}}{0.6\,e^{-2} + 0.4\,e^{-5}}$
+SAY: For a decimal, reuse Part A. The top is the first term from Part A, about zero point zero eight one two. The bottom is the whole Part A answer, about zero point zero eight three nine.
++ top: $0.6\,e^{-2} \approx 0.0812$
++ bottom: $0.6\,e^{-2} + 0.4\,e^{-5} \approx 0.0839$
+SAY: Divide. Zero point zero eight one two over zero point zero eight three nine is about zero point nine six eight. So after the clue, we are ninety seven percent sure the driver is good. It moved up from sixty percent.
++ $P(G \mid N_0 = 0) \approx \frac{0.0812}{0.0839} \approx 0.968$
+SAY: Now the bad driver. Same rule. Bad goes on top in place of good, and the bottom stays exactly the same. So it is zero point four e to the minus five, over the same bottom.
++ $P(B \mid N_0 = 0) = \frac{0.4\,e^{-5}}{0.6\,e^{-2} + 0.4\,e^{-5}}$
+SAY: The top is the second term from Part A, about zero point zero zero two seven. Divide by zero point zero eight three nine, and we get about zero point zero three two.
++ $P(B \mid N_0 = 0) \approx \frac{0.0027}{0.0839} \approx 0.032$
+SAY: A quick check. The two new chances must add to one, because the driver is either good or bad. Zero point nine six eight plus zero point zero three two is exactly one. 
++ $0.968 + 0.032 = 1$
++ Good went up: $0.6 \to 0.968$
+SAY: So what did we just do in stage one? Three moves. Write Bayes' rule with the clue. Find the clue's chance for each type, which is just Part A's pieces. Divide each by the total. The new chances are zero point nine six eight and zero point zero three two.
++ 1. Write Bayes' rule
++ 2. Clue's chance in each type
++ 3. Divide by the total
+## Part (c): stage two
+CLEAR
+SAY: Stage two. Now this year's count. Without the clue, Part B used the law of total probability like this. Chance of three given good, times chance of good, plus chance of three given bad, times chance of bad.
++ Part (b): $P(N_1 = 3) =$
++ $P(N_1 = 3 \mid G)\,P(G) + P(N_1 = 3 \mid B)\,P(B)$
+SAY: With the clue, the law still works, as long as we put the clue after the bar in every chance. Everything is now given that last year was zero. Chance of good becomes chance of good, given zero last year. And, given good, becomes, given good and zero last year.
++ $P(N_1 = 3 \mid N_0 = 0) =$
++ $P(N_1 = 3 \mid G, N_0 = 0)\,P(G \mid N_0 = 0)$
++ $\quad + P(N_1 = 3 \mid B, N_0 = 0)\,P(B \mid N_0 = 0)$
+SAY: Here is a simplification. The problem says that for one driver, the years are independent. So once we know the type, last year tells us nothing more about this year. So we can drop the clue from the first chance in each term.
++ $P(N_1 = 3 \mid G, N_0 = 0) = P(N_1 = 3 \mid G)$
++ $P(N_1 = 3 \mid B, N_0 = 0) = P(N_1 = 3 \mid B)$
+SAY: Put that in. It is just the Part B sum, but with the new type chances in place of zero point six and zero point four. That is exactly what we said at the start.
++ $P(N_1 = 3 \mid N_0 = 0) =$
++ $P(N_1 = 3 \mid G)\,P(G \mid N_0 = 0)$
++ $\quad + P(N_1 = 3 \mid B)\,P(B \mid N_0 = 0)$
+SAY: Now get the two Poisson chances. Put x equals three into the good and bad recipes. As in Part B, two cubed is eight, five cubed is one hundred twenty five, and three factorial is six.
++ $P(N_1 = 3 \mid G) = e^{-2}\frac{2^3}{3!} = e^{-2}\frac{8}{6}$
++ $P(N_1 = 3 \mid B) = e^{-5}\frac{5^3}{3!} = e^{-5}\frac{125}{6}$
+SAY: Put it all together, using our new type chances, zero point nine six eight and zero point zero three two.
++ $P(N_1 = 3 \mid N_0 = 0) \approx$
++ $e^{-2}\frac{8}{6} \cdot 0.968 + e^{-5}\frac{125}{6} \cdot 0.032$
+## Part (c): numbers
+CLEAR
+SAY: Now decimals. First Poisson chance. E to the minus two is about zero point one three five three three five. Times eight is about one point zero eight two seven. Divide by six, about zero point one eight zero four.
++ $0.135335 \times 8 \approx 1.0827$
++ $1.0827 \div 6 \approx 0.1804$
+SAY: Second Poisson chance. E to the minus five is about zero point zero zero six seven three seven nine. Times one hundred twenty five is about zero point eight four two two. Divide by six, about zero point one four zero four.
++ $0.0067379 \times 125 \approx 0.8422$
++ $0.8422 \div 6 \approx 0.1404$
+SAY: Multiply each one by its new type chance. Zero point one eight zero four times zero point nine six eight is about zero point one seven four six. Zero point one four zero four times zero point zero three two is about zero point zero zero four five.
 + $0.1804 \times 0.968 \approx 0.1746$
 + $0.1404 \times 0.032 \approx 0.0045$
-SAY: Add them: about zero point one seven nine.
-+ANS $P(N_1 = 3|N_0 = 0) \approx 0.1746 + 0.0045 \approx 0.179$
-SAY: If you want the exact answer, use the exact type chances. Put the fractions over the same bottom. Then e to the minus two times e to the minus two is e to the minus four, because exponents add. Same for e to the minus ten.
-+ Exact: put the same bottom under both terms
-+ $e^{-2} \cdot e^{-2} = e^{-4}$,  $e^{-5} \cdot e^{-5} = e^{-10}$
-+ANS $\dfrac{0.6\, e^{-4} (8/6) + 0.4\, e^{-10} (125/6)}{0.6\, e^{-2} + 0.4\, e^{-5}} \approx 0.179$
+SAY: Add. Zero point one seven four six plus zero point zero zero four five is zero point one seven nine one. So about zero point one seven nine.
++ANS $P(N_1 = 3 \mid N_0 = 0) \approx 0.1746 + 0.0045 \approx 0.179$
+## Part (c): exact answer
 CLEAR
-SAY: Compare with part b. The chance went up, from zero point one six four to zero point one seven nine. Zero accidents last year makes good very likely, and three accidents is more common for a good driver than a bad one.
-+ Part (b): $0.164$    Part (c): $0.179$
+SAY: Now the exact answer. Both of the new type chances have the same bottom. So give that bottom a short name, capital T. T is zero point six e to the minus two, plus zero point four e to the minus five. Then the two new chances are just the tops, over T.
++ $T = 0.6\,e^{-2} + 0.4\,e^{-5}$
++BIG $P(G \mid N_0 = 0) = \frac{0.6\,e^{-2}}{T}$
++BIG $P(B \mid N_0 = 0) = \frac{0.4\,e^{-5}}{T}$
+SAY: Go back to the sum from stage two, and put these exact chances in place of zero point nine six eight and zero point zero three two. First term: e to the minus two, times eight over six, times zero point six e to the minus two, over T.
++BIG $e^{-2}\cdot\frac{8}{6}\cdot\frac{0.6\,e^{-2}}{T}$
+SAY: Second term: e to the minus five, times one hundred twenty five over six, times zero point four e to the minus five, over T.
++BIG $+\ e^{-5}\cdot\frac{125}{6}\cdot\frac{0.4\,e^{-5}}{T}$
+SAY: Both terms have the same bottom, T. So we can put everything over that one bottom. Two small rules. A times b over c equals a times b, all over c. And b over c, plus d over c, equals b plus d, all over c.
+CLEAR
++BIG $a\cdot\frac{b}{c} = \frac{a\cdot b}{c}$
++BIG $\frac{b}{c} + \frac{d}{c} = \frac{b + d}{c}$
+SAY: Using those rules, the answer is the top, over T. The top is the two terms added: e to the minus two times eight over six times zero point six e to the minus two, plus e to the minus five times one hundred twenty five over six times zero point four e to the minus five.
+CLEAR
++ $P = \frac{\mathrm{top}}{T}$
++ $\mathrm{top} = e^{-2}\cdot\frac{8}{6}\cdot 0.6\,e^{-2}$
++ $\qquad + e^{-5}\cdot\frac{125}{6}\cdot 0.4\,e^{-5}$
+SAY: Now clean up the top. Reorder each term: the number first, then the two powers of e side by side. The order of multiplying does not matter.
+CLEAR
++ $e^{-2}\cdot\frac{8}{6}\cdot 0.6\cdot e^{-2} = 0.6\cdot e^{-2}\cdot e^{-2}\cdot\frac{8}{6}$
++ $e^{-5}\cdot\frac{125}{6}\cdot 0.4\cdot e^{-5} = 0.4\cdot e^{-5}\cdot e^{-5}\cdot\frac{125}{6}$
+SAY: Multiply the powers of e. The rule is, e to the a times e to the b equals e to the a plus b. You add the exponents. Minus two plus minus two is minus four. Minus five plus minus five is minus ten.
+CLEAR
++ $e^a \cdot e^b = e^{a+b}$
++ $e^{-2}\cdot e^{-2} = e^{-4}$
++ $e^{-5}\cdot e^{-5} = e^{-10}$
+SAY: Put it together. The top is zero point six e to the minus four times eight over six, plus zero point four e to the minus ten times one hundred twenty five over six. The bottom is T, which we wrote out in full. That is the exact answer. It is okay if it looks big. It is just the same sum, written over one bottom.
+CLEAR
++ $\mathrm{top} = 0.6\,e^{-4}\cdot\frac{8}{6} + 0.4\,e^{-10}\cdot\frac{125}{6}$
++BIG $P = \frac{\mathrm{top}}{0.6\,e^{-2} + 0.4\,e^{-5}}$
++ANS $P(N_1 = 3 \mid N_0 = 0) \approx 0.179$
+## Part (c): compare
+CLEAR
+SAY: Last, let's see if the answer makes sense. Compare with Part B. The chance went up, from zero point one six four to zero point one seven nine.
++ Part (b): $0.164$
++ Part (c): $0.179$
 + $0.179 > 0.164$
+SAY: Why? Zero accidents last year makes good very likely, zero point nine six eight. And three accidents is more common for a good driver, about zero point one eight zero four, than for a bad driver, about zero point one four zero four. So the clue pushes the answer up.
++ Good likely: $0.968$
++ Good: $0.1804$ vs bad: $0.1404$ for 3 accidents
+SAY: So what did we just do in Part C? Three moves. One, use Bayes' rule to update the type chances with the clue. Two, drop the clue from each Poisson, since the years are independent given the type. Three, redo the total probability sum with the new weights.
++ 1. Bayes: update the type chances
++ 2. Drop the clue inside each Poisson
++ 3. Redo the sum with new weights
 ## Wrap-up
 CLEAR
-SAY: How to spot this on the exam. When a population has types, and you don't know which type, split into types with the law of total probability. When you get a clue about the type, update the type chances with Bayes' rule, then redo the total probability with the new chances.
-+ Unknown type? Split: LoTP
-+ A clue about the type? Update: Bayes
-+ Then redo LoTP with the new weights
-SAY: One common mistake. In part c, people just reuse the old chances, zero point six and zero point four. But the clue changes them. Update first.
+SAY: How to spot this on the exam. Look for a population with types, where you do not know which type you have. Words like, a random driver, a random coin, a random machine, which might be one of two kinds. That is your signal to split into the types.
++ Spot it: "random one of several types, type unknown"
+SAY: Here is the recipe. Step one, name the types and write their chances. Step two, for each type, write its distribution. Step three, to find a chance without knowing the type, use the law of total probability. Step four, if you get a clue about the type, update the type chances with Bayes' rule, and then redo step three.
++ 1. Name the types, their chances
++ 2. Each type's own distribution
++ 3. No clue: law of total probability
++ 4. Clue: Bayes first, then redo step 3
+SAY: One common mistake. In Part C, people reuse the old chances, zero point six and zero point four. But the clue changed them. Always update first.
 +NOTE Part (c): use the UPDATED chances, not 0.6 and 0.4!

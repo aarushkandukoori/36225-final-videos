@@ -1,0 +1,1674 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.182
+Hi.
+
+2
+00:00:00.182 --> 00:00:03.403
+We are going to do problem three together, from zero.
+
+3
+00:00:03.403 --> 00:00:05.287
+No worries if you missed class.
+
+4
+00:00:05.287 --> 00:00:07.900
+I will explain every word before we use it.
+
+5
+00:00:08.500 --> 00:00:12.778
+Picture a spinner that stops on any number between zero and one.
+
+6
+00:00:12.778 --> 00:00:14.717
+Every spot is equally likely.
+
+7
+00:00:14.717 --> 00:00:17.057
+Spin it once and call the result X.
+
+8
+00:00:17.057 --> 00:00:19.998
+Spin a second spinner and call the result Y.
+
+9
+00:00:20.598 --> 00:00:25.835
+A number that comes out of chance, like a spinner result, is called a random number.
+
+10
+00:00:25.835 --> 00:00:27.830
+We write it as a capital letter.
+
+11
+00:00:27.830 --> 00:00:31.695
+When every spot between zero and one is equally likely, we say
+
+12
+00:00:31.695 --> 00:00:33.628
+it is uniform from zero to one.
+
+13
+00:00:34.228 --> 00:00:36.692
+The two spinners do not affect each other.
+
+14
+00:00:36.692 --> 00:00:38.628
+The word for that is independent.
+
+15
+00:00:38.628 --> 00:00:41.737
+Knowing what X came out as tells you nothing about Y.
+
+16
+00:00:42.337 --> 00:00:43.599
+Now the questions.
+
+17
+00:00:43.599 --> 00:00:46.964
+Part A: let W be the smaller of the two numbers.
+
+18
+00:00:46.964 --> 00:00:51.521
+Find three things about W: its c d f, its p d f, and its average.
+
+19
+00:00:51.521 --> 00:00:55.237
+I will explain each of those words when we get there.
+
+20
+00:00:55.837 --> 00:00:58.858
+Part B: let Z be the sum, X plus Y.
+
+21
+00:00:58.858 --> 00:01:01.362
+Find its c d f and its p d f.
+
+22
+00:01:01.962 --> 00:01:03.518
+There are two big ideas.
+
+23
+00:01:03.518 --> 00:01:07.667
+For the smaller number, we flip the question: the smaller one is
+
+24
+00:01:07.667 --> 00:01:09.287
+big only if both are big.
+
+25
+00:01:09.287 --> 00:01:12.788
+For the sum, a chance turns into an area of a picture.
+
+26
+00:01:12.788 --> 00:01:14.862
+Do not worry, we will go slowly.
+
+27
+00:01:15.462 --> 00:01:16.109
+First job.
+
+28
+00:01:16.109 --> 00:01:20.120
+Before the two parts, we need two facts about a single uniform
+
+29
+00:01:20.120 --> 00:01:21.931
+number between zero and one.
+
+30
+00:01:21.931 --> 00:01:24.972
+Both come from your cheat sheet, under Uniform.
+
+31
+00:01:25.572 --> 00:01:30.513
+The first fact is called the p d f, short for probability density function.
+
+32
+00:01:30.513 --> 00:01:34.201
+It tells you how crowded the chances are near each spot.
+
+33
+00:01:34.201 --> 00:01:37.561
+For a uniform number, it is the same at every spot.
+
+34
+00:01:38.161 --> 00:01:41.585
+On the cheat sheet the uniform p d f is one over
+
+35
+00:01:41.585 --> 00:01:44.082
+b minus a, for numbers from a to b.
+
+36
+00:01:44.082 --> 00:01:49.147
+Our numbers go from lowercase a equals zero, to lowercase b equals one.
+
+37
+00:01:49.747 --> 00:01:51.063
+Put in the numbers.
+
+38
+00:01:51.063 --> 00:01:54.805
+One over one minus zero is one over one, which is one.
+
+39
+00:01:54.805 --> 00:01:58.338
+And outside zero to one, the p d f is zero, because
+
+40
+00:01:58.338 --> 00:02:00.347
+the number never lands there.
+
+41
+00:02:00.947 --> 00:02:06.496
+The second fact is called the c d f, short for cumulative distribution function.
+
+42
+00:02:06.496 --> 00:02:07.883
+It is just a chance.
+
+43
+00:02:07.883 --> 00:02:12.044
+F of x means the chance that the number comes out at most x.
+
+44
+00:02:12.044 --> 00:02:13.917
+At most means x or smaller.
+
+45
+00:02:14.517 --> 00:02:15.442
+A tiny example.
+
+46
+00:02:15.442 --> 00:02:18.649
+If F of two were zero point three, that would mean a
+
+47
+00:02:18.649 --> 00:02:21.917
+thirty percent chance that the number is two or less.
+
+48
+00:02:22.517 --> 00:02:26.267
+On your cheat sheet, under Uniform, the c d f is x
+
+49
+00:02:26.267 --> 00:02:28.067
+minus a, over b minus a.
+
+50
+00:02:28.067 --> 00:02:30.917
+Put in a equals zero and b equals one.
+
+51
+00:02:31.517 --> 00:02:35.045
+That is x minus zero over one minus zero, which is x
+
+52
+00:02:35.045 --> 00:02:36.809
+over one, which is just x.
+
+53
+00:02:36.809 --> 00:02:42.034
+This makes sense: the chance of landing at most a number is just that number.
+
+54
+00:02:42.634 --> 00:02:47.534
+Y is also uniform from zero to one, so the same two facts hold for Y.
+
+55
+00:02:48.134 --> 00:02:48.649
+Part A.
+
+56
+00:02:48.649 --> 00:02:50.929
+We want the smaller of X and Y.
+
+57
+00:02:50.929 --> 00:02:52.694
+The plan has four moves.
+
+58
+00:02:52.694 --> 00:02:54.164
+One, find the range.
+
+59
+00:02:54.164 --> 00:02:57.474
+Two, find the c d f by flipping the question.
+
+60
+00:02:57.474 --> 00:03:00.563
+Three, take a derivative to get the p d f.
+
+61
+00:03:00.563 --> 00:03:02.254
+Four, find the average.
+
+62
+00:03:02.854 --> 00:03:04.339
+Move one, the range.
+
+63
+00:03:04.339 --> 00:03:07.159
+The range means the values W can take.
+
+64
+00:03:07.159 --> 00:03:09.980
+X and Y are both between zero and one.
+
+65
+00:03:09.980 --> 00:03:13.840
+So the smaller of them is also between zero and one.
+
+66
+00:03:14.440 --> 00:03:16.366
+Move two, the c d f of W.
+
+67
+00:03:16.366 --> 00:03:21.603
+By the definition from before, it is the chance that W is at most w.
+
+68
+00:03:21.603 --> 00:03:26.840
+Lowercase w is just a number we pick, anywhere between zero and one.
+
+69
+00:03:27.440 --> 00:03:28.829
+Here is the trick.
+
+70
+00:03:28.829 --> 00:03:30.604
+W at most w is awkward.
+
+71
+00:03:30.604 --> 00:03:32.379
+The opposite is easier.
+
+72
+00:03:32.379 --> 00:03:35.852
+The opposite of at most w is W bigger than w.
+
+73
+00:03:35.852 --> 00:03:37.550
+So we first find that.
+
+74
+00:03:38.150 --> 00:03:40.477
+Think about it with two numbers.
+
+75
+00:03:40.477 --> 00:03:44.841
+The smaller one is above w only if both numbers are above w.
+
+76
+00:03:44.841 --> 00:03:48.550
+If even one is below w, the smaller one is below w.
+
+77
+00:03:49.150 --> 00:03:50.192
+A tiny example.
+
+78
+00:03:50.192 --> 00:03:51.928
+Say w is zero point five.
+
+79
+00:03:51.928 --> 00:03:56.026
+The pair zero point seven and zero point nine has a smaller
+
+80
+00:03:56.026 --> 00:04:00.124
+number of zero point seven, which is above zero point five.
+
+81
+00:04:00.124 --> 00:04:01.166
+Both are above.
+
+82
+00:04:01.166 --> 00:04:05.195
+The pair zero point seven and zero point two has a smaller
+
+83
+00:04:05.195 --> 00:04:08.320
+number of zero point two, which is not above.
+
+84
+00:04:08.320 --> 00:04:09.779
+One of them is below.
+
+85
+00:04:10.379 --> 00:04:12.353
+Now we need the chance of both.
+
+86
+00:04:12.353 --> 00:04:17.257
+Your cheat sheet has a rule for that, under Independence of random variables.
+
+87
+00:04:17.257 --> 00:04:20.633
+If X and Y are independent, the chance of both is the
+
+88
+00:04:20.633 --> 00:04:23.435
+chance of one times the chance of the other.
+
+89
+00:04:24.035 --> 00:04:27.775
+The little symbol that looks like an E means lands in.
+
+90
+00:04:27.775 --> 00:04:31.792
+A and B are just sets of numbers, and the comma means and.
+
+91
+00:04:31.792 --> 00:04:34.494
+Here both sets are the numbers above w.
+
+92
+00:04:34.494 --> 00:04:38.026
+So the chance of both being above w is the chance X
+
+93
+00:04:38.026 --> 00:04:40.935
+is above w, times the chance Y is above w.
+
+94
+00:04:41.535 --> 00:04:44.063
+Now we need the chance that X is above w.
+
+95
+00:04:44.063 --> 00:04:48.687
+Use the complement rule, from your cheat sheet under Probability of events.
+
+96
+00:04:48.687 --> 00:04:53.435
+It says the chance something does not happen is one minus the chance it does.
+
+97
+00:04:54.035 --> 00:04:56.345
+Take A to be X is at most w.
+
+98
+00:04:56.345 --> 00:04:58.573
+Then not A is X is above w.
+
+99
+00:04:58.573 --> 00:05:02.698
+So the chance X is above w is one minus the chance
+
+100
+00:05:02.698 --> 00:05:03.935
+X is at most w.
+
+101
+00:05:04.535 --> 00:05:07.988
+And the chance X is at most w is the c d
+
+102
+00:05:07.988 --> 00:05:09.024
+f of X at w.
+
+103
+00:05:09.024 --> 00:05:12.045
+From the first job, that is just w.
+
+104
+00:05:12.045 --> 00:05:15.671
+So the chance X is above w is one minus w.
+
+105
+00:05:16.271 --> 00:05:16.868
+Example.
+
+106
+00:05:16.868 --> 00:05:20.676
+If w is zero point four, the chance X is above zero
+
+107
+00:05:20.676 --> 00:05:25.529
+point four is one minus zero point four, which is zero point six.
+
+108
+00:05:25.529 --> 00:05:27.171
+That is sixty percent.
+
+109
+00:05:27.771 --> 00:05:29.281
+The same is true for Y.
+
+110
+00:05:29.881 --> 00:05:32.172
+Now put both into the product.
+
+111
+00:05:32.172 --> 00:05:35.074
+We get one minus w, times one minus w.
+
+112
+00:05:35.074 --> 00:05:38.281
+Two equal things multiplied make a square.
+
+113
+00:05:38.881 --> 00:05:42.960
+Your cheat sheet has a shortcut that gives the same answer.
+
+114
+00:05:42.960 --> 00:05:48.490
+Under Continuous random variables, for n independent numbers that share the same
+
+115
+00:05:48.490 --> 00:05:51.739
+c d f, called i i d, the chance the smallest is
+
+116
+00:05:51.739 --> 00:05:54.781
+above x is one minus F of x, to the power n.
+
+117
+00:05:55.381 --> 00:06:00.074
+Here n is two, because we have two numbers, and F of w is w.
+
+118
+00:06:00.074 --> 00:06:02.499
+So we get one minus w, squared.
+
+119
+00:06:02.499 --> 00:06:03.438
+Same answer.
+
+120
+00:06:03.438 --> 00:06:03.829
+Good.
+
+121
+00:06:04.429 --> 00:06:05.841
+Back to the c d f.
+
+122
+00:06:05.841 --> 00:06:09.370
+It is the chance of W at most w, which is the
+
+123
+00:06:09.370 --> 00:06:11.095
+opposite of W above w.
+
+124
+00:06:11.095 --> 00:06:14.859
+So subtract from one, the complement rule again.
+
+125
+00:06:15.459 --> 00:06:17.603
+Now the other values of w.
+
+126
+00:06:17.603 --> 00:06:23.374
+If w is below zero, W is never that small, because W is at least zero.
+
+127
+00:06:23.374 --> 00:06:26.424
+So the chance of W at most w is zero.
+
+128
+00:06:27.024 --> 00:06:30.850
+If w is above one, W is always at most w, because
+
+129
+00:06:30.850 --> 00:06:32.177
+W is at most one.
+
+130
+00:06:32.177 --> 00:06:33.816
+So the chance is one.
+
+131
+00:06:33.816 --> 00:06:35.924
+A sure thing is chance one.
+
+132
+00:06:36.524 --> 00:06:38.659
+Put the three pieces together.
+
+133
+00:06:38.659 --> 00:06:40.936
+This is the complete c d f of W.
+
+134
+00:06:40.936 --> 00:06:43.924
+On the exam, always give all three pieces.
+
+135
+00:06:44.524 --> 00:06:45.866
+Quick sanity check.
+
+136
+00:06:45.866 --> 00:06:51.376
+At w equals zero, the middle piece gives one minus one squared, which is zero.
+
+137
+00:06:51.376 --> 00:06:55.827
+At w equals one, it gives one minus zero squared, which is one.
+
+138
+00:06:55.827 --> 00:06:59.924
+So it starts at zero and ends at one, like a c d f should.
+
+139
+00:07:00.524 --> 00:07:02.116
+Move three, the p d f.
+
+140
+00:07:02.116 --> 00:07:05.083
+The p d f is the derivative of the c d f.
+
+141
+00:07:05.083 --> 00:07:09.424
+Your cheat sheet says so, under Continuous random variables.
+
+142
+00:07:10.024 --> 00:07:13.522
+A derivative tells you how fast something is climbing.
+
+143
+00:07:13.522 --> 00:07:15.724
+The c d f climbs from zero to one.
+
+144
+00:07:15.724 --> 00:07:18.704
+Where it climbs fast, the numbers are crowded.
+
+145
+00:07:18.704 --> 00:07:21.424
+That is why the derivative is the density.
+
+146
+00:07:22.024 --> 00:07:25.557
+Before differentiating, we multiply out the square.
+
+147
+00:07:25.557 --> 00:07:28.052
+A square means a thing times itself.
+
+148
+00:07:28.052 --> 00:07:30.199
+One minus w, times one minus w.
+
+149
+00:07:30.199 --> 00:07:34.564
+Each piece of the first bracket times each piece of the second.
+
+150
+00:07:35.164 --> 00:07:37.000
+One times one is one.
+
+151
+00:07:37.000 --> 00:07:41.721
+Then minus w, and minus w again, which is minus two w.
+
+152
+00:07:41.721 --> 00:07:46.441
+And minus w times minus w is plus w squared, because a
+
+153
+00:07:46.441 --> 00:07:49.064
+minus times a minus is a plus.
+
+154
+00:07:49.664 --> 00:07:51.587
+Now subtract that from one.
+
+155
+00:07:51.587 --> 00:07:56.288
+The minus sign in front of the bracket flips every sign inside it.
+
+156
+00:07:56.288 --> 00:07:59.564
+So one minus one, plus two w, minus w squared.
+
+157
+00:08:00.164 --> 00:08:01.940
+One minus one is zero.
+
+158
+00:08:01.940 --> 00:08:04.684
+That leaves two w minus w squared.
+
+159
+00:08:05.284 --> 00:08:06.758
+Now the derivative.
+
+160
+00:08:06.758 --> 00:08:10.715
+The power rule says the derivative of w to the n is
+
+161
+00:08:10.715 --> 00:08:12.965
+n times w to the n minus one.
+
+162
+00:08:12.965 --> 00:08:16.844
+For w, which is w to the one, that gives one times
+
+163
+00:08:16.844 --> 00:08:19.017
+w to the zero, which is one.
+
+164
+00:08:19.017 --> 00:08:21.344
+For w squared, it gives two w.
+
+165
+00:08:21.944 --> 00:08:27.889
+So the derivative of two w minus w squared is two times one, minus two w.
+
+166
+00:08:27.889 --> 00:08:29.844
+That is two minus two w.
+
+167
+00:08:30.444 --> 00:08:34.335
+Take out the common factor of two to make it shorter.
+
+168
+00:08:34.335 --> 00:08:37.344
+Two minus two w is two times one minus w.
+
+169
+00:08:37.944 --> 00:08:42.229
+The other two pieces of the c d f are the constants zero and one.
+
+170
+00:08:42.229 --> 00:08:46.844
+The derivative of a constant is zero, because a constant never climbs.
+
+171
+00:08:47.444 --> 00:08:49.528
+So here is the p d f of W.
+
+172
+00:08:49.528 --> 00:08:55.060
+It is two times one minus w between zero and one, and zero otherwise.
+
+173
+00:08:55.660 --> 00:08:57.163
+That fits our picture.
+
+174
+00:08:57.163 --> 00:09:00.988
+It is biggest at w equals zero, where it equals two, and
+
+175
+00:09:00.988 --> 00:09:03.174
+shrinks to zero at w equals one.
+
+176
+00:09:03.174 --> 00:09:08.160
+Small numbers are more likely, because we always take the smaller of two.
+
+177
+00:09:08.760 --> 00:09:10.816
+Move four, the average of W.
+
+178
+00:09:10.816 --> 00:09:14.413
+The fancy name is expected value, written E of W.
+
+179
+00:09:14.413 --> 00:09:16.395
+It is the long run average.
+
+180
+00:09:16.395 --> 00:09:21.020
+If you did this experiment a million times and averaged all the
+
+181
+00:09:21.020 --> 00:09:23.736
+W values, you would get about E of W.
+
+182
+00:09:24.336 --> 00:09:26.026
+A tiny example with a die.
+
+183
+00:09:26.026 --> 00:09:27.261
+Roll it many times.
+
+184
+00:09:27.261 --> 00:09:31.291
+Each of the numbers one to six shows up one sixth of the time.
+
+185
+00:09:31.291 --> 00:09:34.736
+The average is each value times its chance, added up.
+
+186
+00:09:35.336 --> 00:09:39.750
+For a number with a p d f, the same idea becomes an integral.
+
+187
+00:09:39.750 --> 00:09:44.526
+An integral is a fancy sum, adding up infinitely many tiny pieces.
+
+188
+00:09:44.526 --> 00:09:50.098
+Your cheat sheet, under Random variables, expectation, variance, says: E of X
+
+189
+00:09:50.098 --> 00:09:55.236
+is the integral from minus infinity to infinity of x times f of x, d x.
+
+190
+00:09:55.836 --> 00:09:58.396
+For us, the letter is W instead of X.
+
+191
+00:09:58.996 --> 00:10:04.089
+The p d f is zero outside zero to one, so only that part counts.
+
+192
+00:10:04.089 --> 00:10:06.396
+Put in two times one minus w.
+
+193
+00:10:06.996 --> 00:10:09.239
+Multiply out the inside.
+
+194
+00:10:09.239 --> 00:10:15.219
+Two w times one minus w is two w times one, minus two w times w.
+
+195
+00:10:15.219 --> 00:10:18.396
+That is two w minus two w squared.
+
+196
+00:10:18.996 --> 00:10:22.142
+To do an integral we find the antiderivative.
+
+197
+00:10:22.142 --> 00:10:26.196
+That is the function whose derivative is the thing inside.
+
+198
+00:10:26.196 --> 00:10:28.363
+It is the power rule backwards.
+
+199
+00:10:28.363 --> 00:10:31.579
+The antiderivative of w to the n is w to the n
+
+200
+00:10:31.579 --> 00:10:33.396
+plus one, over n plus one.
+
+201
+00:10:33.996 --> 00:10:37.661
+For w, that is w to the one plus one, over one
+
+202
+00:10:37.661 --> 00:10:40.210
+plus one, so w squared over two.
+
+203
+00:10:40.210 --> 00:10:43.396
+For w squared, it is w cubed over three.
+
+204
+00:10:43.996 --> 00:10:46.725
+The two in front of each term stays.
+
+205
+00:10:46.725 --> 00:10:47.862
+Multiply it in.
+
+206
+00:10:47.862 --> 00:10:51.424
+Two times w squared over two is just w squared.
+
+207
+00:10:51.424 --> 00:10:55.896
+And two times w cubed over three is two w cubed over three.
+
+208
+00:10:56.496 --> 00:10:58.337
+Now the rule for the limits.
+
+209
+00:10:58.337 --> 00:11:00.769
+Plug in the top number, which is one.
+
+210
+00:11:00.769 --> 00:11:03.793
+Then plug in the bottom number, which is zero.
+
+211
+00:11:03.793 --> 00:11:05.896
+Then subtract, top minus bottom.
+
+212
+00:11:06.496 --> 00:11:07.975
+Work out the powers.
+
+213
+00:11:07.975 --> 00:11:09.380
+One squared is one.
+
+214
+00:11:09.380 --> 00:11:10.638
+One cubed is one.
+
+215
+00:11:10.638 --> 00:11:12.191
+Zero squared is zero.
+
+216
+00:11:12.191 --> 00:11:13.596
+Zero cubed is zero.
+
+217
+00:11:14.196 --> 00:11:17.119
+The first bracket is one minus two over three.
+
+218
+00:11:17.119 --> 00:11:20.105
+The second bracket is all zeros, so it is zero.
+
+219
+00:11:20.705 --> 00:11:23.120
+To subtract, write one as three thirds.
+
+220
+00:11:23.120 --> 00:11:25.782
+Three thirds minus two thirds is one third.
+
+221
+00:11:26.382 --> 00:11:27.631
+Does it make sense?
+
+222
+00:11:27.631 --> 00:11:29.932
+One number alone averages one half.
+
+223
+00:11:29.932 --> 00:11:33.350
+But the smaller of two should be smaller on average.
+
+224
+00:11:33.350 --> 00:11:35.453
+One third is less than one half.
+
+225
+00:11:35.453 --> 00:11:35.782
+Good.
+
+226
+00:11:36.382 --> 00:11:38.891
+So what did we just do in Part A?
+
+227
+00:11:38.891 --> 00:11:39.728
+Four moves.
+
+228
+00:11:39.728 --> 00:11:40.868
+One, the range.
+
+229
+00:11:40.868 --> 00:11:45.506
+Two, flip to W above w, which means both are above, multiply,
+
+230
+00:11:45.506 --> 00:11:48.319
+then subtract from one for the c d f.
+
+231
+00:11:48.319 --> 00:11:50.980
+Three, differentiate for the p d f.
+
+232
+00:11:50.980 --> 00:11:54.782
+Four, integrate w times the p d f for the average.
+
+233
+00:11:55.382 --> 00:11:55.983
+Part B.
+
+234
+00:11:55.983 --> 00:11:58.301
+Now Z is the sum, X plus Y.
+
+235
+00:11:58.301 --> 00:12:00.706
+We want its c d f and p d f.
+
+236
+00:12:00.706 --> 00:12:01.478
+The plan.
+
+237
+00:12:01.478 --> 00:12:03.196
+One, find the range.
+
+238
+00:12:03.196 --> 00:12:05.686
+Two, turn chances into areas.
+
+239
+00:12:05.686 --> 00:12:08.863
+Three, find the c d f piece by piece.
+
+240
+00:12:08.863 --> 00:12:11.782
+Four, differentiate for the p d f.
+
+241
+00:12:12.382 --> 00:12:13.827
+Move one, the range.
+
+242
+00:12:13.827 --> 00:12:17.438
+The smallest sum is zero plus zero, which is zero.
+
+243
+00:12:17.438 --> 00:12:20.471
+The largest is one plus one, which is two.
+
+244
+00:12:20.471 --> 00:12:22.782
+So Z lives between zero and two.
+
+245
+00:12:23.382 --> 00:12:23.986
+Move two.
+
+246
+00:12:23.986 --> 00:12:27.946
+We need to talk about the pair X comma Y as a single point.
+
+247
+00:12:27.946 --> 00:12:32.845
+Draw a square with corners at zero zero, one zero, one one, and zero one.
+
+248
+00:12:32.845 --> 00:12:34.522
+X goes across, Y goes up.
+
+249
+00:12:34.522 --> 00:12:36.938
+Each pair is a point in this square.
+
+250
+00:12:36.938 --> 00:12:39.958
+This is the unit square, and its area is one.
+
+251
+00:12:40.558 --> 00:12:44.724
+There is also a p d f for the pair, called the joint p d f.
+
+252
+00:12:44.724 --> 00:12:48.678
+Since X and Y are independent, we multiply their p d fs,
+
+253
+00:12:48.678 --> 00:12:53.056
+from your cheat sheet, under Independence of random variables.
+
+254
+00:12:53.056 --> 00:12:55.598
+That is one times one, which is one.
+
+255
+00:12:56.198 --> 00:12:59.816
+Outside the square, x or y is outside zero to one, so
+
+256
+00:12:59.816 --> 00:13:03.298
+one of the factors is zero, so the product is zero.
+
+257
+00:13:03.898 --> 00:13:08.684
+Your cheat sheet, under Multiple random variables, says a chance about the
+
+258
+00:13:08.684 --> 00:13:12.499
+pair is a double integral of the joint p d f over a region.
+
+259
+00:13:12.499 --> 00:13:14.375
+A is any region of the plane.
+
+260
+00:13:14.375 --> 00:13:17.867
+Do not be scared: a double integral just adds up the p
+
+261
+00:13:17.867 --> 00:13:20.324
+d f over every tiny bit of the region.
+
+262
+00:13:20.924 --> 00:13:22.505
+Our joint p d f is one.
+
+263
+00:13:22.505 --> 00:13:26.217
+Adding up the number one over every tiny bit of A just
+
+264
+00:13:26.217 --> 00:13:27.591
+gives the size of A.
+
+265
+00:13:27.591 --> 00:13:29.997
+So the chance equals the area of A.
+
+266
+00:13:29.997 --> 00:13:32.334
+This is the whole trick of part B.
+
+267
+00:13:32.934 --> 00:13:33.450
+Example.
+
+268
+00:13:33.450 --> 00:13:37.062
+The region above the line y equals one half, that is the
+
+269
+00:13:37.062 --> 00:13:38.545
+top half of the square.
+
+270
+00:13:38.545 --> 00:13:41.641
+Its area is one half, so the chance is one half.
+
+271
+00:13:41.641 --> 00:13:43.834
+That is just what you would guess.
+
+272
+00:13:44.434 --> 00:13:47.975
+Now start the c d f of Z, from the definition.
+
+273
+00:13:47.975 --> 00:13:50.823
+It is the chance that Z is at most z.
+
+274
+00:13:50.823 --> 00:13:51.900
+Z is X plus Y.
+
+275
+00:13:52.500 --> 00:13:55.493
+Which points have x plus y at most z?
+
+276
+00:13:55.493 --> 00:13:57.678
+Subtract x from both sides.
+
+277
+00:13:57.678 --> 00:13:59.862
+We get y at most z minus x.
+
+278
+00:13:59.862 --> 00:14:03.988
+That means on or below the line y equals z minus x,
+
+279
+00:14:03.988 --> 00:14:06.900
+which is the line x plus y equals z.
+
+280
+00:14:07.500 --> 00:14:10.456
+So by the last page, the c d f is an area.
+
+281
+00:14:10.456 --> 00:14:13.974
+It is the area of the part of the unit square that
+
+282
+00:14:13.974 --> 00:14:16.648
+lies below the line x plus y equals z.
+
+283
+00:14:16.648 --> 00:14:18.900
+This is the hint in the problem.
+
+284
+00:14:19.500 --> 00:14:21.025
+The easy values first.
+
+285
+00:14:21.025 --> 00:14:25.532
+If z is below zero, Z is never that small, so the chance is zero.
+
+286
+00:14:25.532 --> 00:14:29.900
+If z is above two, Z is always at most z, so the chance is one.
+
+287
+00:14:30.500 --> 00:14:35.900
+For z between zero and two, the shape of the area changes at z equals one.
+
+288
+00:14:35.900 --> 00:14:40.424
+The reason: at z equals one, the line goes exactly through the
+
+289
+00:14:40.424 --> 00:14:42.613
+corners one zero and zero one.
+
+290
+00:14:42.613 --> 00:14:43.051
+Check.
+
+291
+00:14:43.051 --> 00:14:44.584
+One plus zero is one.
+
+292
+00:14:44.584 --> 00:14:46.116
+Zero plus one is one.
+
+293
+00:14:46.716 --> 00:14:48.619
+So we split into two cases.
+
+294
+00:14:48.619 --> 00:14:50.945
+Case one, z between zero and one.
+
+295
+00:14:50.945 --> 00:14:53.201
+Case two, z between one and two.
+
+296
+00:14:53.801 --> 00:14:56.208
+Case one, z between zero and one.
+
+297
+00:14:56.208 --> 00:15:00.584
+We need to see where the line meets the edges of the square.
+
+298
+00:15:00.584 --> 00:15:03.428
+First the bottom edge, where y is zero.
+
+299
+00:15:03.428 --> 00:15:06.418
+Put y equals zero into x plus y equals z.
+
+300
+00:15:06.418 --> 00:15:07.731
+We get x equals z.
+
+301
+00:15:08.331 --> 00:15:11.031
+Next the left edge, where x is zero.
+
+302
+00:15:11.031 --> 00:15:12.381
+Put x equals zero.
+
+303
+00:15:12.381 --> 00:15:13.731
+We get y equals z.
+
+304
+00:15:14.331 --> 00:15:18.308
+Both points are on the edges, because z is at most one.
+
+305
+00:15:18.308 --> 00:15:20.910
+Draw the line from z zero to zero z.
+
+306
+00:15:20.910 --> 00:15:23.441
+It cuts off the bottom left corner.
+
+307
+00:15:23.441 --> 00:15:27.924
+The part below the line is a right triangle, with corners zero
+
+308
+00:15:27.924 --> 00:15:29.731
+zero, z zero, and zero z.
+
+309
+00:15:30.331 --> 00:15:35.178
+The area of a right triangle is one half times one leg times the other leg.
+
+310
+00:15:35.178 --> 00:15:39.702
+The legs are the two sides that meet at the right angle, at zero zero.
+
+311
+00:15:39.702 --> 00:15:41.317
+They lie along the edges.
+
+312
+00:15:41.917 --> 00:15:45.590
+The bottom leg goes from zero to z, so its length is
+
+313
+00:15:45.590 --> 00:15:47.356
+z minus zero, which is z.
+
+314
+00:15:47.356 --> 00:15:51.453
+The left leg goes from zero to z, so its length is also z.
+
+315
+00:15:52.053 --> 00:15:54.759
+So the area is one half times z times z.
+
+316
+00:15:54.759 --> 00:15:58.953
+That is one half times z squared, which is z squared over two.
+
+317
+00:15:59.553 --> 00:16:00.859
+Check with a number.
+
+318
+00:16:00.859 --> 00:16:03.994
+If z is one, the area below the line is half the
+
+319
+00:16:03.994 --> 00:16:05.692
+square, which is one half.
+
+320
+00:16:05.692 --> 00:16:09.153
+And z squared over two with z equals one is one half.
+
+321
+00:16:09.753 --> 00:16:11.957
+Case two, z between one and two.
+
+322
+00:16:11.957 --> 00:16:13.748
+Now the line has moved up.
+
+323
+00:16:13.748 --> 00:16:17.881
+The points z zero and zero z are outside the square, because
+
+324
+00:16:17.881 --> 00:16:19.327
+z is bigger than one.
+
+325
+00:16:19.327 --> 00:16:22.702
+So find where the line meets the other two edges.
+
+326
+00:16:23.302 --> 00:16:25.888
+The right edge is where x is one.
+
+327
+00:16:25.888 --> 00:16:27.221
+Put x equals one.
+
+328
+00:16:27.221 --> 00:16:30.747
+One plus y equals z, so y equals z minus one.
+
+329
+00:16:31.347 --> 00:16:33.843
+The top edge is where y is one.
+
+330
+00:16:33.843 --> 00:16:35.212
+Put y equals one.
+
+331
+00:16:35.212 --> 00:16:38.835
+x plus one equals z, so x equals z minus one.
+
+332
+00:16:39.435 --> 00:16:42.174
+Draw the line between those two points.
+
+333
+00:16:42.174 --> 00:16:44.492
+It cuts off the top right corner.
+
+334
+00:16:44.492 --> 00:16:48.707
+The part below the line now has five corners: zero zero, one
+
+335
+00:16:48.707 --> 00:16:53.272
+zero, one comma z minus one, z minus one comma one, and zero one.
+
+336
+00:16:53.272 --> 00:16:56.011
+A five corner shape is hard to measure.
+
+337
+00:16:56.611 --> 00:16:57.571
+So use a trick.
+
+338
+00:16:57.571 --> 00:17:01.603
+Take the whole square, which has area one, and remove the small
+
+339
+00:17:01.603 --> 00:17:05.699
+triangle in the top right corner, where x plus y is more than z.
+
+340
+00:17:06.299 --> 00:17:10.506
+The corner triangle has its right angle at the square's corner one one.
+
+341
+00:17:10.506 --> 00:17:13.765
+Its two legs lie along the top edge and the right edge.
+
+342
+00:17:14.365 --> 00:17:17.278
+Each leg runs from z minus one up to one.
+
+343
+00:17:17.278 --> 00:17:19.978
+Its length is the end minus the start.
+
+344
+00:17:19.978 --> 00:17:22.962
+That is one minus the bracket z minus one.
+
+345
+00:17:23.562 --> 00:17:27.982
+The minus sign in front of the bracket flips both signs inside.
+
+346
+00:17:27.982 --> 00:17:29.665
+So one minus z plus one.
+
+347
+00:17:29.665 --> 00:17:31.068
+One plus one is two.
+
+348
+00:17:31.068 --> 00:17:32.962
+So each leg is two minus z.
+
+349
+00:17:33.562 --> 00:17:37.784
+The area of the corner triangle is one half times leg times leg.
+
+350
+00:17:37.784 --> 00:17:40.687
+That is one half times two minus z, squared.
+
+351
+00:17:41.287 --> 00:17:43.687
+Put this into one minus the corner area.
+
+352
+00:17:44.287 --> 00:17:46.562
+Now put all four pieces together.
+
+353
+00:17:46.562 --> 00:17:48.767
+This is the complete c d f of Z.
+
+354
+00:17:49.367 --> 00:17:53.341
+Check that the two middle pieces agree at z equals one, because
+
+355
+00:17:53.341 --> 00:17:54.855
+this c d f has no jumps.
+
+356
+00:17:54.855 --> 00:17:58.387
+The first gives one squared over two, which is one half.
+
+357
+00:17:58.987 --> 00:18:02.905
+The second gives one minus two minus one, squared, over two.
+
+358
+00:18:02.905 --> 00:18:06.169
+That is one minus one over two, which is one half.
+
+359
+00:18:06.169 --> 00:18:06.887
+Both agree.
+
+360
+00:18:07.487 --> 00:18:08.879
+Now the p d f of Z.
+
+361
+00:18:08.879 --> 00:18:14.082
+Same rule as before: it is the derivative of the c d f, piece by piece.
+
+362
+00:18:14.082 --> 00:18:17.232
+First the piece for z between zero and one.
+
+363
+00:18:17.232 --> 00:18:21.336
+The derivative of z squared is two z, by the power rule.
+
+364
+00:18:21.336 --> 00:18:23.387
+The one half in front stays.
+
+365
+00:18:23.987 --> 00:18:27.387
+One half times two z is two z over two, which is z.
+
+366
+00:18:27.987 --> 00:18:30.804
+Now the piece for z between one and two.
+
+367
+00:18:30.804 --> 00:18:33.339
+Start by multiplying out the square.
+
+368
+00:18:33.339 --> 00:18:37.775
+Each piece of the first bracket times each piece of the second.
+
+369
+00:18:37.775 --> 00:18:39.324
+Two times two is four.
+
+370
+00:18:39.324 --> 00:18:41.718
+Then minus two z, and minus two z.
+
+371
+00:18:41.718 --> 00:18:44.887
+Then minus z times minus z is plus z squared.
+
+372
+00:18:45.487 --> 00:18:47.194
+Divide each term by two.
+
+373
+00:18:47.194 --> 00:18:48.687
+Four over two is two.
+
+374
+00:18:48.687 --> 00:18:50.465
+Four z over two is two z.
+
+375
+00:18:50.465 --> 00:18:52.527
+And z squared over two stays.
+
+376
+00:18:53.127 --> 00:18:54.981
+Now subtract that from one.
+
+377
+00:18:54.981 --> 00:18:58.482
+The minus in front of the bracket flips every sign.
+
+378
+00:18:58.482 --> 00:19:02.257
+So one minus two, plus two z, minus z squared over two.
+
+379
+00:19:02.857 --> 00:19:05.208
+Take the derivative term by term.
+
+380
+00:19:05.208 --> 00:19:07.629
+The constant minus one gives zero.
+
+381
+00:19:07.629 --> 00:19:08.769
+Two z gives two.
+
+382
+00:19:08.769 --> 00:19:12.757
+And z squared over two gives z, the same step as before.
+
+383
+00:19:13.357 --> 00:19:16.783
+The outside pieces of the c d f are the constants zero
+
+384
+00:19:16.783 --> 00:19:19.257
+and one, so their derivatives are zero.
+
+385
+00:19:19.857 --> 00:19:21.614
+Here is the p d f of Z.
+
+386
+00:19:21.614 --> 00:19:25.203
+Z for z between zero and one, two minus z for z
+
+387
+00:19:25.203 --> 00:19:28.257
+between one and two, and zero otherwise.
+
+388
+00:19:28.857 --> 00:19:31.831
+The graph goes up like a roof to a peak of one
+
+389
+00:19:31.831 --> 00:19:33.900
+at z equals one, then back down.
+
+390
+00:19:33.900 --> 00:19:36.098
+It is called a triangular density.
+
+391
+00:19:36.098 --> 00:19:37.068
+It makes sense.
+
+392
+00:19:37.068 --> 00:19:41.916
+Sums near one are the most common, because there are many ways to get them.
+
+393
+00:19:41.916 --> 00:19:45.407
+A sum of zero or two needs both numbers to be extreme.
+
+394
+00:19:46.007 --> 00:19:47.935
+So what did we do in Part B?
+
+395
+00:19:47.935 --> 00:19:48.760
+Three moves.
+
+396
+00:19:48.760 --> 00:19:51.583
+One, the chance is an area of the square.
+
+397
+00:19:51.583 --> 00:19:55.437
+Two, the line cuts off a corner, so split into cases and
+
+398
+00:19:55.437 --> 00:19:59.705
+find the area, a small triangle or one minus a small triangle.
+
+399
+00:19:59.705 --> 00:20:01.907
+Three, differentiate each piece.
+
+400
+00:20:02.507 --> 00:20:04.405
+How do you spot this on the exam?
+
+401
+00:20:04.405 --> 00:20:08.200
+If the problem asks for the smallest or the largest of independent
+
+402
+00:20:08.200 --> 00:20:10.097
+numbers, think of the flip trick.
+
+403
+00:20:10.697 --> 00:20:13.368
+Here is the recipe for the minimum.
+
+404
+00:20:13.368 --> 00:20:14.894
+One, find the range.
+
+405
+00:20:14.894 --> 00:20:19.090
+Two, write the chance W above w, which is both above w.
+
+406
+00:20:19.090 --> 00:20:21.913
+Three, multiply the separate chances.
+
+407
+00:20:21.913 --> 00:20:25.041
+Four, subtract from one to get the c d f.
+
+408
+00:20:25.041 --> 00:20:27.635
+Five, differentiate for the p d f.
+
+409
+00:20:28.235 --> 00:20:31.636
+And the recipe for a sum of two uniform numbers.
+
+410
+00:20:31.636 --> 00:20:33.479
+One, draw the unit square.
+
+411
+00:20:33.479 --> 00:20:36.101
+Two, draw the line x plus y equals z.
+
+412
+00:20:36.101 --> 00:20:39.218
+Three, the c d f is the area below the line.
+
+413
+00:20:39.218 --> 00:20:44.108
+Four, split into cases where the shape changes, here at z equals one.
+
+414
+00:20:44.108 --> 00:20:46.304
+Five, differentiate each piece.
+
+415
+00:20:46.904 --> 00:20:51.538
+A common mistake is forgetting that the shape changes at z equals one.
+
+416
+00:20:51.538 --> 00:20:54.185
+Below one, the area is a small triangle.
+
+417
+00:20:54.185 --> 00:20:58.024
+Above one, it is the whole square minus a corner triangle.
+
+418
+00:20:58.024 --> 00:21:00.804
+Always check that the pieces agree at one.
+

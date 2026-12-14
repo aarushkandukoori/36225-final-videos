@@ -1,0 +1,894 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.190
+Hi.
+
+2
+00:00:00.190 --> 00:00:03.234
+We are going to do this one together, from zero.
+
+3
+00:00:03.234 --> 00:00:04.566
+No background needed.
+
+4
+00:00:04.566 --> 00:00:06.722
+First, what is this problem about?
+
+5
+00:00:06.722 --> 00:00:07.990
+It is about weather.
+
+6
+00:00:07.990 --> 00:00:10.400
+Each day is either sunny or not sunny.
+
+7
+00:00:11.000 --> 00:00:13.311
+The chance a day is sunny is point four.
+
+8
+00:00:13.311 --> 00:00:16.603
+That means if you looked at lots of days, about forty out
+
+9
+00:00:16.603 --> 00:00:18.452
+of every hundred would be sunny.
+
+10
+00:00:18.452 --> 00:00:21.456
+And one day's weather does not change another day's.
+
+11
+00:00:21.456 --> 00:00:22.900
+We call that independent.
+
+12
+00:00:23.500 --> 00:00:26.010
+A year has three hundred sixty five days.
+
+13
+00:00:26.010 --> 00:00:31.029
+The question, how likely is it that more than one hundred sixty of them are sunny?
+
+14
+00:00:31.029 --> 00:00:35.437
+We are told to use something called the central limit theorem, or C L T.
+
+15
+00:00:35.437 --> 00:00:38.130
+Do not worry, we will learn it step by step.
+
+16
+00:00:38.730 --> 00:00:40.702
+Here is the plan in one breath.
+
+17
+00:00:40.702 --> 00:00:43.182
+One, count the sunny days with a total.
+
+18
+00:00:43.182 --> 00:00:46.363
+Two, find the middle and the spread of that total.
+
+19
+00:00:46.363 --> 00:00:49.034
+Three, use a bell curve to get the chance.
+
+20
+00:00:49.034 --> 00:00:49.670
+Let us go.
+
+21
+00:00:50.270 --> 00:00:52.380
+First job, a tiny mini lesson.
+
+22
+00:00:52.380 --> 00:00:56.177
+A Bernoulli is a number that is only ever one or zero.
+
+23
+00:00:56.177 --> 00:00:57.302
+Think of a coin.
+
+24
+00:00:57.302 --> 00:01:01.170
+Heads gives you one point, tails gives you zero points.
+
+25
+00:01:01.770 --> 00:01:05.157
+The chance of getting the one is called lowercase p.
+
+26
+00:01:05.157 --> 00:01:09.651
+The chance of getting the zero is whatever is left over, one minus p.
+
+27
+00:01:09.651 --> 00:01:11.670
+For a fair coin, p is one half.
+
+28
+00:01:12.270 --> 00:01:13.157
+Now our days.
+
+29
+00:01:13.157 --> 00:01:17.522
+Number the days one, two, three, up to three hundred sixty five.
+
+30
+00:01:17.522 --> 00:01:20.387
+Give day number i a number called B sub i.
+
+31
+00:01:20.387 --> 00:01:23.661
+It is one if that day is sunny, and zero if not.
+
+32
+00:01:23.661 --> 00:01:26.390
+We use lowercase i just to mean any day.
+
+33
+00:01:26.990 --> 00:01:29.566
+What is the chance that B sub i is one?
+
+34
+00:01:29.566 --> 00:01:32.209
+That is the chance of sunny, point four.
+
+35
+00:01:32.209 --> 00:01:36.635
+And the chance of zero is one minus point four, which is point six.
+
+36
+00:01:36.635 --> 00:01:37.890
+So p is point four.
+
+37
+00:01:38.490 --> 00:01:42.372
+Look on your cheat sheet, under Common discrete distributions.
+
+38
+00:01:42.372 --> 00:01:46.629
+A one or zero number with chance p of the one is called Bernoulli p.
+
+39
+00:01:46.629 --> 00:01:50.699
+We write it with a little wiggle that means has the distribution.
+
+40
+00:01:50.699 --> 00:01:52.890
+So B sub i is Bernoulli point four.
+
+41
+00:01:53.490 --> 00:01:55.255
+Another small word, i i d.
+
+42
+00:01:55.255 --> 00:01:58.921
+It stands for independent and identically distributed.
+
+43
+00:01:58.921 --> 00:02:02.451
+Independent means the days do not affect each other.
+
+44
+00:02:02.451 --> 00:02:06.660
+Identically distributed means every day follows the same rule.
+
+45
+00:02:06.660 --> 00:02:07.950
+Both are true here.
+
+46
+00:02:08.550 --> 00:02:10.224
+Next, add them all up.
+
+47
+00:02:10.224 --> 00:02:12.125
+Call the total capital S.
+
+48
+00:02:12.125 --> 00:02:15.244
+S is B sub one plus B sub two, and so on,
+
+49
+00:02:15.244 --> 00:02:17.450
+up to B sub three sixty five.
+
+50
+00:02:18.050 --> 00:02:18.982
+Why add them?
+
+51
+00:02:18.982 --> 00:02:20.488
+A sunny day adds one.
+
+52
+00:02:20.488 --> 00:02:22.353
+A not sunny day adds zero.
+
+53
+00:02:22.353 --> 00:02:26.010
+Tiny example with three days, sunny, cloudy, sunny.
+
+54
+00:02:26.010 --> 00:02:28.950
+One plus zero plus one is two sunny days.
+
+55
+00:02:29.550 --> 00:02:31.816
+So the total S counts the sunny days.
+
+56
+00:02:31.816 --> 00:02:34.450
+That is exactly what the question is about.
+
+57
+00:02:35.050 --> 00:02:36.574
+So what did we just do?
+
+58
+00:02:36.574 --> 00:02:37.370
+Three moves.
+
+59
+00:02:37.370 --> 00:02:40.087
+We turned every day into a one or a zero.
+
+60
+00:02:40.087 --> 00:02:43.003
+We said they are i i d Bernoulli point four.
+
+61
+00:02:43.003 --> 00:02:46.450
+And we added them to get S, the count of sunny days.
+
+62
+00:02:47.050 --> 00:02:47.893
+Mini lesson.
+
+63
+00:02:47.893 --> 00:02:53.515
+If you add up n independent Bernoulli p numbers, the total has a name, Binomial.
+
+64
+00:02:53.515 --> 00:02:54.920
+It counts successes.
+
+65
+00:02:54.920 --> 00:02:57.450
+Like counting heads in n coin flips.
+
+66
+00:02:58.050 --> 00:03:03.450
+On your cheat sheet, under Common discrete distributions, it is written Bin of n and p.
+
+67
+00:03:04.050 --> 00:03:08.026
+For us, each day is one try, and a success is a sunny day.
+
+68
+00:03:08.026 --> 00:03:11.110
+So n is three sixty five and p is point four.
+
+69
+00:03:11.710 --> 00:03:15.059
+Mini lesson on the mean, also called expected value.
+
+70
+00:03:15.059 --> 00:03:18.730
+It means the long run average, the value you would see on
+
+71
+00:03:18.730 --> 00:03:21.886
+average if you repeated the year again and again.
+
+72
+00:03:21.886 --> 00:03:23.110
+We write it E of S.
+
+73
+00:03:23.710 --> 00:03:28.488
+Same line of your cheat sheet gives the mean of a binomial, n times p.
+
+74
+00:03:28.488 --> 00:03:31.356
+The sheet calls the variable X, ours is S.
+
+75
+00:03:31.356 --> 00:03:35.110
+It makes sense, forty percent of three sixty five days.
+
+76
+00:03:35.710 --> 00:03:39.315
+Put in n equals three sixty five and p equals point four.
+
+77
+00:03:39.915 --> 00:03:43.690
+To multiply by point four, think of it as four tenths.
+
+78
+00:03:43.690 --> 00:03:46.277
+Multiply by four, then divide by ten.
+
+79
+00:03:46.277 --> 00:03:49.493
+Three sixty five times four is fourteen sixty.
+
+80
+00:03:50.093 --> 00:03:53.906
+Fourteen sixty divided by ten is one hundred forty six.
+
+81
+00:03:53.906 --> 00:03:57.858
+So on average we expect one hundred forty six sunny days.
+
+82
+00:03:57.858 --> 00:04:00.493
+Notice, one sixty is a bit above that.
+
+83
+00:04:01.093 --> 00:04:01.844
+Mini lesson.
+
+84
+00:04:01.844 --> 00:04:03.723
+The mean tells you the middle.
+
+85
+00:04:03.723 --> 00:04:06.916
+But how far from the middle do things usually land?
+
+86
+00:04:06.916 --> 00:04:09.232
+That is the variance, written V of S.
+
+87
+00:04:09.232 --> 00:04:12.363
+A big variance means the count jumps around a lot.
+
+88
+00:04:12.363 --> 00:04:15.493
+A small variance means it stays close to the mean.
+
+89
+00:04:16.093 --> 00:04:19.584
+Variance has a cousin, the S D, or standard deviation.
+
+90
+00:04:19.584 --> 00:04:22.040
+It is the square root of the variance.
+
+91
+00:04:22.040 --> 00:04:24.690
+It is the typical distance from the mean.
+
+92
+00:04:25.290 --> 00:04:30.819
+You can find it on your cheat sheet, under Random variables, expectation, variance.
+
+93
+00:04:30.819 --> 00:04:33.350
+S D of X is the square root of V of X.
+
+94
+00:04:33.950 --> 00:04:38.623
+The Binomial line on your cheat sheet gives the variance, n times
+
+95
+00:04:38.623 --> 00:04:40.061
+p times one minus p.
+
+96
+00:04:40.061 --> 00:04:42.002
+First work out one minus p.
+
+97
+00:04:42.002 --> 00:04:44.446
+One minus point four is point six.
+
+98
+00:04:45.046 --> 00:04:47.071
+Put in n, p and one minus p.
+
+99
+00:04:47.071 --> 00:04:52.061
+Three sixty five times point four is one forty six, we just did that.
+
+100
+00:04:52.061 --> 00:04:55.026
+So we have one forty six times point six.
+
+101
+00:04:55.626 --> 00:04:56.470
+Same trick.
+
+102
+00:04:56.470 --> 00:04:58.311
+Point six is six tenths.
+
+103
+00:04:58.311 --> 00:05:01.073
+Multiply by six, then divide by ten.
+
+104
+00:05:01.073 --> 00:05:04.526
+One forty six times six is eight seventy six.
+
+105
+00:05:05.126 --> 00:05:08.426
+Eight seventy six over ten is eighty seven point six.
+
+106
+00:05:08.426 --> 00:05:09.734
+That is the variance.
+
+107
+00:05:10.334 --> 00:05:11.146
+Now the S D.
+
+108
+00:05:11.146 --> 00:05:15.412
+Take the square root of eighty seven point six on a calculator.
+
+109
+00:05:15.412 --> 00:05:18.391
+It is about nine point three five nine four.
+
+110
+00:05:18.391 --> 00:05:21.234
+Round to two places, nine point three six.
+
+111
+00:05:21.834 --> 00:05:23.292
+Remember this number.
+
+112
+00:05:23.292 --> 00:05:27.040
+The C L T will divide by the S D, not by the variance.
+
+113
+00:05:27.040 --> 00:05:28.914
+That is a very common slip.
+
+114
+00:05:29.514 --> 00:05:31.308
+So what did we just do?
+
+115
+00:05:31.308 --> 00:05:31.776
+Recap.
+
+116
+00:05:31.776 --> 00:05:32.868
+S is Binomial.
+
+117
+00:05:32.868 --> 00:05:35.755
+Its mean is n times p, one forty six.
+
+118
+00:05:35.755 --> 00:05:40.592
+Its variance is n p times one minus p, eighty seven point six.
+
+119
+00:05:40.592 --> 00:05:44.414
+Its S D is the square root, nine point three six.
+
+120
+00:05:45.014 --> 00:05:47.897
+Now the big idea, the central limit theorem.
+
+121
+00:05:47.897 --> 00:05:48.749
+It says this.
+
+122
+00:05:48.749 --> 00:05:51.763
+If you add up lots of i i d numbers, the total
+
+123
+00:05:51.763 --> 00:05:53.336
+looks like a bell curve.
+
+124
+00:05:53.336 --> 00:05:58.120
+A bell curve is a hump in the middle that falls off evenly on both sides.
+
+125
+00:05:58.120 --> 00:06:00.544
+It is called the normal distribution.
+
+126
+00:06:01.144 --> 00:06:02.933
+We need to check it applies.
+
+127
+00:06:02.933 --> 00:06:06.638
+The rule of thumb is that we need at least thirty numbers,
+
+128
+00:06:06.638 --> 00:06:08.108
+and they must be i i d.
+
+129
+00:06:08.108 --> 00:06:11.430
+We have three sixty five, which is far above thirty.
+
+130
+00:06:11.430 --> 00:06:13.411
+And they are i i d from before.
+
+131
+00:06:13.411 --> 00:06:13.730
+Good.
+
+132
+00:06:14.330 --> 00:06:15.734
+Mini lesson on Phi.
+
+133
+00:06:15.734 --> 00:06:21.426
+Capital Phi of z means the chance that a standard normal lands at or below z.
+
+134
+00:06:21.426 --> 00:06:26.230
+A standard normal is the bell curve with middle zero and S D one.
+
+135
+00:06:26.830 --> 00:06:27.645
+Tiny example.
+
+136
+00:06:27.645 --> 00:06:30.844
+If Phi of one is point eight four, then there is an
+
+137
+00:06:30.844 --> 00:06:34.230
+eighty four percent chance of landing at or below one.
+
+138
+00:06:34.830 --> 00:06:37.865
+You look up Phi in the table at the end of your
+
+139
+00:06:37.865 --> 00:06:40.578
+cheat sheet, called Standard normal c d f.
+
+140
+00:06:40.578 --> 00:06:44.647
+You find z in a z column, and the number beside it is Phi of z.
+
+141
+00:06:44.647 --> 00:06:47.230
+The table goes up in steps of point one.
+
+142
+00:06:47.830 --> 00:06:49.794
+Here is the C L T formula.
+
+143
+00:06:49.794 --> 00:06:54.174
+On your cheat sheet, under Sums of i i d random variables,
+
+144
+00:06:54.174 --> 00:06:58.177
+C L T, it is the last formula, after the letters e g.
+
+145
+00:06:58.177 --> 00:07:01.803
+For a sum S, the chance S is at most lowercase s
+
+146
+00:07:01.803 --> 00:07:05.730
+is about Phi of s minus n mu, all over sigma root n.
+
+147
+00:07:06.330 --> 00:07:07.655
+What are those pieces?
+
+148
+00:07:07.655 --> 00:07:09.342
+N mu is the mean of the sum.
+
+149
+00:07:09.342 --> 00:07:11.450
+That is the one forty six we found.
+
+150
+00:07:12.050 --> 00:07:14.505
+Sigma root n is the S D of the sum.
+
+151
+00:07:14.505 --> 00:07:17.450
+That is the nine point three six we found.
+
+152
+00:07:18.050 --> 00:07:23.373
+In words, the fraction says take s, subtract the mean, then divide by the S D.
+
+153
+00:07:23.373 --> 00:07:26.853
+That tells you how many S Ds s sits above the mean.
+
+154
+00:07:26.853 --> 00:07:31.425
+This step is called standardizing, and it turns any bell curve into
+
+155
+00:07:31.425 --> 00:07:33.950
+the standard one that the table uses.
+
+156
+00:07:34.550 --> 00:07:35.868
+Why is that the S D?
+
+157
+00:07:35.868 --> 00:07:40.152
+The same section says the variance of the sum is n sigma squared.
+
+158
+00:07:40.152 --> 00:07:43.249
+Take the square root, and you get sigma root n.
+
+159
+00:07:43.249 --> 00:07:45.490
+So it is just our S D in disguise.
+
+160
+00:07:46.090 --> 00:07:47.036
+One more thing.
+
+161
+00:07:47.036 --> 00:07:48.929
+This formula is for at most s.
+
+162
+00:07:48.929 --> 00:07:50.948
+But we want more than one sixty.
+
+163
+00:07:50.948 --> 00:07:51.706
+Mini lesson.
+
+164
+00:07:51.706 --> 00:07:54.860
+The opposite of an event is called its complement.
+
+165
+00:07:54.860 --> 00:07:59.088
+On your cheat sheet, under Probability of events, the chance of the
+
+166
+00:07:59.088 --> 00:08:01.990
+opposite is one minus the chance of the event.
+
+167
+00:08:02.590 --> 00:08:06.512
+The opposite of more than one sixty is one sixty or fewer.
+
+168
+00:08:06.512 --> 00:08:10.097
+So the chance of more than one sixty is one minus the
+
+169
+00:08:10.097 --> 00:08:11.990
+chance of at most one sixty.
+
+170
+00:08:12.590 --> 00:08:15.501
+Now use the formula on at most one sixty.
+
+171
+00:08:15.501 --> 00:08:19.263
+Put s equal to one sixty, the mean one forty six, and
+
+172
+00:08:19.263 --> 00:08:21.321
+the S D nine point three six.
+
+173
+00:08:21.321 --> 00:08:25.865
+Note, in this class there is no continuity correction, so we use
+
+174
+00:08:25.865 --> 00:08:29.059
+one sixty exactly, no plus or minus one half.
+
+175
+00:08:29.659 --> 00:08:31.653
+Put that into the line above.
+
+176
+00:08:31.653 --> 00:08:35.503
+The chance of more than one sixty is about one minus Phi
+
+177
+00:08:35.503 --> 00:08:39.559
+of one sixty minus one forty six over nine point three six.
+
+178
+00:08:40.159 --> 00:08:41.314
+Work out the top.
+
+179
+00:08:41.314 --> 00:08:44.169
+One sixty minus one forty six is fourteen.
+
+180
+00:08:44.769 --> 00:08:46.705
+Now divide on a calculator.
+
+181
+00:08:46.705 --> 00:08:52.081
+Fourteen over nine point three six is about one point four nine five seven.
+
+182
+00:08:52.081 --> 00:08:56.669
+That says one sixty is about one and a half S Ds above the mean.
+
+183
+00:08:57.269 --> 00:08:59.807
+The table goes in steps of point one.
+
+184
+00:08:59.807 --> 00:09:03.923
+One point four nine five seven is closest to one point five.
+
+185
+00:09:03.923 --> 00:09:06.186
+So we round it to one point five.
+
+186
+00:09:06.786 --> 00:09:09.827
+Find one point five in a z column of the table.
+
+187
+00:09:09.827 --> 00:09:13.127
+The number beside it is point nine three three two.
+
+188
+00:09:13.127 --> 00:09:16.686
+So Phi of one point five is point nine three three two.
+
+189
+00:09:17.286 --> 00:09:17.945
+Put it in.
+
+190
+00:09:17.945 --> 00:09:22.686
+One minus Phi of one point five is one minus point nine three three two.
+
+191
+00:09:23.286 --> 00:09:23.959
+Subtract.
+
+192
+00:09:23.959 --> 00:09:28.593
+One point zero zero zero zero minus point nine three three two
+
+193
+00:09:28.593 --> 00:09:30.686
+is point zero six six eight.
+
+194
+00:09:31.286 --> 00:09:32.163
+Sanity check.
+
+195
+00:09:32.163 --> 00:09:35.739
+One sixty is above the mean of one forty six, so more
+
+196
+00:09:35.739 --> 00:09:38.843
+than one sixty should be less likely than not.
+
+197
+00:09:38.843 --> 00:09:41.745
+Point zero six six eight is below one half.
+
+198
+00:09:41.745 --> 00:09:42.555
+Makes sense.
+
+199
+00:09:42.555 --> 00:09:45.186
+About a six point seven percent chance.
+
+200
+00:09:45.786 --> 00:09:47.388
+So what did we just do?
+
+201
+00:09:47.388 --> 00:09:48.642
+Recap of part two.
+
+202
+00:09:48.642 --> 00:09:50.314
+Check the C L T applies.
+
+203
+00:09:50.314 --> 00:09:52.683
+Flip to the complement, one minus.
+
+204
+00:09:52.683 --> 00:09:54.424
+Plug in the mean and S D.
+
+205
+00:09:54.424 --> 00:09:58.186
+Round, read Phi from the table, and subtract from one.
+
+206
+00:09:58.786 --> 00:10:00.736
+How to spot this on the exam.
+
+207
+00:10:00.736 --> 00:10:05.106
+You see a count of successes over many independent tries, and the
+
+208
+00:10:05.106 --> 00:10:08.131
+words central limit theorem or approximately.
+
+209
+00:10:08.131 --> 00:10:09.409
+That is the signal.
+
+210
+00:10:09.409 --> 00:10:10.686
+Here is the recipe.
+
+211
+00:10:11.286 --> 00:10:15.656
+Recipe step one, write the count as a sum of ones and zeros.
+
+212
+00:10:15.656 --> 00:10:17.986
+Step two, find the mean and S D.
+
+213
+00:10:17.986 --> 00:10:22.356
+For a Binomial, mean n p and variance n p times one minus p.
+
+214
+00:10:22.956 --> 00:10:28.043
+Step three, if the question says more than, flip to at most using one minus.
+
+215
+00:10:28.043 --> 00:10:32.327
+Step four, standardize, subtract the mean and divide by the S D.
+
+216
+00:10:32.327 --> 00:10:34.536
+Step five, read Phi in the table.
+
+217
+00:10:35.136 --> 00:10:36.448
+One common mistake.
+
+218
+00:10:36.448 --> 00:10:41.006
+Dividing by the variance, eighty seven point six, instead of the S
+
+219
+00:10:41.006 --> 00:10:42.663
+D, nine point three six.
+
+220
+00:10:42.663 --> 00:10:45.632
+Also, do not add or subtract one half here.
+
+221
+00:10:46.232 --> 00:10:46.870
+You did it.
+
+222
+00:10:46.870 --> 00:10:47.682
+Take a breath.
+
+223
+00:10:47.682 --> 00:10:50.349
+The same steps work for any problem like this.
+

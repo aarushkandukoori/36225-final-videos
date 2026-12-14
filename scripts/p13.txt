@@ -1,118 +1,415 @@
 TITLE: Problem 13 - a 5-state chain: traps, cycles and the long run
 ## Intro
-SAY: Problem thirteen. A chain hops between five states, one hop per step. We have to sort the states, find some long run chances, and decide if one limit even exists.
-+ Markov chain on $S = \{1,2,3,4,5\}$
-+MATRIX label=$P =$ | rows=1,2,3,4,5 | cols=1,2,3,4,5 | \frac{1}{3} ; \frac{2}{3} ; 0 ; 0 ; 0 // 1 ; 0 ; 0 ; 0 ; 0 // 0 ; 0 ; 0 ; 1 ; 0 // 0 ; 0 ; 1 ; 0 ; 0 // \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5}
-SAY: Row is where you are now. Column is where you hop next. Each row adds up to one. The big idea for the whole problem is this. Turn the matrix into arrows, and every question gets easier.
+SAY: Okay. This is problem thirteen. We will go very slowly, one tiny step at a time. I will explain every word before we use it, so you do not need to remember anything from class.
++ Problem 13
++ A chain that hops between 5 states
 ---
 CLEAR
-SAY: An arrow from i to j means the chance p i j is bigger than zero. Let's list the arrows, row by row.
-+ From 1: $1 \to 1$ and $1 \to 2$
-+ From 2: $2 \to 1$
-+ From 3: $3 \to 4$
-+ From 4: $4 \to 3$
-SAY: And from state 5, there is an arrow to every state, including itself, each with chance one fifth.
-+ From 5: $5 \to 1,2,3,4,5$
+SAY: First, what is this problem about? Picture a frog on lily pads. Every second it hops to a pad, and which pad it lands on is decided by chance. That is all a Markov chain is.
++ Frog on lily pads
++ Every second - one hop
++ Where it lands - decided by chance
+---
+CLEAR
+SAY: The pads are called states. Here we have five pads, named one, two, three, four and five. Capital X sub zero is where the frog starts. Capital X sub one is where it is after one hop. Capital X sub n is where it is after n hops.
++ States: $S = \{1,2,3,4,5\}$
++ $X_0$ = where it starts
++ $X_1$ = where it is after 1 hop
++ $X_n$ = where it is after $n$ hops
+---
+CLEAR
+SAY: How do we write down the chances? In a table called the transition matrix, capital P. Here is a tiny example with just two pads. Row means where you are now. Column means where you hop next.
++MATRIX label=$P =$ | rows=1,2 | cols=1,2 | 0.7 ; 0.3 // 0.4 ; 0.6
+SAY: Look at row one. From pad one, the chance to hop to pad one again is zero point seven, and the chance to hop to pad two is zero point three. We write that as p sub one two equals zero point three. The small p, with row number first and column number second, is the chance to hop from the row to the column.
++ $p_{12} = 0.3$ - from 1 to 2
++ $p_{11} = 0.7$ - from 1 to 1
+SAY: A row lists every place the next hop can go. So each row must add up to one hundred percent, which is one. Check row one. Zero point seven plus zero point three is one.
++ Row 1: $0.7 + 0.3 = 1$
++ Every row adds to 1
+---
+CLEAR
+SAY: Now the real matrix for our problem. It is five by five. Row one says, from state one, stay at one with chance one third, go to two with chance two thirds. Take a moment to look at it. We will read it row by row in a minute.
++MATRIX label=$P =$ | rows=1,2,3,4,5 | cols=1,2,3,4,5 | \frac{1}{3} ; \frac{2}{3} ; 0 ; 0 ; 0 // 1 ; 0 ; 0 ; 0 ; 0 // 0 ; 0 ; 0 ; 1 ; 0 // 0 ; 0 ; 1 ; 0 ; 0 // \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5}
+---
+CLEAR
+SAY: First, a safety check. Every row must add to one. Row one is one third plus two thirds, which is three thirds, which is one. Row two is just one. Row three is one, and row four is one.
++ Row 1: $\frac{1}{3} + \frac{2}{3} = \frac{3}{3} = 1$
++ Row 2: $1 + 0 + 0 + 0 + 0 = 1$
++ Row 3: $0 + 0 + 0 + 1 + 0 = 1$
++ Row 4: $0 + 0 + 1 + 0 + 0 = 1$
+SAY: Row five is five copies of one fifth. Five fifths is one. All five rows pass.
++ Row 5: $\frac{1}{5} + \frac{1}{5} + \frac{1}{5} + \frac{1}{5} + \frac{1}{5} = \frac{5}{5} = 1$
+---
+CLEAR
+SAY: What does the question ask? Part A, sort the states into traps and non-traps, and say if a group goes around in a cycle. Part B, start at one, and find where the frog is in the very long run. Part C, start at three, and ask if a long run chance even exists. Part D, start at five, and find the chance it ever gets into the set one and two, and a long run chance.
++ (a) Sort the states, find cycles
++ (b) Start at 1 - long run chances
++ (c) Start at 3 - does a limit exist?
++ (d) Start at 5 - chance to reach $\{1,2\}$, long run
+SAY: The big idea for the whole problem is this. Turn the matrix into arrows, and every question gets easier. So that is our first job.
++ Big idea - turn the matrix into arrows
+## Arrows
+CLEAR
+SAY: An arrow from state i to state j means the chance p sub i j is bigger than zero. In words, it means the frog can hop from i to j. If the chance is zero, there is no arrow. Let's do it for each row.
++ Arrow $i \to j$ means $p_{ij} > 0$
++ $p_{ij} = 0$ means no arrow
+---
+CLEAR
+SAY: Row one has p sub one one equal to one third, and p sub one two equal to two thirds. Both are bigger than zero, so two arrows. From one the frog can stay at one, or go to two. The other entries are zero, so no more arrows.
++ Row 1: $p_{11} = \frac{1}{3}$, $p_{12} = \frac{2}{3}$
++ $1 \to 1$
++ $1 \to 2$
+SAY: Row two has p sub two one equal to one. So from two, the frog always goes to one. One arrow.
++ Row 2: $p_{21} = 1$
++ $2 \to 1$
+---
+CLEAR
+SAY: Row three has p sub three four equal to one. From three the frog always goes to four. Row four has p sub four three equal to one. From four the frog always goes back to three.
++ Row 3: $p_{34} = 1$, so $3 \to 4$
++ Row 4: $p_{43} = 1$, so $4 \to 3$
+SAY: Row five has one fifth in every spot. So from five there is an arrow to every state, including five itself. Each hop has chance one fifth.
++ Row 5: every $p_{5j} = \frac{1}{5}$
++ $5 \to 1,\ 5 \to 2,\ 5 \to 3,\ 5 \to 4,\ 5 \to 5$
+---
+CLEAR
+SAY: Here is the whole picture in one place. Ones and twos point at each other, with a loop at one. Three and four point at each other. And five points at everybody. Keep these arrows in view. We use them for every part.
++ $1 \to 1,\ 1 \to 2,\ 2 \to 1$
++ $3 \to 4,\ 4 \to 3$
++ $5 \to 1,2,3,4,5$
 ## Part (a)
 CLEAR
-SAY: Part a. Sort the states into recurrent and transient. On your cheat sheet, under Markov chains, there is a come back rule. A state i is recurrent if everything you can reach from i can get back to i.
-+ $A(i)$ = states reachable from $i$
+SAY: Part A. Sort the states into two piles, recurrent and transient, and say if each recurrent group is periodic. Let me explain those words one at a time.
++ Pile 1 - recurrent ("always come back")
++ Pile 2 - transient ("may not come back")
+SAY: First word, reachable. State j is reachable from state i if you can follow arrows from i to j, maybe through several states. Tiny example. Say the arrows are one to two, and two to three. Then from one you can reach two, and then three.
++ Tiny example: $1 \to 2$ and $2 \to 3$
++ From 1 you can reach 2, then 3
+SAY: The set of all states reachable from i gets a name, capital A of i. In our tiny example, A of one contains two and three.
++ $A(i)$ = set of states reachable from $i$
++ Tiny example: $A(1)$ contains 2 and 3
+---
+CLEAR
+SAY: Second, two small symbols. This symbol means is in. So j in A of i reads, j is in the set A of i. The crossed out version means is not in. And the double arrow means then.
++ $j \in A(i)$ - "j is in $A(i)$"
++ $i \notin A(j)$ - "i is not in $A(j)$"
++ $\Rightarrow$ - "then"
+SAY: Now the idea of recurrent. Think of the frog. A pad is recurrent if the frog always gets back to it. When would a frog not get back? If it can reach a place that has no way back. Like sliding down a one way slide.
++ Recurrent - always can come back
++ Transient - can reach a place with no way back
+SAY: This is the come back rule on your cheat sheet, under Markov chains. State i is recurrent if everything reachable from i can get back to i. If this fails, state i is transient.
 + $i$ recurrent if $j \in A(i) \Rightarrow i \in A(j)$
-SAY: Start with state 1. From 1 you can go to 1 or 2. From 2 you only go back to 1. So you can only ever be at 1 or 2.
++ Otherwise $i$ is transient
+---
+CLEAR
+SAY: Let's use the rule on state one. Step one, find A of one. From one the arrows go to one and to two. From two the only arrow goes back to one. So from one, the frog is only ever at one or two.
++ $1 \to 1$, $1 \to 2$, $2 \to 1$
 + $A(1) = \{1,2\}$
-SAY: Now check that both of those can get back to 1. State 1 gets to itself, and state 2 goes straight to 1. So state 1 is recurrent.
-+ $1 \to 1$, $2 \to 1$ so 1 is recurrent
-SAY: Same for state 2. From 2 you go to 1, then 1 can go to 2. So A of 2 is also one and two, and both lead back to 2. State 2 is recurrent too.
-+ $A(2) = \{1,2\}$, and $1 \to 2$, $2 \to 1 \to 2$
+SAY: Step two, check that each state in A of one can get back to one. State one reaches one by its own loop. State two reaches one by the arrow two to one. Both get back, so state one is recurrent.
++ $j = 1$: $1 \to 1$, so $1 \in A(1)$
++ $j = 2$: $2 \to 1$, so $1 \in A(2)$
++ So 1 is recurrent
+---
+CLEAR
+SAY: Now state two. Find A of two. From two the frog goes to one. From one it can go on to two. So A of two is the set one and two.
++ $2 \to 1$, and $2 \to 1 \to 2$
++ $A(2) = \{1,2\}$
+SAY: Check that each state in A of two can get back to two. State one gets to two by the arrow one to two. State two gets to two by going to one and then back to two. Both get back, so state two is recurrent.
++ $j = 1$: $1 \to 2$, so $2 \in A(1)$
++ $j = 2$: $2 \to 1 \to 2$, so $2 \in A(2)$
 + So 2 is recurrent
-SAY: States that reach each other form a recurrent class. So one and two is a recurrent class. Is it periodic? State 1 has a self loop, p one one is one third. One self loop is enough to make it aperiodic.
-+ Class $\{1,2\}$, and $p_{11} = \dfrac{1}{3} > 0$
+---
+CLEAR
+SAY: Next word, recurrent class. A recurrent class is a group of recurrent states that can all reach each other, and the frog never leaves the group. On your cheat sheet, under Markov chains, for a recurrent state i, the set A of i is a recurrent class. So one and two form a recurrent class.
++ Recurrent class - states that reach each other
++ The chain never leaves it
++ $A(1) = \{1,2\}$ is a recurrent class
+---
+CLEAR
+SAY: Now the word periodic. A class is periodic if the frog goes around a fixed cycle. For example, if it goes three, four, three, four forever, it is in a cycle with two groups, so the period is two. Aperiodic means no such cycle.
++ Periodic - fixed cycle of $d$ groups
++ Example: $3, 4, 3, 4, \dots$ has $d = 2$
++ Aperiodic - no such cycle
+SAY: There is a shortcut, from your cheat sheet under Markov chains. If any state in the class has an arrow to itself, called a self loop, then the class is aperiodic. A self loop means p sub i i is bigger than zero.
++ Self-loop: $i \to i$, so $p_{ii} > 0$
++ One self-loop in the class $\Rightarrow$ aperiodic
+---
+CLEAR
+SAY: Check our class one and two. State one has a self loop, because p sub one one is one third, which is bigger than zero. So the class one and two is aperiodic.
++ $p_{11} = \frac{1}{3} > 0$
 + So $\{1,2\}$ is aperiodic
+SAY: So what did we just do for states one and two? Three moves. Find A of the state. Check everything in it gets back. Then look for a self loop. Now we repeat that for three and four.
++ Recap: find $A(i)$, check they come back, look for a loop
 ---
 CLEAR
-SAY: Now states 3 and 4. From 3 the only arrow goes to 4, and from 4 the only arrow goes back to 3. So A of 3 and A of 4 are both three and four, and each leads back to the other.
-+ $3 \to 4$ and $4 \to 3$
-+ $A(3) = A(4) = \{3,4\}$
-+ So 3 and 4 are recurrent: class $\{3,4\}$
-SAY: Is it periodic? There is no self loop, p three three and p four four are both zero. And the chain is forced. It goes three, four, three, four, forever. The groups are the single state 3 and the single state 4, visited in a cycle. So the period is two.
+SAY: State three. From three the only arrow goes to four, and from four the only arrow goes back to three. So A of three is the set three and four.
++ $3 \to 4$, and $3 \to 4 \to 3$
++ $A(3) = \{3,4\}$
+SAY: Check state three. State three gets to three by going to four and back. State four gets to three by the arrow four to three. Both get back, so three is recurrent.
++ $j = 3$: $3 \to 4 \to 3$, so $3 \in A(3)$
++ $j = 4$: $4 \to 3$, so $3 \in A(4)$
++ So 3 is recurrent
+---
+CLEAR
+SAY: State four, the same way. From four, the frog goes to three, and from three it goes back to four. So A of four is also the set three and four.
++ $4 \to 3$, and $4 \to 3 \to 4$
++ $A(4) = \{3,4\}$
+SAY: Check state four. State three gets to four by the arrow three to four. State four gets to four by going to three and back. Both get back, so four is recurrent.
++ $j = 3$: $3 \to 4$, so $4 \in A(3)$
++ $j = 4$: $4 \to 3 \to 4$, so $4 \in A(4)$
++ So 4 is recurrent
+---
+CLEAR
+SAY: Three and four reach each other and never leave, so they are a recurrent class. Now, is it periodic? Look for a self loop. p sub three three is zero, and p sub four four is zero. There is none, so the shortcut does not help.
++ $\{3,4\}$ is a recurrent class
 + $p_{33} = 0$, $p_{44} = 0$
++ No self-loop - shortcut does not help
+SAY: So we follow the frog. Every hop is forced, chance one. From three it must go to four, then back to three. It goes three, four, three, four, forever.
 + Path: $3, 4, 3, 4, 3, \dots$
-+ $\{3,4\}$ is periodic, period $d = 2$
 ---
 CLEAR
-SAY: Last, state 5. It has an arrow to state 1. But from 1 you only reach 1 and 2, so you can never get back to 5.
+SAY: The frog goes around a cycle of two groups. The first group is just the state three, and the second group is just the state four. Two groups visited in order, so the period is two.
++ Groups: $\{3\}$ and $\{4\}$, in a fixed cycle
++ $\{3,4\}$ is periodic, period $d = 2$
++ Recap: no loop, so follow the path
+---
+CLEAR
+SAY: Last, state five. Row five has p sub five one equal to one fifth, bigger than zero. So there is an arrow from five to one. That means one is reachable from five.
++ $p_{51} = \frac{1}{5} > 0$
 + $5 \to 1$, so $1 \in A(5)$
-+ But $A(1) = \{1,2\}$, so $5 \notin A(1)$
-+ The come back rule fails, so 5 is transient
+SAY: Now, can the frog get back to five from one? From one it only ever reaches one and two. We found that A of one is one and two. Five is not in there. So once the frog is at one, it can never return to five.
++ $A(1) = \{1,2\}$
++ So $5 \notin A(1)$
+---
+CLEAR
+SAY: Put it into the come back rule. State one is reachable from five, but five is not reachable from one. The rule fails. So state five is transient. In the long run the frog leaves five for good.
++ $1 \in A(5)$ but $5 \notin A(1)$
++ The come-back rule fails
++ So 5 is transient
 +ANS Recurrent: $\{1,2\}$ aperiodic, $\{3,4\}$ period 2. Transient: 5.
+SAY: So what did we just do in part A? Three moves. One, list where each state can go. Two, test the come back rule to find recurrent and transient. Three, for each recurrent class, look for a self loop, and if none, follow the path to find the period.
++ Recap: 1) arrows  2) come-back rule  3) self-loop or path
 ## Part (b)
 CLEAR
-SAY: Part b. Start at state 1. We want the long run chance of being at 1, and at 2. Since the chain starts inside the class one and two, it never leaves. So states 3, 4 and 5 do not matter. We keep only rows and columns one and two.
-+ Start at 1, stays in $\{1,2\}$ forever
-+MATRIX label=$P_{small} =$ | rows=1,2 | cols=1,2 | \dfrac{1}{3} ; \dfrac{2}{3} // 1 ; 0
-SAY: On your cheat sheet, under Markov chains, there is the main result. If a chain is irreducible, meaning one class, and aperiodic, then the chance of being at j after many steps settles to pi j, no matter where you started.
-+ Irreducible + aperiodic $\Rightarrow$ $P(X_n = j) \to \pi_j$
-+ One class: yes. Aperiodic: $p_{11} > 0$, yes
-SAY: Both conditions hold, so the answers are pi one and pi two. We find them from the balance equations. Pi j equals the sum over r of pi r times p r j. For state 2, the only ways in are from 1, with chance two thirds, and from 2, with chance zero.
-+ $\pi_2 = \pi_1 \cdot \dfrac{2}{3} + \pi_2 \cdot 0$
-+ $\pi_2 = \dfrac{2}{3}\pi_1$
-SAY: The equation for state 1 gives the same thing, so we need the second rule. The pi's add up to one.
+SAY: Part B. The frog starts at state one. We want the long run chance of being at one, and the long run chance of being at two. First, what does long run chance mean?
++ Start at 1
++ Find $\lim P(X_n = 1)$ and $\lim P(X_n = 2)$
+SAY: The word limit means the number a list settles to. For example, the list one, one half, one third, one quarter, and so on, gets closer and closer to zero. So its limit is zero. In symbols, the limit as n goes to infinity.
++ List: $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \dots$
++ Settles to 0, so the limit is 0
++ $\lim_{n\to\infty}$ - "as $n$ gets huge"
+---
+CLEAR
+SAY: The chain starts at one. Remember the class one and two never lets the frog out. From one and two the arrows only point to one or two. So the frog is in the set one and two at every time, with chance one. States three, four and five never matter here.
++ $P(X_n \in \{1,2\} \mid X_0 = 1) = 1$
++ The bar means "given" - start at 1
++ States 3, 4, 5 never matter
+SAY: So we can shrink the matrix. Keep only rows one and two, and columns one and two. This is the chain on the set one and two alone. Check the rows still add to one. One third plus two thirds is one, and one plus zero is one.
++MATRIX label=$P =$ | rows=1,2 | cols=1,2 | \frac{1}{3} ; \frac{2}{3} // 1 ; 0
++ $\frac{1}{3} + \frac{2}{3} = 1$ and $1 + 0 = 1$
+---
+CLEAR
+SAY: Now the main result. It is on your cheat sheet, under Markov chains. If a chain has just one recurrent class, that is called irreducible, and that class is aperiodic, then the chance of being at j after many hops settles to a number called pi sub j. And it does not matter where you started.
++ Irreducible (one class) + aperiodic
++ $\Rightarrow\ \lim_{n\to\infty} P(X_n = j) = \pi_j$
++ Same $\pi_j$ for every start
+SAY: Check the two conditions for our small chain. It is a single recurrent class, so irreducible. And it has a self loop, p sub one one is one third, so aperiodic. Both hold.
++ One class $\Rightarrow$ irreducible
++ $p_{11} = \frac{1}{3} > 0$ $\Rightarrow$ aperiodic
++ So the limits are $\pi_1$ and $\pi_2$
+---
+CLEAR
+SAY: What is pi? It is called the stationary distribution. It is the long run fraction of the time the frog spends in each state. If pi sub one is zero point six, the frog is at state one sixty percent of the time. Our job is to find pi sub one and pi sub two.
++ $\pi_j$ = long-run fraction of time at $j$
++ Example: $\pi_1 = 0.6$ means at 1 about 60 percent of the time
+SAY: To find pi we use two rules from the cheat sheet. Rule one, the balance equations. For each state j, pi sub j equals the sum over every state r of pi sub r times p sub r j. In words, the chance to be at j equals, add up over each place r you could have come from, the chance you were at r times the chance to hop from r to j.
++ Rule 1: $\pi_j = \sum_r \pi_r\, p_{rj}$
++ Rule 2: $\pi_1 + \pi_2 = 1$
+---
+CLEAR
+SAY: Write rule one for state one. The ways to arrive at one are from one, with chance p sub one one, and from two, with chance p sub two one.
++ $\pi_1 = \pi_1\, p_{11} + \pi_2\, p_{21}$
+SAY: Put in column one of the small matrix. p sub one one is one third, and p sub two one is one.
++ $\pi_1 = \pi_1 \cdot \frac{1}{3} + \pi_2 \cdot 1$
++ $\pi_1 = \frac{1}{3}\pi_1 + \pi_2$
+---
+CLEAR
+SAY: Now rule one for state two. The ways to arrive at two are from one, with chance p sub one two, and from two, with chance p sub two two.
++ $\pi_2 = \pi_1\, p_{12} + \pi_2\, p_{22}$
+SAY: Put in column two. p sub one two is two thirds, and p sub two two is zero. Anything times zero is zero.
++ $\pi_2 = \pi_1 \cdot \frac{2}{3} + \pi_2 \cdot 0$
++ $\pi_2 = \frac{2}{3}\pi_1$
+---
+CLEAR
+SAY: Back to the equation for state one. We want the pi sub one terms together. Take one third pi sub one away from both sides.
++ $\pi_1 = \frac{1}{3}\pi_1 + \pi_2$
++ $\pi_1 - \frac{1}{3}\pi_1 = \pi_2$
+SAY: Write pi sub one as three thirds pi sub one, so the bottoms match. Three thirds minus one third is two thirds.
++ $\frac{3}{3}\pi_1 - \frac{1}{3}\pi_1 = \frac{2}{3}\pi_1$
++ So $\frac{2}{3}\pi_1 = \pi_2$
+---
+CLEAR
+SAY: Look at that. It is the same equation we got for state two. So the two balance equations only give us one fact. We have two unknowns, so we need a second fact.
++ State 2: $\pi_2 = \frac{2}{3}\pi_1$
++ State 1: $\pi_2 = \frac{2}{3}\pi_1$
++ Same fact - need one more
+SAY: The second fact is rule two. The pi's add up to one, because the frog is somewhere. Put pi sub two equals two thirds pi sub one into it.
 + $\pi_1 + \pi_2 = 1$
-+ $\pi_1 + \dfrac{2}{3}\pi_1 = 1$
-+ $\dfrac{5}{3}\pi_1 = 1$
-SAY: Divide by five thirds, which means multiply by three fifths. So pi one is three fifths. Then pi two is two thirds times three fifths, which is six fifteenths, and that reduces to two fifths.
-+ $\pi_1 = \dfrac{3}{5}$
-+ $\pi_2 = \dfrac{2}{3} \times \dfrac{3}{5} = \dfrac{6}{15} = \dfrac{2}{5}$
-+ Check: $\dfrac{3}{5} + \dfrac{2}{5} = 1$
-+ANS $\lim P(X_n = 1) = \dfrac{3}{5}$, $\lim P(X_n = 2) = \dfrac{2}{5}$
++ $\pi_1 + \frac{2}{3}\pi_1 = 1$
+---
+CLEAR
+SAY: Add the pi sub one terms. Write pi sub one as three thirds pi sub one. Three thirds plus two thirds is five thirds.
++ $\frac{3}{3}\pi_1 + \frac{2}{3}\pi_1 = \frac{5}{3}\pi_1$
++ So $\frac{5}{3}\pi_1 = 1$
+SAY: To undo the five thirds, divide both sides by five thirds. Dividing by a fraction is the same as multiplying by its flip. The flip of five thirds is three fifths.
++ $\pi_1 = 1 \times \frac{3}{5} = \frac{3}{5}$
+---
+CLEAR
+SAY: Now pi sub two. Use pi sub two equals two thirds pi sub one. Multiply tops together, and bottoms together. Two times three is six, three times five is fifteen.
++ $\pi_2 = \frac{2}{3} \times \frac{3}{5}$
++ $= \frac{2 \times 3}{3 \times 5} = \frac{6}{15}$
+SAY: Reduce by dividing top and bottom by three. Six over fifteen becomes two over five.
++ $\frac{6}{15} = \frac{6 \div 3}{15 \div 3} = \frac{2}{5}$
+---
+CLEAR
+SAY: Check. Three fifths plus two fifths is five fifths, which is one. Good.
++ Check: $\frac{3}{5} + \frac{2}{5} = \frac{5}{5} = 1$
+SAY: By the main result, the limits are pi sub one and pi sub two. So starting from one, the long run chance of being at one is three fifths, and at two is two fifths.
++ $\lim P(X_n = 1 \mid X_0 = 1) = \pi_1 = \frac{3}{5}$
++ $\lim P(X_n = 2 \mid X_0 = 1) = \pi_2 = \frac{2}{5}$
++ANS $\frac{3}{5} = 0.6$ and $\frac{2}{5} = 0.4$
+SAY: So what did we just do in part B? Four moves. Keep only the class the chain is stuck in. Check it is one class and aperiodic. Write the balance equations plus the add to one rule. Solve for pi.
++ Recap: 1) keep the class  2) check conditions
++ 3) balance equations + sum to 1  4) solve
 ## Part (c)
 CLEAR
-SAY: Part c. Start at state 3. Does the limit of the chance of being at 3 exist? Let's just follow the chain. From 3 you go to 4 for sure, then back to 3 for sure, and so on.
-+ $X_0, X_1, X_2, \dots = 3, 4, 3, 4, 3, \dots$
-SAY: So the chain is at 3 exactly at even times. The chance is one when n is even, and zero when n is odd. The list goes one, zero, one, zero, forever.
+SAY: Part C. Now the frog starts at state three. Does the limit of the chance of being at three exist? Remember, a limit exists only if the list of chances settles to one number.
++ Start at 3
++ Does $\lim P(X_n = 3)$ exist?
+SAY: We can just follow the frog. Row three says p sub three four is one, so the first hop goes to four for sure. Row four says p sub four three is one, so the next hop goes back to three for sure.
++ $p_{34} = 1$, so $X_1 = 4$
++ $p_{43} = 1$, so $X_2 = 3$
+---
+CLEAR
+SAY: This repeats forever. Three, four, three, four, three, and so on. The path is certain, so every chance is either one or zero.
++ $X_0, X_1, X_2, X_3, \dots = 3, 4, 3, 4, 3, \dots$
+SAY: The frog is at three exactly at the even times, zero, two, four. At odd times it is at four. So the chance of being at three is one when n is even, and zero when n is odd.
 + $P(X_n = 3) = 1$ for $n$ even
 + $P(X_n = 3) = 0$ for $n$ odd
+---
+CLEAR
+SAY: Write the chances for n equals zero, one, two, three, four. It goes one, zero, one, zero, one, and so on.
 + List: $1, 0, 1, 0, 1, \dots$
-SAY: It never settles on one number, so there is no limit. This matches part a. The class has period two, so the main result does not apply.
+SAY: The list keeps jumping between one and zero. It never settles on a single number. So there is no limit. The limit does not exist.
++ Never settles - no limit
 +ANS No. The limit does not exist.
-+NOTE Periodic class means the chance flips back and forth, so no limit.
+---
+CLEAR
+SAY: This matches part A. The class three and four has period two. The main result needs an aperiodic class, so it does not apply here. That is exactly why the limit fails.
++ $\{3,4\}$ has period 2
++ Periodic class - main result does not apply
++NOTE A periodic class flips back and forth, so there is no limit.
+SAY: So what did we just do? Two moves. Follow the forced path. Then look at the list of chances and ask if it settles.
++ Recap: 1) follow the path  2) does the list settle?
 ## Part (d)
 CLEAR
-SAY: Part d. Start at state 5. First, the chance the chain ever gets into the set one and two. Call it a i, the chance of ever getting into one and two starting from i. We want a five.
-+ $a_i$ = P(ever enter $\{1,2\}$ from $i$)
-SAY: If we start at 1 or 2, we are already in, so those are one. The class three and four is never left, so from there we never get into one and two. Those are zero.
-+ $a_1 = 1$, $a_2 = 1$
-+ $a_3 = 0$, $a_4 = 0$
-SAY: For state 5 we use first step analysis. The first hop goes to j with chance p five j, and from j the chance is a j. Every p five j is one fifth.
-+ $a_5 = \dfrac{1}{5}a_1 + \dfrac{1}{5}a_2 + \dfrac{1}{5}a_3 + \dfrac{1}{5}a_4 + \dfrac{1}{5}a_5$
-+ $a_5 = \dfrac{1}{5} + \dfrac{1}{5} + 0 + 0 + \dfrac{1}{5}a_5$
-+ $a_5 = \dfrac{2}{5} + \dfrac{1}{5}a_5$
+SAY: Part D. The frog starts at state five. Two questions. First, the chance it ever gets into the set one and two. Second, the long run chance of being at one.
++ Start at 5
++ Q1: P(ever enters $\{1,2\}$)
++ Q2: $\lim P(X_n = 1)$
+SAY: Question one first. We name the unknowns. Little a sub i is the chance that, starting from i, the chain ever gets into the set one and two. We want a sub five.
++ $a_i$ = P(ever enters $\{1,2\}$ from $i$)
++ We want $a_5$
 ---
 CLEAR
-SAY: A five is on both sides, because state 5 can hop to itself. Move it over. Take one fifth a five from both sides, and five fifths minus one fifth leaves four fifths.
-+ $a_5 - \dfrac{1}{5}a_5 = \dfrac{2}{5}$
-+ $\dfrac{4}{5}a_5 = \dfrac{2}{5}$
-SAY: Multiply by five fourths. Two fifths times five fourths is ten over twenty, which is one half.
-+ $a_5 = \dfrac{2}{5} \times \dfrac{5}{4} = \dfrac{10}{20} = \dfrac{1}{2}$
-SAY: Quick check. When the chain finally leaves 5, it lands on 1, 2, 3 or 4, equally likely. Two of those four are in one and two. Two over four is one half. Good.
-+ Check: $\dfrac{2}{4} = \dfrac{1}{2}$
-+ANS P(ever enter $\{1,2\}$) $= a_5 = \dfrac{1}{2}$
+SAY: The cheat sheet has a rule for this, under Markov chains, called absorption probability. It is written for a target that is absorbing, meaning once the frog gets there, it never leaves. For the target, the chance is one. For other absorbing states, it is zero. For a transient state, we add up over where the first hop lands.
++ Target: $a_s = 1$
++ Other absorbing: $a_i = 0$
++ Transient: $a_i = \sum_j p_{ij}\, a_j$
+SAY: Our class one and two is never left, so we treat it as the target. Starting at one or two, we are already in. So a sub one is one, and a sub two is one.
++ $a_1 = 1$
++ $a_2 = 1$
 ---
 CLEAR
-SAY: Now the long run chance of being at 1, starting from 5. Split into two cases. Case one, the chain gets into one and two. That has chance one half. Case two, it never does, also one half.
-+ Case 1: enters $\{1,2\}$, chance $\dfrac{1}{2}$
-+ Case 2: never enters, chance $1 - \dfrac{1}{2} = \dfrac{1}{2}$
-SAY: In case one, the chain stays in one and two forever, so part b takes over. The long run chance of being at 1 is three fifths, no matter where it came in. In case two it is never at 1, so that chance is zero.
-+ Case 1: $P(X_n = 1) \to \dfrac{3}{5}$
+SAY: The class three and four is never left either, but it is not the target. Starting there, the frog is stuck in three and four, and never gets into one and two. So a sub three is zero, and a sub four is zero.
++ $a_3 = 0$
++ $a_4 = 0$
+SAY: Five is transient, so use the third rule. This idea is called first step analysis. The first hop goes to j with chance p sub five j. Then from j, the chance is a sub j. We multiply and add over all j.
++ $a_5 = \sum_j p_{5j}\, a_j$
++ $a_5 = p_{51}a_1 + p_{52}a_2 + p_{53}a_3 + p_{54}a_4 + p_{55}a_5$
+---
+CLEAR
+SAY: Every p sub five j is one fifth. Put that in.
++ $a_5 = \frac{1}{5}a_1 + \frac{1}{5}a_2 + \frac{1}{5}a_3 + \frac{1}{5}a_4 + \frac{1}{5}a_5$
+SAY: Now put in a sub one equals one, and a sub two equals one.
++ $a_5 = \frac{1}{5} \cdot 1 + \frac{1}{5} \cdot 1 + \frac{1}{5}a_3 + \frac{1}{5}a_4 + \frac{1}{5}a_5$
+---
+CLEAR
+SAY: Put in a sub three equals zero, and a sub four equals zero.
++ $a_5 = \frac{1}{5} \cdot 1 + \frac{1}{5} \cdot 1 + \frac{1}{5} \cdot 0 + \frac{1}{5} \cdot 0 + \frac{1}{5}a_5$
+SAY: Multiply out. One fifth times one is one fifth. One fifth times zero is zero.
++ $a_5 = \frac{1}{5} + \frac{1}{5} + 0 + 0 + \frac{1}{5}a_5$
+---
+CLEAR
+SAY: Add one fifth and one fifth. Same bottom, so add the tops. One plus one is two, so two fifths.
++ $\frac{1}{5} + \frac{1}{5} = \frac{2}{5}$
++ $a_5 = \frac{2}{5} + \frac{1}{5}a_5$
+SAY: Notice a sub five is on both sides. That is because the frog can hop from five to five. So move it to the left. Take one fifth a sub five away from both sides.
++ $a_5 - \frac{1}{5}a_5 = \frac{2}{5}$
+---
+CLEAR
+SAY: Combine the left side. Write a sub five as five fifths a sub five, so the bottoms match. Five fifths minus one fifth is four fifths.
++ $\frac{5}{5}a_5 - \frac{1}{5}a_5 = \frac{4}{5}a_5$
++ So $\frac{4}{5}a_5 = \frac{2}{5}$
+SAY: Divide both sides by four fifths, which is the same as multiplying by its flip, five fourths. Two times five is ten, five times four is twenty.
++ $a_5 = \frac{2}{5} \times \frac{5}{4} = \frac{2 \times 5}{5 \times 4} = \frac{10}{20}$
+---
+CLEAR
+SAY: Reduce by dividing top and bottom by ten. Ten over twenty is one half.
++ $a_5 = \frac{10}{20} = \frac{10 \div 10}{20 \div 10} = \frac{1}{2}$
+SAY: A quick sanity check. When the frog finally leaves five, it lands on one, two, three or four, each equally likely. Two of those four are in the set one and two. Two out of four is one half. It matches.
++ Check: $\frac{2}{4} = \frac{1}{2} = a_5$
++ANS P(ever enters $\{1,2\}$) $= a_5 = \frac{1}{2}$
+---
+CLEAR
+SAY: Question two. The long run chance of being at one, starting from five. We will split into two cases that cover everything. Case one, the frog gets into the set one and two. Case two, it never does.
++ Case 1 ($C_1$): gets into $\{1,2\}$
++ Case 2 ($C_2$): never does
+SAY: The chance of case one is a sub five, one half. Case two is the opposite of case one. On your cheat sheet, under Probability of events, the chance of the opposite is one minus the chance. So case two is one minus one half, which is one half.
++ $P(C_1) = a_5 = \frac{1}{2}$
++ $P(C_2) = 1 - \frac{1}{2} = \frac{1}{2}$
+---
+CLEAR
+SAY: In case one, the frog stays in one and two forever, so part B takes over. The long run chance of being at one is three fifths, pi sub one. And it does not matter whether it came in at one or at two, because the main result gives the same limit from every start.
++ Case 1: $P(X_n = 1) \to \pi_1 = \frac{3}{5}$
+SAY: In case two the frog is never in the set one and two. So it is never at one. That chance is zero for every n.
 + Case 2: $P(X_n = 1) = 0$
-SAY: Combine with the law of total probability, from your cheat sheet. Chance in case one times three fifths, plus chance of case two times zero. That is three tenths.
-+ $\lim P(X_n = 1) = \dfrac{3}{5} \cdot \dfrac{1}{2} + 0 \cdot \dfrac{1}{2}$
-+ANS $\lim P(X_n = 1 \mid X_0 = 5) = \dfrac{3}{10}$
+---
+CLEAR
+SAY: Now combine the two cases. This is the law of total probability, LoTP, on your cheat sheet under Probability of events. Chance of the event equals, add up over the cases, the chance of the event in that case times the chance of the case.
++ $P(X_n = 1) = P(X_n=1 \mid C_1)\, P(C_1)$
++ $\ \ + P(X_n=1 \mid C_2)\, P(C_2)$
+SAY: Let n go to infinity. In case one, the chance goes to three fifths. In case two it is zero. Both cases have chance one half.
++ $\lim P(X_n = 1) = \frac{3}{5} \cdot \frac{1}{2} + 0 \cdot \frac{1}{2}$
+---
+CLEAR
+SAY: Multiply tops times tops and bottoms times bottoms. Three times one is three, five times two is ten. Zero times one half is zero. Add them. Three tenths plus zero is three tenths.
++ $\frac{3}{5} \cdot \frac{1}{2} = \frac{3 \times 1}{5 \times 2} = \frac{3}{10}$
++ $0 \cdot \frac{1}{2} = 0$
++ $\frac{3}{10} + 0 = \frac{3}{10}$
++ANS $\lim P(X_n = 1 \mid X_0 = 5) = \frac{3}{10} = 0.3$
+SAY: So what did we just do in part D? Three moves. Chance to enter the class, using first step analysis. Then split into case one and case two. Then add case chance times long run answer. Case one gives pi, case two gives zero.
++ Recap: 1) $a_5$ by first step  2) split cases  3) chance $\times$ answer, add
 ## How to spot it
 CLEAR
-SAY: How to spot this on the exam. Any time you get a matrix and words like recurrent, transient, period, or limit, draw the arrows first. Find the classes. Then a limit from inside one aperiodic class is the stationary distribution, and a limit from a transient state is the chance of getting into each class times that class's answer.
-+ Matrix + "classes" or "limit": draw arrows first
-+ Aperiodic class: limit = $\pi$
-+ From transient: P(enter class) $\times$ $\pi$
-SAY: One common mistake. Do not say the limit exists for the periodic class. If the chain just alternates, the limit does not exist.
-+NOTE Periodic class (like 3, 4, 3, 4) has no limit!
+SAY: How to spot this on the exam. You get a transition matrix, and the words recurrent, transient, period, or limit. Here is the recipe.
++ 1) Turn the matrix into arrows
++ 2) Find $A(i)$, sort recurrent / transient
++ 3) Self-loop = aperiodic; else follow the cycle
+SAY: Then the long run answers. From inside one aperiodic class, the limit is pi, found from the balance equations plus add to one. From a transient state, it is the chance of entering each class, times that class's answer.
++ 4) Limit inside an aperiodic class = $\pi_j$
++ 5) From transient: P(enter class) $\times$ answer
+---
+CLEAR
+SAY: One common mistake. Do not say a limit exists for a periodic class. If the chain just alternates, like three, four, three, four, the chance flips between one and zero, and the limit does not exist.
++ Periodic class $3,4,3,4,\dots$ - no limit!
++NOTE Periodic class means the chance flips, so there is no limit.

@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 W, H, DPI = 12.8, 7.2, 100           # 1280x720
-BG = "#16181d"; OLD = "#d9d9d9"; NEW = "#ffd84d"; ANS = "#7ee08a"; TITLE = "#7cc7ff"; NOTE = "#ff9f7a"
+BG = "#ffffff"; OLD = "#222222"; NEW = "#1f5fbf"; ANS = "#1b7f3b"; TITLE = "#0b3d91"; NOTE = "#c2410c"
 FS = 22; LINE_H = 0.085              # font size, line height (fraction of figure)
 TOP = 0.86; BOTTOM = 0.04
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -84,7 +84,7 @@ def render(script, frames_dir):
         fig.text(0.05, 0.935, script["title"], color=TITLE, fontsize=20, va="center", weight="bold")
         if sc.get("part"):
             fig.text(0.95, 0.935, sc["part"], color=TITLE, fontsize=18, va="center", ha="right")
-        fig.add_artist(plt.Line2D([0.05, 0.95], [0.895, 0.895], color="#3a3f4a", lw=1.5))
+        fig.add_artist(plt.Line2D([0.05, 0.95], [0.895, 0.895], color="#c8c8c8", lw=1.5))
         y = TOP
         for i in range(first, len(board)):
             y -= draw_item(fig, board[i], y, NEW if i >= start else OLD) + 0.004
@@ -121,7 +121,7 @@ def parse(txt):
     +MATRIX label=$P =$ | rows=O,I | cols=O,I | 0 ; 1 // 1/2 ; 1/2   (cells ; rows //)
     """
     script = {"title": "", "scenes": []}
-    cur = None; part = None
+    cur = None; part = None; pending_clear = False
     def new():
         nonlocal cur
         cur = {"say": "", "add": [], "part": part}
@@ -139,10 +139,15 @@ def parse(txt):
         if cur is None:
             new()
         if line.strip() == "CLEAR":
-            cur["clear"] = True
+            if cur["add"]:
+                pending_clear = True      # scene already has lines: wipe at the start of the NEXT scene
+            else:
+                cur["clear"] = True
         elif line.startswith("SAY:"):
             if cur["say"]:
                 new()
+            if pending_clear:
+                cur["clear"] = True; pending_clear = False
             cur["say"] = line[4:].strip()
         elif line.startswith((" ", "\t")) and cur["say"] and not line.lstrip().startswith("+"):
             cur["say"] += " " + line.strip()
@@ -200,11 +205,39 @@ def main():
                         "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "2",
                         "-c:a", "aac", "-b:a", "96k", "-ar", "44100", seg], check=True)
         segs.append(seg)
+    # captions: split each scene's words into short pieces, timed by length
+    import re
+    def ts(t):
+        h, r = divmod(t, 3600); m, sec = divmod(r, 60)
+        return f"{int(h):02d}:{int(m):02d}:{sec:06.3f}"
+    cues = []; t0 = 0.0
+    for k, sc in enumerate(script["scenes"]):
+        segd = duration(segs[k]); speak = max(segd - 0.6, 0.5)
+        parts = [x.strip() for x in re.split(r"(?<=[.!?])\s+", sc["say"]) if x.strip()]
+        pieces = []
+        for ptxt in parts:
+            words = ptxt.split()
+            while len(words) > 16:
+                cut = 12
+                pieces.append(" ".join(words[:cut])); words = words[cut:]
+            pieces.append(" ".join(words))
+        total = sum(len(x) for x in pieces) or 1
+        t = t0
+        for x in pieces:
+            d = speak * len(x) / total
+            cues.append((t, t + d, x)); t += d
+        t0 += segd
+    vtt = os.path.join(ROOT, "out", f"{name}.vtt")
+    with open(vtt, "w") as fh:
+        fh.write("WEBVTT\n\n")
+        for i, (a, b, x) in enumerate(cues):
+            fh.write(f"{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n\n")
     lst = os.path.join(work, "list.txt")
     open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
     out = os.path.join(ROOT, "out", f"{name}.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
-                    "-movflags", "+faststart", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", vtt,
+                    "-map", "0", "-map", "1", "-c", "copy", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
+                    "-disposition:s:0", "default", "-movflags", "+faststart", out], check=True)
     shutil.rmtree(work)
     print(f"DONE {out} {duration(out)/60:.1f} min")
 

@@ -1,0 +1,1554 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.184
+Hi.
+
+2
+00:00:00.184 --> 00:00:03.368
+We are going to do problem four together, from zero.
+
+3
+00:00:03.368 --> 00:00:05.267
+No worries if you missed class.
+
+4
+00:00:05.267 --> 00:00:07.900
+I will explain every word before we use it.
+
+5
+00:00:08.500 --> 00:00:10.643
+Here is a tiny real life picture.
+
+6
+00:00:10.643 --> 00:00:14.151
+Two friends each pick a card from a deck that only has
+
+7
+00:00:14.151 --> 00:00:16.099
+the numbers zero, one and two.
+
+8
+00:00:16.099 --> 00:00:20.386
+Call the first friend's number X and the second friend's number Y.
+
+9
+00:00:20.386 --> 00:00:24.282
+Not every pair is equally likely, and the problem gives us a
+
+10
+00:00:24.282 --> 00:00:27.400
+table that says exactly how likely each pair is.
+
+11
+00:00:28.000 --> 00:00:29.229
+Here is the table.
+
+12
+00:00:29.229 --> 00:00:30.937
+Each row is a value of X.
+
+13
+00:00:30.937 --> 00:00:32.849
+Each column is a value of Y.
+
+14
+00:00:32.849 --> 00:00:36.400
+The number in a cell is the chance that both happen.
+
+15
+00:00:37.000 --> 00:00:41.937
+For example, look at the row X equals zero and the column Y equals one.
+
+16
+00:00:41.937 --> 00:00:43.606
+The cell says one sixth.
+
+17
+00:00:43.606 --> 00:00:47.083
+That means the chance that X is zero and Y is one,
+
+18
+00:00:47.083 --> 00:00:49.030
+both together, is one sixth.
+
+19
+00:00:49.630 --> 00:00:54.448
+We write that chance with a small p and two little letters, X comma Y.
+
+20
+00:00:54.448 --> 00:00:55.825
+The comma means and.
+
+21
+00:00:55.825 --> 00:01:00.918
+This is called the joint p m f, short for joint probability mass function.
+
+22
+00:01:00.918 --> 00:01:02.639
+Joint means for the pair.
+
+23
+00:01:02.639 --> 00:01:05.530
+P m f just means the chance of each value.
+
+24
+00:01:06.130 --> 00:01:09.453
+So the cell in row zero, column one is p of zero
+
+25
+00:01:09.453 --> 00:01:11.530
+comma one, which is one sixth.
+
+26
+00:01:12.130 --> 00:01:12.947
+Another one.
+
+27
+00:01:12.947 --> 00:01:15.671
+The cell in row one, column one is zero.
+
+28
+00:01:15.671 --> 00:01:20.030
+That means X equals one and Y equals one never happens together.
+
+29
+00:01:20.630 --> 00:01:22.228
+Now the three questions.
+
+30
+00:01:22.228 --> 00:01:25.822
+Part A: find the marginal chances of X and of Y, which
+
+31
+00:01:25.822 --> 00:01:28.285
+means the chances for each one alone.
+
+32
+00:01:28.285 --> 00:01:31.014
+Then say whether X and Y are independent.
+
+33
+00:01:31.014 --> 00:01:35.807
+Part B: find the chances for Y given that X equals one, and its average.
+
+34
+00:01:35.807 --> 00:01:39.002
+Part C: find the covariance and the correlation.
+
+35
+00:01:39.002 --> 00:01:42.530
+I will explain each of those words when we get there.
+
+36
+00:01:43.130 --> 00:01:46.548
+The big idea is that everything comes from the table.
+
+37
+00:01:46.548 --> 00:01:50.030
+We add along rows or columns, and sometimes we divide.
+
+38
+00:01:50.630 --> 00:01:51.156
+Part A.
+
+39
+00:01:51.156 --> 00:01:51.832
+The plan.
+
+40
+00:01:51.832 --> 00:01:54.538
+One, find the marginal chances of X.
+
+41
+00:01:54.538 --> 00:01:57.243
+Two, find the marginal chances of Y.
+
+42
+00:01:57.243 --> 00:02:00.550
+Three, test whether X and Y are independent.
+
+43
+00:02:01.150 --> 00:02:03.272
+First, what does marginal mean?
+
+44
+00:02:03.272 --> 00:02:06.899
+It means the chances of X alone, no matter what Y is.
+
+45
+00:02:06.899 --> 00:02:11.279
+Example: what is the chance that X equals zero, whatever Y does?
+
+46
+00:02:11.279 --> 00:02:15.179
+X equals zero can happen in three ways: with Y zero, with
+
+47
+00:02:15.179 --> 00:02:16.617
+Y one, or with Y two.
+
+48
+00:02:16.617 --> 00:02:18.259
+Add those three chances.
+
+49
+00:02:18.859 --> 00:02:23.677
+On your cheat sheet, under Multiple random variables, this is the rule.
+
+50
+00:02:23.677 --> 00:02:27.002
+The marginal of X at little x is the sum over all
+
+51
+00:02:27.002 --> 00:02:28.495
+y of the joint chance.
+
+52
+00:02:28.495 --> 00:02:31.142
+The big sigma symbol just means add up.
+
+53
+00:02:31.142 --> 00:02:33.856
+Here it means add over every value of y.
+
+54
+00:02:34.456 --> 00:02:38.119
+Y can only be zero, one or two, so there are three terms.
+
+55
+00:02:38.119 --> 00:02:41.846
+They are exactly the three cells in the row of X equals x.
+
+56
+00:02:41.846 --> 00:02:43.067
+Why does this work?
+
+57
+00:02:43.067 --> 00:02:46.472
+These are all the ways X equals x can happen, and the
+
+58
+00:02:46.472 --> 00:02:48.529
+chances of separate ways add up.
+
+59
+00:02:48.529 --> 00:02:51.356
+That is called the law of total probability.
+
+60
+00:02:51.956 --> 00:02:53.238
+Row X equals zero.
+
+61
+00:02:53.238 --> 00:02:57.652
+Put in x equals zero, and read the three cells from the table.
+
+62
+00:02:57.652 --> 00:03:00.856
+The cells are one sixth, one sixth, and zero.
+
+63
+00:03:01.456 --> 00:03:02.027
+Now add.
+
+64
+00:03:02.027 --> 00:03:04.953
+To add fractions, the bottoms must match.
+
+65
+00:03:04.953 --> 00:03:08.949
+Write zero as zero sixths, so all three have bottom six.
+
+66
+00:03:08.949 --> 00:03:12.446
+Then add the tops: one plus one plus zero is two.
+
+67
+00:03:12.446 --> 00:03:13.445
+So two sixths.
+
+68
+00:03:14.045 --> 00:03:14.714
+Simplify.
+
+69
+00:03:14.714 --> 00:03:17.464
+Divide the top and the bottom by two.
+
+70
+00:03:17.464 --> 00:03:19.397
+Two divided by two is one.
+
+71
+00:03:19.397 --> 00:03:21.479
+Six divided by two is three.
+
+72
+00:03:21.479 --> 00:03:22.445
+So one third.
+
+73
+00:03:23.045 --> 00:03:24.294
+Row X equals one.
+
+74
+00:03:24.294 --> 00:03:27.602
+Its cells are one sixth, zero, and one sixth.
+
+75
+00:03:27.602 --> 00:03:30.909
+Add the tops, one plus zero plus one, is two.
+
+76
+00:03:30.909 --> 00:03:33.114
+Two sixths is one third again.
+
+77
+00:03:33.714 --> 00:03:34.979
+Row X equals two.
+
+78
+00:03:34.979 --> 00:03:38.329
+Its cells are zero, one sixth, and one sixth.
+
+79
+00:03:38.329 --> 00:03:40.562
+Zero plus one plus one is two.
+
+80
+00:03:40.562 --> 00:03:43.614
+Two sixths, which is one third once more.
+
+81
+00:03:44.214 --> 00:03:47.076
+So every value of X has chance one third.
+
+82
+00:03:47.076 --> 00:03:50.356
+We write the p m f with its range, the values X
+
+83
+00:03:50.356 --> 00:03:53.009
+can take, which are zero, one and two.
+
+84
+00:03:53.009 --> 00:03:54.614
+Zero for anything else.
+
+85
+00:03:55.214 --> 00:03:58.114
+The little symbol that looks like an E means is one of.
+
+86
+00:03:58.714 --> 00:03:59.097
+Check.
+
+87
+00:03:59.097 --> 00:04:02.541
+All the chances of a random number must add up to one.
+
+88
+00:04:02.541 --> 00:04:07.326
+This is on your cheat sheet, under Random variables, expectation, variance.
+
+89
+00:04:07.326 --> 00:04:11.791
+One third plus one third plus one third is three thirds, which is one.
+
+90
+00:04:12.391 --> 00:04:15.775
+So X is equally likely to be zero, one or two.
+
+91
+00:04:15.775 --> 00:04:18.791
+That is called uniform on zero, one, two.
+
+92
+00:04:19.391 --> 00:04:20.999
+Now the marginal of Y.
+
+93
+00:04:20.999 --> 00:04:24.579
+Same idea, but this time we add down each column.
+
+94
+00:04:24.579 --> 00:04:27.649
+The rule is the same with X and Y swapped.
+
+95
+00:04:27.649 --> 00:04:30.791
+Add the joint chance over every value of x.
+
+96
+00:04:31.391 --> 00:04:32.933
+Column Y equals zero.
+
+97
+00:04:32.933 --> 00:04:37.338
+Top to bottom, its cells are one sixth, one sixth, and zero.
+
+98
+00:04:37.338 --> 00:04:40.569
+Add the tops, one plus one plus zero is two.
+
+99
+00:04:40.569 --> 00:04:42.331
+Two sixths is one third.
+
+100
+00:04:42.931 --> 00:04:44.388
+Column Y equals one.
+
+101
+00:04:44.388 --> 00:04:47.666
+Its cells are one sixth, zero, and one sixth.
+
+102
+00:04:47.666 --> 00:04:48.831
+Again one third.
+
+103
+00:04:49.431 --> 00:04:50.816
+Column Y equals two.
+
+104
+00:04:50.816 --> 00:04:53.933
+Its cells are zero, one sixth, and one sixth.
+
+105
+00:04:53.933 --> 00:04:55.041
+Again one third.
+
+106
+00:04:55.641 --> 00:04:57.933
+So Y has the same p m f as X.
+
+107
+00:04:57.933 --> 00:05:00.541
+Every value has chance one third.
+
+108
+00:05:01.141 --> 00:05:02.728
+So what did we just do?
+
+109
+00:05:02.728 --> 00:05:03.418
+Two moves.
+
+110
+00:05:03.418 --> 00:05:05.903
+To get X alone, add across each row.
+
+111
+00:05:05.903 --> 00:05:08.456
+To get Y alone, add down each column.
+
+112
+00:05:08.456 --> 00:05:10.250
+That is all a marginal is.
+
+113
+00:05:10.850 --> 00:05:12.012
+Now, independence.
+
+114
+00:05:12.012 --> 00:05:13.689
+First what the word means.
+
+115
+00:05:13.689 --> 00:05:18.271
+Independent means knowing one number tells you nothing about the other.
+
+116
+00:05:18.271 --> 00:05:20.271
+Two coin flips are independent.
+
+117
+00:05:20.271 --> 00:05:23.820
+If the first is heads, the second is still fifty fifty.
+
+118
+00:05:24.420 --> 00:05:25.921
+Here is a non example.
+
+119
+00:05:25.921 --> 00:05:28.105
+If X is zero, can Y be anything?
+
+120
+00:05:28.105 --> 00:05:29.334
+Look at the table.
+
+121
+00:05:29.334 --> 00:05:31.723
+In row zero, the last cell is zero.
+
+122
+00:05:31.723 --> 00:05:34.043
+So when X is zero, Y is never two.
+
+123
+00:05:34.043 --> 00:05:36.568
+Knowing X tells us something about Y.
+
+124
+00:05:36.568 --> 00:05:38.821
+That smells like not independent.
+
+125
+00:05:38.821 --> 00:05:40.868
+Let us prove it with the test.
+
+126
+00:05:41.468 --> 00:05:46.602
+The test is on your cheat sheet, under Independence of random variables.
+
+127
+00:05:46.602 --> 00:05:51.165
+X and Y are independent exactly when the joint chance equals the
+
+128
+00:05:51.165 --> 00:05:54.945
+marginal of X times the marginal of Y, in every cell.
+
+129
+00:05:54.945 --> 00:05:57.868
+If even one cell fails, the answer is no.
+
+130
+00:05:58.468 --> 00:06:00.398
+So we pick one cell to test.
+
+131
+00:06:00.398 --> 00:06:05.154
+Pick a cell with chance zero, such as X equals zero and Y equals two.
+
+132
+00:06:05.154 --> 00:06:06.257
+Why a zero cell?
+
+133
+00:06:06.257 --> 00:06:12.185
+Because the marginals are both one third, and one third times one third is never zero.
+
+134
+00:06:12.185 --> 00:06:14.528
+So a zero cell must fail the test.
+
+135
+00:06:15.128 --> 00:06:18.047
+Multiply the two marginals for that cell.
+
+136
+00:06:18.047 --> 00:06:20.823
+The marginal of X at zero is one third.
+
+137
+00:06:20.823 --> 00:06:23.528
+The marginal of Y at two is one third.
+
+138
+00:06:24.128 --> 00:06:26.164
+Multiply tops, then bottoms.
+
+139
+00:06:26.164 --> 00:06:27.692
+One times one is one.
+
+140
+00:06:27.692 --> 00:06:29.583
+Three times three is nine.
+
+141
+00:06:29.583 --> 00:06:30.528
+So one ninth.
+
+142
+00:06:31.128 --> 00:06:31.642
+Compare.
+
+143
+00:06:31.642 --> 00:06:32.926
+The table says zero.
+
+144
+00:06:32.926 --> 00:06:34.661
+The product says one ninth.
+
+145
+00:06:34.661 --> 00:06:35.881
+They are not equal.
+
+146
+00:06:35.881 --> 00:06:37.037
+So the test fails.
+
+147
+00:06:37.637 --> 00:06:40.012
+So X and Y are not independent.
+
+148
+00:06:40.012 --> 00:06:43.537
+Knowing X is zero tells you that Y is not two.
+
+149
+00:06:44.137 --> 00:06:46.490
+So what did we just do in Part A?
+
+150
+00:06:46.490 --> 00:06:47.346
+Three moves.
+
+151
+00:06:47.346 --> 00:06:49.556
+Add rows for the marginal of X.
+
+152
+00:06:49.556 --> 00:06:51.980
+Add columns for the marginal of Y.
+
+153
+00:06:51.980 --> 00:06:54.547
+Then test one cell for independence.
+
+154
+00:06:54.547 --> 00:07:00.037
+Both marginals are one third for each value, and X and Y are not independent.
+
+155
+00:07:00.637 --> 00:07:01.082
+Part B.
+
+156
+00:07:01.082 --> 00:07:02.669
+We are told X equals one.
+
+157
+00:07:02.669 --> 00:07:04.638
+What are the chances for Y now?
+
+158
+00:07:04.638 --> 00:07:06.480
+That is a conditional chance.
+
+159
+00:07:06.480 --> 00:07:10.037
+Conditional means: given that we already know something.
+
+160
+00:07:10.637 --> 00:07:11.612
+A tiny example.
+
+161
+00:07:11.612 --> 00:07:15.902
+If you know it is cloudy, the chance of rain is higher than usual.
+
+162
+00:07:15.902 --> 00:07:18.047
+The knowledge changes the chance.
+
+163
+00:07:18.047 --> 00:07:21.037
+We write P of A given B, with a bar for given.
+
+164
+00:07:21.637 --> 00:07:22.331
+Our plan.
+
+165
+00:07:22.331 --> 00:07:26.646
+One, find the conditional p m f of Y given X equals one.
+
+166
+00:07:26.646 --> 00:07:30.037
+Two, use it to find the conditional average.
+
+167
+00:07:30.637 --> 00:07:34.749
+On your cheat sheet, under Conditioning, the definition is this.
+
+168
+00:07:34.749 --> 00:07:37.769
+The conditional p m f of X given Y is the joint
+
+169
+00:07:37.769 --> 00:07:41.175
+chance, divided by the marginal of the thing we know.
+
+170
+00:07:41.775 --> 00:07:44.096
+In our problem we know X, not Y.
+
+171
+00:07:44.096 --> 00:07:45.402
+So swap the roles.
+
+172
+00:07:45.402 --> 00:07:50.334
+We divide by the chance of what we know, which is the marginal of X.
+
+173
+00:07:50.334 --> 00:07:54.831
+The top is still the table cell for X equals x and Y equals y.
+
+174
+00:07:55.431 --> 00:07:56.936
+Why does this make sense?
+
+175
+00:07:56.936 --> 00:08:00.127
+Keep only the row of what we know, then divide by the
+
+176
+00:08:00.127 --> 00:08:02.897
+row total, so the chances add up to one again.
+
+177
+00:08:03.497 --> 00:08:04.967
+Put in x equals one.
+
+178
+00:08:05.567 --> 00:08:07.916
+The bottom is the same for every y.
+
+179
+00:08:07.916 --> 00:08:09.393
+We found it in Part A.
+
+180
+00:08:09.393 --> 00:08:10.467
+It is one third.
+
+181
+00:08:11.067 --> 00:08:14.777
+The tops are the three cells of row X equals one, for
+
+182
+00:08:14.777 --> 00:08:16.667
+y equals zero, one and two.
+
+183
+00:08:16.667 --> 00:08:19.467
+They are one sixth, zero, and one sixth.
+
+184
+00:08:20.067 --> 00:08:21.417
+Now y equals zero.
+
+185
+00:08:21.417 --> 00:08:23.817
+One sixth, divided by one third.
+
+186
+00:08:23.817 --> 00:08:28.467
+Dividing by a fraction is the same as multiplying by its flip.
+
+187
+00:08:28.467 --> 00:08:31.467
+The flip of one third is three over one.
+
+188
+00:08:32.067 --> 00:08:33.886
+Multiply tops and bottoms.
+
+189
+00:08:33.886 --> 00:08:35.635
+One times three is three.
+
+190
+00:08:35.635 --> 00:08:37.104
+Six times one is six.
+
+191
+00:08:37.104 --> 00:08:38.573
+That is three sixths.
+
+192
+00:08:39.173 --> 00:08:39.775
+Simplify.
+
+193
+00:08:39.775 --> 00:08:42.114
+Divide the top and bottom by three.
+
+194
+00:08:42.114 --> 00:08:43.183
+We get one half.
+
+195
+00:08:43.783 --> 00:08:45.103
+Now y equals one.
+
+196
+00:08:45.103 --> 00:08:46.344
+The top is zero.
+
+197
+00:08:46.344 --> 00:08:50.381
+Zero divided by any number that is not zero is zero.
+
+198
+00:08:50.381 --> 00:08:51.778
+A zero is allowed.
+
+199
+00:08:51.778 --> 00:08:55.193
+It means that when X is one, Y is never one.
+
+200
+00:08:55.793 --> 00:08:56.982
+Now y equals two.
+
+201
+00:08:56.982 --> 00:08:59.639
+The same numbers as for y equals zero.
+
+202
+00:08:59.639 --> 00:09:04.323
+One sixth over one third, which is three sixths, which is one half.
+
+203
+00:09:04.923 --> 00:09:05.303
+Check.
+
+204
+00:09:05.303 --> 00:09:07.458
+The three chances must add to one.
+
+205
+00:09:07.458 --> 00:09:11.323
+One half plus zero plus one half is two halves, which is one.
+
+206
+00:09:11.923 --> 00:09:14.090
+Here is the conditional p m f.
+
+207
+00:09:14.090 --> 00:09:16.256
+We list every y, the zero too.
+
+208
+00:09:16.256 --> 00:09:20.373
+Chance one half for zero, zero for one, one half for two,
+
+209
+00:09:20.373 --> 00:09:22.323
+and zero for anything else.
+
+210
+00:09:22.923 --> 00:09:24.490
+So what did we just do?
+
+211
+00:09:24.490 --> 00:09:28.237
+We took the row X equals one, which is one sixth, zero,
+
+212
+00:09:28.237 --> 00:09:31.439
+one sixth, and divided by its total, one third.
+
+213
+00:09:31.439 --> 00:09:33.823
+That gave one half, zero, one half.
+
+214
+00:09:34.423 --> 00:09:36.234
+Now the conditional average.
+
+215
+00:09:36.234 --> 00:09:38.886
+First, what is an average, in math words?
+
+216
+00:09:38.886 --> 00:09:41.667
+It is called the expected value, written E.
+
+217
+00:09:41.667 --> 00:09:46.323
+The average of a random number is each value times its chance, added up.
+
+218
+00:09:46.923 --> 00:09:47.855
+Tiny example.
+
+219
+00:09:47.855 --> 00:09:52.227
+A coin pays zero dollars for tails and ten dollars for heads,
+
+220
+00:09:52.227 --> 00:09:54.091
+each with chance one half.
+
+221
+00:09:54.091 --> 00:09:58.391
+The average is zero times one half, plus ten times one half.
+
+222
+00:09:58.391 --> 00:09:59.323
+That is five.
+
+223
+00:09:59.923 --> 00:10:03.239
+A conditional average uses the conditional chances.
+
+224
+00:10:03.239 --> 00:10:09.027
+On your cheat sheet, under Conditioning, it is the sum of x times the conditional chance.
+
+225
+00:10:09.027 --> 00:10:11.823
+We know X, so we swap the roles, as before.
+
+226
+00:10:12.423 --> 00:10:13.816
+Put in x equals one.
+
+227
+00:10:13.816 --> 00:10:18.205
+Then write out the three terms, for y equals zero, one and two.
+
+228
+00:10:18.205 --> 00:10:21.340
+Each y times its chance from the p m f above.
+
+229
+00:10:21.940 --> 00:10:23.385
+Multiply each term.
+
+230
+00:10:23.385 --> 00:10:25.515
+Zero times one half is zero.
+
+231
+00:10:25.515 --> 00:10:27.265
+One times zero is zero.
+
+232
+00:10:27.265 --> 00:10:30.840
+Two times one half is two halves, which is one.
+
+233
+00:10:31.440 --> 00:10:32.093
+Add them.
+
+234
+00:10:32.093 --> 00:10:34.340
+Zero plus zero plus one is one.
+
+235
+00:10:34.940 --> 00:10:36.262
+Does it make sense?
+
+236
+00:10:36.262 --> 00:10:39.740
+When X is one, Y is zero or two with equal chance.
+
+237
+00:10:39.740 --> 00:10:40.992
+The middle is one.
+
+238
+00:10:40.992 --> 00:10:41.340
+Good.
+
+239
+00:10:41.940 --> 00:10:43.812
+So what did we do in Part B?
+
+240
+00:10:43.812 --> 00:10:44.481
+Two moves.
+
+241
+00:10:44.481 --> 00:10:48.828
+Take one row and divide by its total for the conditional chances.
+
+242
+00:10:48.828 --> 00:10:52.840
+Then each value times its chance, added up, for the average.
+
+243
+00:10:53.440 --> 00:10:53.940
+Part C.
+
+244
+00:10:53.940 --> 00:10:57.011
+We need the covariance and the correlation.
+
+245
+00:10:57.011 --> 00:10:58.154
+First the words.
+
+246
+00:10:58.154 --> 00:11:02.439
+Covariance measures whether X and Y tend to be big together.
+
+247
+00:11:02.439 --> 00:11:05.867
+Positive means when X is big, Y tends to be big.
+
+248
+00:11:05.867 --> 00:11:07.866
+Negative means the opposite.
+
+249
+00:11:07.866 --> 00:11:09.866
+Zero means no such tendency.
+
+250
+00:11:10.466 --> 00:11:14.777
+Correlation is the same idea, squeezed onto a scale from minus one
+
+251
+00:11:14.777 --> 00:11:16.866
+to one, so it is easier to read.
+
+252
+00:11:16.866 --> 00:11:19.936
+Close to one means they move together strongly.
+
+253
+00:11:20.536 --> 00:11:21.155
+The plan.
+
+254
+00:11:21.155 --> 00:11:26.515
+On your cheat sheet, under Covariance and correlation, there are two formulas.
+
+255
+00:11:26.515 --> 00:11:30.708
+The covariance is the average of X times Y, minus the average
+
+256
+00:11:30.708 --> 00:11:32.632
+of X times the average of Y.
+
+257
+00:11:33.232 --> 00:11:37.819
+The correlation is the covariance, divided by the square root of the
+
+258
+00:11:37.819 --> 00:11:40.382
+variance of X times the variance of Y.
+
+259
+00:11:40.382 --> 00:11:43.216
+Variance means how spread out a number is.
+
+260
+00:11:43.216 --> 00:11:44.632
+We will find it soon.
+
+261
+00:11:45.232 --> 00:11:49.091
+So we need five numbers: the average of X, the average of
+
+262
+00:11:49.091 --> 00:11:53.829
+Y, the variance of X, the variance of Y, and the average of X times Y.
+
+263
+00:11:54.429 --> 00:11:56.262
+Start with the average of X.
+
+264
+00:11:56.262 --> 00:11:58.748
+Each value times its chance, added up.
+
+265
+00:11:58.748 --> 00:12:03.264
+From your cheat sheet, under Random variables, expectation, variance.
+
+266
+00:12:03.264 --> 00:12:06.929
+We use the marginal chance of X, one third, from Part A.
+
+267
+00:12:07.529 --> 00:12:08.932
+Multiply each term.
+
+268
+00:12:08.932 --> 00:12:11.073
+Zero times one third is zero.
+
+269
+00:12:11.073 --> 00:12:13.509
+One times one third is one third.
+
+270
+00:12:13.509 --> 00:12:16.019
+Two times one third is two thirds.
+
+271
+00:12:16.619 --> 00:12:16.883
+Add.
+
+272
+00:12:16.883 --> 00:12:19.718
+All the bottoms are three, so add the tops.
+
+273
+00:12:19.718 --> 00:12:21.828
+Zero plus one plus two is three.
+
+274
+00:12:21.828 --> 00:12:23.147
+Three thirds is one.
+
+275
+00:12:23.747 --> 00:12:28.312
+Y has the same chances as X, from Part A, so it has the same average.
+
+276
+00:12:28.912 --> 00:12:30.339
+Now the variance of X.
+
+277
+00:12:30.339 --> 00:12:32.416
+It measures how spread out X is.
+
+278
+00:12:32.416 --> 00:12:35.011
+On your cheat sheet there is a shortcut.
+
+279
+00:12:35.011 --> 00:12:39.812
+The variance is the average of X squared, minus the average of X, squared.
+
+280
+00:12:40.412 --> 00:12:42.987
+We already know the average of X is one.
+
+281
+00:12:42.987 --> 00:12:45.498
+We still need the average of X squared.
+
+282
+00:12:45.498 --> 00:12:49.296
+It is the same recipe, but we square each value first, then
+
+283
+00:12:49.296 --> 00:12:51.420
+multiply by its chance, then add.
+
+284
+00:12:52.020 --> 00:12:53.563
+Write out the three terms.
+
+285
+00:12:53.563 --> 00:12:57.420
+Zero squared, one squared, and two squared, each times one third.
+
+286
+00:12:58.020 --> 00:12:59.400
+Work out the squares.
+
+287
+00:12:59.400 --> 00:13:00.780
+Zero squared is zero.
+
+288
+00:13:00.780 --> 00:13:02.029
+One squared is one.
+
+289
+00:13:02.029 --> 00:13:04.920
+Two squared is two times two, which is four.
+
+290
+00:13:05.520 --> 00:13:06.437
+Put them in.
+
+291
+00:13:07.037 --> 00:13:08.308
+Multiply each term.
+
+292
+00:13:08.308 --> 00:13:10.514
+Zero, one third, and four thirds.
+
+293
+00:13:11.114 --> 00:13:12.067
+Add the tops.
+
+294
+00:13:12.067 --> 00:13:14.414
+Zero plus one plus four is five.
+
+295
+00:13:14.414 --> 00:13:15.514
+So five thirds.
+
+296
+00:13:16.114 --> 00:13:20.082
+Now put the average of X squared, five thirds, and the average
+
+297
+00:13:20.082 --> 00:13:22.514
+of X, which is one, into the shortcut.
+
+298
+00:13:23.114 --> 00:13:25.596
+To subtract, write one as three thirds.
+
+299
+00:13:25.596 --> 00:13:27.123
+Five minus three is two.
+
+300
+00:13:27.123 --> 00:13:28.014
+So two thirds.
+
+301
+00:13:28.614 --> 00:13:32.014
+Y has the same chances as X, so the same variance.
+
+302
+00:13:32.614 --> 00:13:35.651
+Now the last number, the average of X times Y.
+
+303
+00:13:35.651 --> 00:13:39.941
+The rule is on your cheat sheet, under Multiple random variables.
+
+304
+00:13:39.941 --> 00:13:43.440
+For every cell of the table, take x times y times the
+
+305
+00:13:43.440 --> 00:13:46.014
+cell's chance, then add all nine cells.
+
+306
+00:13:46.614 --> 00:13:50.097
+A cell with x equal to zero, or y equal to zero,
+
+307
+00:13:50.097 --> 00:13:52.129
+has x times y equal to zero.
+
+308
+00:13:52.129 --> 00:13:53.290
+It adds nothing.
+
+309
+00:13:53.290 --> 00:13:58.514
+So only four cells are left, the ones where both numbers are one or two.
+
+310
+00:13:59.114 --> 00:14:02.299
+Read the chances of those four cells from the table.
+
+311
+00:14:02.299 --> 00:14:04.687
+The cell one comma one has chance zero.
+
+312
+00:14:04.687 --> 00:14:07.014
+The other three have chance one sixth.
+
+313
+00:14:07.614 --> 00:14:10.242
+Write out the sum over those four cells.
+
+314
+00:14:10.242 --> 00:14:12.542
+Each is x times y times the chance.
+
+315
+00:14:13.142 --> 00:14:16.047
+The first term has chance zero, so it is zero.
+
+316
+00:14:16.047 --> 00:14:16.552
+Drop it.
+
+317
+00:14:17.152 --> 00:14:18.723
+Every term has one sixth.
+
+318
+00:14:18.723 --> 00:14:20.042
+Pull it out in front.
+
+319
+00:14:20.042 --> 00:14:22.052
+This is called factoring it out.
+
+320
+00:14:22.652 --> 00:14:24.648
+Multiply inside the brackets.
+
+321
+00:14:24.648 --> 00:14:26.093
+One times two is two.
+
+322
+00:14:26.093 --> 00:14:27.538
+Two times one is two.
+
+323
+00:14:27.538 --> 00:14:29.052
+Two times two is four.
+
+324
+00:14:29.652 --> 00:14:30.179
+Add them.
+
+325
+00:14:30.179 --> 00:14:32.052
+Two plus two plus four is eight.
+
+326
+00:14:32.652 --> 00:14:34.966
+Multiply by the one sixth in front.
+
+327
+00:14:34.966 --> 00:14:36.552
+That gives eight sixths.
+
+328
+00:14:37.152 --> 00:14:37.802
+Simplify.
+
+329
+00:14:37.802 --> 00:14:40.185
+Divide the top and bottom by two.
+
+330
+00:14:40.185 --> 00:14:41.052
+Four thirds.
+
+331
+00:14:41.652 --> 00:14:43.031
+Now the covariance.
+
+332
+00:14:43.031 --> 00:14:46.876
+Put in the average of X times Y, four thirds, and the
+
+333
+00:14:46.876 --> 00:14:49.052
+averages of X and Y, both one.
+
+334
+00:14:49.652 --> 00:14:51.298
+Write one as three thirds.
+
+335
+00:14:51.298 --> 00:14:52.818
+Four minus three is one.
+
+336
+00:14:52.818 --> 00:14:53.641
+So one third.
+
+337
+00:14:54.241 --> 00:14:57.641
+It is positive, so X and Y tend to be big together.
+
+338
+00:14:58.241 --> 00:14:59.462
+Now the correlation.
+
+339
+00:14:59.462 --> 00:15:04.831
+Put the covariance, one third, and the two variances, both two thirds, into the formula.
+
+340
+00:15:05.431 --> 00:15:07.124
+Work out the bottom first.
+
+341
+00:15:07.124 --> 00:15:09.729
+Multiply the two numbers under the root.
+
+342
+00:15:09.729 --> 00:15:11.161
+Two times two is four.
+
+343
+00:15:11.161 --> 00:15:12.854
+Three times three is nine.
+
+344
+00:15:12.854 --> 00:15:13.831
+So four ninths.
+
+345
+00:15:14.431 --> 00:15:16.652
+Now the square root of four ninths.
+
+346
+00:15:16.652 --> 00:15:19.952
+Take the root of the top and the root of the bottom.
+
+347
+00:15:19.952 --> 00:15:23.443
+The root of four is two, and the root of nine is three.
+
+348
+00:15:23.443 --> 00:15:24.331
+So two thirds.
+
+349
+00:15:24.931 --> 00:15:25.672
+Now divide.
+
+350
+00:15:25.672 --> 00:15:27.424
+One third over two thirds.
+
+351
+00:15:27.424 --> 00:15:30.793
+Dividing by a fraction is multiplying by its flip.
+
+352
+00:15:30.793 --> 00:15:33.421
+The flip of two thirds is three halves.
+
+353
+00:15:34.021 --> 00:15:35.819
+Multiply tops and bottoms.
+
+354
+00:15:35.819 --> 00:15:37.548
+One times three is three.
+
+355
+00:15:37.548 --> 00:15:39.138
+Three times two is six.
+
+356
+00:15:39.138 --> 00:15:40.037
+Three sixths.
+
+357
+00:15:40.637 --> 00:15:41.299
+Simplify.
+
+358
+00:15:41.299 --> 00:15:43.875
+Divide the top and bottom by three.
+
+359
+00:15:43.875 --> 00:15:44.537
+One half.
+
+360
+00:15:45.137 --> 00:15:45.568
+Check.
+
+361
+00:15:45.568 --> 00:15:49.515
+A correlation must always be between minus one and one.
+
+362
+00:15:49.515 --> 00:15:50.377
+One half is.
+
+363
+00:15:50.377 --> 00:15:54.037
+It is positive, so X and Y tend to be big together.
+
+364
+00:15:54.637 --> 00:15:56.635
+So what did we do in Part C?
+
+365
+00:15:56.635 --> 00:15:57.420
+Four moves.
+
+366
+00:15:57.420 --> 00:15:59.633
+Find the average of X and of Y.
+
+367
+00:15:59.633 --> 00:16:01.916
+Find the variance of X and of Y.
+
+368
+00:16:01.916 --> 00:16:04.057
+Find the average of X times Y.
+
+369
+00:16:04.057 --> 00:16:06.626
+Then put them into the two formulas.
+
+370
+00:16:07.226 --> 00:16:09.307
+How do you spot this on the exam?
+
+371
+00:16:09.307 --> 00:16:13.469
+Whenever you are given a table of chances, think rows and columns.
+
+372
+00:16:13.469 --> 00:16:17.126
+Here is the recipe for the marginals and for independence.
+
+373
+00:16:17.726 --> 00:16:20.450
+One, row sums give the marginal of X.
+
+374
+00:16:20.450 --> 00:16:23.395
+Two, column sums give the marginal of Y.
+
+375
+00:16:23.395 --> 00:16:26.635
+Three, to test independence, check one cell.
+
+376
+00:16:26.635 --> 00:16:31.126
+A zero cell with nonzero marginals fails the test right away.
+
+377
+00:16:31.726 --> 00:16:34.270
+Here is the recipe for a conditional.
+
+378
+00:16:34.270 --> 00:16:35.508
+One, keep one row.
+
+379
+00:16:35.508 --> 00:16:37.433
+Two, divide it by its total.
+
+380
+00:16:37.433 --> 00:16:42.796
+Three, for the conditional average, multiply each value by its chance and add.
+
+381
+00:16:43.396 --> 00:16:45.719
+And for covariance and correlation.
+
+382
+00:16:45.719 --> 00:16:49.966
+Find the two averages and the two variances, then the average of
+
+383
+00:16:49.966 --> 00:16:51.493
+X times Y, and plug in.
+
+384
+00:16:51.493 --> 00:16:55.342
+Always check the correlation is between minus one and one.
+
+385
+00:16:55.942 --> 00:17:00.032
+A common mistake is saying X and Y are independent just because
+
+386
+00:17:00.032 --> 00:17:02.240
+the marginals look nice and equal.
+
+387
+00:17:02.240 --> 00:17:04.901
+You must check the product in every cell.
+
+388
+00:17:04.901 --> 00:17:08.342
+One cell that fails is enough to say not independent.
+

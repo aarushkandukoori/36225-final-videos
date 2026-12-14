@@ -1,80 +1,272 @@
 TITLE: Problem 1 - a new variable made from a uniform one
 ## Intro
 CLEAR
-SAY: Okay, problem one. We have a random number U that lands anywhere between zero and one, and every value is equally likely. That's called a uniform distribution.
+SAY: Hi! Welcome to problem one. We are going to do this super slowly, one tiny step at a time. You do not need to remember anything from class. I will teach every idea right when we need it.
++ Problem 1
+SAY: First, what is this problem about? Picture a calculator with a random button. You press it, and it shows a number between zero and one. Maybe zero point three seven. Press again, maybe zero point nine one.
++ Press the button: $0.37$, $0.91$, $0.05$
+SAY: Now the key part. Every number in that range is equally likely. The button has no favorite. That is called a uniform distribution. We call the number capital U.
 + $U \sim \mathrm{Unif}(0,1)$
-+ $Y = -3 \ln U$
-SAY: We build a new random number, capital Y, equal to minus three times the natural log of U. Part a asks for the c d f and the p d f of Y. Part b asks which named distribution Y has, and its average and variance.
-+ (a) c.d.f. and p.d.f. of $Y$
-+ (b) name, $\mathrm{E}(Y)$, $V(Y)$
-SAY: The big idea is this. To find the c d f of a new variable, start from its definition, the chance that Y is at most lowercase y, and turn it into a question about U, where we know the chances.
-+ Idea: $F_Y(y) = P(Y \leq y)$, then rewrite in terms of $U$
-## Part (a)
-CLEAR
-SAY: First, where can Y live? U is between zero and one, so the log of U is negative.
-+ $0 < U < 1 \Rightarrow \ln U < 0$
-SAY: Y is minus three times a negative number, and a negative times a negative is positive. So Y is always above zero. For example, U equals one half gives Y about two point oh eight.
-+ $Y = (-3)\ln U > 0$
-SAY: So for any y at most zero, the event Y at most y can never happen. The c d f is zero there.
-+ $F_Y(y) = P(Y \leq y) = 0$ for $y \leq 0$
-SAY: Now take y bigger than zero. Replace Y by minus three log U, so the question is about U.
-+ $F_Y(y) = P(-3\ln U \leq y)$
-SAY: Next we get log U alone. Divide both sides by minus three. Watch out, dividing by a negative flips the inequality.
-+ $\ln U \geq -\dfrac{y}{3}$
-+NOTE Dividing by a negative flips the inequality!
-SAY: Now raise e to each side. A bigger power means a bigger number, so the direction stays. And e to the log of U is just U.
-+ $U \geq e^{-y/3}$
-SAY: These steps only rewrote the inequality, so the chance is unchanged. One chain.
-+ $F_Y(y) = P\left(U \geq e^{-y/3}\right)$
+SAY: Read that squiggly symbol as, has the distribution. So this line says, U is uniform from zero to one.
++ $\sim$ means "has the distribution"
 ---
 CLEAR
-SAY: Now we need chances for U. On your cheat sheet, under Uniform, the c d f is x minus a over b minus a. With a equals zero and b equals one, that's just u.
-+ $P(U \leq u) = \dfrac{u-0}{1-0} = u$ for $0 \leq u \leq 1$
-SAY: But we have U at least u, not at most. Use the complement rule from the cheat sheet, under Probability of events. One exact point has chance zero, so less than and at most are the same.
-+ $P(U \geq u) = 1 - P(U \leq u) = 1 - u$
+SAY: Now the problem takes that random number and builds a new one from it. It calls the new one capital Y. Y is minus three, times the natural log of U. Do not worry about log yet. We will learn it in a minute.
++ $U \sim \mathrm{Unif}(0,1)$
++ $Y = -3 \ln U$
+SAY: Part A asks for two things about Y, called the c d f and the p d f. Part B asks which famous named distribution Y is, and then its average and its spread.
++ (a) c.d.f. and p.d.f. of $Y$
++ (b) name of $Y$, $\mathrm{E}(Y)$, $V(Y)$
+SAY: The big idea is this. We know everything about U, because it is a plain uniform. We know nothing yet about Y. So we will translate every question about Y into a question about U.
++ Idea: question about $Y$ becomes question about $U$
+## Part (a)
+CLEAR
+SAY: Lesson one. What is a random variable? It is just a number that is not decided yet, like a die before you roll it. We write it with a capital letter. After the roll, you get one fixed number.
++ Capital $Y$ = the number, not yet known
+SAY: When we want to talk about one particular fixed number, we use a lowercase letter, like lowercase y. So capital Y is the mystery number, and lowercase y is a number we pick, like two or five.
++ lowercase $y$ = a number we pick, like $2$
+---
+CLEAR
+SAY: Lesson two. The c d f. It stands for cumulative distribution function, but forget the long name. F of y just means, the chance that Y comes out at most y. At most means y or smaller.
++ $F_Y(y) = P(Y \leq y)$
+SAY: Here P means chance. A tiny example. Say F of two equals zero point three. That means there is a thirty percent chance that Y is two or less.
++ Example: $F_Y(2) = 0.3$
++ means a $30\%$ chance $Y \leq 2$
+SAY: Another example, with a regular die. The chance a die shows at most three is three out of six, one half. So for a die, F of three is one half.
++ Die: $P(\text{roll} \leq 3) = \frac{3}{6} = \frac{1}{2}$
+SAY: Our job in part A is to write F of y for every possible lowercase y. That is our first goal.
++ Goal 1: find $F_Y(y)$ for every $y$
+---
+CLEAR
+SAY: Lesson three. The natural log, written l n. First meet the number e. It is about two point seven one eight. Like pi, it is just a special number that shows up a lot.
++ $e \approx 2.718$
+SAY: Now l n is the undo button for e. If you do e to a power, then l n gives you that power back. For example, l n of e squared is two.
++ $\ln\left(e^{2}\right) = 2$
+SAY: It also works the other way. Do l n first, then e to that. You land back where you started. So e to the l n of u is just u.
++ $e^{\ln u} = u$
+---
+CLEAR
+SAY: One more fact about l n that we need. If you put in a number between zero and one, a fraction, the answer is negative. For example, l n of one half is about minus zero point six nine.
++ $\ln 0.5 \approx -0.69$
+SAY: And l n of one is exactly zero. As the number gets closer to zero, l n gets more and more negative. So fractions between zero and one always give a negative l n.
++ $\ln 1 = 0$
++ $0 < u < 1 \Rightarrow \ln u < 0$
+---
+CLEAR
+SAY: Lesson four, the uniform distribution. For U uniform from zero to one, the chance that U lands in a range is just the length of the range. The chance U is at most zero point three is zero point three.
++ $P(U \leq 0.3) = 0.3$
+SAY: The cheat sheet has this as a formula. On your cheat sheet, under Uniform, the c d f is x minus a, over b minus a. Here a is the start, zero, and b is the end, one.
++ $P(U \leq u) = \frac{u - a}{b - a}$
+SAY: Plug in a equals zero and b equals one. Bottom is one minus zero, which is one. So we get u over one, which is just u.
++ $= \frac{u - 0}{1 - 0} = \frac{u}{1} = u$
++ for $0 \leq u \leq 1$
+SAY: Great. We have all the tools. Let's go.
+---
+CLEAR
+SAY: Step one. Where can Y live? Which numbers could it possibly be? We start from U. U is between zero and one.
++ $0 < U < 1$
+SAY: By lesson three, the l n of a number between zero and one is negative. So l n of U is negative.
++ $\ln U < 0$
+SAY: Y is minus three times that negative number. A negative times a negative is a positive. So Y is always above zero.
++ $Y = (-3) \times (\text{negative}) > 0$
+SAY: Example. Say U is one half. Then Y is minus three times minus zero point six nine, which is about two point oh eight. Positive, just as promised.
++ Example: $U = 0.5 \Rightarrow Y \approx 2.08$
+---
+CLEAR
+SAY: Step two. Take any lowercase y that is zero or negative. Y is always above zero, so Y can never be that small. The chance of the impossible is zero.
++ $y \leq 0$
+SAY: So F of y, the chance that Y is at most y, is zero for those values of y.
++ $F_Y(y) = P(Y \leq y) = 0$
++ for $y \leq 0$
+SAY: That is the easy half done. Now the real work, for y above zero.
++ Now: $y > 0$
+---
+CLEAR
+SAY: Step three. Start with the definition, the chance that Y is at most y. Now replace capital Y with what it equals, minus three l n U. Why? Because we know chances for U, not for Y.
++ $F_Y(y) = P(Y \leq y)$
++ $= P(-3\ln U \leq y)$
+SAY: Our goal is to get U alone inside the chance. Right now U is stuck inside l n, and l n is multiplied by minus three. We peel those off one at a time, like unwrapping a present.
++ Goal: get $U$ alone
+SAY: First, get l n U alone. Do the opposite of multiplying by minus three, which is dividing both sides by minus three.
++ $-3\ln U \leq y$, divide both sides by $-3$
+---
+CLEAR
+SAY: Here is the trap. When you divide both sides of an inequality by a negative number, the arrow flips. Quick example. Minus two x at most four. Divide by minus two, and you get x at least minus two.
++ $-2x \leq 4 \Rightarrow x \geq -2$
++NOTE Dividing by a negative flips the inequality!
+SAY: Check it with a number. x equals zero. Minus two times zero is zero, which is at most four. And zero is at least minus two. Both true. The flip is real.
++ Test $x = 0$: $0 \leq 4$ and $0 \geq -2$
+---
+CLEAR
+SAY: Now do it for ours. Divide by minus three, so at most flips to at least. Minus three l n U over minus three is l n U. And y over minus three is minus y over three.
++ $-3\ln U \leq y$
++ $\ln U \geq -\frac{y}{3}$
+SAY: Step five. Now l n U is alone. To get U alone, use the undo button. Raise e to each side. A bigger power gives a bigger number, so the arrow does not flip this time.
++ $e^{\ln U} \geq e^{-y/3}$
+SAY: And e to the l n of U is just U, from lesson three.
++ $U \geq e^{-y/3}$
+---
+CLEAR
+SAY: Those steps only rewrote the same question in a different way. The chance did not change. So here is the whole chain, in one place.
++ $F_Y(y) = P(-3\ln U \leq y)$
++ $= P\left(\ln U \geq -\frac{y}{3}\right)$
++ $= P\left(U \geq e^{-y/3}\right)$
+SAY: Look what we did. A question about Y became a question about U. Now we can use what we know about the uniform.
++ Now we only need $P(U \geq \text{something})$
+---
+CLEAR
+SAY: Recap. So what did we just do? Three moves. One, write the chance that Y is at most y. Two, swap Y for minus three l n U. Three, unwrap U, remembering to flip the arrow when we divided by a negative.
++ 1. Write $P(Y \leq y)$
++ 2. Swap in $-3\ln U$
++ 3. Unwrap $U$ (flip the arrow!)
+---
+CLEAR
+SAY: Now we need the chance that U is at least some number. But lesson four gave us at most, not at least. We need one more tool, the complement rule.
++ We have: $P(U \leq u) = u$
++ We need: $P(U \geq u)$
+SAY: On your cheat sheet, under Probability of events, the complement rule says, the chance that something does not happen is one minus the chance that it does.
++ $P(\text{not } A) = 1 - P(A)$
+SAY: Here is a tiny example. If there is a thirty percent chance of rain, there is a seventy percent chance of no rain. One minus zero point three is zero point seven.
++ Rain: $1 - 0.3 = 0.7$
+---
+CLEAR
+SAY: Now use it. U at least u is the opposite of U less than u. So its chance is one minus the chance that U is less than u.
++ $P(U \geq u) = 1 - P(U < u)$
+SAY: One small thing. For a continuous number like U, landing on one exact point has chance zero. So less than and at most give the same chance. Your cheat sheet says this under Continuous random variables, endpoints do not matter.
++ $P(U < u) = P(U \leq u) = u$
+SAY: Put it together. The chance U is at least u is one minus u. Example. The chance U is at least zero point three is one minus zero point three, which is zero point seven.
++ $P(U \geq u) = 1 - u$
 + Example: $P(U \geq 0.3) = 1 - 0.3 = 0.7$
-SAY: Is e to the minus y over three between zero and one? Yes. For y above zero, the power is negative, and e to a negative power lands between zero and one. So we can plug it in.
-+ $y > 0 \Rightarrow 0 < e^{-y/3} < 1$
-SAY: Plug in u equals e to the minus y over three.
-+ $F_Y(y) = 1 - e^{-y/3}$ for $y > 0$
-SAY: Put the two pieces together. That's the full c d f.
+---
+CLEAR
+SAY: Our u is e to the minus y over three. Before we plug it in, we should check that this u is allowed. The rule one minus u works only when u is between zero and one.
++ Is $0 < e^{-y/3} < 1$ ?
+SAY: We are in the case y above zero. Then minus y over three is a negative power. And e to a negative power is a positive number below one. For example e to the minus one is about zero point three seven.
++ $y > 0 \Rightarrow -\frac{y}{3} < 0$
++ $e^{-1} \approx 0.37$
+SAY: So yes, it is between zero and one. We are allowed to plug in.
++ $0 < e^{-y/3} < 1$ . Yes!
+---
+CLEAR
+SAY: Now plug u equals e to the minus y over three into one minus u. And bring back the chain from before.
++ $F_Y(y) = P\left(U \geq e^{-y/3}\right)$
++ $= 1 - e^{-y/3}$
++ for $y > 0$
+SAY: That is the c d f for y above zero. Now put the two pieces together. Zero when y is at most zero. One minus e to the minus y over three when y is above zero. Each line says which y it is for.
 + $F_Y(y) = 0$   for $y \leq 0$
 +ANS $F_Y(y) = 1 - e^{-y/3}$   for $y > 0$
 ---
 CLEAR
-SAY: Now the p d f. It's the derivative of the c d f, on your cheat sheet under Continuous random variables. Start with the piece for y above zero.
-+ $f_Y(y) = \dfrac{d}{dy}\left(1 - e^{-y/3}\right)$
-SAY: The rule is that the derivative of e to the k y is k times e to the k y. Here k is minus one third.
-+ $\dfrac{d}{dy}\, e^{-y/3} = -\dfrac{1}{3}\, e^{-y/3}$
-SAY: The one is a constant, so its derivative is zero. Then zero minus a negative is a positive.
-+ $0 - \left(-\dfrac{1}{3}e^{-y/3}\right) = \dfrac{1}{3}e^{-y/3}$
-SAY: For y below zero the c d f is the constant zero, so the p d f is zero. At the single point zero, any value is fine.
-+ $f_Y(y) = 0$ for $y < 0$
-+ANS $f_Y(y) = \dfrac{1}{3}e^{-y/3}$ for $y > 0$, and $0$ otherwise
-## Part (b)
-CLEAR
-SAY: Part b. Which named distribution looks like a number times e to the minus a number times y? On the cheat sheet, under Common continuous distributions, that's the Exponential.
-+ $f_X(x) = \lambda e^{-\lambda x}$ for $x \geq 0$
-SAY: Our p d f has one third in front and one third in the power. So lambda equals one third.
-+ $\lambda e^{-\lambda y} = \dfrac{1}{3}e^{-y/3}$
-+ANS $Y \sim \mathrm{Exp}\left(\dfrac{1}{3}\right)$
-SAY: The cheat sheet says the average of an exponential is one over lambda. With lambda one third, that's one over one third.
-+ $\mathrm{E}(Y) = \dfrac{1}{\lambda} = \dfrac{1}{1/3}$
-SAY: Dividing by a fraction means multiplying by its flip. So one times three over one is three.
-+ANS $\mathrm{E}(Y) = 3$
+SAY: Recap of the c d f. We found where Y lives, above zero. We gave zero below that. Then for the rest we rewrote the question in terms of U and used the uniform chances. Goal one is done.
++ Goal 1 done: $F_Y(y)$ for every $y$
+SAY: Now goal two, the p d f.
++ Goal 2: find $f_Y(y)$
 ---
 CLEAR
-SAY: The variance of an exponential is one over lambda squared. First square lambda. One third times one third is one ninth.
-+ $\lambda^2 = \left(\dfrac{1}{3}\right)^2 = \dfrac{1}{9}$
-SAY: Then one over one ninth flips to nine.
-+ $V(Y) = \dfrac{1}{\lambda^2} = \dfrac{1}{1/9}$
+SAY: Lesson five. What is a p d f? It is a close cousin of the c d f. The c d f adds up the chance so far. The p d f tells you how crowded the numbers are at each spot. A tall p d f means Y often lands there.
++ c.d.f. $F$ = chance so far
++ p.d.f. $f$ = how crowded at each spot
+SAY: How do we get one from the other? The p d f is the derivative of the c d f. On your cheat sheet, under Continuous random variables, it says f of x is the derivative of F of x.
++ $f_Y(y) = \frac{d}{dy}F_Y(y)$
+SAY: What is a derivative? It is the slope, how fast something is climbing. The c d f climbs fast where numbers are crowded, and that is exactly where the p d f is tall.
++ derivative = slope = how fast it climbs
+---
+CLEAR
+SAY: We need two derivative rules. Rule one. The derivative of a plain number, a constant, is zero, because a flat line has no slope. For example, the derivative of five is zero.
++ $\frac{d}{dy}(5) = 0$
+SAY: Rule two. The derivative of e to the k times y is k times e to the k y. The k just comes down in front. Example. The derivative of e to the two y is two times e to the two y.
++ $\frac{d}{dy}\, e^{ky} = k\, e^{ky}$
++ Example: $\frac{d}{dy}\, e^{2y} = 2e^{2y}$
+---
+CLEAR
+SAY: Now the p d f for y above zero. Write the derivative of our c d f piece, one minus e to the minus y over three.
++ $f_Y(y) = \frac{d}{dy}\left(1 - e^{-y/3}\right)$
+SAY: To use rule two, we need the power to look like k times y. Minus y over three is the same as minus one third, times y. So k is minus one third.
++ $-\frac{y}{3} = \left(-\frac{1}{3}\right) y$
++ $k = -\frac{1}{3}$
+SAY: By rule two, the derivative of e to the minus y over three is k times e to the minus y over three. That is minus one third, times e to the minus y over three.
++ $\frac{d}{dy}\, e^{-y/3} = -\frac{1}{3}\, e^{-y/3}$
+---
+CLEAR
+SAY: Now the whole piece. The one is a constant, so its derivative is zero, by rule one. The other part we just did.
++ $\frac{d}{dy}\left(1 - e^{-y/3}\right)$
++ $= 0 - \left(-\frac{1}{3}e^{-y/3}\right)$
+SAY: Minus a negative is a plus. So zero plus one third e to the minus y over three is just one third, e to the minus y over three.
++ $= \frac{1}{3}\, e^{-y/3}$
+---
+CLEAR
+SAY: What about y below zero? There the c d f is just the flat line zero, so the slope is zero. The p d f is zero.
++ $f_Y(y) = \frac{d}{dy}(0) = 0$ for $y < 0$
+SAY: At exactly zero, the c d f has a sharp corner, so there is no slope. One single point carries no chance, so we can just say zero there. Putting it together.
++ $f_Y(0) = 0$
++ANS $f_Y(y) = \frac{1}{3}e^{-y/3}$ for $y > 0$, and $0$ otherwise
+---
+CLEAR
+SAY: Recap of the p d f. Two moves. One, the p d f is the derivative of the c d f. Two, take it piece by piece. A constant gives zero, and e to the k y gives k e to the k y. Part A is done.
++ 1. $f$ = derivative of $F$
++ 2. Constant $\to 0$, $e^{ky} \to k e^{ky}$
+## Part (b)
+CLEAR
+SAY: Part B. First, what is a named distribution? Statisticians noticed that the same shapes of p d f show up again and again. So they gave them names and wrote their formulas on the cheat sheet. If we match our p d f to one, we get its facts for free.
++ Match our p.d.f. to a named one
+SAY: Which named shape looks like a number, times e to the minus a number times y? On your cheat sheet, under Common continuous distributions, that is the exponential. Think of waiting for a bus. Waiting times are often exponential.
++ $X \sim \mathrm{Exp}(\lambda)$
++ $f_X(x) = \lambda e^{-\lambda x}$ for $x \geq 0$
+---
+CLEAR
+SAY: The Greek letter lambda is the one number that describes the exponential. We just need to find the lambda that makes the cheat sheet formula match ours.
++ Ours: $\frac{1}{3}\, e^{-y/3}$
++ Sheet: $\lambda\, e^{-\lambda y}$
+SAY: In ours, there is one third in front, and the power is minus one third times y. In the cheat sheet, lambda is in front, and the power is minus lambda times y. So lambda is one third in both places.
++ $\lambda = \frac{1}{3}$
+SAY: Check. Put lambda equals one third into the cheat sheet formula. We get one third e to the minus y over three. It matches ours exactly.
++ $\lambda e^{-\lambda y} = \frac{1}{3}\, e^{-y/3}$
++ANS $Y \sim \mathrm{Exp}\left(\frac{1}{3}\right)$
+---
+CLEAR
+SAY: Lesson six. What is the expected value, E of Y? It is the long run average. If you could see Y a million times and average everything, you would get close to E of Y. For a die, the long run average is three and a half.
++ $\mathrm{E}(Y)$ = long-run average
++ Die: $\mathrm{E} = 3.5$
+SAY: Variance, V of Y, tells you how spread out Y is. Small variance means Y stays near its average. Big variance means Y jumps all over the place.
++ $V(Y)$ = how spread out
+SAY: The cheat sheet already did the work for the exponential. Under Exponential, E of X is one over lambda, and V of X is one over lambda squared.
++ $\mathrm{E}(X) = \frac{1}{\lambda}$
++ $V(X) = \frac{1}{\lambda^2}$
+---
+CLEAR
+SAY: First the average. Put lambda equals one third into one over lambda. That is one over one third.
++ $\mathrm{E}(Y) = \frac{1}{\lambda} = \frac{1}{1/3}$
+SAY: How do we divide by a fraction? Multiply by its flip. One third flips to three over one. So one times three over one is three.
++ $= 1 \times \frac{3}{1} = 3$
++ANS $\mathrm{E}(Y) = 3$
+SAY: Does three make sense? Y is minus three times l n U, and l n U is typically a negative number around minus one. Three times that is about three. Yes, it fits.
++ Sense check: $-3 \times (-1) \approx 3$
+---
+CLEAR
+SAY: Now the variance. The cheat sheet needs lambda squared. Squared means times itself. One third times one third is one ninth.
++ $\lambda^2 = \left(\frac{1}{3}\right)^2 = \frac{1}{3} \times \frac{1}{3} = \frac{1}{9}$
+SAY: Now put it into one over lambda squared. That is one over one ninth. Dividing by a fraction means multiplying by its flip. One times nine over one is nine.
++ $V(Y) = \frac{1}{\lambda^2} = \frac{1}{1/9}$
++ $= 1 \times \frac{9}{1} = 9$
 +ANS $V(Y) = 9$
+---
+CLEAR
+SAY: Recap of part B. Three moves. One, match the p d f to a named shape on the cheat sheet. Two, read off lambda. Three, plug lambda into the formulas for the average and the variance.
++ 1. Match the shape
++ 2. Read off $\lambda$
++ 3. Plug into $\mathrm{E}$ and $V$ formulas
+SAY: Final answers. Y is exponential with lambda one third. The average is three. The variance is nine.
++ $Y \sim \mathrm{Exp}\left(\frac{1}{3}\right)$, $\mathrm{E}(Y) = 3$, $V(Y) = 9$
 ## How to spot this
 CLEAR
-SAY: How do you spot this on the exam? Whenever you see a new variable defined as a function of a uniform, like minus three log U, find its c d f. Write P of Y at most y, turn it into a statement about U, and solve for U.
-+ New variable from a uniform?
+SAY: How do you spot this type on the exam? Any time a new variable is built from a uniform, like minus three l n U, it is asking you to find the c d f of the new variable. Here is the recipe.
++ New variable built from a uniform?
+SAY: Step one, write the chance that the new variable is at most lowercase y. Step two, solve the inequality until U is alone. Step three, use the chance for U, one minus u or u. Step four, differentiate to get the p d f.
 + 1. Write $P(Y \leq y)$
 + 2. Solve the inequality for $U$
-+ 3. Use $P(U \leq u) = u$, then differentiate
-SAY: The most common mistake is forgetting to flip the inequality when you divide by minus three. That would give you the wrong answer, the chance that is too small instead of too big.
-+NOTE Divide by a negative number? Flip the inequality!
++ 3. Use $P(U \leq u) = u$
++ 4. Differentiate for the p.d.f.
+SAY: The most common mistake is forgetting to flip the arrow when dividing by minus three. If you forget, you get the chance that is too small, instead of too big, and your c d f would be e to the minus y over three, which is wrong.
++NOTE Divide by a negative? Flip the inequality!
+SAY: Nice work. That was a lot, and you did it.
++ Done!

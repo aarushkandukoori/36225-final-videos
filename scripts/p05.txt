@@ -1,122 +1,468 @@
 TITLE: Problem 5 - a random point in a triangle (joint p.d.f.)
 ## Intro
 CLEAR
-SAY: Okay, this one is about a random point that lands inside a triangle. The point has two coordinates, capital Y one and capital Y two. Its joint density is c times y one inside the triangle, and zero outside. We don't know c, and we have four parts to do.
-+ Point $(Y_1, Y_2)$ in triangle $T$
-+ $f(y_1,y_2) = c\,y_1$ in $T$, else $0$
-SAY: The one big idea is this. A chance is a double integral of the density over a region. So the whole problem is about finding the right limits for that double integral. Let's get the triangle right first, because every part uses it.
+SAY: Hi. Take a breath. This problem looks scary, but we will go one tiny step at a time, and I will explain every word before we use it. You do not need to remember anything from class.
++ Problem 5: a random point in a triangle
+SAY: Here is the story. Imagine a dartboard shaped like a triangle. You throw a dart, and it sticks somewhere inside. Where it sticks is described by two numbers: how far to the right, and how far up. We call those two numbers capital Y sub one, and capital Y sub two.
++ Dart on a triangle board
++ right $= Y_1$, up $= Y_2$
+SAY: Some spots are more likely than others. A formula called the density tells us how likely each spot is. In this problem the density is c times y sub one. So the farther right you go, the more likely the dart lands there. Outside the triangle the density is zero, so the dart never lands there.
++ Density: $f(y_1, y_2) = c\,y_1$ in the triangle
++ Outside the triangle: $f = 0$
+SAY: The letter c is just a number we do not know yet. Part A is to find it. The whole problem has four parts, and I will say what each one wants when we get there.
++ (a) find $c$   (b) one chance
++ (c) marginal and conditional   (d) an average
+SAY: The one big idea is this. A chance is found by adding up the density over a region, and adding up in two directions is called a double integral. So the main job is to find the right limits. We will learn each piece first, then use it.
 + Big idea: chance = double integral of $f$ over a region
-+ So first: get the limits right
++ Main job: get the limits right
+## Word 1: p.d.f.
+CLEAR
+SAY: First word. The p.d.f. stands for probability density function. Start with just one random number. Picture a hill drawn above a number line. The hill is the density.
++ p.d.f. = probability density function
++ A hill drawn over a number line
+SAY: The rule is this. The area under the hill between two numbers is the chance that the random number lands between them. Taller hill means more likely.
++ Area under the hill between two numbers
++ $=$ chance of landing between them
+SAY: The total area under the whole hill is one, because the number has to land somewhere. And one means one hundred percent.
++ Total area under the hill $= 1$
+SAY: A tiny example. Suppose the hill is flat, with height one, from zero to one. The chance of landing between zero and one half is the area of a rectangle. Width one half, height one. Area is one half.
++ Flat hill: height $1$ on $0$ to $1$
++ Area from $0$ to $\frac{1}{2}$: $\frac{1}{2} \cdot 1 = \frac{1}{2}$
+## Word 2: joint p.d.f.
+CLEAR
+SAY: Now two random numbers at once. We need a hill over a floor. The floor is the flat page with the y sub one axis going right, and the y sub two axis going up. A spot on the floor is a pair of numbers, y sub one and y sub two.
++ Two numbers: floor with $y_1$ right, $y_2$ up
++ A spot on the floor: $(y_1, y_2)$
+SAY: The height of the hill above that spot is the joint density, written f of y sub one, y sub two. The word joint just means we describe both numbers together.
++ Height above the spot: $f(y_1, y_2)$
++ joint = both numbers together
+SAY: Now the key rule. The chance that the point lands in some region of the floor is the volume under the hill above that region. And the volume under the whole hill is one.
++ Chance of a region $=$ volume under the hill above it
++ Volume under the whole hill $= 1$
+SAY: One more thing about letters. Capital Y means the random number, before the dart lands. Small y means a plain number, like zero point three. We write capital Y sub one equals small y sub one to mean the dart's first number came out as that value.
++ Capital $Y$: random, before the throw
++ Small $y$: a plain number
+## Word 3: integrals
+CLEAR
+SAY: How do we find a volume or an area? With an integral. An integral just adds up lots of tiny slices. We do it in three moves: find the antiderivative, plug in the top, plug in the bottom, then subtract. Let me show you.
++ Integral = add up tiny slices
++ Moves: antiderivative, plug in top, plug in bottom, subtract
+SAY: The antiderivative is the thing you would differentiate to get back where you started. We need only two rules. Rule one, the constant rule. The antiderivative of a plain number k is k times y.
++ Rule 1: antiderivative of $k$ is $k\,y$
++ Example: antiderivative of $5$ is $5\,y$
+SAY: Rule two, the power rule. The antiderivative of y to the n is y to the n plus one, all over n plus one. You add one to the power, then divide by the new power.
++ Rule 2: antiderivative of $y^n$ is $\frac{y^{n+1}}{n+1}$
++ Example: antiderivative of $y^2$ is $\frac{y^3}{3}$
+SAY: Now a full tiny example. The integral from zero to one of y squared, d y. The antiderivative is y cubed over three. Plug in the top, one, minus plug in the bottom, zero. One cubed over three is one third. Zero cubed over three is zero. So the answer is one third.
++ $\int_0^1 y^2\, dy = \frac{1^3}{3} - \frac{0^3}{3}$
++ $= \frac{1}{3} - 0 = \frac{1}{3}$
+SAY: A second tiny example, with a constant. The integral from zero to two of five, d y. The antiderivative is five y. Plug in two to get ten, plug in zero to get zero, and ten minus zero is ten.
++ $\int_0^2 5\, dy = 5 \cdot 2 - 5 \cdot 0 = 10$
+## Word 4: double integrals
+CLEAR
+SAY: A double integral is just two integrals, one after the other. You do the inside one first. While you do it, the other letter is frozen, so treat it as a plain number. Then you do the outside one with what is left.
++ Double integral: inside first, then outside
++ Inside: the other letter is just a number
+SAY: Tiny example. The outside integral is over y sub one from zero to one. The inside integral is over y sub two from zero to two, of the number three. Inside first: antiderivative of three is three times y sub two. Plug in two, minus plug in zero, gives six.
++ $\int_0^1 \int_0^2 3\, dy_2\, dy_1$
++ Inside: $3 \cdot 2 - 3 \cdot 0 = 6$
+SAY: Now the outside is the integral from zero to one of six, d y sub one. That is six times one, minus six times zero, which is six. The double integral is six.
++ Outside: $\int_0^1 6\, dy_1 = 6 \cdot 1 - 6 \cdot 0 = 6$
 ## First job: the triangle
 CLEAR
-SAY: Here is the picture in words. Draw the y one axis going right, and the y two axis going up. The triangle is the three rules y one at least zero, y two at least zero, and y one plus y two at most one. The first two rules keep us in the top right quarter.
-+ Rules of $T$: $y_1 \geq 0$, $y_2 \geq 0$, $y_1 + y_2 \leq 1$
-SAY: The third rule has the line y one plus y two equals one as its border. Set y two to zero and you get the point one comma zero. Set y one to zero and you get the point zero comma one. Join those two points.
-+ $y_2 = 0$: $y_1 = 1$, point $(1, 0)$
-+ $y_1 = 0$: $y_2 = 1$, point $(0, 1)$
-SAY: Which side of the line? Test the point zero comma zero. Zero plus zero is zero, which is at most one, so true. The triangle is on the corner side of the line. Its three corners are zero zero, one zero, and zero one.
-+ Test $(0,0)$: $0 + 0 \leq 1$, true
-+ Corners: $(0,0)$, $(1,0)$, $(0,1)$
-SAY: Now the slices. Pick one value of y one between zero and one, and draw an up and down line through it inside the triangle. On that slice, y one stays fixed, and only y two moves.
+SAY: Now let's get the triangle right, because every part of this problem uses it. We call it capital T. It is defined by three rules. Rule one, y sub one is at least zero. Rule two, y sub two is at least zero. Rule three, y sub one plus y sub two is at most one.
++ $T$: three rules
++ $y_1 \geq 0$,  $y_2 \geq 0$,  $y_1 + y_2 \leq 1$
+SAY: Step one. On paper, draw the y sub one axis going right, and the y sub two axis going up. The first two rules keep us in the top right quarter of the page, right of the up axis and above the right axis.
++ $y_1 \geq 0$: right of the $y_2$ axis
++ $y_2 \geq 0$: above the $y_1$ axis
+SAY: Step two. The third rule has a line as its border: y sub one plus y sub two equals one. To draw a line, find where it hits each axis. Set y sub two to zero. Then y sub one plus zero is one, so y sub one is one. That is the point one comma zero.
++ Border line: $y_1 + y_2 = 1$
++ $y_2 = 0$: $y_1 + 0 = 1$, so $y_1 = 1$
++ Point $(1, 0)$
+SAY: Now set y sub one to zero. Then zero plus y sub two is one, so y sub two is one. That is the point zero comma one. Join the two points with a straight line.
++ $y_1 = 0$: $0 + y_2 = 1$, so $y_2 = 1$
++ Point $(0, 1)$
+SAY: Step three. Which side of the line do we want? Test the point zero comma zero in the third rule. Zero plus zero is zero, and zero is at most one. That is true, so the triangle is on the zero zero side of the line, which is on or below the line.
++ Test $(0, 0)$ in $y_1 + y_2 \leq 1$
++ $0 + 0 = 0 \leq 1$ (true)
+SAY: Step four. So the triangle has three corners: zero zero, one zero, and zero one.
++ Corners of $T$:
++ $(0,0)$,  $(1,0)$,  $(0,1)$
+SAY: Step five. Where does y sub one run inside the triangle? From the left edge, y sub one equals zero, to the right corner, y sub one equals one. These plain numbers will be the limits of our outside integral.
 + $y_1$ runs from $0$ to $1$
-+ Slice: $y_1$ fixed, only $y_2$ moves
-SAY: The slice starts on the bottom edge, where y two is zero. It stops at the slanted side. Solve y one plus y two equals one for y two, and you get y two equals one minus y one. For example, y one equals zero point three gives y two up to zero point seven.
-+ Bottom of slice: $y_2 = 0$
-+ Top of slice: $y_2 = 1 - y_1$
-+ $0 \leq y_2 \leq 1 - y_1$
-SAY: Put the two sets of limits together. Outside integral over y one from zero to one. Inside integral over y two from zero to one minus y one. Every double integral in this problem has this shape.
-+ $\iint_T (\cdots) = \int_0^1 \int_0^{1-y_1} (\cdots)\, dy_2\, dy_1$
++ $0 \leq y_1 \leq 1$  (outside limits)
+## First job: slices
+CLEAR
+SAY: Step six. Pick one value of y sub one, between zero and one. Draw the up and down line through it, inside the triangle. We call that line a slice. On a slice, y sub one stays fixed, and only y sub two moves.
++ Slice: an up-down line inside $T$
++ On a slice, $y_1$ is fixed, only $y_2$ moves
+SAY: Step seven. Where does the slice start? On the bottom edge of the triangle, which is the y sub one axis. There y sub two is zero.
++ Bottom of the slice: $y_2 = 0$
+SAY: Step eight. Where does the slice stop? At the slanted side, y sub one plus y sub two equals one. We want y sub two alone, so take y sub one away from both sides. We get y sub two equals one minus y sub one.
++ Slanted side: $y_1 + y_2 = 1$
++ Take $y_1$ from both sides: $y_2 = 1 - y_1$
++ Top of the slice: $y_2 = 1 - y_1$
+SAY: Step nine. So for a fixed y sub one, y sub two goes from zero up to one minus y sub one. These are the limits of our inside integral. Example: y sub one equals zero point three. Then the top is one minus zero point three, which is zero point seven.
++ $0 \leq y_2 \leq 1 - y_1$  (inside limits)
++ Example: $y_1 = 0.3$ gives $0 \leq y_2 \leq 1 - 0.3 = 0.7$
+SAY: Step ten. Put the two sets of limits together. The outside integral runs over y sub one from zero to one. The inside integral runs over y sub two from zero to one minus y sub one. Every double integral over the triangle in this problem has this shape. The dots stand for whatever we are adding up.
++ $\iint_T (\cdots) =$
++ $\int_0^1 \int_0^{1-y_1} (\cdots)\, dy_2\, dy_1$
+SAY: So what did we just do? Three moves. Draw the corners. Find the outside limits for y sub one. Then for one fixed y sub one, find the bottom and the top of the slice for y sub two. We will reuse this every time.
++ 1. Corners of $T$
++ 2. Outside: $0 \leq y_1 \leq 1$
++ 3. Inside: $0 \leq y_2 \leq 1 - y_1$
 ## Part (a)
 CLEAR
-SAY: Part a. Find c. The plan: the total chance must be one, so the integral of the density over the whole plane is one. That gives an equation for c.
-+ Total chance is 1:
-+ $\iint f = 1$
-SAY: The density is zero outside the triangle, and inside it's c times y one. So we only integrate over the triangle, with the limits from the first job.
-+ $1 = \int_0^1 \int_0^{1-y_1} c\,y_1\, dy_2\, dy_1$
-SAY: Inside integral first, over y two. Only y two moves, so c times y one is a constant, and its antiderivative is c y one times y two. Put in the top, one minus y one, then the bottom, zero, and subtract. Anything times zero is zero.
-+ Inside: $\int_0^{1-y_1} c\,y_1\, dy_2 = c\,y_1(1 - y_1)$
-SAY: Now the outside integral. Pull c out front. Then multiply out y one times one minus y one, which is y one minus y one squared.
-+ $1 = c \int_0^1 (y_1 - y_1^2)\, dy_1$
-SAY: Power rule on each piece. The antiderivative is y one squared over two, minus y one cubed over three. Plug in one, then zero. At zero everything is zero. So we get one half minus one third.
-+ Antiderivative: $y_1^2/2 - y_1^3/3$
-+ $= c\,(1/2 - 1/3)$  (zero at $y_1 = 0$)
-SAY: One half minus one third, with a common bottom of six, is three sixths minus two sixths, which is one sixth.
-+ $1/2 - 1/3 = 3/6 - 2/6 = 1/6$
-SAY: So one equals c over six. Multiply both sides by six, and c is six.
-+ $1 = c/6$
-+ANS $c = 6$, so $f = 6\,y_1$ in $T$
+SAY: Part A. Find the number c. What is this about? The density has to describe a real chance, and the total chance must be one hundred percent. That gives us an equation, and solving it gives c.
++ Part (a): find $c$
++ Total chance must be $1$
+SAY: Step one. On your cheat sheet, under Multiple random variables, it says the double integral of the joint density over the whole plane is one. The cheat sheet uses capital X and capital Y. For us, those are Y sub one and Y sub two.
++ Cheat sheet: Multiple random variables
++ $\iint f = 1$  (whole plane)
+SAY: Step two. The density is zero outside the triangle, so only the triangle adds anything. Inside the triangle the density is c times y sub one. So the double integral of c y sub one over the triangle equals one.
++ $f = 0$ outside $T$
++ $\iint_T c\, y_1 = 1$
+SAY: Step three. Put in the limits from the first job. Outside, y sub one from zero to one. Inside, y sub two from zero to one minus y sub one.
++ $1 = \int_0^1 \int_0^{1-y_1} c\, y_1\, dy_2\, dy_1$
+SAY: Step four. We do the inside integral first, the one over y sub two. Let's write it alone so we can see it.
++ Inside integral alone:
++ $\int_0^{1-y_1} c\, y_1\, dy_2$
+SAY: Step five. Antiderivative. Only y sub two moves, so c times y sub one is frozen, it is just a number. The constant rule says the antiderivative of a number k is k times y sub two. So we get c times y sub one times y sub two.
++ $c\,y_1$ is a constant here
++ Antiderivative: $c\, y_1\, y_2$
+SAY: Step six. Top minus bottom. Plug in y sub two equals one minus y sub one. Then plug in y sub two equals zero. And subtract. Anything times zero is zero, so the second piece vanishes.
++ $c\,y_1(1 - y_1) - c\,y_1 \cdot 0$
++ $= c\,y_1(1 - y_1) - 0 = c\,y_1(1 - y_1)$
+SAY: Step seven. Now put this answer into the outside integral. The inside is finished, and what is left is an ordinary integral over y sub one.
+CLEAR
++ $1 = \int_0^1 c\, y_1 (1 - y_1)\, dy_1$
+SAY: Step eight. The c is just a number, so pull it out in front of the integral. This keeps the board neat.
++ $1 = c \int_0^1 y_1 (1 - y_1)\, dy_1$
+SAY: Step nine. Multiply out the bracket. Y sub one times one is y sub one. Y sub one times y sub one is y sub one squared.
++ $y_1(1 - y_1) = y_1 \cdot 1 - y_1 \cdot y_1$
++ $= y_1 - y_1^2$
+SAY: Step ten. Antiderivative with the power rule. Add one to each power and divide by the new power. Y sub one is y sub one to the one, so it becomes y sub one squared over two. Y sub one squared becomes y sub one cubed over three.
++ Antiderivative of $y_1 - y_1^2$:
++ $\frac{y_1^2}{2} - \frac{y_1^3}{3}$
+SAY: Step eleven. Top minus bottom. Plug in y sub one equals one, then y sub one equals zero, and subtract. Here is how it looks.
+CLEAR
++ $\int_0^1 (y_1 - y_1^2)\, dy_1$
++ $= \left(\frac{1^2}{2} - \frac{1^3}{3}\right) - \left(\frac{0^2}{2} - \frac{0^3}{3}\right)$
+SAY: Step twelve. Work out the powers. One to any power is one. Zero to any positive power is zero.
++ $1^2 = 1$,  $1^3 = 1$
++ $0^2 = 0$,  $0^3 = 0$
+SAY: Step thirteen. Put those in. Zero divided by any number is zero, so the whole second bracket is zero minus zero, which is zero. We are left with one half minus one third.
++ $\left(\frac{1}{2} - \frac{1}{3}\right) - (0 - 0)$
++ $= \frac{1}{2} - \frac{1}{3}$
+SAY: Step fourteen. Subtract the fractions. First make the bottoms the same. Two times three is six. One half becomes three sixths, because we multiply top and bottom by three. One third becomes two sixths, because we multiply top and bottom by two.
++ $\frac{1}{2} = \frac{1 \cdot 3}{2 \cdot 3} = \frac{3}{6}$
++ $\frac{1}{3} = \frac{1 \cdot 2}{3 \cdot 2} = \frac{2}{6}$
+SAY: Now subtract the tops. Three minus two is one. So the integral is one sixth.
++ $\frac{3}{6} - \frac{2}{6} = \frac{3 - 2}{6} = \frac{1}{6}$
+SAY: Step fifteen. Put this back into step eight. One equals c times one sixth, which is c over six.
+CLEAR
++ $1 = c \cdot \frac{1}{6} = \frac{c}{6}$
+SAY: Step sixteen. Multiply both sides by six. On the left, one times six is six. On the right, c over six times six is c. So c is six.
++ $1 \cdot 6 = \frac{c}{6} \cdot 6$
++ $6 = c$
++ANS $c = 6$, so $f = 6\,y_1$ in $T$, else $0$
+SAY: So what did we just do? Three moves. We set the total double integral equal to one. We did the inside integral, then the outside integral, using the limits from the triangle. Then we solved the little equation for c.
++ 1. Total double integral $= 1$
++ 2. Inside, then outside, with the limits
++ 3. Solve for $c$
 ## Part (b)
 CLEAR
-SAY: Part b. We want the chance that y two is below one half and y one is above one half. The plan: first check whether the rule on y two cuts anything away. Then do the double integral.
-+ Find $P(Y_2 < \frac{1}{2},\ Y_1 > \frac{1}{2})$
-SAY: Look at a point in the triangle with y one above one half. Its y two is at most one minus y one. But y one is more than a half, so one minus y one is less than a half. So y two is automatically below one half.
-+ $y_1 > \frac{1}{2}$ gives $y_2 \leq 1 - y_1 < \frac{1}{2}$
-SAY: In the picture, the part of the triangle to the right of y one equals one half is a smaller triangle with corners one half zero, one zero, and one half one half. All of it sits below the line y two equals one half. So the y two rule cuts nothing.
-+ Region: corners $(\frac{1}{2},0)$, $(1,0)$, $(\frac{1}{2},\frac{1}{2})$
+SAY: Part B. Find the chance that y sub two is below one half and, at the same time, y sub one is above one half. What is this about? It is the chance that the dart lands in one particular region. The rule from before says: chance equals the double integral of the density over that region.
++ Part (b): $P(Y_2 < \frac{1}{2},\ Y_1 > \frac{1}{2})$
++ Chance $=$ double integral of $f$ over the region
+SAY: Step one. On your cheat sheet, under Multiple random variables, the chance that the point is in a region A is the double integral of the joint density over A. The little symbol that looks like an element-of sign just means is in.
++ Cheat sheet: Multiple random variables
++ $P((X,Y) \in A) = \iint_A f_{X,Y}$
+SAY: Step two. Name our region A. It is the points of the triangle where both rules hold: y sub two below one half, and y sub one above one half.
++ $A$ = points of $T$ with
++ $y_2 < \frac{1}{2}$ and $y_1 > \frac{1}{2}$
+SAY: Now a clever shortcut. Does the rule y sub two below one half cut anything away? Let's check. Step three. Take a point of the triangle with y sub one above one half. Its y sub two is at most the top of its slice, which is one minus y sub one.
+CLEAR
++ A point of $T$ with $y_1 > \frac{1}{2}$
++ $y_2 \leq 1 - y_1$  (top of the slice)
+SAY: Step four. Y sub one is more than one half, so one minus y sub one is less than one minus one half. Taking away more leaves less. And one minus one half is two halves minus one half, which is one half.
++ $1 - y_1 < 1 - \frac{1}{2} = \frac{2}{2} - \frac{1}{2} = \frac{1}{2}$
+SAY: Step five. Chain the two facts together. Y sub two is at most one minus y sub one, and that is less than one half. So y sub two is below one half all by itself. For example, y sub one equals zero point six gives y sub two at most zero point four.
++ $y_2 \leq 1 - y_1 < \frac{1}{2}$
++ Example: $y_1 = 0.6$ gives $y_2 \leq 0.4$
+SAY: Step six. So the rule on y sub two cuts nothing away. Picture it: the part of the triangle to the right of y sub one equals one half is a small triangle with these corners, and all of it sits below the line y sub two equals one half. So our chance is just the chance that y sub one is above one half.
+CLEAR
++ Right of $y_1 = \frac{1}{2}$: corners $(\frac{1}{2},0)$, $(1,0)$, $(\frac{1}{2},\frac{1}{2})$
++ The rule $Y_2 < \frac{1}{2}$ cuts nothing away
 + $P(Y_2 < \frac{1}{2},\ Y_1 > \frac{1}{2}) = P(Y_1 > \frac{1}{2})$
-SAY: So y one runs from one half to one, and y two runs over the whole slice, from zero to one minus y one. The density is six y one.
-+ $= \int_{1/2}^{1} \int_0^{1-y_1} 6\,y_1\, dy_2\, dy_1$
-SAY: Inside integral, same as before. Six y one is a constant in y two, so we get six y one times one minus y one.
-+ Inside: $6\,y_1 (1 - y_1) = 6\,y_1 - 6\,y_1^2$
-SAY: Antiderivative with the power rule. Six times y one squared over two is three y one squared. Six times y one cubed over three is two y one cubed.
-+ Antiderivative: $3\,y_1^2 - 2\,y_1^3$, from $\frac{1}{2}$ to $1$
-SAY: At the top, y one equals one: three minus two, which is one.
-+ At $y_1 = 1$: $3 - 2 = 1$
-SAY: At the bottom, y one equals one half. One half squared is one quarter, and one half cubed is one eighth. So three quarters minus two eighths. Two eighths is one quarter, so three quarters minus one quarter is one half.
-+ At $y_1 = 1/2$: $3/4 - 2/8 = 3/4 - 1/4 = 1/2$
-SAY: Top minus bottom: one minus one half.
-+ANS $P = 1 - \dfrac{1}{2} = \dfrac{1}{2}$
+SAY: Step seven. Now the limits. Where does y sub one run? Above one half, up to the right corner of the triangle, which is one. These are the outside limits.
++ Outside: $y_1$ from $\frac{1}{2}$ to $1$
+SAY: Step eight. Where does y sub two run, for a fixed y sub one? The whole slice, from zero up to one minus y sub one. These are the inside limits.
++ Inside: $y_2$ from $0$ up to $1 - y_1$
+SAY: Step nine. Write the double integral with these limits. The density is six y sub one, from part A.
++ $P(Y_1 > \frac{1}{2}) = $
++ $\int_{1/2}^1 \int_0^{1-y_1} 6\,y_1\, dy_2\, dy_1$
+SAY: Step ten. Inside integral first, the one over y sub two. Let's write it alone.
+CLEAR
++ $\int_0^{1-y_1} 6\,y_1\, dy_2$
+SAY: Step eleven. Antiderivative. Only y sub two moves, so six y sub one is a constant. The antiderivative is six y sub one times y sub two.
++ Antiderivative: $6\,y_1\,y_2$
+SAY: Step twelve. Top minus bottom. Plug in one minus y sub one, then zero, and subtract. Anything times zero is zero.
++ $6\,y_1 (1 - y_1) - 6\,y_1 \cdot 0$
++ $= 6\,y_1 (1 - y_1) - 0 = 6\,y_1 (1 - y_1)$
+SAY: Step thirteen. Put that into the outside integral.
++ $P(Y_1 > \frac{1}{2}) = \int_{1/2}^1 6\,y_1 (1 - y_1)\, dy_1$
+SAY: Step fourteen. Multiply out the bracket. Six y sub one times one is six y sub one. Six y sub one times y sub one is six y sub one squared.
+CLEAR
++ $6\,y_1 (1 - y_1) = 6\,y_1 \cdot 1 - 6\,y_1 \cdot y_1$
++ $= 6\,y_1 - 6\,y_1^2$
+SAY: Step fifteen. Antiderivative with the power rule. The six in front just stays along for the ride. Y sub one becomes y sub one squared over two. Y sub one squared becomes y sub one cubed over three.
++ $6 \cdot \frac{y_1^2}{2} - 6 \cdot \frac{y_1^3}{3}$
+SAY: Step sixteen. Tidy up. Six divided by two is three. Six divided by three is two. So the antiderivative is three y sub one squared minus two y sub one cubed.
++ $\frac{6}{2}\,y_1^2 - \frac{6}{3}\,y_1^3$
++ $= 3\,y_1^2 - 2\,y_1^3$
+SAY: Step seventeen. Top minus bottom. Plug in y sub one equals one, then y sub one equals one half, and subtract. Two brackets.
+CLEAR
++ $(3 \cdot 1^2 - 2 \cdot 1^3)$
++ $-\left(3 \cdot (\frac{1}{2})^2 - 2 \cdot (\frac{1}{2})^3\right)$
+SAY: Step eighteen. Work out the powers first. One squared and one cubed are both one. One half squared is one times one over two times two, which is one quarter. One half cubed is one over two times two times two, which is one eighth.
++ $1^2 = 1$,  $1^3 = 1$
++ $(\frac{1}{2})^2 = \frac{1 \cdot 1}{2 \cdot 2} = \frac{1}{4}$
++ $(\frac{1}{2})^3 = \frac{1}{2 \cdot 2 \cdot 2} = \frac{1}{8}$
+SAY: Step nineteen. First bracket, the top, y sub one equals one. Put in the powers. Three times one minus two times one is three minus two, which is one.
+CLEAR
++ $3 \cdot 1^2 - 2 \cdot 1^3 = 3 \cdot 1 - 2 \cdot 1$
++ $= 3 - 2 = 1$
+SAY: Step twenty. Second bracket, the bottom, y sub one equals one half. Put in the powers. Three times one quarter, minus two times one eighth.
++ Second bracket:
++ $3 \cdot \frac{1}{4} - 2 \cdot \frac{1}{8}$
+SAY: Step twenty one. Do the two multiplications. Three times one quarter is three quarters. Two times one eighth is two eighths. Two eighths shrinks to one quarter, if you divide the top and bottom by two.
++ $3 \cdot \frac{1}{4} = \frac{3}{4}$
++ $2 \cdot \frac{1}{8} = \frac{2}{8} = \frac{2 \div 2}{8 \div 2} = \frac{1}{4}$
+SAY: Step twenty two. Subtract to finish the second bracket. Three quarters minus one quarter is two quarters. Two quarters shrinks to one half, the same way.
++ $\frac{3}{4} - \frac{1}{4} = \frac{3 - 1}{4} = \frac{2}{4}$
++ $= \frac{2 \div 2}{4 \div 2} = \frac{1}{2}$
+SAY: Step twenty three. Subtract the second bracket from the first. Write one as two halves first. Two halves minus one half is one half.
++ $1 - \frac{1}{2} = \frac{2}{2} - \frac{1}{2}$
++ $= \frac{2 - 1}{2} = \frac{1}{2}$
++ANS $P(Y_2 < \frac{1}{2},\ Y_1 > \frac{1}{2}) = \frac{1}{2}$
+SAY: So what did we just do? Three moves. We noticed one rule was automatic, so we dropped it. We wrote the double integral with the slice limits. Then we did inside, outside, and plugged in top minus bottom.
++ 1. Spot a rule that cuts nothing away
++ 2. Write the double integral, same slice limits
++ 3. Inside, then outside
+## Word 5: marginal and conditional
+CLEAR
+SAY: Before part C, two new words. First, the marginal density. Right now we have a hill over the floor, for both numbers together. The marginal density of y sub one is the hill for y sub one alone, ignoring y sub two.
++ Marginal p.d.f. of $Y_1$: the p.d.f. of $Y_1$ alone
+SAY: How do we get it? We add up, or integrate, over every possible y sub two. It is like squashing the hill sideways onto one axis. The word marginal comes from writing totals in the margin of a table.
++ Get it by integrating $y_2$ away
++ Like totals in the margin of a table
+SAY: Second word, the conditional density. It is the density of y sub two once you already know y sub one. The bar in the middle reads given. So f of y sub two given y sub one means: how y sub two behaves, knowing y sub one.
++ Conditional p.d.f. $f_{Y_2 | Y_1}(y_2 | y_1)$
++ The bar $|$ reads "given"
+SAY: Real life picture. The heights of people overall is a marginal. The heights of people given that they are twelve years old is a conditional. Knowing something changes the picture. And the rule is: conditional equals joint divided by marginal.
++ Heights of everyone $=$ marginal
++ Heights of 12-year-olds $=$ conditional
++ Conditional $=$ joint $\div$ marginal
+## Word 6: uniform
+CLEAR
+SAY: One more word, the uniform. A number that is uniform from a to b is equally likely to be anywhere between a and b. Like a spinner that is perfectly fair, with every spot as likely as any other.
++ Uniform from $a$ to $b$: every spot equally likely
+SAY: Its density is a flat line, with height one over b minus a. That makes sense: the width is b minus a, and the area has to be one, so the height is one over the width. On your cheat sheet it is under Uniform.
++ Cheat sheet: Uniform
++ $f(x) = \frac{1}{b - a}$ for $a \leq x \leq b$
+SAY: Tiny example. Uniform from zero to four. The width is four, so the height is one quarter. Check the area: width four times height one quarter is one. Good.
++ $\mathrm{Unif}(0, 4)$: height $\frac{1}{4 - 0} = \frac{1}{4}$
++ Area: $4 \cdot \frac{1}{4} = 1$
+SAY: Another fact from the cheat sheet. The average of a uniform is the middle: a plus b over two. For zero to four, that is zero plus four over two, which is two. We will use this in part D.
++ Average of $\mathrm{Unif}(a,b)$ is $\frac{a + b}{2}$
++ Example: $\mathrm{Unif}(0, 4)$: $\frac{0 + 4}{2} = 2$
 ## Part (c)
 CLEAR
-SAY: Part c. We need the marginal density of y one, then the conditional density of y two given y one, and then a chance. Marginal means we integrate y two away.
-+ Marginal: $f_{Y_1}(y_1) = \int f(y_1, y_2)\, dy_2$
-SAY: Fix y one between zero and one. Only the slice counts, so y two goes from zero to one minus y one, and the density there is six y one.
-+ $= \int_0^{1-y_1} 6\,y_1\, dy_2$
-SAY: Six y one is a constant, so the antiderivative is six y one times y two. Top minus bottom gives six y one times one minus y one. Outside zero to one, the triangle has no points, so it's zero.
-+ $= 6\,y_1 (1 - y_1)$ for $0 \leq y_1 \leq 1$
-+ANS $f_{Y_1}(y_1) = 6\,y_1(1 - y_1)$, else $0$
-SAY: Now the conditional density. On your cheat sheet, under Conditioning, it's joint divided by marginal, wherever the marginal is above zero. Here that's y one between zero and one.
-+ $f_{Y_2|Y_1}(y_2|y_1) = f(y_1,y_2) \,/\, f_{Y_1}(y_1)$
-SAY: On the slice, the joint is six y one. Divide by six y one times one minus y one. The six y one cancels, and we are left with one over one minus y one.
-+ $= \dfrac{6\,y_1}{6\,y_1 (1 - y_1)} = \dfrac{1}{1 - y_1}$
-+ for $0 \leq y_2 \leq 1 - y_1$, else $0$
-SAY: Look, there is no y two in that formula. So it's flat along the slice, and flat means uniform. It's a uniform from zero to one minus y one, because one over b minus a is one over one minus y one.
+SAY: Part C. We need three things. The marginal density of y sub one. The conditional density of y sub two given y sub one. And then one chance from that conditional. Let's start with the marginal.
++ Part (c)
++ 1. Marginal of $Y_1$
++ 2. Conditional of $Y_2$ given $Y_1$
++ 3. A chance, from the conditional
+SAY: Step one. On your cheat sheet, under Multiple random variables, the marginal is the integral of the joint over all values of the other letter. In our letters, that is the integral over all y sub two.
++ $f_X(x) = \int_{-\infty}^{\infty} f_{X,Y}(x, y)\, dy$
++ Ours: $f_{Y_1}(y_1) = \int f(y_1, y_2)\, dy_2$
+SAY: Step two. Fix y sub one between zero and one. The density is zero off the triangle, so only the slice counts. The slice has y sub two from zero up to one minus y sub one, and the density there is six y sub one.
++ $f_{Y_1}(y_1) = \int_0^{1-y_1} 6\,y_1\, dy_2$
+SAY: Step three. Antiderivative. Only y sub two moves, so six y sub one is a constant. The antiderivative is six y sub one times y sub two.
++ Antiderivative: $6\,y_1\,y_2$
+SAY: Step four. Top minus bottom. Plug in one minus y sub one, then zero. Anything times zero is zero.
++ $= 6\,y_1 (1 - y_1) - 6\,y_1 \cdot 0$
++ $= 6\,y_1 (1 - y_1)$
+SAY: Step five. Write it with its range. For y sub one below zero or above one, the triangle has no points, so the density there is zero.
+CLEAR
++ $f_{Y_1}(y_1) = 6\,y_1 (1 - y_1)$ for $0 \leq y_1 \leq 1$
++ $f_{Y_1}(y_1) = 0$ otherwise
+SAY: Quick sanity check. At y sub one equals zero, the formula gives zero, because of the y sub one factor. At y sub one equals one, it gives zero, because the slice has shrunk to nothing at the pointy corner. In the middle, at one half, it is three halves, the biggest. That looks like a sensible hill.
++ $y_1 = 0$: $6 \cdot 0 \cdot 1 = 0$,  $y_1 = 1$: $6 \cdot 1 \cdot 0 = 0$
++ $y_1 = \frac{1}{2}$: $6 \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{3}{2}$
++ANS $f_{Y_1}(y_1) = 6\,y_1 (1 - y_1)$, $0 \leq y_1 \leq 1$
+SAY: Step six. Now the conditional density. Cheat sheet, under Conditioning: joint divided by marginal, wherever the marginal is above zero.
+CLEAR
++ Cheat sheet: Conditioning
++ $f_{X|Y}(x|y) = \frac{f_{X,Y}(x,y)}{f_Y(y)}$,  $f_Y(y) > 0$
+SAY: Step seven. Where is our marginal above zero? Six y sub one times one minus y sub one is above zero when y sub one is above zero, and one minus y sub one is above zero. That means y sub one is between zero and one.
++ $y_1 > 0$ and $1 - y_1 > 0$
++ so $0 < y_1 < 1$
+SAY: Step eight. Fix such a y sub one. Use the cheat sheet rule, with y sub two in place of X, and y sub one in place of Y.
++ $f_{Y_2|Y_1}(y_2|y_1) = \frac{f(y_1, y_2)}{f_{Y_1}(y_1)}$
+SAY: Step nine. On the slice, the joint is six y sub one. Put that on top, and the marginal from step five on the bottom.
++ $= \frac{6\,y_1}{6\,y_1 (1 - y_1)}$
+SAY: Step ten. Cancel six y sub one from the top and the bottom. A one is left on top. We are allowed, because six y sub one is not zero when y sub one is above zero.
++ $\frac{6\,y_1 \cdot 1}{6\,y_1 \cdot (1 - y_1)} = \frac{1}{1 - y_1}$
+SAY: Step eleven. Write it with its range. Off the slice the joint is zero, so the conditional is zero too. This is for each fixed y sub one between zero and one.
+CLEAR
++ $f_{Y_2|Y_1}(y_2|y_1) = \frac{1}{1 - y_1}$
++ for $0 \leq y_2 \leq 1 - y_1$, and $0$ otherwise
+SAY: Step twelve. Give it a name. Look: there is no y sub two in the formula. So the density is flat along the slice, and flat means uniform. Cheat sheet, under Uniform: height one over b minus a, between a and b.
++ No $y_2$ in it: flat, so uniform
++ $\mathrm{Unif}(a,b)$: height $\frac{1}{b - a}$
+SAY: Step thirteen. Match them up with a equal to zero, and b equal to one minus y sub one. Then one over b minus a is one over the quantity one minus y sub one, minus zero. That is exactly our formula. So given y sub one, y sub two is uniform from zero to one minus y sub one.
++ $\frac{1}{b - a} = \frac{1}{(1 - y_1) - 0} = \frac{1}{1 - y_1}$
 +ANS Given $Y_1 = y_1$: $Y_2 \sim \mathrm{Unif}(0,\ 1 - y_1)$
-SAY: Now set y one to one half. Then the slice ends at one minus one half, which is one half. So y two is uniform from zero to one half. Its height is one over one half, which is two.
-+ $y_1 = \frac{1}{2}$: $Y_2 \sim \mathrm{Unif}(0, \frac{1}{2})$, height $2$
-SAY: The chance that y two is above one quarter is the integral of the density from one quarter to one half. The antiderivative of two is two y two.
-+ $P(Y_2 > \frac{1}{4} \mid Y_1 = \frac{1}{2}) = \int_{1/4}^{1/2} 2\, dy_2$
-SAY: Top minus bottom. Two times one half is one. Two times one quarter is one half. One minus one half is one half.
-+ $= 2 \cdot \frac{1}{2} - 2 \cdot \frac{1}{4} = 1 - \frac{1}{2}$
-+ANS $P = \dfrac{1}{2}$
-SAY: Quick check. One quarter is exactly the middle of zero to one half, and a uniform lands above its middle half the time. Good.
-+ Check: $\frac{1}{4}$ is the middle of $(0, \frac{1}{2})$
+SAY: Step fourteen. Now plug in a specific value, y sub one equals one half. The slice then ends at one minus one half, which is one half. So given y sub one equals one half, y sub two is uniform from zero to one half.
+CLEAR
++ Take $y_1 = \frac{1}{2}$
++ Slice ends at $1 - \frac{1}{2} = \frac{1}{2}$
++ $Y_2 \sim \mathrm{Unif}(0, \frac{1}{2})$
+SAY: Step fifteen. Find its height. Put y sub one equals one half into one over one minus y sub one. One over one half. Dividing by one half is multiplying by its flip, two over one. So the height is two.
++ $\frac{1}{1 - \frac{1}{2}} = \frac{1}{1/2} = 1 \cdot \frac{2}{1} = 2$
++ Height $2$ for $0 \leq y_2 \leq \frac{1}{2}$
+SAY: Step sixteen. Now the chance. To get a chance from a density, integrate it over the values you want. On your cheat sheet, under Continuous random variables, that is the integral of the density over A. Under Conditioning it says a conditional density works the same way.
+CLEAR
++ Cheat sheet: Continuous random variables
++ $P(X \in A) = \int_A f_X(x)\, dx$
+SAY: Step seventeen. We want y sub two above one quarter. So the integral starts at one quarter. The density is zero above one half, so we stop at one half.
++ $P(Y_2 > \frac{1}{4} \mid Y_1 = \frac{1}{2})$
++ $= \int_{1/4}^{1/2} 2\, dy_2$
+SAY: Step eighteen. Antiderivative of the constant two. By the constant rule, it is two times y sub two.
++ Antiderivative of $2$: $2\,y_2$
+SAY: Step nineteen. Top minus bottom. Plug in one half, then one quarter, and subtract.
++ $2 \cdot \frac{1}{2} - 2 \cdot \frac{1}{4}$
+SAY: Step twenty. Do the two multiplications. Two times one half is two halves, which is one. Two times one quarter is two quarters, which shrinks to one half.
++ $2 \cdot \frac{1}{2} = \frac{2}{2} = 1$
++ $2 \cdot \frac{1}{4} = \frac{2}{4} = \frac{2 \div 2}{4 \div 2} = \frac{1}{2}$
+SAY: Step twenty one. Subtract. Write one as two halves first. Two halves minus one half is one half.
++ $1 - \frac{1}{2} = \frac{2}{2} - \frac{1}{2} = \frac{1}{2}$
++ANS $P(Y_2 > \frac{1}{4} \mid Y_1 = \frac{1}{2}) = \frac{1}{2}$
+SAY: Step twenty two. A quick check. The middle of zero to one half is zero plus one half, over two, which is one quarter. A uniform lands above its middle half the time. So one half is right.
++ Middle of $(0, \frac{1}{2})$: $\frac{0 + 1/2}{2} = \frac{1}{4}$
++ Above the middle: half the time
+SAY: So what did we just do? Four moves. Integrate y sub two away to get the marginal. Divide the joint by it to get the conditional. Notice it has no y sub two, so name it uniform. Then integrate the conditional over the values we want.
+CLEAR
++ 1. Marginal: integrate the other letter away
++ 2. Conditional $=$ joint $\div$ marginal
++ 3. No $y_2$ left? Uniform
++ 4. Chance: integrate over the values you want
+## Word 7: expectation and tower rule
+CLEAR
+SAY: New words for part D. Expectation, or expected value, written capital E, just means the average. If you threw the dart again and again, E of Y sub two is the average of the heights where the darts landed.
++ $E(Y_2)$ = the average of $Y_2$
+SAY: Conditional expectation is the average once you know something. E of Y sub two given Y sub one equals small y sub one is the average height among only the darts that landed at that y sub one. Different y sub one, different average. So it is a formula in y sub one.
++ $E(Y_2 \mid Y_1 = y_1)$: average, knowing $y_1$
++ A formula in $y_1$
+SAY: Replace the small y sub one by the random capital Y sub one, and we write E of Y sub two given capital Y sub one. Now it is a formula in the random Y sub one, so it is random too.
++ $E(Y_2 \mid Y_1)$: same formula, with capital $Y_1$
+SAY: The tower rule on your cheat sheet, under Conditioning, says: E of X equals E of E of X given Y. In words, to find the overall average, first find the average for each fixed value of the other letter. Then average those averages. Like finding a school average by averaging each classroom's average.
++ Tower rule: $E(X) = E[E(X \mid Y)]$
++ Average the group averages
+SAY: One last rule, linearity, under Random variables, expectation, variance. E of a times X plus b equals a times E of X plus b. A plain number a can be pulled out in front, and b just stays.
++ Linearity: $E(aX + b) = a\,E(X) + b$
++ Example: $E(2X + 1) = 2\,E(X) + 1$
 ## Part (d)
 CLEAR
-SAY: Part d. We need the conditional expectation of y two given y one, and then the tower rule. Once y one is known, y two is uniform on the slice from zero to one minus y one.
-+ Given $Y_1 = y_1$: $Y_2 \sim \mathrm{Unif}(0,\ 1 - y_1)$
-SAY: The average of a uniform is the middle: a plus b over two. Here that's zero plus one minus y one, over two. Then swap the small y one for the random capital Y one.
-+ $E(Y_2 \mid Y_1 = y_1) = (0 + 1 - y_1)/2$
-+ANS $E(Y_2 \mid Y_1) = \dfrac{1 - Y_1}{2}$
-SAY: The tower rule says the average of y two is the average of this formula. So we need the average of y one. That's the integral of y one times its marginal density, from zero to one.
-+ Tower rule: $E(Y_2) = E\left[E(Y_2 \mid Y_1)\right]$
+SAY: Part D. Find E of Y sub two given Y sub one, then use the tower rule to find E of Y sub two. The plan: use the uniform fact from part C to get the conditional average. Then the tower rule turns it into the overall average.
++ Part (d)
++ 1. $E(Y_2 \mid Y_1)$ from the uniform
++ 2. Tower rule gives $E(Y_2)$
+SAY: Step one. Suppose we know Y sub one equals y sub one. By part C, Y sub two is then uniform on the slice, from zero to one minus y sub one.
++ Given $Y_1 = y_1$:
++ $Y_2 \sim \mathrm{Unif}(0,\ 1 - y_1)$
+SAY: Step two. The average of a uniform is its middle. Cheat sheet, under Uniform, E of X equals a plus b over two.
++ Cheat sheet: Uniform
++ $E(X) = \frac{a + b}{2}$
+SAY: Step three. Put in a equal to zero, and b equal to one minus y sub one.
++ $E(Y_2 \mid Y_1 = y_1) = \frac{0 + (1 - y_1)}{2}$
++ $= \frac{1 - y_1}{2}$
+SAY: Step four. Swap the plain number y sub one for the random capital Y sub one. The cheat sheet says E of X given Y is just that same formula, with the capital letter in it. Ours is one minus capital Y sub one, over two.
++ $E(Y_2 \mid Y_1) = \frac{1 - Y_1}{2}$
++ANS $E(Y_2 \mid Y_1) = \frac{1 - Y_1}{2}$
+SAY: Now the tower rule. We will average this formula, and for that we need E of Y sub one. So step five: find E of Y sub one. Cheat sheet, under Random variables, expectation, variance: E of X is the integral of x times the density of x.
+CLEAR
++ Cheat sheet: expectation
++ $E(X) = \int_{-\infty}^{\infty} x\, f_X(x)\, dx$
+SAY: Step six. Put in our marginal, six y sub one times one minus y sub one, from part C. It is zero outside zero to one, so only zero to one counts.
 + $E(Y_1) = \int_0^1 y_1 \cdot 6\,y_1 (1 - y_1)\, dy_1$
-SAY: Multiply it out. Six y one squared times one minus y one is six times y one squared minus y one cubed. Pull the six out. The antiderivative is y one cubed over three minus y one to the fourth over four.
-+ $= 6 \int_0^1 (y_1^2 - y_1^3)\, dy_1$
-+ Antiderivative: $6\,(y_1^3/3 - y_1^4/4)$
-SAY: Plug in one, and zero gives nothing. One third minus one quarter is four twelfths minus three twelfths, which is one twelfth. Times six is six twelfths, which is one half.
-+ At 1: $6\,(1/3 - 1/4) = 6 \cdot 1/12 = 1/2$
-SAY: Now the tower rule. Split the fraction: one minus Y one over two is one half minus one half Y one. By linearity, the average is one half minus one half times the average of Y one.
-+ $E(Y_2) = E\,[\,1/2 - Y_1/2\,] = 1/2 - E(Y_1)/2$
-SAY: Put in one half for the average of Y one. One half times one half is one quarter. One half minus one quarter is one quarter.
-+ $= 1/2 - (1/2)(1/2) = 1/2 - 1/4$
-+ANS $E(Y_2) = \dfrac{1}{4}$
+SAY: Step seven. Multiply the front pieces. Y sub one times y sub one is y sub one squared.
++ $y_1 \cdot 6\,y_1 (1 - y_1)$
++ $= 6\,y_1^2 (1 - y_1)$
+SAY: Step eight. Multiply out the bracket. Y sub one squared times y sub one is y sub one cubed, because we add the powers, two plus one.
++ $6\,y_1^2 (1 - y_1) = 6\,(y_1^2 \cdot 1 - y_1^2 \cdot y_1)$
++ $= 6\,(y_1^2 - y_1^3)$
+SAY: Step nine. Pull the six out in front.
+CLEAR
++ $E(Y_1) = 6 \int_0^1 (y_1^2 - y_1^3)\, dy_1$
+SAY: Step ten. Antiderivative with the power rule. Y sub one squared becomes y sub one cubed over three. Y sub one cubed becomes y sub one to the fourth over four.
++ $\frac{y_1^{2+1}}{2+1} - \frac{y_1^{3+1}}{3+1}$
++ $= \frac{y_1^3}{3} - \frac{y_1^4}{4}$
+SAY: Step eleven. Top minus bottom. Plug in one, then zero, and subtract.
++ $\left(\frac{1^3}{3} - \frac{1^4}{4}\right) - \left(\frac{0^3}{3} - \frac{0^4}{4}\right)$
+SAY: Step twelve. The powers. One to any power is one. Zero to any positive power is zero.
++ $1^3 = 1$,  $1^4 = 1$
++ $0^3 = 0$,  $0^4 = 0$
+SAY: Step thirteen. Put them in. The second bracket is zero. We are left with one third minus one fourth.
++ $\left(\frac{1}{3} - \frac{1}{4}\right) - (0 - 0) = \frac{1}{3} - \frac{1}{4}$
+SAY: Step fourteen. Common bottom: three times four is twelve. One third is four twelfths. One fourth is three twelfths. Four minus three is one. So we get one twelfth.
+CLEAR
++ $\frac{1}{3} = \frac{1 \cdot 4}{3 \cdot 4} = \frac{4}{12}$
++ $\frac{1}{4} = \frac{1 \cdot 3}{4 \cdot 3} = \frac{3}{12}$
++ $\frac{4}{12} - \frac{3}{12} = \frac{1}{12}$
+SAY: Step fifteen. Multiply by the six we pulled out. Six times one twelfth is six twelfths. Divide top and bottom by six, and we get one half.
++ $E(Y_1) = 6 \cdot \frac{1}{12} = \frac{6}{12}$
++ $= \frac{6 \div 6}{12 \div 6} = \frac{1}{2}$
+SAY: Step sixteen. Now the tower rule itself. Cheat sheet, under Conditioning. Put in the formula from step four. The average of Y sub two is the average of one minus capital Y sub one, over two.
+CLEAR
++ $E(Y_2) = E[E(Y_2 \mid Y_1)]$
++ $= E\left[\frac{1 - Y_1}{2}\right]$
+SAY: Step seventeen. Split the fraction into two pieces. One over two, minus Y sub one over two. And Y sub one over two is one half times Y sub one.
++ $\frac{1 - Y_1}{2} = \frac{1}{2} - \frac{Y_1}{2}$
++ $= \frac{1}{2} - \frac{1}{2}\,Y_1$
+SAY: Step eighteen. Use linearity. Cheat sheet: E of a X plus b equals a times E of X plus b. Here a is minus one half, and b is one half. So we get minus one half times E of Y sub one, plus one half. Which is one half minus one half times E of Y sub one.
++ $E\left[(-\frac{1}{2})\,Y_1 + \frac{1}{2}\right]$
++ $= (-\frac{1}{2})\,E(Y_1) + \frac{1}{2} = \frac{1}{2} - \frac{1}{2}\,E(Y_1)$
+SAY: Step nineteen. Put in E of Y sub one equals one half, from step fifteen.
+CLEAR
++ $E(Y_2) = \frac{1}{2} - \frac{1}{2} \cdot \frac{1}{2}$
+SAY: Step twenty. Multiply, top times top, bottom times bottom. One times one is one. Two times two is four. So one half times one half is one quarter. We now have one half minus one quarter.
++ $\frac{1}{2} \cdot \frac{1}{2} = \frac{1 \cdot 1}{2 \cdot 2} = \frac{1}{4}$
++ $E(Y_2) = \frac{1}{2} - \frac{1}{4}$
+SAY: Step twenty one. Subtract. Write one half as two quarters first. Two quarters minus one quarter is one quarter.
++ $\frac{1}{2} - \frac{1}{4} = \frac{2}{4} - \frac{1}{4}$
++ $= \frac{2 - 1}{4} = \frac{1}{4}$
++ANS $E(Y_2) = \frac{1}{4}$
+SAY: A quick sense check. The dart favors the right side, where the triangle is short, so an average height as small as one quarter is believable.
++ Check: $\frac{1}{4}$ is smallish, and darts favor the short right side
+SAY: So what did we just do? Three moves. Get the average of y sub two for a fixed y sub one, using the uniform middle. Find the average of y sub one by integrating. Then the tower rule: plug the first into the second, and use linearity.
+CLEAR
++ 1. Uniform middle: $E(Y_2 \mid Y_1) = \frac{1 - Y_1}{2}$
++ 2. $E(Y_1) = \frac{1}{2}$ by integrating
++ 3. Tower rule and linearity: $E(Y_2) = \frac{1}{4}$
 ## Wrap-up
 CLEAR
-SAY: How to spot this on the exam. Whenever you see a joint density on a triangle or region, the first move is always the same. Find the corners, then find the limits: y one from the left to the right, and y two from the bottom of a slice to its top. Then the conditional density is joint over marginal, and if it has no y two in it, it's a uniform.
-+ Spot it: joint p.d.f. on a region
+SAY: How to spot this on the exam. You see a joint density that is only nonzero on a region like a triangle. Then the recipe is always the same, in four steps.
++ Spot it: joint p.d.f. on a triangle or region
+SAY: Here is the recipe. One, find the corners, then the limits: y sub one from left to right, and y sub two from the bottom of a slice to its top. Two, a chance is the double integral over the region. Three, the conditional is joint over marginal. Four, if the conditional has no y sub two in it, it is uniform, and its average is the middle.
+CLEAR
 + 1. Corners, then limits for each slice
-+ 2. Conditional = joint / marginal
-+ 3. No $y_2$ left in it? It's uniform
-SAY: One common mistake. When you do the inside integral, the other letter is just a number. And do not forget the limits: the top of the slice is one minus y one, not one.
++ 2. Chance $=$ double integral over the region
++ 3. Conditional $=$ joint $\div$ marginal
++ 4. No $y_2$ in it? Uniform, average = middle
+SAY: One common mistake. In the inside integral, the top limit is one minus y sub one, not one. Also, the other letter is just a number while you integrate. Slow down on the limits, and the rest is easy arithmetic.
 +NOTE Inside integral: top limit is $1 - y_1$, not $1$!

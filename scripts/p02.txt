@@ -1,103 +1,344 @@
 TITLE: Problem 2 - the largest of three uniform numbers
 ## Intro
 CLEAR
-SAY: Okay, problem two. We have three random numbers, X one, X two and X three. Each lands anywhere from zero to two, every value equally likely, and they're independent of each other.
-+ $X_i \sim \mathrm{Unif}(0,2)$, independent
+SAY: Hi! Welcome to problem two. We will go super slowly, one tiny step at a time. You do not need to remember anything from class. I will teach every idea right when we need it.
++ Problem 2
+SAY: First, what is this problem about? Picture three spinners, each one stopping on a number anywhere from zero to two. Spin all three. Then look at which number came out the biggest. That biggest number is what this problem is about.
++ Spins: $0.4$, $1.7$, $0.9$
++ Biggest: $1.7$
+SAY: We call the three spinner numbers X sub one, X sub two and X sub three. Each one lands anywhere from zero to two, and every value is equally likely. That is called a uniform distribution.
++ $X_i \sim \mathrm{Unif}(0,2)$
+SAY: The little i just means, any one of the three. The squiggly symbol is read, has the distribution. And the spinners do not affect each other. That is called independent. We will teach that word in a minute.
++ $X_1, X_2, X_3$ independent
+---
+CLEAR
+SAY: Capital Y is the biggest of the three. We write that as max, short for maximum, which just means the largest.
 + $Y = \max(X_1, X_2, X_3)$
-SAY: Y is the largest of the three. Part a, find the c d f and p d f of Y, for every number y. Part b, find the average and variance. Part c, find the chance Y is above one point five, given that it's above one.
++ Example: $\max(0.4, 1.7, 0.9) = 1.7$
+SAY: There are three parts. Part A asks for two things called the c d f and the p d f of Y. Part B asks for the average of Y and its spread. Part C asks a chance question, given that Y is already above one.
 + (a) c.d.f. and p.d.f. of $Y$
 + (b) $\mathrm{E}(Y)$ and $V(Y)$
 + (c) $P(Y > 1.5 \mid Y > 1)$
-SAY: The big idea is this. The largest is at most y exactly when all three are at most y. And since they're independent, we just multiply.
-+ Idea: $\max \leq y$ means all three $\leq y$
+SAY: The big idea for this whole problem is one sentence. The biggest is at most a number y exactly when all three are at most y. Then, because they are independent, we multiply.
++ Idea: biggest $\leq y$ means ALL three $\leq y$
 ## Part (a)
 CLEAR
-SAY: First, the range. Each number is between zero and two, so the largest one is too.
-+ $0 \leq X_i \leq 2 \Rightarrow 0 \leq Y \leq 2$
-SAY: Next, the c d f of one X. On your cheat sheet, under Uniform, it's x minus a over b minus a. With a equals zero and b equals two, that's x over two. Call it capital F.
-+ $F(x) = \dfrac{x-0}{2-0} = \dfrac{x}{2}$ for $0 \leq x \leq 2$
-SAY: Now start from the definition of the c d f of Y.
+SAY: Lesson one. A random variable is a number that is not decided yet, like a die before you roll it. We write it with a capital letter, like capital Y. A lowercase letter, like lowercase y, means a fixed number we pick, like one or two.
++ Capital $Y$ = the number, not yet known
++ lowercase $y$ = a number we pick
+SAY: Lesson two. The c d f of Y, written F sub Y of y, means the chance that Y comes out at most y. At most means y or smaller. P stands for chance.
 + $F_Y(y) = P(Y \leq y)$
-+ $= P(\max(X_1,X_2,X_3) \leq y)$
-SAY: The largest is at most y exactly when all three are at most y.
-+ $= P(X_1 \leq y,\ X_2 \leq y,\ X_3 \leq y)$
+SAY: A tiny example. If F of one equals zero point two, that means there is a twenty percent chance that Y is one or less. For a die, the chance of at most three is three out of six.
++ Example: $F_Y(1) = 0.2$ means $20\%$ chance
++ Die: $P(\text{roll} \leq 3) = \frac{3}{6}$
 ---
 CLEAR
-SAY: The X's are independent, so we multiply the three chances. That's on your cheat sheet, under Probability of events, Independence.
-+ $F_Y(y) = P(X_1 \leq y)\, P(X_2 \leq y)\, P(X_3 \leq y)$
-SAY: Each one of those is capital F of y, because all three have the same c d f. Three equal factors make a cube.
+SAY: Lesson three. Independent. It means knowing one spinner tells you nothing about the others. Two coin flips are independent. The first coin does not care what the second coin does.
++ Independent: one tells you nothing about the others
+SAY: When things are independent, you multiply their chances. On your cheat sheet, under Probability of events, Independence, it says the chance of A and B both happening is the chance of A times the chance of B.
++ $P(A \text{ and } B) = P(A) \cdot P(B)$
+SAY: Tiny example. Flip two fair coins. The chance of heads on both is one half times one half, which is one quarter.
++ Two coins: $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$
+---
+CLEAR
+SAY: Lesson four. The uniform distribution. The chance that a uniform number lands in a range is the size of that range, compared to the whole. For Unif zero to two, the chance of at most one is one out of two, one half.
++ $P(X \leq 1) = \frac{1}{2}$
+SAY: The cheat sheet has this as a formula. Under Uniform, the c d f is x minus a, over b minus a. Here a is the start, and b is the end.
++ $F(x) = \frac{x - a}{b - a}$
+SAY: For us, the start a is zero and the end b is two. Plug them in. The bottom is two minus zero, which is two. So the c d f of one spinner is x over two. We will call this capital F of x.
++ $F(x) = \frac{x - 0}{2 - 0} = \frac{x}{2}$
++ for $0 \leq x \leq 2$
+---
+CLEAR
+SAY: Step one. Where can Y live? Each spinner is between zero and two. The biggest of numbers that are all between zero and two is also between zero and two.
++ $0 \leq X_i \leq 2$
++ $\Rightarrow 0 \leq Y \leq 2$
+SAY: Why do we care? It tells us where the c d f is zero and where it is one. Below the range, nothing has happened yet. Above the range, everything has happened. We will use this at the end.
++ Range of $Y$ is $[0, 2]$
+---
+CLEAR
+SAY: Step two. Start from the definition. The c d f of Y is the chance that Y is at most y. Now replace Y with what it really is, the max of the three.
++ $F_Y(y) = P(Y \leq y)$
++ $= P(\max(X_1, X_2, X_3) \leq y)$
+SAY: Now the key idea, slowly. Suppose the biggest of three numbers is at most five. Then the other two are also at most five, because they are no bigger than the biggest. And the other way around, if all three are at most five, then the biggest is at most five too.
++ Example: all $\leq 5 \Leftrightarrow$ biggest $\leq 5$
+---
+CLEAR
+SAY: So the biggest is at most y exactly when all three are at most y. The commas on the board mean, and.
++ $\max \leq y$ means all three $\leq y$
++ $F_Y(y) = P(X_1 \leq y,\ X_2 \leq y,\ X_3 \leq y)$
+SAY: This is great, because now the question is about the individual spinners, and we know them.
++ Now we know each $X_i$!
+---
+CLEAR
+SAY: Recap. What did we just do? Two moves. One, write the chance that Y is at most y. Two, swap the biggest for all three, because the biggest is at most y exactly when all three are.
++ 1. Write $P(Y \leq y)$
++ 2. Max $\leq y$ becomes all three $\leq y$
+---
+CLEAR
+SAY: Step three. The spinners are independent, so we multiply. This is lesson three, the independence rule, from your cheat sheet under Probability of events. It works for three events, not just two.
++ $F_Y(y) = P(X_1 \leq y,\ X_2 \leq y,\ X_3 \leq y)$
+SAY: So the chance of all three is the chance of the first, times the chance of the second, times the chance of the third.
++ $= P(X_1 \leq y) \cdot P(X_2 \leq y) \cdot P(X_3 \leq y)$
+---
+CLEAR
+SAY: Step four. Each one of those chances is capital F of y. Why? Because capital F of x is the c d f of one spinner, the chance one spinner is at most x. We just use y where it says x. And all three spinners have the very same F.
++ $P(X_i \leq y) = F(y)$
++ $F_Y(y) = F(y) \cdot F(y) \cdot F(y)$
+SAY: Three equal things multiplied together make a cube.
 + $F_Y(y) = F(y)^3$
-SAY: Your cheat sheet has this shortcut too, under Continuous random variables, for the max of n independent copies. Here n is three.
-SAY: For y between zero and two, F of y is y over two. Cube the top and the bottom. Two cubed is eight.
-+ $F_Y(y) = \left(\dfrac{y}{2}\right)^3 = \dfrac{y^3}{8}$ for $0 \leq y \leq 2$
-SAY: Now the outside pieces. For y below zero, Y is never that small, so the chance is zero. For y above two, Y is always smaller, so the chance is one.
-+ $F_Y(y) = 0$ for $y < 0$
-+ $F_Y(y) = 1$ for $y > 2$
-+ANS $F_Y(y) = \dfrac{y^3}{8}$ for $0 \leq y \leq 2$
 ---
 CLEAR
-SAY: Now the p d f. It's the derivative of the c d f. Write y cubed over eight as one eighth times y cubed. The power rule says the derivative of y cubed is three y squared.
-+ $f_Y(y) = \dfrac{d}{dy}\left(\dfrac{1}{8}\, y^3\right) = \dfrac{1}{8}\cdot 3y^2$
-SAY: Multiply to get three y squared over eight. The outside pieces are constants, so their derivative is zero.
-+ANS $f_Y(y) = \dfrac{3y^2}{8}$ for $0 \leq y \leq 2$, and $0$ otherwise
+SAY: Your cheat sheet has this as a shortcut. Under Continuous random variables, it says, the chance that the max is at most x is F of x to the n, for n independent copies. Here n is three, the number of spinners.
++ $P(\max \leq y) = F(y)^n$
++ Here $n = 3$
+SAY: Good. We found the same thing two ways. Now plug in F of y equals y over two, for y between zero and two.
++ $F_Y(y) = \left(\frac{y}{2}\right)^3$
+---
+CLEAR
+SAY: Step five. Cube means multiply three times. We cube the top, and we cube the bottom. Two times two times two is eight.
++ $\left(\frac{y}{2}\right)^3 = \frac{y^3}{2^3}$
++ $= \frac{y^3}{2 \cdot 2 \cdot 2} = \frac{y^3}{8}$
+SAY: A quick check. At y equals two, the biggest is at most two for sure. Two cubed is eight, and eight over eight is one. Chance one. It works.
++ Check $y = 2$: $\frac{2^3}{8} = 1$
+---
+CLEAR
+SAY: Step six. The question says, give the c d f for every number y. So what about the other y values? Take y below zero. The biggest is never that small, so the chance of at most y is zero.
++ $F_Y(y) = 0$ for $y < 0$
+SAY: Now y above two. The biggest is always smaller than that, so the chance of at most y is one. It is certain.
++ $F_Y(y) = 1$ for $y > 2$
+SAY: Next we collect all three pieces in one place.
++ $F_Y(y) = \frac{y^3}{8}$ for $0 \leq y \leq 2$
+---
+CLEAR
+SAY: Here is the complete c d f, with all three lines. Each line holds for the y values written on its right.
++ $F_Y(y) = 0$   for $y < 0$
++ $F_Y(y) = \frac{y^3}{8}$   for $0 \leq y \leq 2$
++ANS $F_Y(y) = 1$   for $y > 2$
+---
+CLEAR
+SAY: Recap of the c d f. Four moves. Write the chance that the max is at most y. Turn it into all three at most y. Multiply, since they are independent. Then plug in the one spinner c d f and cube it. And do not forget zero below the range and one above it.
++ 1. $P(\max \leq y)$ = all three $\leq y$
++ 2. Multiply (independent): $F(y)^3$
++ 3. Plug in $F(y) = \frac{y}{2}$
++ 4. Add 0 below range and 1 above
+---
+CLEAR
+SAY: Now the p d f. Lesson five. The p d f is a cousin of the c d f. The c d f adds up the chance so far. The p d f tells you how crowded the numbers are at each spot, so a tall p d f means Y often lands there.
++ c.d.f. $F$ = chance so far
++ p.d.f. $f$ = how crowded at each spot
+SAY: To get the p d f, take the derivative of the c d f. That is on your cheat sheet, under Continuous random variables. A derivative is the slope, how fast something is climbing.
++ $f_Y(y) = \frac{d}{dy} F_Y(y)$
+SAY: We need two small rules. A constant, like five, has derivative zero, because a flat line has no slope. And the power rule, which comes next.
++ $\frac{d}{dy}(5) = 0$
+---
+CLEAR
+SAY: The power rule. The derivative of y to the n is n times y to the n minus one. The power comes down in front, and the power goes down by one.
++ $\frac{d}{dy}\, y^n = n\, y^{n-1}$
+SAY: An example. The derivative of y to the fourth is four times y cubed. Another one. The derivative of y squared is two y.
++ $\frac{d}{dy}\, y^4 = 4y^3$
++ $\frac{d}{dy}\, y^2 = 2y$
+---
+CLEAR
+SAY: Now for the middle piece. y cubed over eight is the same as one eighth times y cubed. Writing it this way shows the one eighth is just a number sitting in front.
++ $\frac{y^3}{8} = \frac{1}{8} \cdot y^3$
+SAY: Take the derivative. The one eighth stays. The power rule turns y cubed into three y to the three minus one, which is three y squared.
++ $\frac{d}{dy}\left(\frac{1}{8} \cdot y^3\right) = \frac{1}{8} \cdot 3y^{3-1}$
++ $= \frac{1}{8} \cdot 3y^2$
+SAY: Multiply. One eighth times three y squared is three y squared over eight.
++ $= \frac{3y^2}{8}$
+---
+CLEAR
+SAY: The other two pieces are the constants zero and one. The derivative of a constant is zero. So outside the range, the p d f is zero.
++ $\frac{d}{dy}(0) = 0$,  $\frac{d}{dy}(1) = 0$
+SAY: Here is the p d f, with its range.
++ $f_Y(y) = \frac{3y^2}{8}$ for $0 \leq y \leq 2$
++ANS $f_Y(y) = 0$ otherwise
+SAY: Check. Taller on the right, and the biggest of three numbers is more likely to be near two. Yes! That matches.
++ $f_Y$ grows as $y$ grows
 ## Part (b)
 CLEAR
-SAY: Part b. The average. On your cheat sheet, under Random variables, expectation, variance, it's the integral of y times the p d f. Only zero to two matters.
-+ $\mathrm{E}(Y) = \int_0^2 y \cdot \dfrac{3y^2}{8}\, dy$
-SAY: Multiply inside. y times y squared is y cubed. Pull the three eighths out front.
-+ $= \dfrac{3}{8}\int_0^2 y^3\, dy$
-SAY: The antiderivative of y cubed is y to the fourth over four. Plug in two and zero. Two to the fourth is sixteen, sixteen over four is four.
-+ $\int_0^2 y^3\, dy = \dfrac{2^4}{4} - 0 = 4$
-SAY: Multiply by three eighths. Twelve over eight, which simplifies to three halves.
-+ANS $\mathrm{E}(Y) = \dfrac{3}{8}\cdot 4 = \dfrac{3}{2}$
+SAY: Part B. Lesson six. The expected value, E of Y, is the long run average. If you did this experiment a million times and averaged the biggest numbers, you would get close to E of Y. For a die, the long run average is three and a half.
++ $\mathrm{E}(Y)$ = long-run average
++ Die: $\mathrm{E} = 3.5$
+SAY: The variance, V of Y, tells you how spread out Y is. A small variance means Y stays close to its average. A big variance means Y jumps all over.
++ $V(Y)$ = how spread out
 ---
 CLEAR
-SAY: For the variance, use the shortcut from the cheat sheet. The variance is the average of Y squared minus the average of Y, squared. So we need the average of Y squared.
+SAY: How do we compute the average from the p d f? On your cheat sheet, under Random variables, expectation, variance, it is the integral of y times the p d f. An integral is a way to add up a huge number of tiny pieces. Think of it as a fancy sum.
++ $\mathrm{E}(Y) = \int y \cdot f_Y(y)\, dy$
+SAY: It is like the average of a die, each value times its chance, added up. The integral does that for every number on a smooth line.
++ Die: $\sum$ (value $\cdot$ chance)
+SAY: Outside zero to two, the p d f is zero, so those parts add nothing. We only integrate from zero to two.
++ $\mathrm{E}(Y) = \int_0^2 y \cdot \frac{3y^2}{8}\, dy$
+---
+CLEAR
+SAY: Multiply inside. y times y squared is y cubed, because the powers add, one plus two is three. So inside we have three y cubed over eight.
++ $y \cdot \frac{3y^2}{8} = \frac{3 \cdot y \cdot y^2}{8} = \frac{3y^3}{8}$
+SAY: A number that multiplies everything can be pulled out front of the integral. Pull out three eighths.
++ $\mathrm{E}(Y) = \frac{3}{8}\int_0^2 y^3\, dy$
+---
+CLEAR
+SAY: Now we need an antiderivative. That means, going backwards from a derivative. The antiderivative rule for powers is, add one to the power, and divide by the new power.
++ antiderivative of $y^n$ is $\frac{y^{n+1}}{n+1}$
+SAY: Check with a small one. The derivative of y squared over two is y. So the antiderivative of y is y squared over two. Going backwards works.
++ antiderivative of $y$ is $\frac{y^2}{2}$
+SAY: For y cubed, add one to get four, and divide by four.
++ antiderivative of $y^3$ is $\frac{y^4}{4}$
+---
+CLEAR
+SAY: The limits zero and two mean, plug in the top number, plug in the bottom number, and subtract. Top is two, bottom is zero.
++ $\int_0^2 y^3\, dy = \frac{2^4}{4} - \frac{0^4}{4}$
+SAY: Two to the fourth is two times two times two times two, which is sixteen. Zero to the fourth is zero.
++ $2^4 = 16$,  $0^4 = 0$
+SAY: So sixteen over four minus zero over four. Sixteen over four is four. Four minus zero is four.
++ $= \frac{16}{4} - \frac{0}{4} = 4 - 0 = 4$
+---
+CLEAR
+SAY: Now multiply by the three eighths we pulled out. Three eighths times four. Three times four is twelve, over eight.
++ $\mathrm{E}(Y) = \frac{3}{8} \cdot 4 = \frac{3 \cdot 4}{8} = \frac{12}{8}$
+SAY: Simplify. Divide the top and the bottom by four. Twelve divided by four is three. Eight divided by four is two.
++ $= \frac{12 \div 4}{8 \div 4}$
++ANS $\mathrm{E}(Y) = \frac{3}{2}$
+SAY: Sanity check. One spinner alone averages one, the middle of zero and two. The biggest of three should average more. Three halves is bigger than one. Good.
++ Check: $\mathrm{E}(X_i) = \frac{0+2}{2} = 1 < \frac{3}{2}$
+---
+CLEAR
+SAY: Recap of the average. Three moves. Write the integral of y times the p d f from zero to two. Pull the constant out and take the antiderivative. Then plug in the top, plug in the bottom, subtract, and simplify.
++ 1. $\int_0^2 y \cdot f_Y(y)\, dy$
++ 2. Antiderivative: add one to power, divide
++ 3. Top minus bottom, simplify
+---
+CLEAR
+SAY: Now the variance. On your cheat sheet, under Random variables, expectation, variance, there is a shortcut. The variance is the average of Y squared, minus the average of Y, then squared.
 + $V(Y) = \mathrm{E}(Y^2) - \left(\mathrm{E}(Y)\right)^2$
-SAY: Same recipe, with y squared in place of y.
-+ $\mathrm{E}(Y^2) = \int_0^2 y^2 \cdot \dfrac{3y^2}{8}\, dy = \dfrac{3}{8}\int_0^2 y^4\, dy$
-SAY: The antiderivative of y to the fourth is y to the fifth over five. Two to the fifth is thirty-two. So the integral is thirty-two over five.
-+ $\int_0^2 y^4\, dy = \dfrac{2^5}{5} = \dfrac{32}{5}$
-SAY: Multiply by three eighths. That's ninety-six over forty. Divide top and bottom by eight and you get twelve over five.
-+ $\mathrm{E}(Y^2) = \dfrac{3}{8}\cdot\dfrac{32}{5} = \dfrac{96}{40} = \dfrac{12}{5}$
+SAY: We already have E of Y. So we need E of Y squared. The cheat sheet says to find the average of a function of Y, put the function in place of y inside the integral. Here the function is y squared.
++ $\mathrm{E}(Y^2) = \int y^2 \cdot f_Y(y)\, dy$
+SAY: Same as before, only zero to two matters. Plug in the p d f.
++ $\mathrm{E}(Y^2) = \int_0^2 y^2 \cdot \frac{3y^2}{8}\, dy$
 ---
 CLEAR
-SAY: Now plug in. Twelve fifths minus three halves squared. Three halves squared is nine fourths.
-+ $V(Y) = \dfrac{12}{5} - \left(\dfrac{3}{2}\right)^2 = \dfrac{12}{5} - \dfrac{9}{4}$
-SAY: Common bottom of twenty. Forty-eight over twenty minus forty-five over twenty is three over twenty.
-+ $= \dfrac{48}{20} - \dfrac{45}{20}$
-+ANS $\mathrm{E}(Y) = \dfrac{3}{2}$, $V(Y) = \dfrac{3}{20}$
-SAY: Quick sanity check. One X on its own averages one. The largest of three should average more, and three halves is more. Good.
-+ Check: $\mathrm{E}(X_i) = 1 < \dfrac{3}{2}$
+SAY: Multiply inside. y squared times y squared is y to the fourth, because two plus two is four. Pull the three eighths out front.
++ $y^2 \cdot \frac{3y^2}{8} = \frac{3y^4}{8}$
++ $\mathrm{E}(Y^2) = \frac{3}{8} \int_0^2 y^4\, dy$
+SAY: The antiderivative of y to the fourth is y to the fifth over five. Add one to the power, divide by the new power.
++ antiderivative of $y^4$: $\frac{y^5}{5}$
+---
+CLEAR
+SAY: Plug in the top, plug in the bottom, subtract.
++ $\int_0^2 y^4\, dy = \frac{2^5}{5} - \frac{0^5}{5}$
+SAY: Two to the fifth is two times two times two times two times two, which is thirty two. Zero to the fifth is zero.
++ $2^5 = 32$,  $0^5 = 0$
+SAY: So thirty two over five, minus zero. That is just thirty two over five.
++ $= \frac{32}{5} - 0 = \frac{32}{5}$
+---
+CLEAR
+SAY: Multiply by the three eighths. Three times thirty two is ninety six. Eight times five is forty.
++ $\mathrm{E}(Y^2) = \frac{3}{8} \cdot \frac{32}{5} = \frac{3 \cdot 32}{8 \cdot 5}$
++ $= \frac{96}{40}$
+SAY: Simplify. Divide the top and the bottom by eight. Ninety six divided by eight is twelve. Forty divided by eight is five.
++ $= \frac{96 \div 8}{40 \div 8} = \frac{12}{5}$
+---
+CLEAR
+SAY: Now plug into the variance shortcut. E of Y squared is twelve fifths. E of Y is three halves, and we square it.
++ $V(Y) = \frac{12}{5} - \left(\frac{3}{2}\right)^2$
+SAY: Square three halves by squaring the top and the bottom. Three times three is nine. Two times two is four. So nine fourths.
++ $\left(\frac{3}{2}\right)^2 = \frac{3 \cdot 3}{2 \cdot 2} = \frac{9}{4}$
+---
+CLEAR
+SAY: Now subtract twelve fifths minus nine fourths. To subtract fractions, the bottoms must match. Five times four is twenty, so use twenty as the common bottom.
++ $\frac{12}{5} - \frac{9}{4}$
+SAY: Twelve fifths becomes forty eight twentieths, because we multiply top and bottom by four. Nine fourths becomes forty five twentieths, because we multiply top and bottom by five.
++ $= \frac{12 \cdot 4}{5 \cdot 4} - \frac{9 \cdot 5}{4 \cdot 5}$
++ $= \frac{48}{20} - \frac{45}{20}$
+SAY: Forty eight minus forty five is three. So three over twenty.
++ $= \frac{48 - 45}{20}$
++ANS $\mathrm{E}(Y) = \frac{3}{2}$,  $V(Y) = \frac{3}{20}$
+---
+CLEAR
+SAY: Recap of the variance. Three moves. Use the shortcut, average of Y squared minus the average of Y, squared. Find the average of Y squared with the same integral recipe, using y squared. Then subtract the fractions with a common bottom.
++ 1. $V = \mathrm{E}(Y^2) - (\mathrm{E}\,Y)^2$
++ 2. $\mathrm{E}(Y^2)$: same recipe, $y^2$ in front
++ 3. Subtract fractions, common bottom
 ## Part (c)
 CLEAR
-SAY: Part c. A conditional chance. The cheat sheet says P of A given B is P of A and B, over P of B.
-+ $P(Y>1.5 \mid Y>1) = \dfrac{P(Y>1.5  \mathrm{and}  Y>1)}{P(Y>1)}$
-SAY: If Y is above one point five, it's automatically above one. So both happening is the same as just Y above one point five.
-+ $= \dfrac{P(Y > 1.5)}{P(Y > 1)}$
-SAY: Our c d f gives at-most chances, so flip with the complement rule. The chance Y is above y is one minus F of y.
+SAY: Part C. We want the chance that Y is above one point five, given that we already know Y is above one. Lesson seven. A conditional chance. The word given means, we already know this happened.
++ $P(Y > 1.5 \mid Y > 1)$
+SAY: Tiny example. Roll a die. Given the roll is even, what is the chance it is a six? The even rolls are two, four, six, so the chance is one out of three. Knowing extra information shrinks the world we look at.
++ Die: $P(6 \mid \text{even}) = \frac{1}{3}$
+---
+CLEAR
+SAY: The cheat sheet formula, under Probability of events, says, the chance of A given B is the chance of A and B both, over the chance of B.
++ $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$
+SAY: That upside down U means, and. Here A is Y above one point five, and B is Y above one.
++ $P(Y>1.5 \mid Y>1) = \frac{P(Y>1.5 \cap Y>1)}{P(Y>1)}$
+---
+CLEAR
+SAY: Now simplify the top. If Y is above one point five, it is automatically above one. So both happening is the same as just Y above one point five.
++ $\{Y > 1.5\}$ sits inside $\{Y > 1\}$
++ $P(Y>1.5 \cap Y>1) = P(Y>1.5)$
+SAY: So the top is just P of Y above one point five.
++ $P(Y>1.5 \mid Y>1) = \frac{P(Y > 1.5)}{P(Y > 1)}$
+---
+CLEAR
+SAY: Our c d f gives at most chances, but we have above chances. So we use the complement rule, on your cheat sheet under Probability of events. The chance something does not happen is one minus the chance it does.
++ $P(\text{not } A) = 1 - P(A)$
+SAY: Y above y is the opposite of Y at most y. So the chance Y is above y is one minus F of y. Example, if the chance of rain is thirty percent, no rain is seventy percent.
++ Rain: $1 - 0.3 = 0.7$
 + $P(Y > y) = 1 - F_Y(y)$
-+ $= \dfrac{1 - F_Y(1.5)}{1 - F_Y(1)}$
+SAY: Use it on the top with y equal to one point five, and on the bottom with y equal to one.
++ $\frac{P(Y>1.5)}{P(Y>1)} = \frac{1 - F_Y(1.5)}{1 - F_Y(1)}$
 ---
 CLEAR
-SAY: F of one point five. Write it as three halves. Three halves cubed is twenty-seven eighths, then divide by eight to get twenty-seven over sixty-four.
-+ $F_Y(1.5) = \dfrac{(3/2)^3}{8} = \dfrac{27}{64}$
-SAY: F of one is one cubed over eight, which is one eighth.
-+ $F_Y(1) = \dfrac{1^3}{8} = \dfrac{1}{8}$
-SAY: Top: one minus twenty-seven sixty-fourths is thirty-seven sixty-fourths. Bottom: one minus one eighth is seven eighths.
-+ $1 - \dfrac{27}{64} = \dfrac{37}{64}$
-+ $1 - \dfrac{1}{8} = \dfrac{7}{8}$
+SAY: Now find F of one point five. One point five is between zero and two, so use the middle piece, y cubed over eight. Write one point five as three halves to keep it exact.
++ $F_Y(1.5) = \frac{(3/2)^3}{8}$
+SAY: Cube three halves. Cube the top and the bottom. Three times three times three is twenty seven. Two times two times two is eight.
++ $\left(\frac{3}{2}\right)^3 = \frac{27}{8}$
+SAY: Dividing by eight means multiplying by one eighth. Twenty seven times one is twenty seven. Eight times eight is sixty four.
++ $\frac{27/8}{8} = \frac{27}{8} \cdot \frac{1}{8} = \frac{27}{64}$
 ---
 CLEAR
-SAY: Divide by seven eighths by multiplying by eight sevenths. Sixty-four is eight times eight, so one eight cancels.
-+ $\dfrac{37/64}{7/8} = \dfrac{37}{64}\cdot\dfrac{8}{7} = \dfrac{37}{56}$
-SAY: With a calculator, that's about zero point six six one.
-+ANS $P(Y > 1.5 \mid Y > 1) = \dfrac{37}{56} \approx 0.661$
+SAY: Now F of one. One is also between zero and two, so use y cubed over eight with y equal to one. One cubed is one. So one eighth.
++ $F_Y(1) = \frac{1^3}{8} = \frac{1}{8}$
+SAY: Recap so far. We have F of one point five is twenty seven sixty fourths, and F of one is one eighth.
++ $F_Y(1.5) = \frac{27}{64}$
++ $F_Y(1) = \frac{1}{8}$
+---
+CLEAR
+SAY: Now the top of the big fraction, one minus twenty seven sixty fourths. Write one as sixty four over sixty four, so the bottoms match. Sixty four minus twenty seven is thirty seven.
++ $1 - \frac{27}{64} = \frac{64}{64} - \frac{27}{64}$
++ $= \frac{64 - 27}{64} = \frac{37}{64}$
+SAY: And the bottom, one minus one eighth. Write one as eight eighths. Eight minus one is seven. So seven eighths.
++ $1 - \frac{1}{8} = \frac{8}{8} - \frac{1}{8} = \frac{7}{8}$
+---
+CLEAR
+SAY: Now divide the top by the bottom. Thirty seven sixty fourths over seven eighths.
++ $\frac{37/64}{7/8}$
+SAY: Dividing by a fraction means multiplying by its flip. Seven eighths flips to eight sevenths.
++ $= \frac{37}{64} \cdot \frac{8}{7} = \frac{37 \cdot 8}{64 \cdot 7}$
+SAY: Sixty four is eight times eight. So one eight on top cancels one eight on the bottom. What is left is thirty seven over eight times seven, which is fifty six.
++ $= \frac{37 \cdot 8}{8 \cdot 8 \cdot 7} = \frac{37}{56}$
+---
+CLEAR
+SAY: With a calculator, thirty seven divided by fifty six is about zero point six six one. So if you already know the max is above one, there is about a sixty six percent chance it is above one point five.
++ANS $P(Y > 1.5 \mid Y > 1) = \frac{37}{56} \approx 0.661$
+SAY: Recap of part C. Three moves. Use the conditional formula. Notice the top event sits inside the bottom event, so the top is just the smaller event. Then turn each above chance into one minus the c d f, and simplify.
++ 1. $P(A \mid B) = P(A \cap B) / P(B)$
++ 2. Top = the smaller event
++ 3. $P(Y>y) = 1 - F_Y(y)$
 ## How to spot this
 CLEAR
-SAY: How do you spot this on the exam? Any time you see the maximum of independent variables, write the c d f first. Max at most y means all at most y, then multiply. For a minimum, you'd flip it and work with above y instead.
+SAY: How do you spot this type on the exam? Whenever you see the maximum of independent variables, write the c d f first. Here is the recipe.
 + Max of independent numbers?
-+ $F_Y(y) = F(y)^n$
-+ Conditional with nested events? Top is just the smaller event.
-SAY: A common mistake is writing the c d f only for zero to two. The question says be complete, so also write zero below the range and one above it.
+SAY: Step one, write the chance that the max is at most y. Step two, turn it into all at most y and multiply. Step three, plug in the c d f of one variable and take the power n. Step four, differentiate for the p d f, and integrate for the average.
++ 1. $P(\max \leq y)$ = all $\leq y$
++ 2. Multiply: $F_Y(y) = F(y)^n$
++ 3. Differentiate for $f_Y$
++ 4. Integrate $y \cdot f_Y$ for $\mathrm{E}$
+SAY: For a minimum, flip it. The minimum is above y exactly when all are above y. And for a conditional chance with nested events, the top is just the smaller event.
++ Min? Use "above $y$" instead
++ Nested events? Top = the smaller event
+SAY: The most common mistake is giving the c d f only for zero to two. The question says, be complete, so you must also write zero below the range and one above it.
 +NOTE "Be complete" means: 0 below the range, 1 above it!
+SAY: Nice work. That was a lot, and you did it.
++ Done!

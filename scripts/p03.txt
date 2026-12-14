@@ -1,135 +1,396 @@
 TITLE: Problem 3 - the smaller of two uniform numbers, and their sum
 ## Intro
 CLEAR
-SAY: Okay, problem three. X and Y are independent random numbers, each uniform between zero and one. So the point X comma Y is spread evenly over the unit square.
-+ $X, Y \sim \mathrm{Unif}(0,1)$, independent
-+ $W = \min(X, Y)$   and   $Z = X + Y$
-SAY: Part a: for W, the smaller of the two, find the c d f, the p d f, and the average. Part b: for Z, the sum, find the c d f and the p d f. The hint says the chance Z is at most z is an area inside the square.
-+ (a) c.d.f., p.d.f., $\mathrm{E}(W)$
-+ (b) c.d.f., p.d.f. of $Z$
-SAY: Two big ideas. For the minimum, flip it: the smaller one is above w exactly when both are. For the sum, a chance is an area.
-+ Min: $W > w$ means both $> w$
-+ Sum: chance = area below $x + y = z$
+SAY: Hi. We are going to do problem three together, from zero. No worries if you missed class. I will explain every word before we use it.
++BIG Problem 3: two random numbers
+SAY: Picture a spinner that stops on any number between zero and one. Every spot is equally likely. Spin it once and call the result X. Spin a second spinner and call the result Y.
++ Spinner one gives $X$, between 0 and 1
++ Spinner two gives $Y$, between 0 and 1
+SAY: A number that comes out of chance, like a spinner result, is called a random number. We write it as a capital letter. When every spot between zero and one is equally likely, we say it is uniform from zero to one.
++ Random number = a result of chance
++ Equally likely anywhere in $[0, 1]$ is called uniform
++ $X \sim \mathrm{Unif}(0, 1)$
 ---
 CLEAR
-SAY: First, two facts about one uniform zero-to-one number. On your cheat sheet, under Uniform, the p d f is one over b minus a, which is one. The c d f is x minus a over b minus a, which is just x.
-+ $f_X(x) = \dfrac{1}{1-0} = 1$ for $0 \leq x \leq 1$
-+ $F_X(x) = \dfrac{x-0}{1-0} = x$
-SAY: Y is also uniform zero to one, so the same facts hold for Y.
-+ $f_Y(y) = 1$, $F_Y(y) = y$
+SAY: The two spinners do not affect each other. The word for that is independent. Knowing what X came out as tells you nothing about Y.
++ Independent: knowing $X$ tells nothing about $Y$
+SAY: Now the questions. Part A: let W be the smaller of the two numbers. Find three things about W: its c d f, its p d f, and its average. I will explain each of those words when we get there.
++ (a) $W = \min(X, Y)$ is the smaller one
++ Find: c.d.f., p.d.f., average of $W$
+SAY: Part B: let Z be the sum, X plus Y. Find its c d f and its p d f.
++ (b) $Z = X + Y$ is the sum
++ Find: c.d.f., p.d.f. of $Z$
+SAY: There are two big ideas. For the smaller number, we flip the question: the smaller one is big only if both are big. For the sum, a chance turns into an area of a picture. Do not worry, we will go slowly.
++ Idea for (a): smaller is big only if BOTH are big
++ Idea for (b): a chance becomes an area
+## Setup
+CLEAR
+SAY: First job. Before the two parts, we need two facts about a single uniform number between zero and one. Both come from your cheat sheet, under Uniform.
++BIG First job: facts about one number
+SAY: The first fact is called the p d f, short for probability density function. It tells you how crowded the chances are near each spot. For a uniform number, it is the same at every spot.
++ p.d.f. $f_X(x)$: how crowded the chances are at $x$
+SAY: On the cheat sheet the uniform p d f is one over b minus a, for numbers from a to b. Our numbers go from lowercase a equals zero, to lowercase b equals one.
++ Cheat sheet: $f_X(x) = \frac{1}{b - a}$ for $a \leq x \leq b$
++ Here $a = 0$ and $b = 1$
+SAY: Put in the numbers. One over one minus zero is one over one, which is one. And outside zero to one, the p d f is zero, because the number never lands there.
++ $f_X(x) = \frac{1}{1 - 0} = \frac{1}{1} = 1$ for $0 \leq x \leq 1$
++ $f_X(x) = 0$ otherwise
+---
+CLEAR
+SAY: The second fact is called the c d f, short for cumulative distribution function. It is just a chance. F of x means the chance that the number comes out at most x. At most means x or smaller.
++ c.d.f.: $F_X(x) = P(X \leq x)$
++ the chance $X$ is $x$ or smaller
+SAY: A tiny example. If F of two were zero point three, that would mean a thirty percent chance that the number is two or less.
++ Example: if $F(2) = 0.3$
++ then $P(X \leq 2) = 0.3$, a 30 percent chance
+SAY: On your cheat sheet, under Uniform, the c d f is x minus a, over b minus a. Put in a equals zero and b equals one.
++ Cheat sheet: $F_X(x) = \frac{x - a}{b - a}$ for $a \leq x \leq b$
+SAY: That is x minus zero over one minus zero, which is x over one, which is just x. This makes sense: the chance of landing at most a number is just that number.
++ $F_X(x) = \frac{x - 0}{1 - 0} = \frac{x}{1} = x$ for $0 \leq x \leq 1$
+SAY: Y is also uniform from zero to one, so the same two facts hold for Y.
++ $f_Y(y) = 1$ and $F_Y(y) = y$ for $0 \leq y \leq 1$
 ## Part (a)
 CLEAR
-SAY: First the range. X and Y are both between zero and one, so the smaller one is too.
-+ $0 \leq W \leq 1$
-SAY: Take any w between zero and one. We work with W above w, because that turns into both. The smaller number is above w exactly when both numbers are.
+SAY: Part A. We want the smaller of X and Y. The plan has four moves. One, find the range. Two, find the c d f by flipping the question. Three, take a derivative to get the p d f. Four, find the average.
++BIG Part (a): $W = \min(X, Y)$
++ 1. Range of $W$
++ 2. c.d.f. (flip the question)
++ 3. p.d.f. (derivative)
++ 4. Average $\mathrm{E}(W)$
+---
+CLEAR
+SAY: Move one, the range. The range means the values W can take. X and Y are both between zero and one. So the smaller of them is also between zero and one.
++ $0 \leq X \leq 1$ and $0 \leq Y \leq 1$
++ so $0 \leq W \leq 1$
+SAY: Move two, the c d f of W. By the definition from before, it is the chance that W is at most w. Lowercase w is just a number we pick, anywhere between zero and one.
++ $F_W(w) = P(W \leq w)$
++ Pick any $w$ between 0 and 1
+SAY: Here is the trick. W at most w is awkward. The opposite is easier. The opposite of at most w is W bigger than w. So we first find that.
++ $P(W > w)$ is the opposite event
+SAY: Think about it with two numbers. The smaller one is above w only if both numbers are above w. If even one is below w, the smaller one is below w.
++ Smaller is above $w$ exactly when BOTH are above $w$
 + $\{W > w\} = \{X > w \ \mathrm{and}\ Y > w\}$
-SAY: X and Y are independent, so by the cheat sheet, under Independence of random variables, the chance of both is the product.
-+ $P(W > w) = P(X > w)\, P(Y > w)$
+---
 CLEAR
-SAY: Each one is a complement. The chance X is above w is one minus the c d f, so one minus w. Same for Y.
+SAY: A tiny example. Say w is zero point five. The pair zero point seven and zero point nine has a smaller number of zero point seven, which is above zero point five. Both are above. The pair zero point seven and zero point two has a smaller number of zero point two, which is not above. One of them is below.
++ $w = 0.5$
++ $(0.7,\ 0.9)$: smaller is $0.7 > 0.5$, both above
++ $(0.7,\ 0.2)$: smaller is $0.2$, not above
+SAY: Now we need the chance of both. Your cheat sheet has a rule for that, under Independence of random variables. If X and Y are independent, the chance of both is the chance of one times the chance of the other.
++ Cheat sheet: if $X, Y$ independent
++ $P(X \in A,\ Y \in B) = P(X \in A)\, P(Y \in B)$
+SAY: The little symbol that looks like an E means lands in. A and B are just sets of numbers, and the comma means and. Here both sets are the numbers above w. So the chance of both being above w is the chance X is above w, times the chance Y is above w.
++ $P(W > w) = P(X > w,\ Y > w)$
++ $= P(X > w) \cdot P(Y > w)$
+---
+CLEAR
+SAY: Now we need the chance that X is above w. Use the complement rule, from your cheat sheet under Probability of events. It says the chance something does not happen is one minus the chance it does.
++ Complement rule: $P(A^c) = 1 - P(A)$
++ $A^c$ means "$A$ does not happen"
+SAY: Take A to be X is at most w. Then not A is X is above w. So the chance X is above w is one minus the chance X is at most w.
++ $P(X > w) = 1 - P(X \leq w)$
+SAY: And the chance X is at most w is the c d f of X at w. From the first job, that is just w. So the chance X is above w is one minus w.
 + $P(X > w) = 1 - F_X(w) = 1 - w$
-+ $P(Y > w) = 1 - w$
-SAY: Two equal factors make a square.
-+ $P(W > w) = (1-w)^2$
-SAY: Your cheat sheet shortcut for the min of n independent copies says the same thing. Here n is two.
-+ Check: $(1 - F(w))^2 = (1-w)^2$
+SAY: Example. If w is zero point four, the chance X is above zero point four is one minus zero point four, which is zero point six. That is sixty percent.
++ Check: $w = 0.4$ gives $1 - 0.4 = 0.6$ (60 percent)
+SAY: The same is true for Y.
++ $P(Y > w) = 1 - F_Y(w) = 1 - w$
 ---
 CLEAR
-SAY: The c d f is the chance of the opposite event, so subtract from one.
-+ $F_W(w) = 1 - (1-w)^2$ for $0 \leq w \leq 1$
-SAY: Below zero, W is never that small, so zero. Above one, W is always smaller, so one.
+SAY: Now put both into the product. We get one minus w, times one minus w. Two equal things multiplied make a square.
++ $P(W > w) = (1 - w) \cdot (1 - w)$
++ $= (1 - w)^2$ for $0 \leq w \leq 1$
+SAY: Your cheat sheet has a shortcut that gives the same answer. Under Continuous random variables, for n independent numbers that share the same c d f, called i i d, the chance the smallest is above x is one minus F of x, to the power n.
++ Cheat sheet shortcut (i.i.d.):
++ $P(\min_i X_i > x) = (1 - F(x))^n$
+SAY: Here n is two, because we have two numbers, and F of w is w. So we get one minus w, squared. Same answer. Good.
++ $n = 2$ and $F(w) = w$
++ $P(W > w) = (1 - w)^2$ (same)
+---
+CLEAR
+SAY: Back to the c d f. It is the chance of W at most w, which is the opposite of W above w. So subtract from one, the complement rule again.
++ $F_W(w) = P(W \leq w) = 1 - P(W > w)$
++ANS $F_W(w) = 1 - (1 - w)^2$ for $0 \leq w \leq 1$
+SAY: Now the other values of w. If w is below zero, W is never that small, because W is at least zero. So the chance of W at most w is zero.
 + $F_W(w) = 0$ for $w < 0$
+SAY: If w is above one, W is always at most w, because W is at most one. So the chance is one. A sure thing is chance one.
 + $F_W(w) = 1$ for $w > 1$
-SAY: Before differentiating, multiply out the square. One minus w times one minus w is one minus two w plus w squared.
-+ $(1-w)^2 = 1 - 2w + w^2$
-SAY: Subtract from one. The minus flips every sign inside. That leaves two w minus w squared.
-+ $F_W(w) = 1 - (1 - 2w + w^2) = 2w - w^2$
 ---
 CLEAR
-SAY: Now the p d f is the derivative. The derivative of two w is two. The derivative of w squared is two w.
-+ $f_W(w) = \dfrac{d}{dw}\left(2w - w^2\right) = 2 - 2w$
-SAY: Factor out the two. The outside pieces are constants, so zero there.
-+ANS $f_W(w) = 2(1-w)$ for $0 \leq w \leq 1$, and $0$ otherwise
-SAY: Now the average. From the cheat sheet, E of W is the integral of w times the p d f. Only zero to one matters.
-+ $\mathrm{E}(W) = \int_0^1 w \cdot 2(1-w)\, dw$
-SAY: Multiply out inside. Two w times one minus w is two w minus two w squared.
-+ $= \int_0^1 \left(2w - 2w^2\right) dw$
+SAY: Put the three pieces together. This is the complete c d f of W. On the exam, always give all three pieces.
++ $F_W(w) = 0$ for $w < 0$
++ $F_W(w) = 1 - (1 - w)^2$ for $0 \leq w \leq 1$
++ $F_W(w) = 1$ for $w > 1$
+SAY: Quick sanity check. At w equals zero, the middle piece gives one minus one squared, which is zero. At w equals one, it gives one minus zero squared, which is one. So it starts at zero and ends at one, like a c d f should.
++ $w = 0$: $1 - (1)^2 = 0$
++ $w = 1$: $1 - (0)^2 = 1$
+## Part (a)
+CLEAR
+SAY: Move three, the p d f. The p d f is the derivative of the c d f. Your cheat sheet says so, under Continuous random variables.
++ Cheat sheet: $f_X(x) = F_X'(x)$
++ p.d.f. = derivative of c.d.f.
+SAY: A derivative tells you how fast something is climbing. The c d f climbs from zero to one. Where it climbs fast, the numbers are crowded. That is why the derivative is the density.
++ derivative = how fast it climbs
+SAY: Before differentiating, we multiply out the square. A square means a thing times itself. One minus w, times one minus w. Each piece of the first bracket times each piece of the second.
++ $(1 - w)^2 = (1 - w)(1 - w)$
++ $= 1\cdot 1 - 1 \cdot w - w \cdot 1 + w \cdot w$
+SAY: One times one is one. Then minus w, and minus w again, which is minus two w. And minus w times minus w is plus w squared, because a minus times a minus is a plus.
++ $= 1 - w - w + w^2$
++ $= 1 - 2w + w^2$
 ---
 CLEAR
-SAY: Antiderivatives. The antiderivative of w is w squared over two, and of w squared is w cubed over three. The twos multiply in.
-+ $2\cdot\dfrac{w^2}{2} - 2\cdot\dfrac{w^3}{3} = w^2 - \dfrac{2w^3}{3}$
-SAY: Plug in one and zero. At zero everything is zero. At one we get one minus two thirds.
-+ $\mathrm{E}(W) = \left(1 - \dfrac{2}{3}\right) - 0$
-SAY: One is three thirds, so three thirds minus two thirds is one third.
+SAY: Now subtract that from one. The minus sign in front of the bracket flips every sign inside it. So one minus one, plus two w, minus w squared.
++ $1 - (1 - w)^2 = 1 - (1 - 2w + w^2)$
++ $= 1 - 1 + 2w - w^2$
+SAY: One minus one is zero. That leaves two w minus w squared.
++ $F_W(w) = 2w - w^2$ for $0 \leq w \leq 1$
+SAY: Now the derivative. The power rule says the derivative of w to the n is n times w to the n minus one. For w, which is w to the one, that gives one times w to the zero, which is one. For w squared, it gives two w.
++ Power rule: $\frac{d}{dw}\, w^n = n\, w^{n-1}$
++ $\frac{d}{dw}\, w = 1$ and $\frac{d}{dw}\, w^2 = 2w$
+---
+CLEAR
+SAY: So the derivative of two w minus w squared is two times one, minus two w. That is two minus two w.
++ $\frac{d}{dw}\left(2w - w^2\right) = 2 \cdot 1 - 2w$
++ $= 2 - 2w$
+SAY: Take out the common factor of two to make it shorter. Two minus two w is two times one minus w.
++ $2 - 2w = 2 \cdot 1 - 2 \cdot w = 2(1 - w)$
+SAY: The other two pieces of the c d f are the constants zero and one. The derivative of a constant is zero, because a constant never climbs.
++ $\frac{d}{dw}(0) = 0$ and $\frac{d}{dw}(1) = 0$
+SAY: So here is the p d f of W. It is two times one minus w between zero and one, and zero otherwise.
++ANS $f_W(w) = 2(1 - w)$ for $0 \leq w \leq 1$
++ANS $f_W(w) = 0$ otherwise
+SAY: That fits our picture. It is biggest at w equals zero, where it equals two, and shrinks to zero at w equals one. Small numbers are more likely, because we always take the smaller of two.
++ Check: $f_W(0) = 2$, $f_W(1) = 0$
+## Part (a)
+CLEAR
+SAY: Move four, the average of W. The fancy name is expected value, written E of W. It is the long run average. If you did this experiment a million times and averaged all the W values, you would get about E of W.
++ $\mathrm{E}(W)$ = long-run average of $W$
+SAY: A tiny example with a die. Roll it many times. Each of the numbers one to six shows up one sixth of the time. The average is each value times its chance, added up.
++ Die: $1\cdot\frac{1}{6} + 2\cdot\frac{1}{6} + \cdots + 6\cdot\frac{1}{6} = 3.5$
+SAY: For a number with a p d f, the same idea becomes an integral. An integral is a fancy sum, adding up infinitely many tiny pieces. Your cheat sheet, under Random variables, expectation, variance, says: E of X is the integral from minus infinity to infinity of x times f of x, d x.
++ Cheat sheet: $\mathrm{E}(X) = \int_{-\infty}^{\infty} x\, f_X(x)\, dx$
+SAY: For us, the letter is W instead of X.
++ $\mathrm{E}(W) = \int_{-\infty}^{\infty} w\, f_W(w)\, dw$
+---
+CLEAR
+SAY: The p d f is zero outside zero to one, so only that part counts. Put in two times one minus w.
++ $\mathrm{E}(W) = \int_0^1 w \cdot 2(1 - w)\, dw$
+SAY: Multiply out the inside. Two w times one minus w is two w times one, minus two w times w. That is two w minus two w squared.
++ $w \cdot 2(1 - w) = 2w \cdot 1 - 2w \cdot w$
++ $= 2w - 2w^2$
++ $\mathrm{E}(W) = \int_0^1 \left(2w - 2w^2\right) dw$
+---
+CLEAR
+SAY: To do an integral we find the antiderivative. That is the function whose derivative is the thing inside. It is the power rule backwards. The antiderivative of w to the n is w to the n plus one, over n plus one.
++ Antiderivative: $w^n \to \frac{w^{n+1}}{n+1}$
+SAY: For w, that is w to the one plus one, over one plus one, so w squared over two. For w squared, it is w cubed over three.
++ $w \to \frac{w^2}{2}$
++ $w^2 \to \frac{w^3}{3}$
+SAY: The two in front of each term stays. Multiply it in. Two times w squared over two is just w squared. And two times w cubed over three is two w cubed over three.
++ $2\cdot\frac{w^2}{2} - 2\cdot\frac{w^3}{3}$
++ $= w^2 - \frac{2w^3}{3}$
+---
+CLEAR
+SAY: Now the rule for the limits. Plug in the top number, which is one. Then plug in the bottom number, which is zero. Then subtract, top minus bottom.
++ Top minus bottom, with $w = 1$ and $w = 0$
++ $\mathrm{E}(W) = \left(1^2 - \frac{2\cdot 1^3}{3}\right) - \left(0^2 - \frac{2\cdot 0^3}{3}\right)$
+SAY: Work out the powers. One squared is one. One cubed is one. Zero squared is zero. Zero cubed is zero.
++ $1^2 = 1$, $1^3 = 1$, $0^2 = 0$, $0^3 = 0$
+SAY: The first bracket is one minus two over three. The second bracket is all zeros, so it is zero.
++ $= \left(1 - \frac{2}{3}\right) - (0 - 0)$
++ $= 1 - \frac{2}{3}$
+---
+CLEAR
+SAY: To subtract, write one as three thirds. Three thirds minus two thirds is one third.
++ $1 - \frac{2}{3} = \frac{3}{3} - \frac{2}{3} = \frac{1}{3}$
 +ANS $\mathrm{E}(W) = \dfrac{1}{3}$
-SAY: That makes sense. The smaller of two numbers should average less than one half.
-+ Check: $\dfrac{1}{3} < \dfrac{1}{2}$
+SAY: Does it make sense? One number alone averages one half. But the smaller of two should be smaller on average. One third is less than one half. Good.
++ Check: $\frac{1}{3} < \frac{1}{2}$
+SAY: So what did we just do in Part A? Four moves. One, the range. Two, flip to W above w, which means both are above, multiply, then subtract from one for the c d f. Three, differentiate for the p d f. Four, integrate w times the p d f for the average.
++ Recap of Part (a):
++ 1. Range $0 \leq W \leq 1$
++ 2. $F_W = 1 - P(\mathrm{both} > w)$
++ 3. Derivative gives $f_W$
++ 4. $\int w\, f_W\, dw$ gives $\mathrm{E}(W)$
 ## Part (b)
 CLEAR
-SAY: Part b, the sum. The range: the smallest sum is zero plus zero, the largest is one plus one. So Z is between zero and two.
-+ $0 \leq Z \leq 2$
-SAY: The joint p d f is the product of the two p d fs, so one times one, which is one on the unit square. Outside the square it's zero.
-+ $f_{X,Y}(x,y) = f_X(x) f_Y(y) = 1$ on the unit square
-SAY: From the cheat sheet, under Multiple random variables, a chance is a double integral of the joint p d f over a region. With the p d f equal to one, that's just the area of the region.
-+ $P((X,Y) \in A) = \iint_A 1\, dx\, dy = \mathrm{area}(A)$
+SAY: Part B. Now Z is the sum, X plus Y. We want its c d f and p d f. The plan. One, find the range. Two, turn chances into areas. Three, find the c d f piece by piece. Four, differentiate for the p d f.
++BIG Part (b): $Z = X + Y$
++ 1. Range of $Z$
++ 2. Chances become areas
++ 3. c.d.f. in pieces
++ 4. p.d.f. (derivative)
 ---
 CLEAR
-SAY: So the c d f of Z is the area of the part of the square where x plus y is at most z. That's the part below the line x plus y equals z.
-+ $F_Z(z) = P(X + Y \leq z)$
-+ = area of square below $x + y = z$
-SAY: Outside zero to two it's easy. Below zero, zero. Above two, one.
+SAY: Move one, the range. The smallest sum is zero plus zero, which is zero. The largest is one plus one, which is two. So Z lives between zero and two.
++ $0 + 0 \leq X + Y \leq 1 + 1$
++ so $0 \leq Z \leq 2$
+SAY: Move two. We need to talk about the pair X comma Y as a single point. Draw a square with corners at zero zero, one zero, one one, and zero one. X goes across, Y goes up. Each pair is a point in this square. This is the unit square, and its area is one.
++ Unit square: $0 \leq x \leq 1$, $0 \leq y \leq 1$
++ Corners $(0,0)$, $(1,0)$, $(1,1)$, $(0,1)$
++ Area $= 1 \times 1 = 1$
+SAY: There is also a p d f for the pair, called the joint p d f. Since X and Y are independent, we multiply their p d fs, from your cheat sheet, under Independence of random variables. That is one times one, which is one.
++ $f_{X,Y}(x,y) = f_X(x)\, f_Y(y) = 1 \cdot 1 = 1$
++ on the unit square
+SAY: Outside the square, x or y is outside zero to one, so one of the factors is zero, so the product is zero.
++ $f_{X,Y}(x,y) = 0$ outside the square
+---
+CLEAR
+SAY: Your cheat sheet, under Multiple random variables, says a chance about the pair is a double integral of the joint p d f over a region. A is any region of the plane. Do not be scared: a double integral just adds up the p d f over every tiny bit of the region.
++ $P\left((X,Y) \in A\right) = \iint_A f_{X,Y}(x,y)\, dx\, dy$
+SAY: Our joint p d f is one. Adding up the number one over every tiny bit of A just gives the size of A. So the chance equals the area of A. This is the whole trick of part B.
++ With $f_{X,Y} = 1$:
++ $P\left((X,Y) \in A\right) = \iint_A 1\, dx\, dy$
++ANS chance = area of $A$ (inside the square)
+SAY: Example. The region above the line y equals one half, that is the top half of the square. Its area is one half, so the chance is one half. That is just what you would guess.
++ Example: region $y \geq \frac{1}{2}$, the top half
++ area $= \frac{1}{2}$, so chance $= \frac{1}{2}$
+---
+CLEAR
+SAY: Now start the c d f of Z, from the definition. It is the chance that Z is at most z. Z is X plus Y.
++ $F_Z(z) = P(Z \leq z)$
++ $= P(X + Y \leq z)$
+SAY: Which points have x plus y at most z? Subtract x from both sides. We get y at most z minus x. That means on or below the line y equals z minus x, which is the line x plus y equals z.
++ $x + y \leq z$ is the same as $y \leq z - x$
++ below the line $x + y = z$
+SAY: So by the last page, the c d f is an area. It is the area of the part of the unit square that lies below the line x plus y equals z. This is the hint in the problem.
++ANS $F_Z(z)$ = area of the square below $x + y = z$
+---
+CLEAR
+SAY: The easy values first. If z is below zero, Z is never that small, so the chance is zero. If z is above two, Z is always at most z, so the chance is one.
 + $F_Z(z) = 0$ for $z < 0$
 + $F_Z(z) = 1$ for $z > 2$
-SAY: Between zero and two, the shape changes at z equals one, when the line passes through the corners one comma zero and zero comma one. So two cases.
+SAY: For z between zero and two, the shape of the area changes at z equals one. The reason: at z equals one, the line goes exactly through the corners one zero and zero one. Check. One plus zero is one. Zero plus one is one.
++ At $(1, 0)$: $x + y = 1 + 0 = 1$
++ At $(0, 1)$: $x + y = 0 + 1 = 1$
+SAY: So we split into two cases. Case one, z between zero and one. Case two, z between one and two.
 + Case 1: $0 \leq z \leq 1$
 + Case 2: $1 < z \leq 2$
+## Part (b)
+CLEAR
+SAY: Case one, z between zero and one. We need to see where the line meets the edges of the square. First the bottom edge, where y is zero. Put y equals zero into x plus y equals z. We get x equals z.
++ Case 1: $0 \leq z \leq 1$
++ Bottom edge, $y = 0$: $x + 0 = z$
++ so $x = z$, the point $(z,\ 0)$
+SAY: Next the left edge, where x is zero. Put x equals zero. We get y equals z.
++ Left edge, $x = 0$: $0 + y = z$
++ so $y = z$, the point $(0,\ z)$
+SAY: Both points are on the edges, because z is at most one. Draw the line from z zero to zero z. It cuts off the bottom left corner. The part below the line is a right triangle, with corners zero zero, z zero, and zero z.
++ Triangle corners: $(0,0)$, $(z, 0)$, $(0, z)$
 ---
 CLEAR
-SAY: Case one, z between zero and one. Put y equal to zero and the line hits the bottom edge at x equals z. Put x equal to zero and it hits the left edge at y equals z.
-+ Line meets edges at $(z, 0)$ and $(0, z)$
-SAY: The line cuts off the bottom left corner. The part below it is a right triangle with corners at zero zero, z zero, and zero z.
-+ Triangle: $(0,0)$, $(z,0)$, $(0,z)$
-SAY: Both legs have length z. Area of a right triangle is one half times leg times leg.
-+ANS $F_Z(z) = \dfrac{1}{2}\cdot z\cdot z = \dfrac{z^2}{2}$ for $0 \leq z \leq 1$
+SAY: The area of a right triangle is one half times one leg times the other leg. The legs are the two sides that meet at the right angle, at zero zero. They lie along the edges.
++ Area of right triangle $= \frac{1}{2} \cdot \mathrm{leg} \cdot \mathrm{leg}$
+SAY: The bottom leg goes from zero to z, so its length is z minus zero, which is z. The left leg goes from zero to z, so its length is also z.
++ bottom leg: $z - 0 = z$
++ left leg: $z - 0 = z$
+SAY: So the area is one half times z times z. That is one half times z squared, which is z squared over two.
++ $F_Z(z) = \frac{1}{2} \cdot z \cdot z = \frac{1}{2} \cdot z^2$
++ANS $F_Z(z) = \dfrac{z^2}{2}$ for $0 \leq z \leq 1$
+SAY: Check with a number. If z is one, the area below the line is half the square, which is one half. And z squared over two with z equals one is one half. 
++ Check: $z = 1$ gives $\frac{1^2}{2} = \frac{1}{2}$
+## Part (b)
+CLEAR
+SAY: Case two, z between one and two. Now the line has moved up. The points z zero and zero z are outside the square, because z is bigger than one. So find where the line meets the other two edges.
++ Case 2: $1 < z \leq 2$
++ Now $(z, 0)$ and $(0, z)$ are outside the square
+SAY: The right edge is where x is one. Put x equals one. One plus y equals z, so y equals z minus one.
++ Right edge, $x = 1$: $1 + y = z$
++ so $y = z - 1$, the point $(1,\ z - 1)$
+SAY: The top edge is where y is one. Put y equals one. x plus one equals z, so x equals z minus one.
++ Top edge, $y = 1$: $x + 1 = z$
++ so $x = z - 1$, the point $(z - 1,\ 1)$
 ---
 CLEAR
-SAY: Case two, z between one and two. Now the line hits the right edge, where x is one, at y equals z minus one. And it hits the top edge, where y is one, at x equals z minus one.
-+ Line meets edges at $(1, z-1)$ and $(z-1, 1)$
-SAY: The part below the line now has five corners, which is hard to measure. So take the whole square, area one, and remove the small triangle in the top right corner.
-+ $F_Z(z) = 1 - \mathrm{area}(\text{corner triangle})$
-SAY: The corner triangle has legs from z minus one up to one. Each leg is one minus z minus one, which is two minus z.
-+ leg $= 1 - (z - 1) = 2 - z$
-SAY: Area is one half times leg squared.
-+ANS $F_Z(z) = 1 - \dfrac{(2-z)^2}{2}$ for $1 < z \leq 2$
+SAY: Draw the line between those two points. It cuts off the top right corner. The part below the line now has five corners: zero zero, one zero, one comma z minus one, z minus one comma one, and zero one. A five corner shape is hard to measure.
++ Corners below the line:
++ $(0,0)$, $(1,0)$, $(1, z-1)$, $(z-1, 1)$, $(0, 1)$
+SAY: So use a trick. Take the whole square, which has area one, and remove the small triangle in the top right corner, where x plus y is more than z.
++ $F_Z(z) = 1 - (\mathrm{area\ of\ corner\ triangle})$
+SAY: The corner triangle has its right angle at the square's corner one one. Its two legs lie along the top edge and the right edge.
++ top leg: from $(z-1, 1)$ to $(1, 1)$
++ right leg: from $(1, z-1)$ to $(1, 1)$
 ---
 CLEAR
-SAY: Put it all together. That's the complete c d f.
+SAY: Each leg runs from z minus one up to one. Its length is the end minus the start. That is one minus the bracket z minus one.
++ leg $= 1 - (z - 1)$
+SAY: The minus sign in front of the bracket flips both signs inside. So one minus z plus one. One plus one is two. So each leg is two minus z.
++ $= 1 - z + 1$
++ $= 2 - z$
+SAY: The area of the corner triangle is one half times leg times leg. That is one half times two minus z, squared.
++ Corner area $= \frac{1}{2}(2 - z)(2 - z)$
++ $= \frac{(2 - z)^2}{2}$
+SAY: Put this into one minus the corner area.
++ANS $F_Z(z) = 1 - \dfrac{(2 - z)^2}{2}$ for $1 < z \leq 2$
+---
+CLEAR
+SAY: Now put all four pieces together. This is the complete c d f of Z.
 + $F_Z(z) = 0$ for $z < 0$
-+ $F_Z(z) = \dfrac{z^2}{2}$ for $0 \leq z \leq 1$
-+ $F_Z(z) = 1 - \dfrac{(2-z)^2}{2}$ for $1 < z \leq 2$
++ $F_Z(z) = \frac{z^2}{2}$ for $0 \leq z \leq 1$
++ $F_Z(z) = 1 - \frac{(2-z)^2}{2}$ for $1 < z \leq 2$
 + $F_Z(z) = 1$ for $z > 2$
-SAY: Quick check, the two middle pieces must agree at z equals one. One half on the left. On the right, one minus one half, which is one half. Good, no jumps.
-+ At $z=1$: $\dfrac{1}{2} = 1 - \dfrac{1}{2}$
+SAY: Check that the two middle pieces agree at z equals one, because this c d f has no jumps. The first gives one squared over two, which is one half.
++ At $z = 1$, first piece: $\frac{1^2}{2} = \frac{1}{2}$
+SAY: The second gives one minus two minus one, squared, over two. That is one minus one over two, which is one half. Both agree. 
++ second piece: $1 - \frac{(2-1)^2}{2} = 1 - \frac{1}{2} = \frac{1}{2}$
+## Part (b)
+CLEAR
+SAY: Now the p d f of Z. Same rule as before: it is the derivative of the c d f, piece by piece. First the piece for z between zero and one. The derivative of z squared is two z, by the power rule. The one half in front stays.
++ $\frac{d}{dz}\left(\frac{z^2}{2}\right) = \frac{1}{2} \cdot 2z$
+SAY: One half times two z is two z over two, which is z.
++ $= \frac{2z}{2} = z$
+SAY: Now the piece for z between one and two. Start by multiplying out the square. Each piece of the first bracket times each piece of the second. Two times two is four. Then minus two z, and minus two z. Then minus z times minus z is plus z squared.
++ $(2 - z)^2 = (2 - z)(2 - z)$
++ $= 2\cdot 2 - 2z - 2z + z \cdot z$
++ $= 4 - 4z + z^2$
 ---
 CLEAR
-SAY: Now the p d f, the derivative. For the first piece, z squared over two gives z.
-+ $\dfrac{d}{dz}\left(\dfrac{z^2}{2}\right) = z$
-SAY: For the second piece, multiply out two minus z squared. That's four minus four z plus z squared.
-+ $(2-z)^2 = 4 - 4z + z^2$
-SAY: Divide by two, then subtract from one. The minus flips the signs. We get minus one plus two z minus z squared over two.
-+ $1 - \dfrac{4 - 4z + z^2}{2} = -1 + 2z - \dfrac{z^2}{2}$
-SAY: Differentiate term by term. The constant goes to zero, two z gives two, and z squared over two gives z. So two minus z.
-+ $\dfrac{d}{dz}\left(-1 + 2z - \dfrac{z^2}{2}\right) = 2 - z$
+SAY: Divide each term by two. Four over two is two. Four z over two is two z. And z squared over two stays.
++ $\frac{(2 - z)^2}{2} = \frac{4 - 4z + z^2}{2}$
++ $= \frac{4}{2} - \frac{4z}{2} + \frac{z^2}{2}$
++ $= 2 - 2z + \frac{z^2}{2}$
+SAY: Now subtract that from one. The minus in front of the bracket flips every sign. So one minus two, plus two z, minus z squared over two.
++ $1 - \left(2 - 2z + \frac{z^2}{2}\right)$
++ $= 1 - 2 + 2z - \frac{z^2}{2}$
++ $= -1 + 2z - \frac{z^2}{2}$
 ---
 CLEAR
-SAY: The outside pieces are constants, so zero. Here's the p d f. It's a triangle shape, going up to one at z equals one and back down, so it's called triangular.
+SAY: Take the derivative term by term. The constant minus one gives zero. Two z gives two. And z squared over two gives z, the same step as before.
++ $\frac{d}{dz}\left(-1 + 2z - \frac{z^2}{2}\right)$
++ $= 0 + 2 \cdot 1 - \frac{1}{2}\cdot 2z$
++ $= 0 + 2 - z = 2 - z$
+SAY: The outside pieces of the c d f are the constants zero and one, so their derivatives are zero.
++ $\frac{d}{dz}(0) = 0$ and $\frac{d}{dz}(1) = 0$
+SAY: Here is the p d f of Z. Z for z between zero and one, two minus z for z between one and two, and zero otherwise.
 +ANS $f_Z(z) = z$ for $0 \leq z \leq 1$
 +ANS $f_Z(z) = 2 - z$ for $1 < z \leq 2$
 + $f_Z(z) = 0$ otherwise
-## How to spot this
+SAY: The graph goes up like a roof to a peak of one at z equals one, then back down. It is called a triangular density. It makes sense. Sums near one are the most common, because there are many ways to get them. A sum of zero or two needs both numbers to be extreme.
++ Peak at $z = 1$, where $f_Z(1) = 1$
+SAY: So what did we do in Part B? Three moves. One, the chance is an area of the square. Two, the line cuts off a corner, so split into cases and find the area, a small triangle or one minus a small triangle. Three, differentiate each piece.
++ Recap of Part (b):
++ 1. Chance = area of the square below the line
++ 2. Cases: triangle, or 1 minus corner triangle
++ 3. Differentiate each piece for the p.d.f.
+## Exam tips
 CLEAR
-SAY: How do you spot this on the exam? For a minimum or maximum of independent numbers, flip to above w, or at most w, and multiply. For a sum of two uniforms, draw the square and the line, and find the area.
-+ Min of independent numbers: $P(W > w) = (1-F(w))^2$
-+ Sum of two uniforms: draw the square, find the area
-SAY: A common mistake is forgetting that the shape changes at z equals one. Below one it's a small triangle. Above one it's the whole square minus a corner triangle. Always check that the pieces agree at one.
-+NOTE The area formula changes at $z = 1$. Check the pieces match there!
+SAY: How do you spot this on the exam? If the problem asks for the smallest or the largest of independent numbers, think of the flip trick.
++BIG How to spot this on the exam
++ Min or max of independent numbers: flip and multiply
+SAY: Here is the recipe for the minimum. One, find the range. Two, write the chance W above w, which is both above w. Three, multiply the separate chances. Four, subtract from one to get the c d f. Five, differentiate for the p d f.
++ 1. Range
++ 2. $P(W > w)$ = both above $w$
++ 3. Multiply the separate chances
++ 4. $F_W = 1 - P(W > w)$
++ 5. Derivative gives $f_W$
+---
+CLEAR
+SAY: And the recipe for a sum of two uniform numbers. One, draw the unit square. Two, draw the line x plus y equals z. Three, the c d f is the area below the line. Four, split into cases where the shape changes, here at z equals one. Five, differentiate each piece.
++ Sum of two uniforms:
++ 1. Draw the unit square
++ 2. Draw the line $x + y = z$
++ 3. $F_Z(z)$ = area below the line
++ 4. Split where the shape changes
++ 5. Differentiate each piece
+SAY: A common mistake is forgetting that the shape changes at z equals one. Below one, the area is a small triangle. Above one, it is the whole square minus a corner triangle. Always check that the pieces agree at one.
++NOTE The shape changes at $z = 1$. Check the pieces match there!

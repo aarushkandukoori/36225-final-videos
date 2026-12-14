@@ -1,77 +1,280 @@
 TITLE: Problem 10 - a spider on a star (Markov chain)
 ## Intro
 CLEAR
-SAY: Okay, problem ten. A spider walks along the lines of a five pointed star. There are five outer tips and five inner vertices. Each tip touches two inner vertices. Each inner vertex touches two tips and two other inner vertices. Every step, the spider picks a neighbor at random, all equally likely.
-+ 5 outer tips ($O$), 5 inner vertices ($I$)
-+ tip: 2 neighbors, both inner
-+ inner: 4 neighbors, 2 tips and 2 inner
-SAY: We only track the type of vertex. X sub n is capital O if the spider is on a tip after n steps, and capital I if it is on an inner vertex. The big idea is that this is a Markov chain with just two states, so we get a tiny two by two matrix.
-+ $X_n \in \{O, I\}$
+SAY: Hi. We are going to do problem ten together, super slowly, from zero. You do not need to remember anything from class. First, what is this problem about? A spider is walking around on a star shape, like the star you draw as a kid. The star has dots where the lines meet. The spider walks along a line to a nearby dot, over and over.
++ A spider walks on a star
++ It hops from dot to dot along lines
+SAY: There are two kinds of dots. Five dots are the sharp outer tips of the star. Call a tip O, for outer. Five dots are the inner corners, in the middle. Call those I, for inner. Each tip touches two inner dots. Each inner dot touches two tips and two other inner dots.
++ 5 outer tips: call them $O$
++ 5 inner dots: call them $I$
++ tip: touches 2 dots, both inner
++ inner dot: touches 4 dots: 2 tips, 2 inner
+SAY: At every step, the spider picks one of the dots next to it, and every neighbor is equally likely. Like rolling a fair die to decide where to go. Neighbor just means a dot connected to you by one line.
++ Each step: pick a neighbor, all equally likely
+---
+CLEAR
+SAY: Here is the twist. We do not care which exact dot the spider is on. We only care about the type: tip or inner. So we keep a little label. X sub zero is the type at the very start. X sub one is the type after one step. X sub n is the type after n steps. Each one is either O or I.
++ $X_0$ = type at the start
++ $X_n$ = type after $n$ steps
++ $X_n$ is $O$ (tip) or $I$ (inner)
+SAY: The question has three parts. Part a, explain why this is called a Markov chain, and write a little table of chances. Part b, if the spider starts on a tip, what is the chance it is on a tip after exactly three steps? Part c, about what is the chance it is on a tip after one thousand steps?
++ (a) why a Markov chain? the table of chances
++ (b) start at a tip: chance at a tip after 3 steps
++ (c) chance at a tip after 1000 steps
+SAY: Before we touch the math, let me teach you the two big words. First one, Markov chain. It sounds scary. It just means, a thing that hops between places, and where it hops next depends only on where it is right now. Not on how it got there.
++ Markov chain = hops between places
++ next hop depends only on where you are NOW
+---
+CLEAR
+SAY: A tiny real life picture. You are waiting for a bus. Each minute, the chance the bus shows up depends only on what is happening now, not on how long you already waited. Or a board game where you roll a die and move. Your next square depends on the square you are on now, not on the squares you visited before. That is a Markov chain.
++ Board game: next square depends on the
++ square you are on NOW, not the ones before
+SAY: The places the thing can be are called states. Here the states are just two: O for tip, and I for inner. The set of all states is written with curly brackets, S equals O comma I. A state is just a label for where you are.
++ states: $S = \{O, I\}$
++ state = a label for where you are
+SAY: Second big word, transition matrix. Transition just means a move from one state to the next. A matrix is just a table of numbers. So the transition matrix is a table of the chances of every possible move.
++ transition = a move from one state to the next
++ matrix = a table of numbers
+SAY: We name one chance with a letter p and two small letters. P sub O I means the chance of going from state O to state I in one hop. First small letter is where you are now. Second small letter is where you land. Say it in your head as, from O to I.
++ $p_{OI}$ = chance of going from $O$ to $I$
++ 1st letter = now, 2nd letter = next
++ ex: $p_{IO}$ = chance from $I$ to $O$
+SAY: The table has one row for each place you are now, and one column for each place you land. Every row adds up to one, because from wherever you are, you must land somewhere. On your cheat sheet, under Markov chains, it says each row sums to one. Okay, let's go.
++ rows = where you are now
++ columns = where you land next
++ each row adds up to 1
 ## Part (a)
 CLEAR
-SAY: Part a. Why is it a Markov chain, and what is the transition matrix? Start with a tip. It has two neighbors, and both are inner. So from a tip, the next vertex is inner in two out of two cases.
-+ From a tip: 2 neighbors, 0 tips, 2 inner
-+ $p_{OI} = \dfrac{2}{2} = 1$
-+ $p_{OO} = \dfrac{0}{2} = 0$
-SAY: Now an inner vertex. It has four neighbors, two tips and two inner. All equally likely. So two out of four to a tip, and two out of four to stay inner.
-+ From inner: 4 neighbors, 2 tips, 2 inner
-+ $p_{IO} = \dfrac{2}{4} = \dfrac{1}{2}$
-+ $p_{II} = \dfrac{2}{4} = \dfrac{1}{2}$
+SAY: Part a. The plan: first find the four chances, p sub O O, p sub O I, p sub I O, p sub I I, by counting neighbors. Then explain why it is a Markov chain. Then fill in the table. Step one, write the states.
++ $S = \{O, I\}$
++ $O$ = outer tip, $I$ = inner dot
+SAY: Step two. Stand on any tip. How many neighbors does it have? Two. And what are they? Both are inner dots, none is a tip. So two neighbors, zero tips and two inner.
++ tip: 2 neighbors
++ 0 are tips, 2 are inner
+SAY: Step three. The two neighbors are equally likely. So the chance the next dot is a tip is zero out of two. The chance the next dot is inner is two out of two. Zero over two is zero. Two over two is one, which means for sure.
++ $p_{OO} = \frac{0}{2} = 0$ (tip to tip)
++ $p_{OI} = \frac{2}{2} = 1$ (tip to inner)
+SAY: Let me say that again in plain words. From a tip, the spider must go to an inner dot. It is a sure thing. Chance one. It can never go tip to tip, chance zero.
++ From a tip, the next dot is always inner
 ---
 CLEAR
-SAY: Why is this a Markov chain? The spider picks its next vertex using only where it is right now. Earlier steps play no part. And every tip gives the same chances, every inner vertex too, so the next type depends only on the current type. That is the Markov property, first line of Markov chains on your cheat sheet.
+SAY: Step four. Now stand on any inner dot. How many neighbors? Four. Two of them are tips and two of them are inner dots. So four neighbors, two tips, two inner.
++ inner dot: 4 neighbors
++ 2 are tips, 2 are inner
+SAY: Step five. All four neighbors are equally likely. So the chance of going to a tip is two out of four. The chance of going to an inner dot is two out of four. Two over four simplifies to one half, because we divide the top and bottom by two.
++ $p_{IO} = \frac{2}{4} = \frac{1}{2}$ (inner to tip)
++ $p_{II} = \frac{2}{4} = \frac{1}{2}$ (inner to inner)
+SAY: So from an inner dot, it is a fifty fifty coin flip. Half the time a tip, half the time another inner dot. We now have all four chances.
++ From inner: tip or inner, 50 / 50
+---
+CLEAR
+SAY: Now, why is it a Markov chain? Step six. When the spider decides where to go, what does it look at? Only the dot it is standing on right now. It picks a random neighbor of that dot. Where it was five steps ago plays no part at all.
++ next dot = random neighbor of the dot
++ the spider is on NOW
+SAY: Step seven. But we only keep track of the type, not the exact dot. Is that okay? Yes, because every tip gives the same chances, and every inner dot gives the same chances. So the chances for the next type depend only on the current type.
++ any tip: $p_{OO} = 0$, $p_{OI} = 1$
++ any inner: $p_{IO} = \frac{1}{2}$, $p_{II} = \frac{1}{2}$
+SAY: Step eight. Put six and seven together. The next type depends only on the current type. Knowing the earlier types as well changes nothing. That is exactly the Markov property. It is the first line under Markov chains on your cheat sheet.
 + Next type depends only on current type
-+ So it is a Markov chain
-SAY: Also the star and the rule never change, so these chances are the same at every step. One matrix works for all steps. Here it is. Rows are where you are now, columns are where you go next.
-+ Same chances at every step
++ $P(X_{n+1}=j \mid X_n=i, X_{n-1}, \ldots, X_0)$
++ $= P(X_{n+1}=j \mid X_n=i)$
+SAY: Read that line like this. The chance of the next state being j, given we are at i now and also given all the earlier states, equals the chance given only that we are at i now. The earlier states do not matter. So it is a Markov chain.
++ earlier states do not change the chance
+---
+CLEAR
+SAY: Step nine. The star and the walking rule never change. So these four chances are the same at step one, step two, step one thousand. One table works for every step. People call that time homogeneous, which just means the rules stay the same over time. Your cheat sheet mentions it in the Markov chains heading.
++ star and rule never change
++ same four chances at every step
+SAY: Step ten. Build the table. Rows are where we are now, in the order O then I. Columns are where we land, in the order O then I. Top row, from a tip, is zero then one. Bottom row, from an inner dot, is one half then one half.
 +MATRIX label=$P =$ | rows=O,I | cols=O,I | 0 ; 1 // \frac{1}{2} ; \frac{1}{2}
-SAY: Quick check. Each row must add to one. Row O is zero plus one. Row I is one half plus one half. Good.
-+ANS Markov chain, $P$ as above (each row adds to 1)
+SAY: Step eleven, check each row adds to one. Top row, zero plus one is one. Bottom row, one half plus one half is two halves, which is one. Both good.
++ row $O$: $0 + 1 = 1$
++ row $I$: $\frac{1}{2} + \frac{1}{2} = \frac{2}{2} = 1$
+---
+CLEAR
+SAY: So what did we just do? Three moves. One, count the neighbors of each type of dot. Two, turn the counts into chances, how many go where, over how many neighbors. Three, put the chances in a table, and say that the next type depends only on the current type.
++ 1. count neighbors of each type
++ 2. chance = (neighbors of that kind) / (all neighbors)
++ 3. fill the table; next type depends only on now
+SAY: Here is the final answer to part a, in a box.
++ANS Markov chain: next type depends only on now
++ANS $P$ = table above, rows $O, I$, each row sums to 1
 ## Part (b)
 CLEAR
-SAY: Part b. Start at a tip. What is the chance of being at a tip after exactly three steps? We list every three hop route from O back to O. The stops after hop one and hop two can each be O or I, so four routes.
-+ $P(X_3 = O \mid X_0 = O)$
-+ $O\,O\,O\,O$,  $O\,O\,I\,O$
-+ $O\,I\,O\,O$,  $O\,I\,I\,O$
-SAY: A route's chance is its hop chances multiplied. The start is certain, so it is just the hops. Recall p O O is zero, p O I is one, p I O is one half, p I I is one half.
-+ $p_{OO} = 0$, $p_{OI} = 1$, $p_{IO} = p_{II} = \dfrac{1}{2}$
-SAY: Any route that uses the hop O to O has chance zero. The first three routes all use it. So they are all zero.
-+ $OOOO$: $0$.  $OOIO$: $0$.  $OIOO$: $0$.
-SAY: The last route, tip, inner, inner, tip. One times one half times one half, which is one fourth.
-+ $OIIO$: $p_{OI}\, p_{II}\, p_{IO} = 1 \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{4}$
-SAY: Add the four routes. Zero plus zero plus zero plus one fourth. That is the law of total probability from your cheat sheet.
-+ANS $P(X_3 = O \mid X_0 = O) = \dfrac{1}{4}$
+SAY: Part b. The spider starts on a tip. What is the chance that it is on a tip after exactly three steps? Plan: write down every possible route the spider could take in three hops that ends on a tip, find each route's chance, and add them up. First let me teach you that idea.
++ Start at tip, chance at a tip after 3 steps
+SAY: A route is just the list of places you visit. Like, tip, then inner, then inner, then tip. Each hop in the route has a chance, which we read from the table. To get the chance of the whole route, we multiply the hop chances. Why multiply? Same as flipping two coins. Heads then heads is one half times one half, one fourth.
++ route = list of places you visit
++ route chance = hop chances multiplied
++ coins: $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$
+SAY: And when there are several different routes that all end in the place we want, only one of them actually happens, so we add their chances. That is called the law of total probability, L o T P, on your cheat sheet under Probability of events. Multiply along a route, add across routes.
++ multiply along a route
++ add up the different routes
+---
+CLEAR
+SAY: Step one. Write the question using symbols. The chance that X sub three is O, given X sub zero is O. The bar means given. We start at O, and ask about O after three steps. We shorten it to P sub O O of three, the three step chance from O to O. It is on the cheat sheet, under Markov chains, k step.
++ $P(X_3 = O \mid X_0 = O) = P_{OO}(3)$
+SAY: Step two. Copy the one hop chances from part a, so we can see them. P sub O O is zero. P sub O I is one. P sub I O is one half. P sub I I is one half.
++ $p_{OO} = 0$, $p_{OI} = 1$
++ $p_{IO} = \frac{1}{2}$, $p_{II} = \frac{1}{2}$
+SAY: Step three. List every route of three hops from O back to O. The spider is on O at the start and on O at the end. The two stops in the middle, after hop one and after hop two, can each be O or I. That is two choices times two choices, four routes.
++ $O \rightarrow O \rightarrow O \rightarrow O$
++ $O \rightarrow O \rightarrow I \rightarrow O$
++ $O \rightarrow I \rightarrow O \rightarrow O$
++ $O \rightarrow I \rightarrow I \rightarrow O$
+---
+CLEAR
+SAY: Step four. Your cheat sheet, under Markov chains, has a rule called Path. The chance of a route is the chance of the starting place, times the chance of each hop in order. For hops from i zero to i one, to i two, to i three, it is P of X zero equals i zero, times p sub i zero i one, times p sub i one i two, times p sub i two i three.
++ chance of route = start chance $\times$ hop chances
++ $P(X_0=i_0)\, p_{i_0 i_1}\, p_{i_1 i_2}\, p_{i_2 i_3}$
+SAY: Step five. Here we are told the spider starts at O for sure. So the start chance is one. Multiplying by one changes nothing. A route's chance is just its three hop chances multiplied.
++ start is $O$ for sure: start chance = 1
++ route chance = $p \cdot p \cdot p$
+SAY: Step six. First route, tip, tip, tip, tip. It uses the hop from O to O, and that chance is zero. Zero times anything is zero. So this route has chance zero.
++ $OOOO$: $p_{OO}\, p_{OO}\, p_{OO} = 0 \cdot 0 \cdot 0 = 0$
+SAY: Step seven. Second route, tip, tip, inner, tip. Its first hop is O to O, chance zero. So the whole thing is zero.
++ $OOIO$: $p_{OO}\, p_{OI}\, p_{IO} = 0 \cdot 1 \cdot \frac{1}{2} = 0$
+---
+CLEAR
+SAY: Step eight. Third route, tip, inner, tip, tip. Its last hop is O to O, chance zero again. So this route is also zero.
++ $OIOO$: $p_{OI}\, p_{IO}\, p_{OO} = 1 \cdot \frac{1}{2} \cdot 0 = 0$
+SAY: Step nine. Last route. Tip, then inner, then inner, then tip. The hops are O to I, chance one. I to I, chance one half. I to O, chance one half. Multiply, one times one times one on top, one times two times two on the bottom. One fourth.
++ $OIIO$: $p_{OI}\, p_{II}\, p_{IO}$
++ $= 1 \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1 \cdot 1 \cdot 1}{1 \cdot 2 \cdot 2} = \frac{1}{4}$
+SAY: Step ten. Add the four routes. Zero plus zero plus zero plus one fourth, which is one fourth. We add because only one of the routes can really happen, that is the law of total probability.
++ $P_{OO}(3) = 0 + 0 + 0 + \frac{1}{4} = \frac{1}{4}$
+SAY: Does this make sense? From a tip the spider always goes inner first. Then it needs to stay inner once, and then jump to a tip. Half times half. Yes, one fourth.
++ANS $P(X_3 = O \mid X_0 = O) = \dfrac{1}{4} = 0.25$
+---
+CLEAR
+SAY: So what did we just do? Four moves. One, list all the routes from start to end with the right number of hops. Two, multiply the hop chances along each route. Three, throw away routes that use a hop with chance zero. Four, add up what is left.
++ 1. list the routes
++ 2. multiply hops along each route
++ 3. zero hop means zero route
++ 4. add the routes
 ## Part (c)
 CLEAR
-SAY: Part c. About what is the chance of being at a tip after one thousand steps? Big idea, for a long time the chain settles down to a stationary distribution. First we check it qualifies. O reaches I, and I reaches O, so one single group of states. That makes it irreducible.
-+ $O \leftrightarrow I$ : irreducible
-SAY: Aperiodic means no forced rhythm. It is enough that some state can hop to itself. Inner can step to another inner vertex, so p I I is one half, bigger than zero. So aperiodic.
-+ $p_{II} = \dfrac{1}{2} > 0$ : aperiodic
-SAY: The main result on your cheat sheet, under Markov chains: irreducible and aperiodic means the n step chance converges to pi sub j, whatever the start. A thousand is big, so we just need pi sub O.
+SAY: Part c. About what is the chance the spider is on a tip after one thousand steps? One thousand hops is a lot. Here is the big idea. If the spider walks for a very long time, it forgets where it started, and the chance of being at each type settles down to a fixed number. That fixed number is called the stationary distribution.
++ after a long time, the chances settle
++ settled chances = stationary distribution
+SAY: In plain words, the stationary distribution tells you the long run share of time spent in each state. Picture the spider walking all day. If it spends one third of the time on tips, then after a very long time, the chance it is on a tip is about one third. We write it as pi sub O and pi sub I. Here pi is just a name, like a label. It is not three point one four.
++ $\pi_O$ = long run share of time on tips
++ $\pi_I$ = long run share of time inner
++ $\pi$ is just a name here, not 3.14
+SAY: But this settling down does not always happen. It needs two checks, irreducible and aperiodic. Let me teach those. Then we find pi.
++ checks needed: irreducible, aperiodic
+---
+CLEAR
+SAY: First idea. Reach. State A can reach state B if there is some way to get from A to B, using hops that have chance bigger than zero. We write a double arrow if each can reach the other.
++ reach = a way to get there, chance above 0
++ $A \leftrightarrow B$: each reaches the other
+SAY: Second idea. A recurrent class. It is a group of states that all reach each other, with no way to escape outside the group. Third idea. The chain is irreducible if it has only one recurrent class. In plain words, one big connected group, everything reaches everything.
++ recurrent class: a group that reach each other
++ and no way out of the group
++ irreducible = only one such group
+SAY: Fourth idea. Aperiodic. Periodic would mean a forced rhythm, like the spider going tip, inner, tip, inner forever on a strict schedule. Aperiodic means no forced rhythm. The easy test on your cheat sheet is, if some state in the group can hop to itself, that is p sub i i bigger than zero, then it is aperiodic.
++ aperiodic = no forced rhythm
++ easy test: some state has $p_{ii} > 0$
+SAY: And the main result, on your cheat sheet under Markov chains. If the chain is irreducible and aperiodic, then the n step chance of getting from i to j settles to pi sub j as n gets big, no matter where you start. Okay, now we check our spider.
++ irreducible + aperiodic $\Rightarrow$ $P_{ij}(n) \rightarrow \pi_j$
++ no matter where you start
+---
+CLEAR
+SAY: Step one. Copy the one hop chances from part a. P sub O O is zero, p sub O I is one, p sub I O is one half, p sub I I is one half.
++ $p_{OO} = 0$, $p_{OI} = 1$
++ $p_{IO} = \frac{1}{2}$, $p_{II} = \frac{1}{2}$
+SAY: Step two. Can the states reach each other? O reaches I, because p sub O I is one, bigger than zero. I reaches O, because p sub I O is one half, bigger than zero. So O and I reach each other.
++ $O \rightarrow I$: $p_{OI} = 1 > 0$
++ $I \rightarrow O$: $p_{IO} = \frac{1}{2} > 0$
++ so $O \leftrightarrow I$
+SAY: Step three and four. Both states are recurrent, since everything either one can reach can reach it back. And there is no other state to escape to. So O and I together form one recurrent class.
++ recurrent class: $\{O, I\}$
+SAY: Step five. It is the only recurrent class, so the chain is irreducible. First check passed.
++ one recurrent class $\Rightarrow$ irreducible
+SAY: Step six. Aperiodic. Is there a state that can hop to itself? Yes. An inner dot can step to another inner dot, so the type stays I. P sub I I is one half, bigger than zero. So the chain is aperiodic. Second check passed.
++ $p_{II} = \frac{1}{2} > 0 \Rightarrow$ aperiodic
+---
+CLEAR
+SAY: Step seven. Both checks pass, so the main result applies. The chance of being at O after n steps settles to pi sub O, whether the spider started on O or on I. Step eight. One thousand steps is a lot, so we say the chance after one thousand steps is about pi sub O. So all we need now is pi sub O.
++ $P_{iO}(n) \rightarrow \pi_O$ for any start $i$
 + $P_{iO}(1000) \approx \pi_O$
+SAY: Let me recap this first stretch. We showed the chain is irreducible and aperiodic, so it settles down. The answer to part c is pi sub O. Now, how do we find pi?
++ answer = $\pi_O$. Next: find $\pi$
 ---
 CLEAR
-SAY: To find pi we use the balance equations. Pi sub j equals the sum over r of pi sub r times p r j. For j equals O, we use column O of the matrix.
+SAY: Idea for finding pi. If the chances have settled, then one more hop should not change them. Think of it as: the chance of being at state j next equals the chance of coming in from each state r, times the chance of the hop from r to j, added up. At rest, that equals the chance of being at j now.
++ settled: one more hop changes nothing
++ chance at $j$ = add up (chance at $r$) $\times$ (hop $r \rightarrow j$)
+SAY: Step nine. These are the balance equations, on your cheat sheet under Markov chains, main result. Pi sub j equals the sum over r of pi sub r times p sub r j. The big sigma means add up one term for every state r in S. We write one equation for each state j.
++ $\pi_j = \sum_{r \in S} \pi_r\, p_{rj}$
++ $\sum$ = add up, one term for each state $r$
+SAY: Step ten. Write it for j equals O. Two terms, one for coming from O, one for coming from I. We use column O of the table.
 + $\pi_O = \pi_O\, p_{OO} + \pi_I\, p_{IO}$
-SAY: Plug in p O O is zero and p I O is one half. So pi sub O is one half of pi sub I.
-+ $\pi_O = \pi_O \cdot 0 + \pi_I \cdot \dfrac{1}{2} = \dfrac{1}{2}\, \pi_I$
-SAY: The equation for I turns out to say the same thing, so it gives nothing new. We need one more equation, which is that the two chances add to one.
-+ $\pi_O + \pi_I = 1$
-SAY: Put pi sub O equals one half pi sub I in. One half pi I plus pi I is three halves of pi I, which equals one.
-+ $\dfrac{1}{2}\, \pi_I + \pi_I = \dfrac{3}{2}\, \pi_I = 1$
+SAY: Step eleven. Plug in p sub O O is zero and p sub I O is one half. Pi sub O times zero is zero. So pi sub O equals one half pi sub I.
++ $\pi_O = \pi_O \cdot 0 + \pi_I \cdot \frac{1}{2}$
++ $= 0 + \frac{1}{2}\, \pi_I = \frac{1}{2}\, \pi_I$
 ---
 CLEAR
-SAY: Divide by three halves, which is multiply by two thirds. So pi sub I is two thirds. Then pi sub O is one half times two thirds, which is one third.
-+ $\pi_I = 1 \times \dfrac{2}{3} = \dfrac{2}{3}$
-+ $\pi_O = \dfrac{1}{2} \times \dfrac{2}{3} = \dfrac{1}{3}$
-SAY: Quick check with the I equation. One third plus one half times two thirds is one third plus one third, which is two thirds. That matches pi sub I.
-+ $\dfrac{1}{3} + \dfrac{1}{2} \cdot \dfrac{2}{3} = \dfrac{2}{3}$ ok
-SAY: So after a thousand steps, the spider is at a tip with chance about one third, no matter where it started. Makes sense, there are as many tips as inner vertices, but inner ones are touched by twice as many lines.
-+ANS $P(X_{1000} = O) \approx \pi_O = \dfrac{1}{3}$
+SAY: Let me say that in plain words. The share of time on tips is half the share of time on inner dots. That already tells us the ratio. Step twelve. Now write the balance equation for j equals I. One term from O, one term from I. We use column I.
++ $\pi_O = \frac{1}{2}\, \pi_I$ (tips are half of inner)
++ $\pi_I = \pi_O\, p_{OI} + \pi_I\, p_{II}$
+SAY: Step thirteen. Plug in p sub O I is one and p sub I I is one half. So pi sub I equals pi sub O plus one half pi sub I.
++ $\pi_I = \pi_O \cdot 1 + \pi_I \cdot \frac{1}{2}$
++ $= \pi_O + \frac{1}{2}\, \pi_I$
+SAY: Step fourteen. Take one half pi sub I away from both sides. On the left we get pi sub I minus one half pi sub I. On the right, one half pi sub I cancels, leaving pi sub O.
++ $\pi_I - \frac{1}{2}\, \pi_I = \pi_O$
+SAY: Step fifteen. Left side. Write pi sub I as two halves of pi sub I. Two halves minus one half is one half. So one half pi sub I equals pi sub O.
++ $\frac{2}{2}\, \pi_I - \frac{1}{2}\, \pi_I = \frac{1}{2}\, \pi_I$
++ so $\frac{1}{2}\, \pi_I = \pi_O$
+---
+CLEAR
+SAY: Step sixteen. That is the very same equation as step eleven. So the second balance equation told us nothing new. This always happens with these equations, one of them is redundant. So we need one more equation.
++ same as before: nothing new
++ we need one more equation
+SAY: Step seventeen. The chances of the two types must add up to one, because the spider is on one type or the other. This is on your cheat sheet too, the sum of pi sub j over all states is one. It is called the normalizing equation.
++ $\pi_O + \pi_I = 1$
+SAY: Step eighteen. Swap in pi sub O equals one half pi sub I. We get one half pi sub I plus pi sub I equals one.
++ $\frac{1}{2}\, \pi_I + \pi_I = 1$
+SAY: Step nineteen. Add the two terms. Write pi sub I as two halves pi sub I. One half plus two halves is three halves. So three halves of pi sub I equals one.
++ $\frac{1}{2}\, \pi_I + \frac{2}{2}\, \pi_I = \frac{3}{2}\, \pi_I = 1$
+---
+CLEAR
+SAY: Step twenty. Divide both sides by three halves. Dividing by a fraction means multiplying by its flip. The flip of three halves is two thirds. So pi sub I is one times two thirds, which is two thirds.
++ $\pi_I = 1 \div \frac{3}{2} = 1 \times \frac{2}{3}$
++ $\pi_I = \frac{2}{3}$
+SAY: Step twenty one. Put it back into pi sub O equals one half pi sub I. One half times two thirds is one times two over two times three, which is two sixths. Divide top and bottom by two, one third.
++ $\pi_O = \frac{1}{2} \times \frac{2}{3} = \frac{1 \cdot 2}{2 \cdot 3}$
++ $= \frac{2}{6} = \frac{1}{3}$
+SAY: Step twenty two. Always check. Use the equation for I, pi sub O plus one half pi sub I should equal pi sub I, which is two thirds. One third plus one half times two thirds. One half times two thirds is one third. One third plus one third is two thirds. It matches.
++ $\pi_O + \frac{1}{2}\, \pi_I = \frac{1}{3} + \frac{1}{3} = \frac{2}{3}$ ok
+---
+CLEAR
+SAY: Step twenty three. The stationary distribution is pi sub O equals one third, pi sub I equals two thirds. They add to one. And the answer to part c is pi sub O, one third.
++ $\pi = (\pi_O, \pi_I) = (\frac{1}{3}, \frac{2}{3})$
++ANS $P(X_{1000} = O) \approx \pi_O = \dfrac{1}{3} \approx 0.333$
+SAY: Why does this make sense? Half the dots are tips and half are inner. But inner dots have four lines each, tips only two. So the spider bumps into inner dots more often. About two thirds of the time inner, one third of the time on a tip. And this holds whatever dot the spider started on.
++ Inner dots have more lines, so get more visits
+---
+CLEAR
+SAY: Recap of part c. Four moves. One, check the chain is irreducible, everything reaches everything. Two, check it is aperiodic, some state hops to itself. Three, then the long run chance is pi. Four, find pi from the balance equations plus the add to one equation.
++ 1. irreducible: all states reach each other
++ 2. aperiodic: some $p_{ii} > 0$
++ 3. long run chance = $\pi_j$
++ 4. solve balance equations + sum to 1
 ## Wrap up
 CLEAR
-SAY: How to spot this on the exam. If the problem says move to a random neighbor, or a long time, or about what fraction of the time, think Markov chain. Write the matrix, check irreducible and aperiodic, then solve the balance equations plus the add to one equation.
-+ "Long run" $\Rightarrow$ stationary $\pi$
-+ Balance equations + $\pi_O + \pi_I = 1$
-SAY: Common mistake. Do not forget the add to one equation. The balance equations alone only give the ratio, so you would be stuck at pi O equals one half pi I.
-+NOTE Balance equations alone give only a ratio: add $\sum \pi = 1$!
+SAY: How to spot this on the exam. Words like, moves to a random neighbor, a very long time, about what fraction of the time, or about how likely after a thousand steps. That is a Markov chain with a stationary distribution. If it asks after exactly a few steps, list the routes instead.
++ "random neighbor", "long time" $\Rightarrow$ Markov chain
++ "exactly $k$ steps" $\Rightarrow$ list routes, multiply, add
++ "very many steps" $\Rightarrow$ stationary $\pi$
+SAY: The recipe in five steps. One, find the states and write the table. Two, for a few steps, list routes and multiply along each. Three, for a long time, check irreducible and aperiodic. Four, write the balance equations. Five, add the equation pi's sum to one, and solve.
++ 1. states + table $P$
++ 2. few steps: routes, multiply, add
++ 3. long run: check irreducible, aperiodic
++ 4. balance equations $\pi_j = \sum \pi_r\, p_{rj}$
++ 5. add $\sum \pi = 1$, solve
+---
+CLEAR
+SAY: One common mistake. Forgetting the add to one equation. The balance equations alone only give a ratio, pi sub O equals one half pi sub I, and that is not yet an answer. You must also use that the chances add to one.
++NOTE Balance equations alone give only a ratio!
++NOTE Always add: $\pi_O + \pi_I = 1$

@@ -1,0 +1,1294 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.196
+Hi!
+
+2
+00:00:00.196 --> 00:00:01.700
+Welcome to problem one.
+
+3
+00:00:01.700 --> 00:00:05.754
+We are going to do this super slowly, one tiny step at a time.
+
+4
+00:00:05.754 --> 00:00:08.892
+You do not need to remember anything from class.
+
+5
+00:00:08.892 --> 00:00:11.900
+I will teach every idea right when we need it.
+
+6
+00:00:12.500 --> 00:00:14.767
+First, what is this problem about?
+
+7
+00:00:14.767 --> 00:00:17.567
+Picture a calculator with a random button.
+
+8
+00:00:17.567 --> 00:00:21.367
+You press it, and it shows a number between zero and one.
+
+9
+00:00:21.367 --> 00:00:23.300
+Maybe zero point three seven.
+
+10
+00:00:23.300 --> 00:00:25.900
+Press again, maybe zero point nine one.
+
+11
+00:00:26.500 --> 00:00:27.633
+Now the key part.
+
+12
+00:00:27.633 --> 00:00:30.633
+Every number in that range is equally likely.
+
+13
+00:00:30.633 --> 00:00:32.433
+The button has no favorite.
+
+14
+00:00:32.433 --> 00:00:34.967
+That is called a uniform distribution.
+
+15
+00:00:34.967 --> 00:00:36.900
+We call the number capital U.
+
+16
+00:00:37.500 --> 00:00:40.881
+Read that squiggly symbol as, has the distribution.
+
+17
+00:00:40.881 --> 00:00:44.130
+So this line says, U is uniform from zero to one.
+
+18
+00:00:44.730 --> 00:00:49.238
+Now the problem takes that random number and builds a new one from it.
+
+19
+00:00:49.238 --> 00:00:51.235
+It calls the new one capital Y.
+
+20
+00:00:51.235 --> 00:00:54.133
+Y is minus three, times the natural log of U.
+
+21
+00:00:54.133 --> 00:00:55.872
+Do not worry about log yet.
+
+22
+00:00:55.872 --> 00:00:57.740
+We will learn it in a minute.
+
+23
+00:00:58.340 --> 00:01:01.926
+Part A asks for two things about Y, called the c d
+
+24
+00:01:01.926 --> 00:01:03.073
+f and the p d f.
+
+25
+00:01:03.073 --> 00:01:09.240
+Part B asks which famous named distribution Y is, and then its average and its spread.
+
+26
+00:01:09.840 --> 00:01:11.212
+The big idea is this.
+
+27
+00:01:11.212 --> 00:01:15.000
+We know everything about U, because it is a plain uniform.
+
+28
+00:01:15.000 --> 00:01:16.829
+We know nothing yet about Y.
+
+29
+00:01:16.829 --> 00:01:21.270
+So we will translate every question about Y into a question about U.
+
+30
+00:01:21.870 --> 00:01:22.551
+Lesson one.
+
+31
+00:01:22.551 --> 00:01:24.162
+What is a random variable?
+
+32
+00:01:24.162 --> 00:01:27.320
+It is just a number that is not decided yet, like a
+
+33
+00:01:27.320 --> 00:01:28.745
+die before you roll it.
+
+34
+00:01:28.745 --> 00:01:30.851
+We write it with a capital letter.
+
+35
+00:01:30.851 --> 00:01:33.390
+After the roll, you get one fixed number.
+
+36
+00:01:33.990 --> 00:01:37.923
+When we want to talk about one particular fixed number, we use
+
+37
+00:01:37.923 --> 00:01:40.270
+a lowercase letter, like lowercase y.
+
+38
+00:01:40.270 --> 00:01:43.822
+So capital Y is the mystery number, and lowercase y is a
+
+39
+00:01:43.822 --> 00:01:45.915
+number we pick, like two or five.
+
+40
+00:01:46.515 --> 00:01:47.318
+Lesson two.
+
+41
+00:01:47.318 --> 00:01:48.048
+The c d f.
+
+42
+00:01:48.048 --> 00:01:53.375
+It stands for cumulative distribution function, but forget the long name.
+
+43
+00:01:53.375 --> 00:01:57.535
+F of y just means, the chance that Y comes out at most y.
+
+44
+00:01:57.535 --> 00:01:59.505
+At most means y or smaller.
+
+45
+00:02:00.105 --> 00:02:01.540
+Here P means chance.
+
+46
+00:02:01.540 --> 00:02:02.616
+A tiny example.
+
+47
+00:02:02.616 --> 00:02:05.270
+Say F of two equals zero point three.
+
+48
+00:02:05.270 --> 00:02:10.005
+That means there is a thirty percent chance that Y is two or less.
+
+49
+00:02:10.605 --> 00:02:13.022
+Another example, with a regular die.
+
+50
+00:02:13.022 --> 00:02:17.521
+The chance a die shows at most three is three out of six, one half.
+
+51
+00:02:17.521 --> 00:02:20.005
+So for a die, F of three is one half.
+
+52
+00:02:20.605 --> 00:02:25.387
+Our job in part A is to write F of y for every possible lowercase y.
+
+53
+00:02:25.387 --> 00:02:27.005
+That is our first goal.
+
+54
+00:02:27.605 --> 00:02:28.485
+Lesson three.
+
+55
+00:02:28.485 --> 00:02:30.448
+The natural log, written l n.
+
+56
+00:02:30.448 --> 00:02:32.073
+First meet the number e.
+
+57
+00:02:32.073 --> 00:02:34.646
+It is about two point seven one eight.
+
+58
+00:02:34.646 --> 00:02:38.505
+Like pi, it is just a special number that shows up a lot.
+
+59
+00:02:39.105 --> 00:02:41.419
+Now l n is the undo button for e.
+
+60
+00:02:41.419 --> 00:02:45.556
+If you do e to a power, then l n gives you that power back.
+
+61
+00:02:45.556 --> 00:02:48.150
+For example, l n of e squared is two.
+
+62
+00:02:48.750 --> 00:02:50.593
+It also works the other way.
+
+63
+00:02:50.593 --> 00:02:52.503
+Do l n first, then e to that.
+
+64
+00:02:52.503 --> 00:02:54.609
+You land back where you started.
+
+65
+00:02:54.609 --> 00:02:56.650
+So e to the l n of u is just u.
+
+66
+00:02:57.250 --> 00:02:59.785
+One more fact about l n that we need.
+
+67
+00:02:59.785 --> 00:03:05.265
+If you put in a number between zero and one, a fraction, the answer is negative.
+
+68
+00:03:05.265 --> 00:03:09.650
+For example, l n of one half is about minus zero point six nine.
+
+69
+00:03:10.250 --> 00:03:12.570
+And l n of one is exactly zero.
+
+70
+00:03:12.570 --> 00:03:17.585
+As the number gets closer to zero, l n gets more and more negative.
+
+71
+00:03:17.585 --> 00:03:22.150
+So fractions between zero and one always give a negative l n.
+
+72
+00:03:22.750 --> 00:03:25.281
+Lesson four, the uniform distribution.
+
+73
+00:03:25.281 --> 00:03:28.944
+For U uniform from zero to one, the chance that U lands
+
+74
+00:03:28.944 --> 00:03:31.807
+in a range is just the length of the range.
+
+75
+00:03:31.807 --> 00:03:35.870
+The chance U is at most zero point three is zero point three.
+
+76
+00:03:36.470 --> 00:03:39.161
+The cheat sheet has this as a formula.
+
+77
+00:03:39.161 --> 00:03:42.701
+On your cheat sheet, under Uniform, the c d f is x
+
+78
+00:03:42.701 --> 00:03:44.400
+minus a, over b minus a.
+
+79
+00:03:44.400 --> 00:03:47.870
+Here a is the start, zero, and b is the end, one.
+
+80
+00:03:48.470 --> 00:03:51.294
+Plug in a equals zero and b equals one.
+
+81
+00:03:51.294 --> 00:03:54.118
+Bottom is one minus zero, which is one.
+
+82
+00:03:54.118 --> 00:03:56.870
+So we get u over one, which is just u.
+
+83
+00:03:57.470 --> 00:03:57.859
+Great.
+
+84
+00:03:57.859 --> 00:03:59.286
+We have all the tools.
+
+85
+00:03:59.286 --> 00:03:59.870
+Let's go.
+
+86
+00:04:00.470 --> 00:04:01.073
+Step one.
+
+87
+00:04:01.073 --> 00:04:02.212
+Where can Y live?
+
+88
+00:04:02.212 --> 00:04:04.556
+Which numbers could it possibly be?
+
+89
+00:04:04.556 --> 00:04:05.628
+We start from U.
+
+90
+00:04:05.628 --> 00:04:07.370
+U is between zero and one.
+
+91
+00:04:07.970 --> 00:04:12.766
+By lesson three, the l n of a number between zero and one is negative.
+
+92
+00:04:12.766 --> 00:04:14.410
+So l n of U is negative.
+
+93
+00:04:15.010 --> 00:04:18.144
+Y is minus three times that negative number.
+
+94
+00:04:18.144 --> 00:04:21.136
+A negative times a negative is a positive.
+
+95
+00:04:21.136 --> 00:04:22.988
+So Y is always above zero.
+
+96
+00:04:23.588 --> 00:04:24.178
+Example.
+
+97
+00:04:24.178 --> 00:04:25.506
+Say U is one half.
+
+98
+00:04:25.506 --> 00:04:29.931
+Then Y is minus three times minus zero point six nine, which
+
+99
+00:04:29.931 --> 00:04:31.997
+is about two point oh eight.
+
+100
+00:04:31.997 --> 00:04:33.988
+Positive, just as promised.
+
+101
+00:04:34.588 --> 00:04:35.234
+Step two.
+
+102
+00:04:35.234 --> 00:04:38.533
+Take any lowercase y that is zero or negative.
+
+103
+00:04:38.533 --> 00:04:42.334
+Y is always above zero, so Y can never be that small.
+
+104
+00:04:42.334 --> 00:04:44.988
+The chance of the impossible is zero.
+
+105
+00:04:45.588 --> 00:04:48.749
+So F of y, the chance that Y is at most y,
+
+106
+00:04:48.749 --> 00:04:51.006
+is zero for those values of y.
+
+107
+00:04:51.606 --> 00:04:53.350
+That is the easy half done.
+
+108
+00:04:53.350 --> 00:04:55.676
+Now the real work, for y above zero.
+
+109
+00:04:56.276 --> 00:04:57.067
+Step three.
+
+110
+00:04:57.067 --> 00:05:01.239
+Start with the definition, the chance that Y is at most y.
+
+111
+00:05:01.239 --> 00:05:05.626
+Now replace capital Y with what it equals, minus three l n U.
+
+112
+00:05:05.626 --> 00:05:05.913
+Why?
+
+113
+00:05:05.913 --> 00:05:08.862
+Because we know chances for U, not for Y.
+
+114
+00:05:09.462 --> 00:05:12.573
+Our goal is to get U alone inside the chance.
+
+115
+00:05:12.573 --> 00:05:17.413
+Right now U is stuck inside l n, and l n is multiplied by minus three.
+
+116
+00:05:17.413 --> 00:05:21.492
+We peel those off one at a time, like unwrapping a present.
+
+117
+00:05:22.092 --> 00:05:23.688
+First, get l n U alone.
+
+118
+00:05:23.688 --> 00:05:30.002
+Do the opposite of multiplying by minus three, which is dividing both sides by minus three.
+
+119
+00:05:30.602 --> 00:05:31.744
+Here is the trap.
+
+120
+00:05:31.744 --> 00:05:37.254
+When you divide both sides of an inequality by a negative number, the arrow flips.
+
+121
+00:05:37.254 --> 00:05:38.194
+Quick example.
+
+122
+00:05:38.194 --> 00:05:39.874
+Minus two x at most four.
+
+123
+00:05:39.874 --> 00:05:43.502
+Divide by minus two, and you get x at least minus two.
+
+124
+00:05:44.102 --> 00:05:45.729
+Check it with a number.
+
+125
+00:05:45.729 --> 00:05:46.720
+x equals zero.
+
+126
+00:05:46.720 --> 00:05:50.399
+Minus two times zero is zero, which is at most four.
+
+127
+00:05:50.399 --> 00:05:52.592
+And zero is at least minus two.
+
+128
+00:05:52.592 --> 00:05:53.299
+Both true.
+
+129
+00:05:53.299 --> 00:05:54.502
+The flip is real.
+
+130
+00:05:55.102 --> 00:05:56.518
+Now do it for ours.
+
+131
+00:05:56.518 --> 00:06:00.394
+Divide by minus three, so at most flips to at least.
+
+132
+00:06:00.394 --> 00:06:03.673
+Minus three l n U over minus three is l n U.
+
+133
+00:06:03.673 --> 00:06:07.027
+And y over minus three is minus y over three.
+
+134
+00:06:07.627 --> 00:06:08.335
+Step five.
+
+135
+00:06:08.335 --> 00:06:09.680
+Now l n U is alone.
+
+136
+00:06:09.680 --> 00:06:12.230
+To get U alone, use the undo button.
+
+137
+00:06:12.230 --> 00:06:13.716
+Raise e to each side.
+
+138
+00:06:13.716 --> 00:06:19.027
+A bigger power gives a bigger number, so the arrow does not flip this time.
+
+139
+00:06:19.627 --> 00:06:23.027
+And e to the l n of U is just U, from lesson three.
+
+140
+00:06:23.627 --> 00:06:27.424
+Those steps only rewrote the same question in a different way.
+
+141
+00:06:27.424 --> 00:06:29.016
+The chance did not change.
+
+142
+00:06:29.016 --> 00:06:31.527
+So here is the whole chain, in one place.
+
+143
+00:06:32.127 --> 00:06:33.213
+Look what we did.
+
+144
+00:06:33.213 --> 00:06:36.088
+A question about Y became a question about U.
+
+145
+00:06:36.088 --> 00:06:39.027
+Now we can use what we know about the uniform.
+
+146
+00:06:39.627 --> 00:06:40.058
+Recap.
+
+147
+00:06:40.058 --> 00:06:41.712
+So what did we just do?
+
+148
+00:06:41.712 --> 00:06:42.575
+Three moves.
+
+149
+00:06:42.575 --> 00:06:45.595
+One, write the chance that Y is at most y.
+
+150
+00:06:45.595 --> 00:06:48.040
+Two, swap Y for minus three l n U.
+
+151
+00:06:48.040 --> 00:06:53.577
+Three, unwrap U, remembering to flip the arrow when we divided by a negative.
+
+152
+00:06:54.177 --> 00:06:57.538
+Now we need the chance that U is at least some number.
+
+153
+00:06:57.538 --> 00:07:00.401
+But lesson four gave us at most, not at least.
+
+154
+00:07:00.401 --> 00:07:03.077
+We need one more tool, the complement rule.
+
+155
+00:07:03.677 --> 00:07:07.841
+On your cheat sheet, under Probability of events, the complement rule says,
+
+156
+00:07:07.841 --> 00:07:12.227
+the chance that something does not happen is one minus the chance that it does.
+
+157
+00:07:12.827 --> 00:07:14.351
+Here is a tiny example.
+
+158
+00:07:14.351 --> 00:07:17.997
+If there is a thirty percent chance of rain, there is a
+
+159
+00:07:17.997 --> 00:07:20.250
+seventy percent chance of no rain.
+
+160
+00:07:20.250 --> 00:07:23.365
+One minus zero point three is zero point seven.
+
+161
+00:07:23.965 --> 00:07:24.675
+Now use it.
+
+162
+00:07:24.675 --> 00:07:27.643
+U at least u is the opposite of U less than u.
+
+163
+00:07:27.643 --> 00:07:31.515
+So its chance is one minus the chance that U is less than u.
+
+164
+00:07:32.115 --> 00:07:33.148
+One small thing.
+
+165
+00:07:33.148 --> 00:07:37.991
+For a continuous number like U, landing on one exact point has chance zero.
+
+166
+00:07:37.991 --> 00:07:40.962
+So less than and at most give the same chance.
+
+167
+00:07:40.962 --> 00:07:46.515
+Your cheat sheet says this under Continuous random variables, endpoints do not matter.
+
+168
+00:07:47.115 --> 00:07:48.227
+Put it together.
+
+169
+00:07:48.227 --> 00:07:51.147
+The chance U is at least u is one minus u.
+
+170
+00:07:51.147 --> 00:07:51.703
+Example.
+
+171
+00:07:51.703 --> 00:07:55.457
+The chance U is at least zero point three is one minus
+
+172
+00:07:55.457 --> 00:07:58.515
+zero point three, which is zero point seven.
+
+173
+00:07:59.115 --> 00:08:01.551
+Our u is e to the minus y over three.
+
+174
+00:08:01.551 --> 00:08:05.567
+Before we plug it in, we should check that this u is allowed.
+
+175
+00:08:05.567 --> 00:08:09.715
+The rule one minus u works only when u is between zero and one.
+
+176
+00:08:10.315 --> 00:08:12.607
+We are in the case y above zero.
+
+177
+00:08:12.607 --> 00:08:15.758
+Then minus y over three is a negative power.
+
+178
+00:08:15.758 --> 00:08:19.840
+And e to a negative power is a positive number below one.
+
+179
+00:08:19.840 --> 00:08:24.352
+For example e to the minus one is about zero point three seven.
+
+180
+00:08:24.952 --> 00:08:27.190
+So yes, it is between zero and one.
+
+181
+00:08:27.190 --> 00:08:28.852
+We are allowed to plug in.
+
+182
+00:08:29.452 --> 00:08:33.616
+Now plug u equals e to the minus y over three into one minus u.
+
+183
+00:08:33.616 --> 00:08:36.062
+And bring back the chain from before.
+
+184
+00:08:36.662 --> 00:08:39.357
+That is the c d f for y above zero.
+
+185
+00:08:39.357 --> 00:08:41.821
+Now put the two pieces together.
+
+186
+00:08:41.821 --> 00:08:43.978
+Zero when y is at most zero.
+
+187
+00:08:43.978 --> 00:08:48.521
+One minus e to the minus y over three when y is above zero.
+
+188
+00:08:48.521 --> 00:08:51.062
+Each line says which y it is for.
+
+189
+00:08:51.662 --> 00:08:53.031
+Recap of the c d f.
+
+190
+00:08:53.031 --> 00:08:55.554
+We found where Y lives, above zero.
+
+191
+00:08:55.554 --> 00:08:57.283
+We gave zero below that.
+
+192
+00:08:57.283 --> 00:09:01.247
+Then for the rest we rewrote the question in terms of U
+
+193
+00:09:01.247 --> 00:09:03.337
+and used the uniform chances.
+
+194
+00:09:03.337 --> 00:09:04.562
+Goal one is done.
+
+195
+00:09:05.162 --> 00:09:07.062
+Now goal two, the p d f.
+
+196
+00:09:07.662 --> 00:09:08.565
+Lesson five.
+
+197
+00:09:08.565 --> 00:09:09.769
+What is a p d f?
+
+198
+00:09:09.769 --> 00:09:12.328
+It is a close cousin of the c d f.
+
+199
+00:09:12.328 --> 00:09:15.037
+The c d f adds up the chance so far.
+
+200
+00:09:15.037 --> 00:09:19.627
+The p d f tells you how crowded the numbers are at each spot.
+
+201
+00:09:19.627 --> 00:09:22.562
+A tall p d f means Y often lands there.
+
+202
+00:09:23.162 --> 00:09:25.445
+How do we get one from the other?
+
+203
+00:09:25.445 --> 00:09:28.282
+The p d f is the derivative of the c d f.
+
+204
+00:09:28.282 --> 00:09:32.986
+On your cheat sheet, under Continuous random variables, it says f of
+
+205
+00:09:32.986 --> 00:09:35.062
+x is the derivative of F of x.
+
+206
+00:09:35.662 --> 00:09:37.031
+What is a derivative?
+
+207
+00:09:37.031 --> 00:09:40.160
+It is the slope, how fast something is climbing.
+
+208
+00:09:40.160 --> 00:09:43.876
+The c d f climbs fast where numbers are crowded, and that
+
+209
+00:09:43.876 --> 00:09:46.158
+is exactly where the p d f is tall.
+
+210
+00:09:46.758 --> 00:09:48.724
+We need two derivative rules.
+
+211
+00:09:48.724 --> 00:09:49.334
+Rule one.
+
+212
+00:09:49.334 --> 00:09:53.672
+The derivative of a plain number, a constant, is zero, because a
+
+213
+00:09:53.672 --> 00:09:55.231
+flat line has no slope.
+
+214
+00:09:55.231 --> 00:09:58.214
+For example, the derivative of five is zero.
+
+215
+00:09:58.814 --> 00:09:59.528
+Rule two.
+
+216
+00:09:59.528 --> 00:10:03.254
+The derivative of e to the k times y is k times
+
+217
+00:10:03.254 --> 00:10:04.285
+e to the k y.
+
+218
+00:10:04.285 --> 00:10:06.743
+The k just comes down in front.
+
+219
+00:10:06.743 --> 00:10:07.377
+Example.
+
+220
+00:10:07.377 --> 00:10:12.214
+The derivative of e to the two y is two times e to the two y.
+
+221
+00:10:12.814 --> 00:10:15.203
+Now the p d f for y above zero.
+
+222
+00:10:15.203 --> 00:10:19.210
+Write the derivative of our c d f piece, one minus e
+
+223
+00:10:19.210 --> 00:10:21.214
+to the minus y over three.
+
+224
+00:10:21.814 --> 00:10:26.140
+To use rule two, we need the power to look like k times y.
+
+225
+00:10:26.140 --> 00:10:30.541
+Minus y over three is the same as minus one third, times y.
+
+226
+00:10:30.541 --> 00:10:32.331
+So k is minus one third.
+
+227
+00:10:32.931 --> 00:10:36.634
+By rule two, the derivative of e to the minus y over
+
+228
+00:10:36.634 --> 00:10:39.839
+three is k times e to the minus y over three.
+
+229
+00:10:39.839 --> 00:10:44.041
+That is minus one third, times e to the minus y over three.
+
+230
+00:10:44.641 --> 00:10:45.909
+Now the whole piece.
+
+231
+00:10:45.909 --> 00:10:49.839
+The one is a constant, so its derivative is zero, by rule one.
+
+232
+00:10:49.839 --> 00:10:51.551
+The other part we just did.
+
+233
+00:10:52.151 --> 00:10:54.121
+Minus a negative is a plus.
+
+234
+00:10:54.121 --> 00:10:57.768
+So zero plus one third e to the minus y over three
+
+235
+00:10:57.768 --> 00:11:01.196
+is just one third, e to the minus y over three.
+
+236
+00:11:01.796 --> 00:11:03.509
+What about y below zero?
+
+237
+00:11:03.509 --> 00:11:08.148
+There the c d f is just the flat line zero, so the slope is zero.
+
+238
+00:11:08.148 --> 00:11:09.433
+The p d f is zero.
+
+239
+00:11:10.033 --> 00:11:14.405
+At exactly zero, the c d f has a sharp corner, so there is no slope.
+
+240
+00:11:14.405 --> 00:11:18.647
+One single point carries no chance, so we can just say zero there.
+
+241
+00:11:18.647 --> 00:11:19.933
+Putting it together.
+
+242
+00:11:20.533 --> 00:11:22.072
+Recap of the p d f.
+
+243
+00:11:22.072 --> 00:11:22.882
+Two moves.
+
+244
+00:11:22.882 --> 00:11:26.609
+One, the p d f is the derivative of the c d f.
+
+245
+00:11:26.609 --> 00:11:28.877
+Two, take it piece by piece.
+
+246
+00:11:28.877 --> 00:11:32.685
+A constant gives zero, and e to the k y gives k
+
+247
+00:11:32.685 --> 00:11:33.738
+e to the k y.
+
+248
+00:11:33.738 --> 00:11:34.953
+Part A is done.
+
+249
+00:11:35.553 --> 00:11:36.011
+Part B.
+
+250
+00:11:36.011 --> 00:11:38.367
+First, what is a named distribution?
+
+251
+00:11:38.367 --> 00:11:43.340
+Statisticians noticed that the same shapes of p d f show up again and again.
+
+252
+00:11:43.340 --> 00:11:47.789
+So they gave them names and wrote their formulas on the cheat sheet.
+
+253
+00:11:47.789 --> 00:11:51.453
+If we match our p d f to one, we get its facts for free.
+
+254
+00:11:52.053 --> 00:11:57.003
+Which named shape looks like a number, times e to the minus a number times y?
+
+255
+00:11:57.003 --> 00:12:02.403
+On your cheat sheet, under Common continuous distributions, that is the exponential.
+
+256
+00:12:02.403 --> 00:12:04.139
+Think of waiting for a bus.
+
+257
+00:12:04.139 --> 00:12:06.453
+Waiting times are often exponential.
+
+258
+00:12:07.053 --> 00:12:11.356
+The Greek letter lambda is the one number that describes the exponential.
+
+259
+00:12:11.356 --> 00:12:15.953
+We just need to find the lambda that makes the cheat sheet formula match ours.
+
+260
+00:12:16.553 --> 00:12:20.146
+In ours, there is one third in front, and the power is
+
+261
+00:12:20.146 --> 00:12:21.742
+minus one third times y.
+
+262
+00:12:21.742 --> 00:12:26.931
+In the cheat sheet, lambda is in front, and the power is minus lambda times y.
+
+263
+00:12:26.931 --> 00:12:29.459
+So lambda is one third in both places.
+
+264
+00:12:30.059 --> 00:12:30.464
+Check.
+
+265
+00:12:30.464 --> 00:12:34.307
+Put lambda equals one third into the cheat sheet formula.
+
+266
+00:12:34.307 --> 00:12:37.341
+We get one third e to the minus y over three.
+
+267
+00:12:37.341 --> 00:12:38.959
+It matches ours exactly.
+
+268
+00:12:39.559 --> 00:12:40.289
+Lesson six.
+
+269
+00:12:40.289 --> 00:12:42.613
+What is the expected value, E of Y?
+
+270
+00:12:42.613 --> 00:12:44.405
+It is the long run average.
+
+271
+00:12:44.405 --> 00:12:48.521
+If you could see Y a million times and average everything, you
+
+272
+00:12:48.521 --> 00:12:50.247
+would get close to E of Y.
+
+273
+00:12:50.247 --> 00:12:53.699
+For a die, the long run average is three and a half.
+
+274
+00:12:54.299 --> 00:12:57.693
+Variance, V of Y, tells you how spread out Y is.
+
+275
+00:12:57.693 --> 00:13:00.946
+Small variance means Y stays near its average.
+
+276
+00:13:00.946 --> 00:13:04.199
+Big variance means Y jumps all over the place.
+
+277
+00:13:04.799 --> 00:13:08.455
+The cheat sheet already did the work for the exponential.
+
+278
+00:13:08.455 --> 00:13:11.919
+Under Exponential, E of X is one over lambda, and V of
+
+279
+00:13:11.919 --> 00:13:13.779
+X is one over lambda squared.
+
+280
+00:13:14.379 --> 00:13:15.509
+First the average.
+
+281
+00:13:15.509 --> 00:13:18.584
+Put lambda equals one third into one over lambda.
+
+282
+00:13:18.584 --> 00:13:20.279
+That is one over one third.
+
+283
+00:13:20.879 --> 00:13:22.996
+How do we divide by a fraction?
+
+284
+00:13:22.996 --> 00:13:24.430
+Multiply by its flip.
+
+285
+00:13:24.430 --> 00:13:26.752
+One third flips to three over one.
+
+286
+00:13:26.752 --> 00:13:29.279
+So one times three over one is three.
+
+287
+00:13:29.879 --> 00:13:31.466
+Does three make sense?
+
+288
+00:13:31.466 --> 00:13:34.280
+Y is minus three times l n U, and l n U
+
+289
+00:13:34.280 --> 00:13:37.743
+is typically a negative number around minus one.
+
+290
+00:13:37.743 --> 00:13:40.051
+Three times that is about three.
+
+291
+00:13:40.051 --> 00:13:40.989
+Yes, it fits.
+
+292
+00:13:41.589 --> 00:13:42.708
+Now the variance.
+
+293
+00:13:42.708 --> 00:13:45.144
+The cheat sheet needs lambda squared.
+
+294
+00:13:45.144 --> 00:13:46.922
+Squared means times itself.
+
+295
+00:13:46.922 --> 00:13:49.489
+One third times one third is one ninth.
+
+296
+00:13:50.089 --> 00:13:52.873
+Now put it into one over lambda squared.
+
+297
+00:13:52.873 --> 00:13:54.753
+That is one over one ninth.
+
+298
+00:13:54.753 --> 00:13:58.442
+Dividing by a fraction means multiplying by its flip.
+
+299
+00:13:58.442 --> 00:14:00.669
+One times nine over one is nine.
+
+300
+00:14:01.269 --> 00:14:02.361
+Recap of part B.
+
+301
+00:14:02.361 --> 00:14:03.180
+Three moves.
+
+302
+00:14:03.180 --> 00:14:07.069
+One, match the p d f to a named shape on the cheat sheet.
+
+303
+00:14:07.069 --> 00:14:08.502
+Two, read off lambda.
+
+304
+00:14:08.502 --> 00:14:13.279
+Three, plug lambda into the formulas for the average and the variance.
+
+305
+00:14:13.879 --> 00:14:14.838
+Final answers.
+
+306
+00:14:14.838 --> 00:14:17.509
+Y is exponential with lambda one third.
+
+307
+00:14:17.509 --> 00:14:18.947
+The average is three.
+
+308
+00:14:18.947 --> 00:14:20.385
+The variance is nine.
+
+309
+00:14:20.985 --> 00:14:23.497
+How do you spot this type on the exam?
+
+310
+00:14:23.497 --> 00:14:27.397
+Any time a new variable is built from a uniform, like minus
+
+311
+00:14:27.397 --> 00:14:30.239
+three l n U, it is asking you to find the c
+
+312
+00:14:30.239 --> 00:14:31.825
+d f of the new variable.
+
+313
+00:14:31.825 --> 00:14:33.081
+Here is the recipe.
+
+314
+00:14:33.681 --> 00:14:38.758
+Step one, write the chance that the new variable is at most lowercase y.
+
+315
+00:14:38.758 --> 00:14:42.142
+Step two, solve the inequality until U is alone.
+
+316
+00:14:42.142 --> 00:14:45.738
+Step three, use the chance for U, one minus u or u.
+
+317
+00:14:45.738 --> 00:14:48.699
+Step four, differentiate to get the p d f.
+
+318
+00:14:49.299 --> 00:14:54.574
+The most common mistake is forgetting to flip the arrow when dividing by minus three.
+
+319
+00:14:54.574 --> 00:14:58.297
+If you forget, you get the chance that is too small, instead
+
+320
+00:14:58.297 --> 00:15:00.779
+of too big, and your c d f would be e to
+
+321
+00:15:00.779 --> 00:15:03.199
+the minus y over three, which is wrong.
+
+322
+00:15:03.799 --> 00:15:04.385
+Nice work.
+
+323
+00:15:04.385 --> 00:15:06.199
+That was a lot, and you did it.
+
