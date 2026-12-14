@@ -1,0 +1,79 @@
+TITLE: Problem 17 - bounds when we only know the mean and variance
+## Intro
+CLEAR
+SAY: Okay, problem seventeen. We have a random number capital X. We do not know its full rule. All we know is that its average is twenty, and its variance is nine.
++ $\mathrm{E}(X) = 20$
++ $V(X) = 9$
+SAY: When you only know the mean and the variance, there are two tools on your cheat sheet. Chebyshev and Markov. They give a cap on a chance, without knowing the whole distribution.
++ Only mean and variance known
++ Tools: Chebyshev, Markov
+## Part (a)
+CLEAR
+SAY: Part A. We want an upper bound for the chance that X is at least six away from twenty. Chebyshev is made for exactly this. On your cheat sheet, under Inequalities and the weak law of large numbers.
++ Chebyshev: for any $c > 0$
++ $P(|X-\mu| \geq c) \leq \dfrac{\sigma^2}{c^2}$
+SAY: Match our chance to it. The twenty is the mean mu, and the six after the greater-or-equal sign is c.
++ $\mu = 20$,  $c = 6$,  $\sigma^2 = 9$
+SAY: Square c. Six times six is thirty six. Then put in the variance, nine, on top.
++ $c^2 = 6^2 = 36$
++ $P(|X-20| \geq 6) \leq \dfrac{9}{36}$
+SAY: Nine over thirty six simplifies to one fourth. That's the upper bound.
++ANS $P(|X-20| \geq 6) \leq \dfrac{1}{4}$
+SAY: Now the lower bound for the chance that X is between fourteen and twenty six. Subtract twenty from all three parts.
+CLEAR
++ $14 < X < 26$
++ $14-20 < X-20 < 26-20$
++ $-6 < X-20 < 6$
+SAY: Between minus six and six means less than six away from twenty. So this event is the exact opposite, the complement, of being six or more away.
++ $-6 < X-20 < 6 \Leftrightarrow |X-20| < 6$
+SAY: The complement rule on your cheat sheet says the chance of not A is one minus the chance of A.
++ $P(14<X<26) = 1 - P(|X-20| \geq 6)$
+SAY: We just showed that last chance is at most one fourth. Subtract at most one fourth from one, and you get at least one minus one fourth.
++ $P(|X-20| \geq 6) \leq \dfrac{1}{4}$
++ $P(14<X<26) \geq 1 - \dfrac{1}{4}$
+SAY: One minus one fourth is three fourths. That's the lower bound.
++ANS $P(14<X<26) \geq \dfrac{3}{4}$
+## Part (b)
+CLEAR
+SAY: Part B. Now we also know X is never negative. That unlocks Markov's inequality, same section of the cheat sheet. It needs X at least zero, and a positive.
++ Markov: if $X \geq 0$ and $a > 0$
++ $P(X \geq a) \leq \dfrac{\mathrm{E}(X)}{a}$
+SAY: Our chance is X at least fifty, so a is fifty. Both conditions hold. Put in the mean, twenty.
++ $a = 50$
++ $P(X \geq 50) \leq \dfrac{20}{50}$
+SAY: Twenty over fifty simplifies to two fifths, which is zero point four.
++ANS $P(X \geq 50) \leq \dfrac{2}{5} = 0.4$
+## Part (c)
+CLEAR
+SAY: Part C. Now X is normal, with mean twenty and variance nine. Careful. In a normal, the second number is the variance, not the S D. So sigma is the square root of nine, which is three.
++ $X \sim N(20, 9)$
++ $\sigma = \sqrt{9} = 3$
+SAY: To use the table we need a standard normal Z. Subtract the mean, divide by the S D. Here we divide both sides of the inequality by three.
++ $Z = \dfrac{X-20}{3}$
++ $|X-20| \geq 6 \Leftrightarrow \left|\dfrac{X-20}{3}\right| \geq \dfrac{6}{3}$
+SAY: Six over three is two. So the chance is the chance that absolute Z is at least two.
++ $P(|X-20| \geq 6) = P(|Z| \geq 2)$
+SAY: Absolute Z at least two means Z is in the left tail or the right tail. They can't both happen, so we add them.
+CLEAR
++ $P(|Z| \geq 2) = P(Z \leq -2) + P(Z \geq 2)$
+SAY: The left tail is Phi of minus two. The table only has positive values, so use symmetry from your cheat sheet. Phi of minus z is one minus Phi of z.
++ $P(Z \leq -2) = \Phi(-2) = 1 - \Phi(2)$
+SAY: The right tail is one minus Phi of two. There is no continuity correction in this class, so we do not add or subtract one half anywhere. For a normal, less than and less than or equal give the same chance anyway.
++ $P(Z \geq 2) = 1 - \Phi(2)$
+SAY: Both tails are the same, so the total is two times one minus Phi of two. This is a handy shortcut for any c.
++ $P(|Z| \geq 2) = 2\,(1 - \Phi(2))$
+SAY: How to read Phi from the table. Find two point zero in a z column. The number next to it is Phi of two. It is point nine seven seven two.
++ $\Phi(2) = 0.9772$
+SAY: One minus point nine seven seven two is point zero two two eight. Times two is point zero four five six.
++ $1 - 0.9772 = 0.0228$
++ANS $P(|X-20| \geq 6) = 2(0.0228) = 0.0456$
+SAY: Compare with part A. The bound was point two five. The true chance is more than five times smaller. Chebyshev has to work for every distribution with this mean and variance, so it is usually far from tight.
++NOTE Chebyshev is safe but loose: 0.25 vs 0.0456
+## How to spot it
+CLEAR
+SAY: How to spot this on the exam. If you know only the mean and variance and you are asked for a bound, use Chebyshev. If X is never negative and it's a one-sided at-least chance, use Markov. If the shape is given, like normal, compute exactly.
++ Only mean + variance: Chebyshev
++ $X \geq 0$, one-sided: Markov
++ Shape given: compute exactly
+SAY: Common mistake. In N of twenty, nine, the nine is the variance. Divide by three, not by nine.
++NOTE In $N(20,9)$ divide by $\sigma=3$, not 9!

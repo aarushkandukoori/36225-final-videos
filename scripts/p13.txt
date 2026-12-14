@@ -1,0 +1,118 @@
+TITLE: Problem 13 - a 5-state chain: traps, cycles and the long run
+## Intro
+SAY: Problem thirteen. A chain hops between five states, one hop per step. We have to sort the states, find some long run chances, and decide if one limit even exists.
++ Markov chain on $S = \{1,2,3,4,5\}$
++MATRIX label=$P =$ | rows=1,2,3,4,5 | cols=1,2,3,4,5 | \frac{1}{3} ; \frac{2}{3} ; 0 ; 0 ; 0 // 1 ; 0 ; 0 ; 0 ; 0 // 0 ; 0 ; 0 ; 1 ; 0 // 0 ; 0 ; 1 ; 0 ; 0 // \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5} ; \frac{1}{5}
+SAY: Row is where you are now. Column is where you hop next. Each row adds up to one. The big idea for the whole problem is this. Turn the matrix into arrows, and every question gets easier.
+---
+CLEAR
+SAY: An arrow from i to j means the chance p i j is bigger than zero. Let's list the arrows, row by row.
++ From 1: $1 \to 1$ and $1 \to 2$
++ From 2: $2 \to 1$
++ From 3: $3 \to 4$
++ From 4: $4 \to 3$
+SAY: And from state 5, there is an arrow to every state, including itself, each with chance one fifth.
++ From 5: $5 \to 1,2,3,4,5$
+## Part (a)
+CLEAR
+SAY: Part a. Sort the states into recurrent and transient. On your cheat sheet, under Markov chains, there is a come back rule. A state i is recurrent if everything you can reach from i can get back to i.
++ $A(i)$ = states reachable from $i$
++ $i$ recurrent if $j \in A(i) \Rightarrow i \in A(j)$
+SAY: Start with state 1. From 1 you can go to 1 or 2. From 2 you only go back to 1. So you can only ever be at 1 or 2.
++ $A(1) = \{1,2\}$
+SAY: Now check that both of those can get back to 1. State 1 gets to itself, and state 2 goes straight to 1. So state 1 is recurrent.
++ $1 \to 1$, $2 \to 1$ so 1 is recurrent
+SAY: Same for state 2. From 2 you go to 1, then 1 can go to 2. So A of 2 is also one and two, and both lead back to 2. State 2 is recurrent too.
++ $A(2) = \{1,2\}$, and $1 \to 2$, $2 \to 1 \to 2$
++ So 2 is recurrent
+SAY: States that reach each other form a recurrent class. So one and two is a recurrent class. Is it periodic? State 1 has a self loop, p one one is one third. One self loop is enough to make it aperiodic.
++ Class $\{1,2\}$, and $p_{11} = \dfrac{1}{3} > 0$
++ So $\{1,2\}$ is aperiodic
+---
+CLEAR
+SAY: Now states 3 and 4. From 3 the only arrow goes to 4, and from 4 the only arrow goes back to 3. So A of 3 and A of 4 are both three and four, and each leads back to the other.
++ $3 \to 4$ and $4 \to 3$
++ $A(3) = A(4) = \{3,4\}$
++ So 3 and 4 are recurrent: class $\{3,4\}$
+SAY: Is it periodic? There is no self loop, p three three and p four four are both zero. And the chain is forced. It goes three, four, three, four, forever. The groups are the single state 3 and the single state 4, visited in a cycle. So the period is two.
++ $p_{33} = 0$, $p_{44} = 0$
++ Path: $3, 4, 3, 4, 3, \dots$
++ $\{3,4\}$ is periodic, period $d = 2$
+---
+CLEAR
+SAY: Last, state 5. It has an arrow to state 1. But from 1 you only reach 1 and 2, so you can never get back to 5.
++ $5 \to 1$, so $1 \in A(5)$
++ But $A(1) = \{1,2\}$, so $5 \notin A(1)$
++ The come back rule fails, so 5 is transient
++ANS Recurrent: $\{1,2\}$ aperiodic, $\{3,4\}$ period 2. Transient: 5.
+## Part (b)
+CLEAR
+SAY: Part b. Start at state 1. We want the long run chance of being at 1, and at 2. Since the chain starts inside the class one and two, it never leaves. So states 3, 4 and 5 do not matter. We keep only rows and columns one and two.
++ Start at 1, stays in $\{1,2\}$ forever
++MATRIX label=$P_{small} =$ | rows=1,2 | cols=1,2 | \dfrac{1}{3} ; \dfrac{2}{3} // 1 ; 0
+SAY: On your cheat sheet, under Markov chains, there is the main result. If a chain is irreducible, meaning one class, and aperiodic, then the chance of being at j after many steps settles to pi j, no matter where you started.
++ Irreducible + aperiodic $\Rightarrow$ $P(X_n = j) \to \pi_j$
++ One class: yes. Aperiodic: $p_{11} > 0$, yes
+SAY: Both conditions hold, so the answers are pi one and pi two. We find them from the balance equations. Pi j equals the sum over r of pi r times p r j. For state 2, the only ways in are from 1, with chance two thirds, and from 2, with chance zero.
++ $\pi_2 = \pi_1 \cdot \dfrac{2}{3} + \pi_2 \cdot 0$
++ $\pi_2 = \dfrac{2}{3}\pi_1$
+SAY: The equation for state 1 gives the same thing, so we need the second rule. The pi's add up to one.
++ $\pi_1 + \pi_2 = 1$
++ $\pi_1 + \dfrac{2}{3}\pi_1 = 1$
++ $\dfrac{5}{3}\pi_1 = 1$
+SAY: Divide by five thirds, which means multiply by three fifths. So pi one is three fifths. Then pi two is two thirds times three fifths, which is six fifteenths, and that reduces to two fifths.
++ $\pi_1 = \dfrac{3}{5}$
++ $\pi_2 = \dfrac{2}{3} \times \dfrac{3}{5} = \dfrac{6}{15} = \dfrac{2}{5}$
++ Check: $\dfrac{3}{5} + \dfrac{2}{5} = 1$
++ANS $\lim P(X_n = 1) = \dfrac{3}{5}$, $\lim P(X_n = 2) = \dfrac{2}{5}$
+## Part (c)
+CLEAR
+SAY: Part c. Start at state 3. Does the limit of the chance of being at 3 exist? Let's just follow the chain. From 3 you go to 4 for sure, then back to 3 for sure, and so on.
++ $X_0, X_1, X_2, \dots = 3, 4, 3, 4, 3, \dots$
+SAY: So the chain is at 3 exactly at even times. The chance is one when n is even, and zero when n is odd. The list goes one, zero, one, zero, forever.
++ $P(X_n = 3) = 1$ for $n$ even
++ $P(X_n = 3) = 0$ for $n$ odd
++ List: $1, 0, 1, 0, 1, \dots$
+SAY: It never settles on one number, so there is no limit. This matches part a. The class has period two, so the main result does not apply.
++ANS No. The limit does not exist.
++NOTE Periodic class means the chance flips back and forth, so no limit.
+## Part (d)
+CLEAR
+SAY: Part d. Start at state 5. First, the chance the chain ever gets into the set one and two. Call it a i, the chance of ever getting into one and two starting from i. We want a five.
++ $a_i$ = P(ever enter $\{1,2\}$ from $i$)
+SAY: If we start at 1 or 2, we are already in, so those are one. The class three and four is never left, so from there we never get into one and two. Those are zero.
++ $a_1 = 1$, $a_2 = 1$
++ $a_3 = 0$, $a_4 = 0$
+SAY: For state 5 we use first step analysis. The first hop goes to j with chance p five j, and from j the chance is a j. Every p five j is one fifth.
++ $a_5 = \dfrac{1}{5}a_1 + \dfrac{1}{5}a_2 + \dfrac{1}{5}a_3 + \dfrac{1}{5}a_4 + \dfrac{1}{5}a_5$
++ $a_5 = \dfrac{1}{5} + \dfrac{1}{5} + 0 + 0 + \dfrac{1}{5}a_5$
++ $a_5 = \dfrac{2}{5} + \dfrac{1}{5}a_5$
+---
+CLEAR
+SAY: A five is on both sides, because state 5 can hop to itself. Move it over. Take one fifth a five from both sides, and five fifths minus one fifth leaves four fifths.
++ $a_5 - \dfrac{1}{5}a_5 = \dfrac{2}{5}$
++ $\dfrac{4}{5}a_5 = \dfrac{2}{5}$
+SAY: Multiply by five fourths. Two fifths times five fourths is ten over twenty, which is one half.
++ $a_5 = \dfrac{2}{5} \times \dfrac{5}{4} = \dfrac{10}{20} = \dfrac{1}{2}$
+SAY: Quick check. When the chain finally leaves 5, it lands on 1, 2, 3 or 4, equally likely. Two of those four are in one and two. Two over four is one half. Good.
++ Check: $\dfrac{2}{4} = \dfrac{1}{2}$
++ANS P(ever enter $\{1,2\}$) $= a_5 = \dfrac{1}{2}$
+---
+CLEAR
+SAY: Now the long run chance of being at 1, starting from 5. Split into two cases. Case one, the chain gets into one and two. That has chance one half. Case two, it never does, also one half.
++ Case 1: enters $\{1,2\}$, chance $\dfrac{1}{2}$
++ Case 2: never enters, chance $1 - \dfrac{1}{2} = \dfrac{1}{2}$
+SAY: In case one, the chain stays in one and two forever, so part b takes over. The long run chance of being at 1 is three fifths, no matter where it came in. In case two it is never at 1, so that chance is zero.
++ Case 1: $P(X_n = 1) \to \dfrac{3}{5}$
++ Case 2: $P(X_n = 1) = 0$
+SAY: Combine with the law of total probability, from your cheat sheet. Chance in case one times three fifths, plus chance of case two times zero. That is three tenths.
++ $\lim P(X_n = 1) = \dfrac{3}{5} \cdot \dfrac{1}{2} + 0 \cdot \dfrac{1}{2}$
++ANS $\lim P(X_n = 1 \mid X_0 = 5) = \dfrac{3}{10}$
+## How to spot it
+CLEAR
+SAY: How to spot this on the exam. Any time you get a matrix and words like recurrent, transient, period, or limit, draw the arrows first. Find the classes. Then a limit from inside one aperiodic class is the stationary distribution, and a limit from a transient state is the chance of getting into each class times that class's answer.
++ Matrix + "classes" or "limit": draw arrows first
++ Aperiodic class: limit = $\pi$
++ From transient: P(enter class) $\times$ $\pi$
+SAY: One common mistake. Do not say the limit exists for the periodic class. If the chain just alternates, the limit does not exist.
++NOTE Periodic class (like 3, 4, 3, 4) has no limit!

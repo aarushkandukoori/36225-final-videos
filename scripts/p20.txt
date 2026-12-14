@@ -1,0 +1,87 @@
+TITLE: Problem 20 - average number of cars (CLT, WLLN)
+## Intro
+CLEAR
+SAY: Okay, problem twenty. Each day, the number of cars on a quiet street is Poisson with parameter four, and days are independent. X bar is the average number of cars per day over four hundred days.
++ Cars per day $\sim \mathrm{Pois}(4)$, i.i.d.
++ $\bar{X}$ = average over 400 days
+SAY: Four parts. A, the mean and variance of X bar. B and C, chances using the CLT, and a Chebyshev bound. D, what the weak law of large numbers says. The big idea is the same as always. Find the mean and S D of X bar first.
+## Part (a)
+CLEAR
+SAY: Part A. Each day, X sub i, is Poisson four. On your cheat sheet, under Common discrete distributions, a Poisson has mean lambda and variance lambda. So one day has mean four and variance four.
++ $\mu = \mathrm{E}(X_i) = 4$
++ $\sigma^2 = V(X_i) = 4$
+SAY: Under Sums of i.i.d. random variables, the average has the same mean as one day, and its variance is sigma squared over n.
++ $\mathrm{E}(\bar{X}) = \mu = 4$
+SAY: Put in sigma squared equals four and n equals four hundred. Four over four hundred simplifies to one over one hundred, which is point zero one.
++ $V(\bar{X}) = \dfrac{\sigma^2}{n} = \dfrac{4}{400} = 0.01$
+SAY: We will need the S D later. The square root of point zero one is point one.
++ANS $\mathrm{E}(\bar{X}) = 4$,  $V(\bar{X}) = 0.01$
++ $\mathrm{SD}(\bar{X}) = \sqrt{0.01} = 0.1$
+## Part (b)
+CLEAR
+SAY: Part B. We want the chance that X bar is less than three point eight five. The CLT applies, because n is four hundred and the days are i.i.d. So X bar is roughly normal, mean four, variance point zero one.
++ $\bar{X} \approx N(4,\ 0.01)$
++ $\mathrm{SD} = 0.1$
+SAY: Careful. The second number is the variance. We divide by the S D, point one, not by point zero one. And there is no continuity correction in this class, so no plus or minus one half.
+SAY: Standardize. Subtract the mean four from both sides. Three eighty five minus four is minus point one five.
+CLEAR
++ $\bar{X} < 3.85 \Leftrightarrow \bar{X} - 4 < -0.15$
+SAY: Now divide both sides by point one. Minus point one five over point one is minus one point five.
++ $\dfrac{-0.15}{0.1} = -1.5$
++ $P(\bar{X} < 3.85) \approx P(Z < -1.5) = \Phi(-1.5)$
+SAY: The table only has positive z, so use symmetry from your cheat sheet. Phi of minus z is one minus Phi of z.
++ $\Phi(-1.5) = 1 - \Phi(1.5)$
+SAY: To read the table, find one point five in a z column. The number beside it is point nine three three two.
+CLEAR
++ $\Phi(1.5) = 0.9332$
++ANS $P(\bar{X} < 3.85) \approx 1 - 0.9332 = 0.0668$
+## Part (c)
+CLEAR
+SAY: Part C. We want the chance that X bar is at least point one five away from four. That's two-sided. The edges are three eighty five and four fifteen.
++ $|\bar{X} - 4| \geq 0.15$
++ $\bar{X} \leq 3.85$  or  $\bar{X} \geq 4.15$
+SAY: Divide both sides by the S D, point one. Point one five over point one is one point five. So the chance becomes the chance that absolute Z is at least one point five.
++ $P(|\bar{X}-4| \geq 0.15) \approx P(|Z| \geq 1.5)$
+SAY: Split into two tails. They can't both happen, so add. The left tail is Phi of minus one point five, which we just found is point zero six six eight.
+CLEAR
++ $P(|Z| \geq 1.5) = P(Z \leq -1.5) + P(Z \geq 1.5)$
++ $P(Z \leq -1.5) = \Phi(-1.5) = 0.0668$
+SAY: The right tail is one minus Phi of one point five, also point zero six six eight. Both tails are equal, because the bell curve is symmetric.
++ $P(Z \geq 1.5) = 1 - 0.9332 = 0.0668$
++ANS CLT: $2(0.0668) = 0.1336$
+SAY: Now the Chebyshev bound. On your cheat sheet, under Inequalities and the weak law of large numbers. Use it on X bar, so we need the variance of X bar, point zero one, not one day's variance. And c is point one five.
+CLEAR
++ $P(|X-\mu| \geq c) \leq \dfrac{\sigma^2}{c^2}$
++ $P(|\bar{X}-4| \geq 0.15) \leq \dfrac{0.01}{0.15^2}$
+SAY: Point one five squared is point zero two two five. So we have point zero one over point zero two two five. Multiply top and bottom by ten thousand to get one hundred over two twenty five.
++ $0.15^2 = 0.0225$
++ $\dfrac{0.01}{0.0225} = \dfrac{100}{225}$
+SAY: Divide top and bottom by twenty five. That's four ninths, about point four four four.
++ANS Chebyshev: $\leq \dfrac{4}{9} \approx 0.444$
+SAY: Compare. The CLT says about point one three. Chebyshev says at most point four four. Chebyshev is true, but much weaker, since it has to work for every shape.
++NOTE CLT 0.1336 vs Chebyshev cap 0.444
+## Part (d)
+CLEAR
+SAY: Part D. What happens as we watch more and more days? Call the number of days n, and the average X bar sub n. The days are i.i.d., with mean four and finite variance four. So the weak law applies.
++ $\bar{X}_n$ = average over $n$ days
++ $\mu = 4$,  $\sigma^2 = 4 < \infty$
+SAY: The cheat sheet's weak law line says that for every epsilon above zero, the chance of missing the mean by epsilon or more is at most sigma squared over n epsilon squared.
++ $P(|\bar{X}_n - 4| \geq \epsilon) \leq \dfrac{4}{n\epsilon^2}$
+SAY: This is just Chebyshev on X bar sub n, whose variance is four over n. Check with numbers. For n equals four hundred and epsilon point one five, the bottom is four hundred times point zero two two five, which is nine. The bound is four ninths, same as part C.
+CLEAR
++ $n = 400$:  $n\epsilon^2 = 9$,  bound $= \dfrac{4}{9}$
+SAY: With ten times more days, n equals four thousand, the bottom is ninety, and the bound is four over ninety, about point zero four four. Ten times smaller.
++ $n = 4000$:  $n\epsilon^2 = 90$,  bound $\approx 0.044$
+SAY: As n grows without end, the bound goes to zero. A chance is never below zero, so it is squeezed between zero and the bound. So the chance goes to zero.
++ $0 \leq P(|\bar{X}_n - 4| \geq \epsilon) \leq \dfrac{4}{n\epsilon^2} \to 0$
+SAY: That is what converges in probability means. The average converges in probability to four.
++ANS $\bar{X}_n \rightarrow 4\ \mathrm{in\ probability}$
+SAY: In plain words, with many days, the average is very likely to be very close to four.
+## How to spot it
+CLEAR
+SAY: How to spot this on the exam. An average of many i.i.d. values with an approximately chance: CLT. The word bound or guarantee: Chebyshev. The words as n grows, or converges: weak law of large numbers.
++ Average, "approximately": CLT
++ "Bound": Chebyshev
++ "As $n$ grows": WLLN
+SAY: Common mistake. For Poisson four, the variance is four, but the variance of the average is four over four hundred. And divide by the S D point one, not point zero one.
++NOTE Divide by SD 0.1, not variance 0.01!

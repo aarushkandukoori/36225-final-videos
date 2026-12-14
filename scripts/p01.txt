@@ -1,0 +1,80 @@
+TITLE: Problem 1 - a new variable made from a uniform one
+## Intro
+CLEAR
+SAY: Okay, problem one. We have a random number U that lands anywhere between zero and one, and every value is equally likely. That's called a uniform distribution.
++ $U \sim \mathrm{Unif}(0,1)$
++ $Y = -3 \ln U$
+SAY: We build a new random number, capital Y, equal to minus three times the natural log of U. Part a asks for the c d f and the p d f of Y. Part b asks which named distribution Y has, and its average and variance.
++ (a) c.d.f. and p.d.f. of $Y$
++ (b) name, $\mathrm{E}(Y)$, $V(Y)$
+SAY: The big idea is this. To find the c d f of a new variable, start from its definition, the chance that Y is at most lowercase y, and turn it into a question about U, where we know the chances.
++ Idea: $F_Y(y) = P(Y \leq y)$, then rewrite in terms of $U$
+## Part (a)
+CLEAR
+SAY: First, where can Y live? U is between zero and one, so the log of U is negative.
++ $0 < U < 1 \Rightarrow \ln U < 0$
+SAY: Y is minus three times a negative number, and a negative times a negative is positive. So Y is always above zero. For example, U equals one half gives Y about two point oh eight.
++ $Y = (-3)\ln U > 0$
+SAY: So for any y at most zero, the event Y at most y can never happen. The c d f is zero there.
++ $F_Y(y) = P(Y \leq y) = 0$ for $y \leq 0$
+SAY: Now take y bigger than zero. Replace Y by minus three log U, so the question is about U.
++ $F_Y(y) = P(-3\ln U \leq y)$
+SAY: Next we get log U alone. Divide both sides by minus three. Watch out, dividing by a negative flips the inequality.
++ $\ln U \geq -\dfrac{y}{3}$
++NOTE Dividing by a negative flips the inequality!
+SAY: Now raise e to each side. A bigger power means a bigger number, so the direction stays. And e to the log of U is just U.
++ $U \geq e^{-y/3}$
+SAY: These steps only rewrote the inequality, so the chance is unchanged. One chain.
++ $F_Y(y) = P\left(U \geq e^{-y/3}\right)$
+---
+CLEAR
+SAY: Now we need chances for U. On your cheat sheet, under Uniform, the c d f is x minus a over b minus a. With a equals zero and b equals one, that's just u.
++ $P(U \leq u) = \dfrac{u-0}{1-0} = u$ for $0 \leq u \leq 1$
+SAY: But we have U at least u, not at most. Use the complement rule from the cheat sheet, under Probability of events. One exact point has chance zero, so less than and at most are the same.
++ $P(U \geq u) = 1 - P(U \leq u) = 1 - u$
++ Example: $P(U \geq 0.3) = 1 - 0.3 = 0.7$
+SAY: Is e to the minus y over three between zero and one? Yes. For y above zero, the power is negative, and e to a negative power lands between zero and one. So we can plug it in.
++ $y > 0 \Rightarrow 0 < e^{-y/3} < 1$
+SAY: Plug in u equals e to the minus y over three.
++ $F_Y(y) = 1 - e^{-y/3}$ for $y > 0$
+SAY: Put the two pieces together. That's the full c d f.
++ $F_Y(y) = 0$   for $y \leq 0$
++ANS $F_Y(y) = 1 - e^{-y/3}$   for $y > 0$
+---
+CLEAR
+SAY: Now the p d f. It's the derivative of the c d f, on your cheat sheet under Continuous random variables. Start with the piece for y above zero.
++ $f_Y(y) = \dfrac{d}{dy}\left(1 - e^{-y/3}\right)$
+SAY: The rule is that the derivative of e to the k y is k times e to the k y. Here k is minus one third.
++ $\dfrac{d}{dy}\, e^{-y/3} = -\dfrac{1}{3}\, e^{-y/3}$
+SAY: The one is a constant, so its derivative is zero. Then zero minus a negative is a positive.
++ $0 - \left(-\dfrac{1}{3}e^{-y/3}\right) = \dfrac{1}{3}e^{-y/3}$
+SAY: For y below zero the c d f is the constant zero, so the p d f is zero. At the single point zero, any value is fine.
++ $f_Y(y) = 0$ for $y < 0$
++ANS $f_Y(y) = \dfrac{1}{3}e^{-y/3}$ for $y > 0$, and $0$ otherwise
+## Part (b)
+CLEAR
+SAY: Part b. Which named distribution looks like a number times e to the minus a number times y? On the cheat sheet, under Common continuous distributions, that's the Exponential.
++ $f_X(x) = \lambda e^{-\lambda x}$ for $x \geq 0$
+SAY: Our p d f has one third in front and one third in the power. So lambda equals one third.
++ $\lambda e^{-\lambda y} = \dfrac{1}{3}e^{-y/3}$
++ANS $Y \sim \mathrm{Exp}\left(\dfrac{1}{3}\right)$
+SAY: The cheat sheet says the average of an exponential is one over lambda. With lambda one third, that's one over one third.
++ $\mathrm{E}(Y) = \dfrac{1}{\lambda} = \dfrac{1}{1/3}$
+SAY: Dividing by a fraction means multiplying by its flip. So one times three over one is three.
++ANS $\mathrm{E}(Y) = 3$
+---
+CLEAR
+SAY: The variance of an exponential is one over lambda squared. First square lambda. One third times one third is one ninth.
++ $\lambda^2 = \left(\dfrac{1}{3}\right)^2 = \dfrac{1}{9}$
+SAY: Then one over one ninth flips to nine.
++ $V(Y) = \dfrac{1}{\lambda^2} = \dfrac{1}{1/9}$
++ANS $V(Y) = 9$
+## How to spot this
+CLEAR
+SAY: How do you spot this on the exam? Whenever you see a new variable defined as a function of a uniform, like minus three log U, find its c d f. Write P of Y at most y, turn it into a statement about U, and solve for U.
++ New variable from a uniform?
++ 1. Write $P(Y \leq y)$
++ 2. Solve the inequality for $U$
++ 3. Use $P(U \leq u) = u$, then differentiate
+SAY: The most common mistake is forgetting to flip the inequality when you divide by minus three. That would give you the wrong answer, the chance that is too small instead of too big.
++NOTE Divide by a negative number? Flip the inequality!

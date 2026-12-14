@@ -1,0 +1,97 @@
+TITLE: Problem 18 - average lifetime of light bulbs (CLT and Chebyshev)
+## Intro
+CLEAR
+SAY: Okay, problem eighteen. A factory makes light bulbs. Each bulb lasts, on average, one thousand hours, with a standard deviation of one hundred fifty hours. We test a bunch of bulbs and look at their average lifetime, called X bar.
++ $\mu = 1000$,  $\sigma = 150$
++ $\bar{X}$ = average of $n$ bulbs
+SAY: The big idea. An average of many i.i.d. numbers is roughly normal. That's the central limit theorem. So first we need the mean and S D of X bar. Everything else uses them.
+## First job
+CLEAR
+SAY: Each bulb has mean one thousand and S D one hundred fifty. Square the S D to get the variance. One fifty times one fifty is twenty two thousand five hundred.
++ $\mathrm{E}(X_i) = 1000$
++ $\sigma^2 = 150^2 = 22500$
+SAY: On your cheat sheet, under Sums of i.i.d. random variables, the average has the same mean as one bulb, and its variance is sigma squared over n. We keep n as a letter, because part B asks for it.
++ $\mathrm{E}(\bar{X}) = 1000$
++ $V(\bar{X}) = \dfrac{22500}{n}$
+SAY: Take the square root for the S D. The root of twenty two thousand five hundred is one fifty.
++ANS $\mathrm{SD}(\bar{X}) = \dfrac{150}{\sqrt{n}}$
+## Part (a)
+CLEAR
+SAY: Part A. Here n is two hundred twenty five. First check the CLT can be used. The bulbs are i.i.d., and n is much bigger than thirty. Good.
++ $n = 225 \geq 30$,  i.i.d.
+SAY: The square root of two twenty five is fifteen. So the S D of X bar is one fifty over fifteen, which is ten.
++ $\sqrt{225} = 15$
++ $\mathrm{SD}(\bar{X}) = \dfrac{150}{15} = 10$
+SAY: By the CLT, X bar is roughly normal with mean one thousand and S D ten. Remember, there is no continuity correction in this class. We just use the normal directly, no plus or minus one half.
++ $\bar{X} \approx N(1000,\ 10^2)$
+SAY: Now standardize. We want the chance that X bar is less than nine eighty. Subtract the mean, then divide by the S D, which is ten. Use ten, not one fifty.
+CLEAR
++ $P(\bar{X} < 980)$
++ $= P\left(\dfrac{\bar{X}-1000}{10} < \dfrac{980-1000}{10}\right)$
+SAY: Nine eighty minus one thousand is minus twenty. Divided by ten is minus two.
++ $\dfrac{980-1000}{10} = \dfrac{-20}{10} = -2$
++ $P(\bar{X} < 980) \approx P(Z < -2) = \Phi(-2)$
+SAY: The table only has positive z, so use symmetry from your cheat sheet. Phi of minus z is one minus Phi of z.
++ $\Phi(-2) = 1 - \Phi(2)$
+SAY: How to read the table. Find two point zero in a z column. The number next to it is Phi of two, point nine seven seven two.
+CLEAR
++ $\Phi(2) = 0.9772$
++ $\Phi(-2) = 1 - 0.9772 = 0.0228$
++ANS $P(\bar{X} < 980) \approx 0.0228$
+## Part (b)
+CLEAR
+SAY: Part B. How big must n be so that X bar is within ten hours of one thousand, with chance point nine five? Within ten hours means the distance is at most ten. That's two-sided.
++ $|\bar{X} - 1000| \leq 10$
++ $-10 \leq \bar{X}-1000 \leq 10$
++ Goal: $P(|\bar{X}-1000| \leq 10) \geq 0.95$
+SAY: Divide all three parts by the S D, one fifty over root n. Ten divided by one fifty over root n is ten root n over one fifty, which simplifies to root n over fifteen. Call that c.
+CLEAR
++ $c = \dfrac{10}{150/\sqrt{n}} = \dfrac{\sqrt{n}}{15}$
++ $P(\ldots) \approx P(-c \leq Z \leq c)$
+SAY: A chance between two numbers is Phi at the top minus Phi at the bottom. Replace Phi of minus c with one minus Phi of c.
++ $= \Phi(c) - \Phi(-c)$
++ $= \Phi(c) - (1 - \Phi(c))$
+SAY: Open the bracket and add the two Phi's. We get two Phi of c minus one.
++ $= 2\Phi(c) - 1$
+SAY: This must be at least point nine five. Add one to both sides, then divide by two.
+CLEAR
++ $2\Phi(c) - 1 \geq 0.95$
++ $2\Phi(c) \geq 1.95$
++ $\Phi(c) \geq 0.975$
+SAY: Now read the table backwards. Under the main table there is a small table. Find point nine seven five, and the z above it is one point nine six.
++ $\Phi(1.96) = 0.975$
+SAY: Phi goes up as z goes up, so c must be at least one point nine six.
++ $\dfrac{\sqrt{n}}{15} \geq 1.96$
+SAY: Multiply by fifteen. Fifteen times one point nine six is twenty nine point four.
+CLEAR
++ $\sqrt{n} \geq 15 \times 1.96 = 29.4$
+SAY: Square both sides. Twenty nine point four squared is eight sixty four point three six.
++ $n \geq 29.4^2 = 864.36$
+SAY: n counts bulbs, so it must be a whole number. Eight sixty four is too small, so round up.
++ANS $n = 865$
+## Part (c)
+CLEAR
+SAY: Part C. Now use Chebyshev instead. It works for any shape, so we do not need the CLT. Apply it to X bar, using the mean and variance of X bar, not of one bulb.
++ $P(|\bar{X}-1000| \geq c) \leq \dfrac{V(\bar{X})}{c^2}$
++ $V(\bar{X}) = \dfrac{22500}{n}$
+SAY: Our goal is ten hours, so c is ten. Ten squared is one hundred. Twenty two thousand five hundred over one hundred is two twenty five. So the cap is two twenty five over n.
++ $P(|\bar{X}-1000| \geq 10) \leq \dfrac{22500/n}{100}$
++ $= \dfrac{225}{n}$
+SAY: We want the chance of landing within ten to be at least point nine five. That means the chance of missing by ten or more is at most one minus point nine five, which is point zero five.
+CLEAR
++ $1 - 0.95 = 0.05$
++ $\dfrac{225}{n} \leq 0.05$
+SAY: Multiply both sides by n, then divide by point zero five. Dividing by point zero five is the same as multiplying by twenty. Two twenty five times twenty is forty five hundred.
++ $225 \leq 0.05\,n$
++ $n \geq \dfrac{225}{0.05} = 225 \times 20 = 4500$
++ANS $n \geq 4500$
+SAY: Compare. Forty five hundred divided by eight sixty five is about five point two. Chebyshev needs about five times as many bulbs, because it does not use the normal shape.
++ $\dfrac{4500}{865} \approx 5.2$
++NOTE Chebyshev: 4500 bulbs. CLT: 865 bulbs.
+## How to spot it
+CLEAR
+SAY: How to spot this on the exam. Many i.i.d. values and an average or sum, with a chance asked: use the CLT. The words guarantee or at least, with no shape given: use Chebyshev.
++ Average of many i.i.d.: CLT
++ "Guarantee", no shape: Chebyshev
+SAY: Common mistake. The S D of X bar is sigma over root n, not sigma. Divide by ten here, not by one fifty.
++NOTE $\mathrm{SD}(\bar{X}) = \sigma/\sqrt{n}$, not $\sigma$!

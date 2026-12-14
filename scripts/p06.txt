@@ -1,0 +1,106 @@
+TITLE: Problem 6 - pick a number, then a smaller one (tower rule)
+## Intro
+CLEAR
+SAY: Okay, this problem picks two random numbers in a row. First X is picked between zero and one, all values equally likely. Then, once we know X came out as some value little x, a second number Y is picked between zero and that little x. Again, all values equally likely.
++ $X \sim \mathrm{Unif}(0, 1)$
++ Given $X = x$: $Y \sim \mathrm{Unif}(0, x)$
+SAY: We need four things. The joint density, the marginal density of Y, the average and variance of Y, and the covariance of X and Y. The big idea is that Y is described given X. So we build everything from the conditional pieces, with the tower rule.
++ (a) joint p.d.f.  (b) marginal of $Y$
++ (c) $E(Y)$ and $V(Y)$  (d) $\mathrm{cov}(X, Y)$
+## Part (a)
+CLEAR
+SAY: Part a. The plan: the joint density is the density of X times the conditional density of Y given X. So first we write each of those two pieces.
++ Plan: joint = (p.d.f. of $X$) $\times$ (conditional of $Y$)
+SAY: On your cheat sheet, under Common continuous distributions, a uniform from a to b has density one over b minus a, between a and b. For X, a is zero and b is one, so the density is one over one, which is one, for x between zero and one.
++ $\mathrm{Unif}(a,b)$: $f(x) = 1/(b - a)$
++ $f_X(x) = 1$ for $0 < x < 1$
+SAY: Given X equals x, Y is uniform from zero to x. Same formula, with b equal to x. So the conditional density is one over x, for y between zero and x.
++ $f_{Y|X}(y|x) = 1/x$ for $0 < y < x$
+SAY: The cheat sheet, under Conditioning, says conditional is joint over marginal. Multiply both sides by the marginal, and the joint is the marginal of X times the conditional of Y.
++ $f_{Y|X}(y|x) = f_{X,Y}(x,y) \,/\, f_X(x)$
++ $f_{X,Y}(x,y) = f_X(x)\, f_{Y|X}(y|x)$
+SAY: Put in our two pieces. One times one over x is one over x.
++ $f_{X,Y}(x,y) = 1 \cdot 1/x = 1/x$
+SAY: Now the range. If either piece is zero, the product is zero. So both must hold: x between zero and one, and y between zero and x. As one chain, that's zero less than y less than x less than one.
++ Range: $0 < x < 1$ and $0 < y < x$
++ $0 < y < x < 1$
++ANS $f_{X,Y}(x,y) = \dfrac{1}{x}$ for $0 < y < x < 1$, else $0$
+## Part (b)
+CLEAR
+SAY: Part b. We want the marginal density of Y. The plan: draw the region, find the slice, then integrate x away. Here's the picture in words. Draw x going right and y going up.
++ Region: $0 < y < x < 1$
+SAY: The range says three things. Y is above the line y equals zero. Y is below the slanted line y equals x. And x is left of the line x equals one. Those three lines make a triangle with corners zero zero, one zero, and one one.
++ Above $y = 0$, below $y = x$, left of $x = 1$
++ Corners: $(0,0)$, $(1,0)$, $(1,1)$
+SAY: Fix a height y between zero and one, and walk to the right across the triangle at that height. You enter at the slanted side, where x equals y, and you leave at the right side, where x equals one. So x runs from y to one.
++ $0 < y < 1$
++ At height $y$: $y < x < 1$
+SAY: The cheat sheet, under Multiple random variables, gives the marginal of X by integrating over y. For the marginal of Y, swap them: integrate the joint over x.
++ $f_Y(y) = \int f_{X,Y}(x,y)\, dx$
+SAY: The joint is one over x for x from y to one. The antiderivative of one over x is the natural log of x. The power rule fails here, so remember this one.
++ $f_Y(y) = \int_y^1 1/x\, dx$
++ Antiderivative of $1/x$ is $\ln x$
+SAY: Top minus bottom: natural log of one, minus natural log of y. The natural log of one is zero. So we get minus natural log of y.
++ $= \ln 1 - \ln y = 0 - \ln y = -\ln y$
+SAY: Outside zero to one, the triangle has no points at that height, so the density is zero. Quick check: a density can't be negative. At y equals one half, minus the natural log of one half is about zero point six nine three, positive. Good.
++ Check: $-\ln(1/2) \approx 0.693 > 0$
++ANS $f_Y(y) = -\ln y$ for $0 < y < 1$, else $0$
+## Part (c)
+CLEAR
+SAY: Part c. Find the average and the variance of Y, using the tower rule and the variance decomposition. The plan: get the average and the variance of Y given X, since those are easy uniforms. Then combine.
++ Plan: easy facts given $X$, then combine
+SAY: On the cheat sheet, a uniform from a to b has average a plus b over two, and variance b minus a, squared, over twelve. With a equal to zero and b equal to x, the average is x over two, and the variance is x squared over twelve.
++ $E(Y \mid X = x) = (0 + x)/2 = x/2$
++ $V(Y \mid X = x) = (x - 0)^2/12 = x^2/12$
+SAY: Now swap little x for capital X, so they become random formulas, which is what the rules need.
++ $E(Y \mid X) = X/2$
++ $V(Y \mid X) = X^2/12$
+SAY: Tower rule, under Conditioning: the average of Y is the average of the average of Y given X. Put in X over two. Linearity pulls the one half out front.
++ $E(Y) = E\,[\,E(Y \mid X)\,] = E(X/2) = \frac{1}{2}\, E(X)$
+SAY: X is uniform from zero to one, so its average is zero plus one over two, one half. Then one half times one half is one quarter.
++ $E(X) = (0 + 1)/2 = 1/2$
++ANS $E(Y) = \dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{4}$
+SAY: Now the variance. The decomposition on your cheat sheet says: variance of Y equals the average of the conditional variance, plus the variance of the conditional average. Put in what we found.
++ $V(Y) = E\,[V(Y|X)] + V\,(E(Y|X))$
++ $V(Y) = E\,[X^2/12] + V\,(X/2)$
+SAY: First piece. Pull the one twelfth out. We need the average of X squared. That's the integral of x squared times the density one, from zero to one. The antiderivative is x cubed over three, so we get one third.
++ $E[X^2/12] = \frac{1}{12}\, E(X^2)$
++ $E(X^2) = \int_0^1 x^2\, dx = 1/3$
+SAY: So the first piece is one twelfth times one third, which is one thirty-sixth.
++ $E[X^2/12] = 1/12 \cdot 1/3 = 1/36$
+SAY: Second piece. A constant comes out of a variance squared. So the variance of X over two is one half squared, which is one quarter, times the variance of X. The variance of a uniform zero to one is one twelfth.
++ $V(X/2) = (1/2)^2\, V(X) = \frac{1}{4}\, V(X)$
++ $V(X) = (1 - 0)^2/12 = 1/12$
+SAY: One quarter times one twelfth is one forty-eighth.
++ $V(X/2) = 1/4 \cdot 1/12 = 1/48$
+SAY: Add the two pieces. One thirty-sixth plus one forty-eighth. The common bottom is one hundred forty-four, because thirty-six times four is one forty-four, and forty-eight times three is one forty-four. So four over one forty-four plus three over one forty-four is seven over one forty-four.
++ $V(Y) = 1/36 + 1/48 = 4/144 + 3/144$
++ANS $V(Y) = \dfrac{7}{144}$
+## Part (d)
+CLEAR
+SAY: Part d. Find the covariance of X and Y. The cheat sheet says covariance is the average of X times Y, minus the average of X times the average of Y. We already have two of those: one half and one quarter. We need the average of X times Y.
++ $\mathrm{cov}(X,Y) = E(XY) - E(X)\,E(Y)$
++ $E(X) = 1/2$, $E(Y) = 1/4$, $E(XY) = \,?$
+SAY: Use the tower rule again, but condition on X. First average X times Y with X known, then average over X.
++ $E(XY) = E\,[\,E(XY \mid X)\,]$
+SAY: Once X is known, it's just a fixed number, so it comes out of the inner average. The cheat sheet has this rule under Conditioning. So the average of X times Y given X is X times the average of Y given X, which is X times X over two, so X squared over two.
++ $E(XY \mid X) = X\, E(Y \mid X)$
++ $= X \cdot X/2 = X^2/2$
+SAY: Now average that. Pull the one half out, and use the average of X squared, which is one third. One half times one third is one sixth.
++ $E(XY) = E(X^2/2) = \frac{1}{2}\, E(X^2)$
++ $= 1/2 \cdot 1/3 = 1/6$
+SAY: Put everything into the covariance formula. One sixth minus one half times one quarter. One half times one quarter is one eighth.
++ $\mathrm{cov}(X,Y) = 1/6 - 1/2 \cdot 1/4 = 1/6 - 1/8$
+SAY: Common bottom of twenty-four. One sixth is four twenty-fourths. One eighth is three twenty-fourths. Subtract, and we get one twenty-fourth.
++ $= 4/24 - 3/24$
++ANS $\mathrm{cov}(X,Y) = \dfrac{1}{24}$
+SAY: Sign check. A big X leaves room for a big Y, because Y is picked below X. So they tend to be big together, and the covariance should be positive. It is.
++ Check: $1/24 > 0$, as expected
+## Wrap-up
+CLEAR
+SAY: How to spot this on the exam. Whenever you see "given X equals x, then Y is something", think tower rule. Write down the average and variance of Y given X, then combine with the tower rule and the variance decomposition. And for the joint density, always multiply the marginal by the conditional.
++ Spot it: "given $X = x$, then $Y$ is ..."
++ $E(Y) = E[E(Y|X)]$,  $V(Y) = E[V(Y|X)] + V(E(Y|X))$
++ joint = marginal $\times$ conditional
+SAY: One common mistake. In the variance decomposition, students forget the second piece, the variance of the conditional average. Both pieces are needed.
++NOTE $V(Y)$ has TWO pieces. Do not drop $V(E(Y|X))$!

@@ -1,0 +1,120 @@
+TITLE: Problem 9 - letters in mailboxes (indicators)
+## Intro
+CLEAR
+SAY: Okay, problem nine. A mail carrier has four letters for four houses, one letter for each house, and drops them in the mailboxes in a totally random order. For each house, we make a switch called capital Y sub i. It is one if house i gets its own letter, and zero if not.
++ 4 letters, 4 houses, random order
++ $Y_i = 1$ if house $i$ is "right", else $0$
+SAY: The big idea is this. Every question here comes down to counting orders. All the orders are equally likely, so a chance is just a count divided by the total.
++ $P(\mathrm{event}) = \dfrac{\mathrm{orders\ where\ it\ happens}}{\mathrm{all\ orders}}$
+SAY: First, a warm up job we will reuse in every part. How many orders are there? Four letters in a row, so four factorial. That is four times three times two times one.
++ All orders: $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$
++ Each order has chance $\dfrac{1}{24}$
+SAY: One house right. Put its letter in place, and the other three letters go anywhere. That is three factorial, which is six orders. Six over twenty four simplifies to one fourth.
++ $P(Y_i = 1) = \dfrac{3!}{4!} = \dfrac{6}{24} = \dfrac{1}{4}$
+SAY: Two particular houses both right. The other two letters can go two ways. So two over twenty four, which is one twelfth. And three houses, one two three, all right, forces letter four into house four, so just one order. One over twenty four.
++ $P(Y_i = Y_j = 1) = \dfrac{2!}{4!} = \dfrac{1}{12}$
++ $P(Y_1 = Y_2 = Y_3 = 1) = \dfrac{1}{24}$
+## Part (a)
+CLEAR
+SAY: Part a. We want the p m f of Y two plus Y three, which counts how many of houses two and three are right. It can be zero, one or two. We do it twice, once given Y one is one, and once given Y one is zero.
++ $Y_2 + Y_3 \in \{0, 1, 2\}$
++ Case 1: given $Y_1 = 1$
+SAY: Case one. Letter one is in house one. The other three letters fill houses two, three and four in any order. That is three factorial, six orders. By the conditional probability formula on your cheat sheet, under Probability of events, each order has chance one twenty fourth over one fourth.
++ 6 orders left, letters 2, 3, 4
++ $P(\mathrm{order} \mid Y_1 = 1) = \dfrac{1/24}{1/4}$
+SAY: Dividing by one fourth is multiplying by four. Four over twenty four is one sixth. So each of the six orders has chance one sixth.
++ $\dfrac{1}{24} \times 4 = \dfrac{4}{24} = \dfrac{1}{6}$
+SAY: Now list the six orders. Each triple is the letters in houses two, three, four. And for each one, check whether letter two is in house two, and letter three in house three.
++ $(2,3,4)$: sum $= 2$
++ $(2,4,3)$, $(4,3,2)$: sum $= 1$
++ $(3,2,4)$, $(3,4,2)$, $(4,2,3)$: sum $= 0$
+SAY: So sum two happens in one order, sum one in two orders, and sum zero in three orders. Multiply each count by one sixth. One sixth, two sixths which is one third, and three sixths which is one half.
++ $P(2 \mid Y_1 = 1) = \dfrac{1}{6}$
++ $P(1 \mid Y_1 = 1) = \dfrac{2}{6} = \dfrac{1}{3}$
++ $P(0 \mid Y_1 = 1) = \dfrac{3}{6} = \dfrac{1}{2}$
+SAY: Quick check. One sixth plus two sixths plus three sixths is six sixths, which is one. Good.
++ $\dfrac{1}{6} + \dfrac{2}{6} + \dfrac{3}{6} = 1$
++ANS Given $Y_1 = 1$: $\dfrac{1}{2},\ \dfrac{1}{3},\ \dfrac{1}{6}$ for $k = 0, 1, 2$
+---
+CLEAR
+SAY: Case two. Given Y one is zero. The chance of that is one minus one fourth, which is three fourths. There are eighteen orders, too many to list, so we use a trick.
++ Case 2: given $Y_1 = 0$
++ $P(Y_1 = 0) = 1 - \dfrac{1}{4} = \dfrac{3}{4}$
+SAY: For any event A, the chance of A given Y one is zero is the chance of A and Y one zero, over three fourths. And A splits into the part with Y one equals one, and the part with Y one equals zero. So the top is P of A minus P of A and Y one equals one.
++ $P(A \mid Y_1 = 0) = \dfrac{P(A) - P(A \cap \{Y_1 = 1\})}{3/4}$
+SAY: First, both houses two and three right. P of A is one twelfth. And adding house one right makes all three right, one twenty fourth. So the top is one twelfth minus one twenty fourth, which is two twenty fourths minus one twenty fourth, one twenty fourth.
++ $\dfrac{1}{12} - \dfrac{1}{24} = \dfrac{2}{24} - \dfrac{1}{24} = \dfrac{1}{24}$
+SAY: Divide by three fourths, so multiply by four thirds. Four over seventy two is one eighteenth.
++ $P(2 \mid Y_1 = 0) = \dfrac{1}{24} \times \dfrac{4}{3} = \dfrac{1}{18}$
+---
+CLEAR
+SAY: Now house two alone being right, given Y one is zero. P of A is one fourth. House one and house two both right is one twelfth. The top is three twelfths minus one twelfth, two twelfths, which is one sixth.
++ $P(Y_2 = 1 \mid Y_1 = 0)$
++ $\dfrac{1/4 - 1/12}{3/4} = \dfrac{1/6}{3/4}$
+SAY: Times four thirds gives four over eighteen, which is two ninths. House three is the same by symmetry.
++ $\dfrac{1}{6} \times \dfrac{4}{3} = \dfrac{4}{18} = \dfrac{2}{9}$
+SAY: Now sum equals one means exactly one of the two is right. House two right and house three wrong is two ninths minus one eighteenth. The other way is the same. Add them.
++ $P(1 \mid Y_1 = 0) = 2\left(\dfrac{2}{9} - \dfrac{1}{18}\right)$
++ $= \dfrac{4}{18} + \dfrac{4}{18} - \dfrac{2}{18} = \dfrac{6}{18} = \dfrac{1}{3}$
+SAY: The last value, zero, is whatever is left so the total is one. One minus one eighteenth minus one third. Over eighteen that is eighteen minus one minus six, which is eleven eighteenths.
++ $P(0 \mid Y_1 = 0) = 1 - \dfrac{1}{18} - \dfrac{6}{18} = \dfrac{11}{18}$
++ANS Given $Y_1 = 0$: $\dfrac{11}{18},\ \dfrac{1}{3},\ \dfrac{1}{18}$ for $k = 0, 1, 2$
+## Part (b)
+CLEAR
+SAY: Part b. We want the expected value of Y one times Y two plus Y three. Multiply out the bracket, then use linearity, from your cheat sheet under Random variables, expectation, variance. The average of a sum is the sum of the averages.
++ $Y_1(Y_2 + Y_3) = Y_1 Y_2 + Y_1 Y_3$
++ $\mathrm{E}[\cdot] = \mathrm{E}(Y_1 Y_2) + \mathrm{E}(Y_1 Y_3)$
+SAY: Y one times Y two is a zero one switch. It is one only when both houses are right. And the average of a zero one switch is just its chance of being one. That is one twelfth. Same for houses one and three.
++ $\mathrm{E}(Y_1 Y_2) = P(Y_1 = Y_2 = 1) = \dfrac{1}{12}$
++ $\mathrm{E}(Y_1 Y_3) = \dfrac{1}{12}$
+SAY: Add them. Two twelfths, which is one sixth.
++ANS $\mathrm{E}[Y_1(Y_2 + Y_3)] = \dfrac{1}{12} + \dfrac{1}{12} = \dfrac{1}{6}$
+## Part (c)
+CLEAR
+SAY: Part c, the correlation. The formula is on your cheat sheet under Covariance and correlation. Covariance on top, square root of the two variances on the bottom. So we need three numbers.
++ $\mathrm{corr} = \dfrac{\mathrm{cov}(Y_1, Y_2 + Y_3)}{\sqrt{V(Y_1)\, V(Y_2 + Y_3)}}$
+SAY: Each Y i is a zero one switch with chance one fourth, a Bernoulli. Its variance is p times one minus p, which is one fourth times three fourths, three sixteenths.
++ $Y_i \sim \mathrm{Bern}(1/4)$, $\mathrm{E}(Y_i) = \dfrac{1}{4}$
++ $V(Y_i) = \dfrac{1}{4} \cdot \dfrac{3}{4} = \dfrac{3}{16}$
+SAY: Covariance of two different houses is E of the product minus the product of the averages. One twelfth minus one sixteenth. Over forty eight that is four minus three, one forty eighth.
++ $\mathrm{cov}(Y_i, Y_j) = \dfrac{1}{12} - \dfrac{1}{16}$
++ $= \dfrac{4}{48} - \dfrac{3}{48} = \dfrac{1}{48}$
+---
+CLEAR
+SAY: Now the top. Covariance of Y one and Y two plus Y three is E of the product, one sixth from part b, minus E of Y one times E of Y two plus Y three. That second average is one fourth plus one fourth, one half.
++ $\mathrm{E}(Y_2 + Y_3) = \dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}$
++ $\mathrm{cov} = \dfrac{1}{6} - \dfrac{1}{4} \cdot \dfrac{1}{2} = \dfrac{1}{6} - \dfrac{1}{8}$
+SAY: Over twenty four, that is four minus three, one twenty fourth.
++ $= \dfrac{4}{24} - \dfrac{3}{24} = \dfrac{1}{24}$
+SAY: Next the variance of Y two plus Y three. The variance of a sum rule is on the same cheat sheet section. The two variances plus twice the covariance. Over forty eight, nine plus nine plus two is twenty, and twenty over forty eight simplifies to five twelfths.
++ $V(Y_2 + Y_3) = \dfrac{3}{16} + \dfrac{3}{16} + 2 \cdot \dfrac{1}{48}$
++ $= \dfrac{9 + 9 + 2}{48} = \dfrac{20}{48} = \dfrac{5}{12}$
+---
+CLEAR
+SAY: Now put it all together. Under the root, three sixteenths times five twelfths is fifteen over one ninety two, which simplifies to five over sixty four.
++ $\mathrm{corr} = \dfrac{1/24}{\sqrt{\frac{3}{16} \cdot \frac{5}{12}}}$
++ $\dfrac{3}{16} \cdot \dfrac{5}{12} = \dfrac{15}{192} = \dfrac{5}{64}$
+SAY: The square root of five over sixty four is root five over eight. Dividing by that means multiplying by eight over root five. Eight over twenty four is one third. So one over three root five.
++ $\sqrt{\dfrac{5}{64}} = \dfrac{\sqrt{5}}{8}$
++ $\dfrac{1}{24} \cdot \dfrac{8}{\sqrt{5}} = \dfrac{1}{3\sqrt{5}}$
+SAY: As a decimal, root five is about two point two three six, so three root five is about six point seven oh eight, and the answer is about zero point one four nine. It is between minus one and one, small and positive, so that makes sense.
++ANS $\mathrm{corr}(Y_1, Y_2 + Y_3) = \dfrac{1}{3\sqrt{5}} \approx 0.149$
+## Part (d)
+CLEAR
+SAY: Part d. N is the total number of houses that get their own letter. For the average, linearity works even though the Y's affect each other. Four terms, each one fourth, so the average is one.
++ $\mathrm{E}(N) = 4 \cdot \dfrac{1}{4} = 1$
+SAY: For the variance, we use the sum rule again. Four variances, plus twice the sum of the covariances over every pair of houses.
++ $V(N) = \sum V(Y_i) + 2 \sum_{i<j} \mathrm{cov}(Y_i, Y_j)$
+SAY: How many pairs? Four choose two, which is four factorial over two factorial times two factorial, twenty four over four, six pairs.
++ $C(4,2) = \dfrac{4!}{2!\,2!} = \dfrac{24}{4} = 6$
+SAY: So four times three sixteenths, which is three fourths, plus two times six times one forty eighth, which is twelve over forty eight, one fourth. Three fourths plus one fourth is one.
++ $V(N) = 4 \cdot \dfrac{3}{16} + 2 \cdot 6 \cdot \dfrac{1}{48}$
++ $= \dfrac{3}{4} + \dfrac{1}{4} = 1$
++ANS $\mathrm{E}(N) = 1$ and $V(N) = 1$
+## Wrap up
+CLEAR
+SAY: How to spot this on the exam. Whenever you see a count of things that match, like houses, hats, or people in the right seat, write a zero one switch for each one. Then use linearity for the average, and the variance of a sum rule with covariances for the spread.
++ Count of "matches" $\Rightarrow$ one 0/1 switch each
++ Average: add up. Variance: add pairs too.
+SAY: One common mistake. Do not treat the houses as independent. If house one is right, the others are a bit more likely to be right, and that is why the covariances are not zero. Skip them and part d would come out wrong.
++NOTE Houses are NOT independent: keep the covariance terms!

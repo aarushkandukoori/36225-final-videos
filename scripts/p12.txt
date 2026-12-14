@@ -1,0 +1,94 @@
+TITLE: Problem 12 - weather Markov chain (long run, wait for rain)
+## Intro
+CLEAR
+SAY: Okay, problem twelve. Each day the weather is sunny, cloudy or rainy, and it changes day to day as a Markov chain. We are given the transition matrix. Rows are today, columns are tomorrow, in the order sunny, cloudy, rainy.
++MATRIX label=$P =$ | rows=S,C,R | cols=S,C,R | 0.6 ; 0.3 ; 0.1 // 0.3 ; 0.4 ; 0.3 // 0.4 ; 0.4 ; 0.2
+SAY: Two questions. Part a, the stationary distribution, meaning the long run share of each kind of day. Part b, starting on a sunny day, how many days on average until the first rain? The big idea for part a is balance equations. For part b, make rain a trap state and set up equations for the average wait.
+SAY: Quick check first. Each row adds to one. Zero point six plus point three plus point one is one. The other two rows work too.
++ Row sums: $1,\ 1,\ 1$
+## Part (a)
+CLEAR
+SAY: Part a. The main result on your cheat sheet, under Markov chains, gives pi, but only if the chain is irreducible and aperiodic. Every entry in the matrix is bigger than zero. So from any weather, any weather can come next.
++ All entries $> 0$
+SAY: That means all three states reach each other, one single group, so irreducible. And the one day chances are all positive, so it is aperiodic too. Good, so the main result applies.
++ irreducible and aperiodic
++ so $\pi_j$ = long-run share of days
+SAY: The balance equation for sunny. Pi S equals pi S times point six, plus pi C times point three, plus pi R times point four. That is column S of the matrix, read down.
++ $\pi_S = 0.6\,\pi_S + 0.3\,\pi_C + 0.4\,\pi_R$
+SAY: And for cloudy, column C. Point three, point four, point four.
++ $\pi_C = 0.3\,\pi_S + 0.4\,\pi_C + 0.4\,\pi_R$
+SAY: We skip the equation for rainy, since one balance equation is always redundant. We use the add to one equation instead.
++ $\pi_S + \pi_C + \pi_R = 1$
+---
+CLEAR
+SAY: Clear the decimals by multiplying by ten. The sunny equation becomes ten pi S equals six pi S plus three pi C plus four pi R. Subtract six pi S. Four pi S equals three pi C plus four pi R. Call that equation one.
++ $4\pi_S = 3\pi_C + 4\pi_R$   (1)
+SAY: Same for cloudy. Ten pi C equals three pi S plus four pi C plus four pi R. Subtract four pi C. Six pi C equals three pi S plus four pi R. Equation two.
++ $6\pi_C = 3\pi_S + 4\pi_R$   (2)
+SAY: Both have four pi R on the right, so subtract equation two from equation one. The pi R terms cancel.
++ $4\pi_S - 6\pi_C = 3\pi_C - 3\pi_S$
+SAY: Add three pi S and six pi C to both sides. Seven pi S equals nine pi C.
++ $7\pi_S = 9\pi_C$
+SAY: Divide by nine. So pi C is seven ninths of pi S.
++ $\pi_C = \dfrac{7}{9}\, \pi_S$
+---
+CLEAR
+SAY: Now pi R. From equation one, four pi R equals four pi S minus three pi C. And three pi C is three times seven ninths pi S, which is twenty one ninths, simplified to seven thirds pi S.
++ $4\pi_R = 4\pi_S - 3\pi_C$
++ $3\pi_C = \dfrac{21}{9}\, \pi_S = \dfrac{7}{3}\, \pi_S$
+SAY: Four minus seven thirds is twelve thirds minus seven thirds, which is five thirds. So four pi R is five thirds pi S. Divide by four. Pi R is five twelfths pi S.
++ $4\pi_R = \dfrac{5}{3}\, \pi_S$
++ $\pi_R = \dfrac{5}{12}\, \pi_S$
+SAY: Now normalize. Put both into the add to one equation. Pi S times the bracket, one plus seven ninths plus five twelfths, equals one.
++ $\pi_S \left(1 + \dfrac{7}{9} + \dfrac{5}{12}\right) = 1$
+SAY: Common bottom thirty six. Thirty six over thirty six plus twenty eight over thirty six plus fifteen over thirty six. Add the tops, thirty six plus twenty eight plus fifteen is seventy nine. So seventy nine over thirty six.
++ $\dfrac{36}{36} + \dfrac{28}{36} + \dfrac{15}{36} = \dfrac{79}{36}$
+---
+CLEAR
+SAY: So pi S times seventy nine thirty sixths is one. Multiply by the flip. Pi S is thirty six seventy ninths.
++ $\pi_S = \dfrac{36}{79}$
+SAY: Pi C is seven ninths times thirty six over seventy nine. Nine goes into thirty six four times. So twenty eight seventy ninths.
++ $\pi_C = \dfrac{7}{9} \cdot \dfrac{36}{79} = \dfrac{28}{79}$
+SAY: Pi R is five twelfths times thirty six over seventy nine. Twelve goes into thirty six three times. So fifteen seventy ninths.
++ $\pi_R = \dfrac{5}{12} \cdot \dfrac{36}{79} = \dfrac{15}{79}$
+SAY: Check with the equation we skipped, column R, point one, point three, point two. Point one times thirty six is three point six, point three times twenty eight is eight point four, point two times fifteen is three. Total fifteen, over seventy nine. That equals pi R. 
++ $\dfrac{3.6 + 8.4 + 3}{79} = \dfrac{15}{79}$ ok
+---
+CLEAR
+SAY: In decimals, about point four five six, point three five four, point one nine. What does it mean? In the long run, about forty six percent of days are sunny, thirty five percent cloudy, and nineteen percent rainy. And it does not depend on today's weather.
++ $\pi = \left(\dfrac{36}{79},\ \dfrac{28}{79},\ \dfrac{15}{79}\right)$
++ANS Long run: about 46% sunny, 35% cloudy, 19% rainy
+## Part (b)
+CLEAR
+SAY: Part b. Day zero is sunny. Find the average number of days until the first rain. The hint says make rain absorbing. Why? Because T stops at the first rainy day, so what happens after that does not matter. We change the rainy row so once it rains, it stays rain.
++ Make $R$ absorbing: $p_{RR} = 1$
++MATRIX label=new $P =$ | rows=S,C,R | cols=S,C,R | 0.6 ; 0.3 ; 0.1 // 0.3 ; 0.4 ; 0.3 // 0 ; 0 ; 1
+SAY: Now T is the time to absorption. Let mu sub i be the average wait starting from weather i. We want mu S. The cheat sheet rule, under Markov chains: mu is zero at an absorbing state, and otherwise mu i is one, for the first day, plus the sum over j of p i j times mu j.
++ $\mu_i = \mathrm{E}(T \mid X_0 = i)$,  $\mu_R = 0$
++ $\mu_i = 1 + \sum_j p_{ij}\, \mu_j$
+---
+CLEAR
+SAY: For sunny, use row S, where you go from S. Mu S is one plus point six mu S plus point three mu C plus point one mu R. Since mu R is zero, that last term vanishes.
++ $\mu_S = 1 + 0.6\,\mu_S + 0.3\,\mu_C$
+SAY: For cloudy, row C. Mu C is one plus point three mu S plus point four mu C plus point three times zero.
++ $\mu_C = 1 + 0.3\,\mu_S + 0.4\,\mu_C$
+SAY: Now solve. In the first, subtract point six mu S, and point three mu C. Point four mu S minus point three mu C equals one. Equation three.
++ $0.4\,\mu_S - 0.3\,\mu_C = 1$   (3)
+SAY: In the second, subtract point four mu C and point three mu S. Minus point three mu S plus point six mu C equals one. Equation four.
++ $-0.3\,\mu_S + 0.6\,\mu_C = 1$   (4)
+---
+CLEAR
+SAY: Double equation three, so its mu C part is minus point six, the opposite of equation four's. Point eight mu S minus point six mu C equals two.
++ $0.8\,\mu_S - 0.6\,\mu_C = 2$
+SAY: Add it to equation four. The mu C terms cancel. Point eight minus point three is point five. Two plus one is three. So point five mu S equals three.
++ $0.5\,\mu_S = 3$
+SAY: Dividing by point five is multiplying by two. So mu S is six.
++ANS $\mathrm{E}(T \mid X_0 = S) = 6$ days
+SAY: So starting from a sunny day, the average wait for rain is six days.
+## Wrap up
+CLEAR
+SAY: How to spot this on the exam. If it asks for the long run share or the fraction of time, solve balance equations plus add to one. If it asks for the average time until something first happens, make that state absorbing and solve the equations mu i equals one plus the sum of p i j mu j.
++ "Long run share" $\Rightarrow$ $\pi$
++ "Average time until first..." $\Rightarrow$ absorbing + $\mu$ equations
+SAY: Common mistake. In part a you read columns of the matrix, in part b you read rows. Mixing those up gives wrong equations, so check which one you need.
++NOTE Balance equations use COLUMNS, wait-time equations use ROWS!

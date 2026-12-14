@@ -1,0 +1,122 @@
+TITLE: Problem 5 - a random point in a triangle (joint p.d.f.)
+## Intro
+CLEAR
+SAY: Okay, this one is about a random point that lands inside a triangle. The point has two coordinates, capital Y one and capital Y two. Its joint density is c times y one inside the triangle, and zero outside. We don't know c, and we have four parts to do.
++ Point $(Y_1, Y_2)$ in triangle $T$
++ $f(y_1,y_2) = c\,y_1$ in $T$, else $0$
+SAY: The one big idea is this. A chance is a double integral of the density over a region. So the whole problem is about finding the right limits for that double integral. Let's get the triangle right first, because every part uses it.
++ Big idea: chance = double integral of $f$ over a region
++ So first: get the limits right
+## First job: the triangle
+CLEAR
+SAY: Here is the picture in words. Draw the y one axis going right, and the y two axis going up. The triangle is the three rules y one at least zero, y two at least zero, and y one plus y two at most one. The first two rules keep us in the top right quarter.
++ Rules of $T$: $y_1 \geq 0$, $y_2 \geq 0$, $y_1 + y_2 \leq 1$
+SAY: The third rule has the line y one plus y two equals one as its border. Set y two to zero and you get the point one comma zero. Set y one to zero and you get the point zero comma one. Join those two points.
++ $y_2 = 0$: $y_1 = 1$, point $(1, 0)$
++ $y_1 = 0$: $y_2 = 1$, point $(0, 1)$
+SAY: Which side of the line? Test the point zero comma zero. Zero plus zero is zero, which is at most one, so true. The triangle is on the corner side of the line. Its three corners are zero zero, one zero, and zero one.
++ Test $(0,0)$: $0 + 0 \leq 1$, true
++ Corners: $(0,0)$, $(1,0)$, $(0,1)$
+SAY: Now the slices. Pick one value of y one between zero and one, and draw an up and down line through it inside the triangle. On that slice, y one stays fixed, and only y two moves.
++ $y_1$ runs from $0$ to $1$
++ Slice: $y_1$ fixed, only $y_2$ moves
+SAY: The slice starts on the bottom edge, where y two is zero. It stops at the slanted side. Solve y one plus y two equals one for y two, and you get y two equals one minus y one. For example, y one equals zero point three gives y two up to zero point seven.
++ Bottom of slice: $y_2 = 0$
++ Top of slice: $y_2 = 1 - y_1$
++ $0 \leq y_2 \leq 1 - y_1$
+SAY: Put the two sets of limits together. Outside integral over y one from zero to one. Inside integral over y two from zero to one minus y one. Every double integral in this problem has this shape.
++ $\iint_T (\cdots) = \int_0^1 \int_0^{1-y_1} (\cdots)\, dy_2\, dy_1$
+## Part (a)
+CLEAR
+SAY: Part a. Find c. The plan: the total chance must be one, so the integral of the density over the whole plane is one. That gives an equation for c.
++ Total chance is 1:
++ $\iint f = 1$
+SAY: The density is zero outside the triangle, and inside it's c times y one. So we only integrate over the triangle, with the limits from the first job.
++ $1 = \int_0^1 \int_0^{1-y_1} c\,y_1\, dy_2\, dy_1$
+SAY: Inside integral first, over y two. Only y two moves, so c times y one is a constant, and its antiderivative is c y one times y two. Put in the top, one minus y one, then the bottom, zero, and subtract. Anything times zero is zero.
++ Inside: $\int_0^{1-y_1} c\,y_1\, dy_2 = c\,y_1(1 - y_1)$
+SAY: Now the outside integral. Pull c out front. Then multiply out y one times one minus y one, which is y one minus y one squared.
++ $1 = c \int_0^1 (y_1 - y_1^2)\, dy_1$
+SAY: Power rule on each piece. The antiderivative is y one squared over two, minus y one cubed over three. Plug in one, then zero. At zero everything is zero. So we get one half minus one third.
++ Antiderivative: $y_1^2/2 - y_1^3/3$
++ $= c\,(1/2 - 1/3)$  (zero at $y_1 = 0$)
+SAY: One half minus one third, with a common bottom of six, is three sixths minus two sixths, which is one sixth.
++ $1/2 - 1/3 = 3/6 - 2/6 = 1/6$
+SAY: So one equals c over six. Multiply both sides by six, and c is six.
++ $1 = c/6$
++ANS $c = 6$, so $f = 6\,y_1$ in $T$
+## Part (b)
+CLEAR
+SAY: Part b. We want the chance that y two is below one half and y one is above one half. The plan: first check whether the rule on y two cuts anything away. Then do the double integral.
++ Find $P(Y_2 < \frac{1}{2},\ Y_1 > \frac{1}{2})$
+SAY: Look at a point in the triangle with y one above one half. Its y two is at most one minus y one. But y one is more than a half, so one minus y one is less than a half. So y two is automatically below one half.
++ $y_1 > \frac{1}{2}$ gives $y_2 \leq 1 - y_1 < \frac{1}{2}$
+SAY: In the picture, the part of the triangle to the right of y one equals one half is a smaller triangle with corners one half zero, one zero, and one half one half. All of it sits below the line y two equals one half. So the y two rule cuts nothing.
++ Region: corners $(\frac{1}{2},0)$, $(1,0)$, $(\frac{1}{2},\frac{1}{2})$
++ $P(Y_2 < \frac{1}{2},\ Y_1 > \frac{1}{2}) = P(Y_1 > \frac{1}{2})$
+SAY: So y one runs from one half to one, and y two runs over the whole slice, from zero to one minus y one. The density is six y one.
++ $= \int_{1/2}^{1} \int_0^{1-y_1} 6\,y_1\, dy_2\, dy_1$
+SAY: Inside integral, same as before. Six y one is a constant in y two, so we get six y one times one minus y one.
++ Inside: $6\,y_1 (1 - y_1) = 6\,y_1 - 6\,y_1^2$
+SAY: Antiderivative with the power rule. Six times y one squared over two is three y one squared. Six times y one cubed over three is two y one cubed.
++ Antiderivative: $3\,y_1^2 - 2\,y_1^3$, from $\frac{1}{2}$ to $1$
+SAY: At the top, y one equals one: three minus two, which is one.
++ At $y_1 = 1$: $3 - 2 = 1$
+SAY: At the bottom, y one equals one half. One half squared is one quarter, and one half cubed is one eighth. So three quarters minus two eighths. Two eighths is one quarter, so three quarters minus one quarter is one half.
++ At $y_1 = 1/2$: $3/4 - 2/8 = 3/4 - 1/4 = 1/2$
+SAY: Top minus bottom: one minus one half.
++ANS $P = 1 - \dfrac{1}{2} = \dfrac{1}{2}$
+## Part (c)
+CLEAR
+SAY: Part c. We need the marginal density of y one, then the conditional density of y two given y one, and then a chance. Marginal means we integrate y two away.
++ Marginal: $f_{Y_1}(y_1) = \int f(y_1, y_2)\, dy_2$
+SAY: Fix y one between zero and one. Only the slice counts, so y two goes from zero to one minus y one, and the density there is six y one.
++ $= \int_0^{1-y_1} 6\,y_1\, dy_2$
+SAY: Six y one is a constant, so the antiderivative is six y one times y two. Top minus bottom gives six y one times one minus y one. Outside zero to one, the triangle has no points, so it's zero.
++ $= 6\,y_1 (1 - y_1)$ for $0 \leq y_1 \leq 1$
++ANS $f_{Y_1}(y_1) = 6\,y_1(1 - y_1)$, else $0$
+SAY: Now the conditional density. On your cheat sheet, under Conditioning, it's joint divided by marginal, wherever the marginal is above zero. Here that's y one between zero and one.
++ $f_{Y_2|Y_1}(y_2|y_1) = f(y_1,y_2) \,/\, f_{Y_1}(y_1)$
+SAY: On the slice, the joint is six y one. Divide by six y one times one minus y one. The six y one cancels, and we are left with one over one minus y one.
++ $= \dfrac{6\,y_1}{6\,y_1 (1 - y_1)} = \dfrac{1}{1 - y_1}$
++ for $0 \leq y_2 \leq 1 - y_1$, else $0$
+SAY: Look, there is no y two in that formula. So it's flat along the slice, and flat means uniform. It's a uniform from zero to one minus y one, because one over b minus a is one over one minus y one.
++ANS Given $Y_1 = y_1$: $Y_2 \sim \mathrm{Unif}(0,\ 1 - y_1)$
+SAY: Now set y one to one half. Then the slice ends at one minus one half, which is one half. So y two is uniform from zero to one half. Its height is one over one half, which is two.
++ $y_1 = \frac{1}{2}$: $Y_2 \sim \mathrm{Unif}(0, \frac{1}{2})$, height $2$
+SAY: The chance that y two is above one quarter is the integral of the density from one quarter to one half. The antiderivative of two is two y two.
++ $P(Y_2 > \frac{1}{4} \mid Y_1 = \frac{1}{2}) = \int_{1/4}^{1/2} 2\, dy_2$
+SAY: Top minus bottom. Two times one half is one. Two times one quarter is one half. One minus one half is one half.
++ $= 2 \cdot \frac{1}{2} - 2 \cdot \frac{1}{4} = 1 - \frac{1}{2}$
++ANS $P = \dfrac{1}{2}$
+SAY: Quick check. One quarter is exactly the middle of zero to one half, and a uniform lands above its middle half the time. Good.
++ Check: $\frac{1}{4}$ is the middle of $(0, \frac{1}{2})$
+## Part (d)
+CLEAR
+SAY: Part d. We need the conditional expectation of y two given y one, and then the tower rule. Once y one is known, y two is uniform on the slice from zero to one minus y one.
++ Given $Y_1 = y_1$: $Y_2 \sim \mathrm{Unif}(0,\ 1 - y_1)$
+SAY: The average of a uniform is the middle: a plus b over two. Here that's zero plus one minus y one, over two. Then swap the small y one for the random capital Y one.
++ $E(Y_2 \mid Y_1 = y_1) = (0 + 1 - y_1)/2$
++ANS $E(Y_2 \mid Y_1) = \dfrac{1 - Y_1}{2}$
+SAY: The tower rule says the average of y two is the average of this formula. So we need the average of y one. That's the integral of y one times its marginal density, from zero to one.
++ Tower rule: $E(Y_2) = E\left[E(Y_2 \mid Y_1)\right]$
++ $E(Y_1) = \int_0^1 y_1 \cdot 6\,y_1 (1 - y_1)\, dy_1$
+SAY: Multiply it out. Six y one squared times one minus y one is six times y one squared minus y one cubed. Pull the six out. The antiderivative is y one cubed over three minus y one to the fourth over four.
++ $= 6 \int_0^1 (y_1^2 - y_1^3)\, dy_1$
++ Antiderivative: $6\,(y_1^3/3 - y_1^4/4)$
+SAY: Plug in one, and zero gives nothing. One third minus one quarter is four twelfths minus three twelfths, which is one twelfth. Times six is six twelfths, which is one half.
++ At 1: $6\,(1/3 - 1/4) = 6 \cdot 1/12 = 1/2$
+SAY: Now the tower rule. Split the fraction: one minus Y one over two is one half minus one half Y one. By linearity, the average is one half minus one half times the average of Y one.
++ $E(Y_2) = E\,[\,1/2 - Y_1/2\,] = 1/2 - E(Y_1)/2$
+SAY: Put in one half for the average of Y one. One half times one half is one quarter. One half minus one quarter is one quarter.
++ $= 1/2 - (1/2)(1/2) = 1/2 - 1/4$
++ANS $E(Y_2) = \dfrac{1}{4}$
+## Wrap-up
+CLEAR
+SAY: How to spot this on the exam. Whenever you see a joint density on a triangle or region, the first move is always the same. Find the corners, then find the limits: y one from the left to the right, and y two from the bottom of a slice to its top. Then the conditional density is joint over marginal, and if it has no y two in it, it's a uniform.
++ Spot it: joint p.d.f. on a region
++ 1. Corners, then limits for each slice
++ 2. Conditional = joint / marginal
++ 3. No $y_2$ left in it? It's uniform
+SAY: One common mistake. When you do the inside integral, the other letter is just a number. And do not forget the limits: the top of the slice is one minus y one, not one.
++NOTE Inside integral: top limit is $1 - y_1$, not $1$!

@@ -1,0 +1,77 @@
+TITLE: Problem 10 - a spider on a star (Markov chain)
+## Intro
+CLEAR
+SAY: Okay, problem ten. A spider walks along the lines of a five pointed star. There are five outer tips and five inner vertices. Each tip touches two inner vertices. Each inner vertex touches two tips and two other inner vertices. Every step, the spider picks a neighbor at random, all equally likely.
++ 5 outer tips ($O$), 5 inner vertices ($I$)
++ tip: 2 neighbors, both inner
++ inner: 4 neighbors, 2 tips and 2 inner
+SAY: We only track the type of vertex. X sub n is capital O if the spider is on a tip after n steps, and capital I if it is on an inner vertex. The big idea is that this is a Markov chain with just two states, so we get a tiny two by two matrix.
++ $X_n \in \{O, I\}$
+## Part (a)
+CLEAR
+SAY: Part a. Why is it a Markov chain, and what is the transition matrix? Start with a tip. It has two neighbors, and both are inner. So from a tip, the next vertex is inner in two out of two cases.
++ From a tip: 2 neighbors, 0 tips, 2 inner
++ $p_{OI} = \dfrac{2}{2} = 1$
++ $p_{OO} = \dfrac{0}{2} = 0$
+SAY: Now an inner vertex. It has four neighbors, two tips and two inner. All equally likely. So two out of four to a tip, and two out of four to stay inner.
++ From inner: 4 neighbors, 2 tips, 2 inner
++ $p_{IO} = \dfrac{2}{4} = \dfrac{1}{2}$
++ $p_{II} = \dfrac{2}{4} = \dfrac{1}{2}$
+---
+CLEAR
+SAY: Why is this a Markov chain? The spider picks its next vertex using only where it is right now. Earlier steps play no part. And every tip gives the same chances, every inner vertex too, so the next type depends only on the current type. That is the Markov property, first line of Markov chains on your cheat sheet.
++ Next type depends only on current type
++ So it is a Markov chain
+SAY: Also the star and the rule never change, so these chances are the same at every step. One matrix works for all steps. Here it is. Rows are where you are now, columns are where you go next.
++ Same chances at every step
++MATRIX label=$P =$ | rows=O,I | cols=O,I | 0 ; 1 // \frac{1}{2} ; \frac{1}{2}
+SAY: Quick check. Each row must add to one. Row O is zero plus one. Row I is one half plus one half. Good.
++ANS Markov chain, $P$ as above (each row adds to 1)
+## Part (b)
+CLEAR
+SAY: Part b. Start at a tip. What is the chance of being at a tip after exactly three steps? We list every three hop route from O back to O. The stops after hop one and hop two can each be O or I, so four routes.
++ $P(X_3 = O \mid X_0 = O)$
++ $O\,O\,O\,O$,  $O\,O\,I\,O$
++ $O\,I\,O\,O$,  $O\,I\,I\,O$
+SAY: A route's chance is its hop chances multiplied. The start is certain, so it is just the hops. Recall p O O is zero, p O I is one, p I O is one half, p I I is one half.
++ $p_{OO} = 0$, $p_{OI} = 1$, $p_{IO} = p_{II} = \dfrac{1}{2}$
+SAY: Any route that uses the hop O to O has chance zero. The first three routes all use it. So they are all zero.
++ $OOOO$: $0$.  $OOIO$: $0$.  $OIOO$: $0$.
+SAY: The last route, tip, inner, inner, tip. One times one half times one half, which is one fourth.
++ $OIIO$: $p_{OI}\, p_{II}\, p_{IO} = 1 \cdot \dfrac{1}{2} \cdot \dfrac{1}{2} = \dfrac{1}{4}$
+SAY: Add the four routes. Zero plus zero plus zero plus one fourth. That is the law of total probability from your cheat sheet.
++ANS $P(X_3 = O \mid X_0 = O) = \dfrac{1}{4}$
+## Part (c)
+CLEAR
+SAY: Part c. About what is the chance of being at a tip after one thousand steps? Big idea, for a long time the chain settles down to a stationary distribution. First we check it qualifies. O reaches I, and I reaches O, so one single group of states. That makes it irreducible.
++ $O \leftrightarrow I$ : irreducible
+SAY: Aperiodic means no forced rhythm. It is enough that some state can hop to itself. Inner can step to another inner vertex, so p I I is one half, bigger than zero. So aperiodic.
++ $p_{II} = \dfrac{1}{2} > 0$ : aperiodic
+SAY: The main result on your cheat sheet, under Markov chains: irreducible and aperiodic means the n step chance converges to pi sub j, whatever the start. A thousand is big, so we just need pi sub O.
++ $P_{iO}(1000) \approx \pi_O$
+---
+CLEAR
+SAY: To find pi we use the balance equations. Pi sub j equals the sum over r of pi sub r times p r j. For j equals O, we use column O of the matrix.
++ $\pi_O = \pi_O\, p_{OO} + \pi_I\, p_{IO}$
+SAY: Plug in p O O is zero and p I O is one half. So pi sub O is one half of pi sub I.
++ $\pi_O = \pi_O \cdot 0 + \pi_I \cdot \dfrac{1}{2} = \dfrac{1}{2}\, \pi_I$
+SAY: The equation for I turns out to say the same thing, so it gives nothing new. We need one more equation, which is that the two chances add to one.
++ $\pi_O + \pi_I = 1$
+SAY: Put pi sub O equals one half pi sub I in. One half pi I plus pi I is three halves of pi I, which equals one.
++ $\dfrac{1}{2}\, \pi_I + \pi_I = \dfrac{3}{2}\, \pi_I = 1$
+---
+CLEAR
+SAY: Divide by three halves, which is multiply by two thirds. So pi sub I is two thirds. Then pi sub O is one half times two thirds, which is one third.
++ $\pi_I = 1 \times \dfrac{2}{3} = \dfrac{2}{3}$
++ $\pi_O = \dfrac{1}{2} \times \dfrac{2}{3} = \dfrac{1}{3}$
+SAY: Quick check with the I equation. One third plus one half times two thirds is one third plus one third, which is two thirds. That matches pi sub I.
++ $\dfrac{1}{3} + \dfrac{1}{2} \cdot \dfrac{2}{3} = \dfrac{2}{3}$ ok
+SAY: So after a thousand steps, the spider is at a tip with chance about one third, no matter where it started. Makes sense, there are as many tips as inner vertices, but inner ones are touched by twice as many lines.
++ANS $P(X_{1000} = O) \approx \pi_O = \dfrac{1}{3}$
+## Wrap up
+CLEAR
+SAY: How to spot this on the exam. If the problem says move to a random neighbor, or a long time, or about what fraction of the time, think Markov chain. Write the matrix, check irreducible and aperiodic, then solve the balance equations plus the add to one equation.
++ "Long run" $\Rightarrow$ stationary $\pi$
++ Balance equations + $\pi_O + \pi_I = 1$
+SAY: Common mistake. Do not forget the add to one equation. The balance equations alone only give the ratio, so you would be stuck at pi O equals one half pi I.
++NOTE Balance equations alone give only a ratio: add $\sum \pi = 1$!

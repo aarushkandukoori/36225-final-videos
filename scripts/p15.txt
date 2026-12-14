@@ -1,0 +1,97 @@
+TITLE: Problem 15 - a gambler who stops at 0 or 4 dollars
+## Intro
+SAY: Problem fifteen. A gambler starts with one dollar. Each round she wins a dollar with chance two thirds, or loses a dollar with chance one third. She stops when she hits zero dollars, or four dollars. We write the transition matrix, find the chance she reaches four dollars, and the average number of rounds.
++ Start: $X_0 = 1$ (dollars)
++ Win $\$1$: $\dfrac{2}{3}$, lose $\$1$: $\dfrac{1}{3}$
++ Stops at $\$0$ or $\$4$
+SAY: The big idea is first step analysis. Her money is the state. Split into cases by what happens in the first round, then add up.
++ Idea: first-step analysis
+## Part (a)
+CLEAR
+SAY: Part a. The states are her money, zero, one, two, three, four. Rows are where she is now, columns are where she goes next. At zero and at four she has stopped, so she stays there forever. Chance one.
++ States: $S = \{0,1,2,3,4\}$
++ $p_{00} = 1$ and $p_{44} = 1$
+SAY: From one, two, or three, she goes up a dollar with chance two thirds or down a dollar with chance one third. Everything else is zero.
++ For $i = 1,2,3$:
++ $p_{i,i+1} = \dfrac{2}{3}$ (up), $p_{i,i-1} = \dfrac{1}{3}$ (down)
+---
+CLEAR
+SAY: Putting the rows together, each row adds to one. Check row one. One third plus two thirds is one.
++MATRIX label=$P =$ | rows=0,1,2,3,4 | cols=0,1,2,3,4 | 1 ; 0 ; 0 ; 0 ; 0 // \frac{1}{3} ; 0 ; \frac{2}{3} ; 0 ; 0 // 0 ; \frac{1}{3} ; 0 ; \frac{2}{3} ; 0 // 0 ; 0 ; \frac{1}{3} ; 0 ; \frac{2}{3} // 0 ; 0 ; 0 ; 0 ; 1
+---
+CLEAR
+SAY: Now classify. On your cheat sheet, a state with p s s equal to one is absorbing. Reading the diagonal, that is zero and four. Absorbing states are recurrent, each a class by itself.
++ $p_{00} = 1$, $p_{44} = 1$: absorbing
++ Classes $\{0\}$ and $\{4\}$ are recurrent
+SAY: Now one, two, and three. From one she can lose a dollar and reach zero. But from zero she can never get back to one. So one is transient. Same for two, she can lose twice to reach zero. And three, she can lose three times.
++ $0 \in A(1)$ but $1 \notin A(0) = \{0\}$
++ Same for 2 and 3
++ANS $\{0\}$, $\{4\}$ recurrent. 1, 2, 3 transient.
+## Part (b)
+CLEAR
+SAY: Part b. The chance she reaches four dollars. Let a i be that chance if she starts with i dollars. We want a one. From the cheat sheet, the absorption rule. The target, four, is one. The other absorbing state, zero, is zero. For transient states, first step analysis.
++ $a_i$ = P(reach 4 from $i$), want $a_1$
++ $a_4 = 1$, $a_0 = 0$
++ $a_i = \sum_j p_{ij}\,a_j$ for $i = 1,2,3$
+SAY: For state one, she goes to zero with one third, or to two with two thirds. Zero contributes nothing. So a one is two thirds a two.
++ $a_1 = \dfrac{1}{3}a_0 + \dfrac{2}{3}a_2 = \dfrac{2}{3}a_2$
+SAY: For state two, she goes to one or three. For state three, she goes to two or four, and a four is one.
++ $a_2 = \dfrac{1}{3}a_1 + \dfrac{2}{3}a_3$
++ $a_3 = \dfrac{1}{3}a_2 + \dfrac{2}{3}\cdot 1 = \dfrac{1}{3}a_2 + \dfrac{2}{3}$
+---
+CLEAR
+SAY: Three equations. We plug the first and last into the middle one, so only a two is left. Put a one equals two thirds a two. One third times two thirds is two ninths.
++ $a_1 = \dfrac{2}{3}a_2$
++ $\dfrac{1}{3}a_1 = \dfrac{1}{3}\cdot\dfrac{2}{3}a_2 = \dfrac{2}{9}a_2$
+SAY: Now a three. Two thirds times the bracket, one third a two plus two thirds. That gives two ninths a two, plus four ninths.
++ $\dfrac{2}{3}a_3 = \dfrac{2}{3}\left(\dfrac{1}{3}a_2 + \dfrac{2}{3}\right)$
++ $= \dfrac{2}{9}a_2 + \dfrac{4}{9}$
+SAY: Put both pieces into the middle equation. Two ninths plus two ninths is four ninths.
++ $a_2 = \dfrac{2}{9}a_2 + \dfrac{2}{9}a_2 + \dfrac{4}{9}$
++ $a_2 = \dfrac{4}{9}a_2 + \dfrac{4}{9}$
+---
+CLEAR
+SAY: Move the a two terms left. Nine ninths minus four ninths is five ninths. Then multiply by the flip, nine fifths. Four ninths times nine fifths is thirty six over forty five, which reduces to four fifths.
++ $\dfrac{5}{9}a_2 = \dfrac{4}{9}$
++ $a_2 = \dfrac{4}{9}\cdot\dfrac{9}{5} = \dfrac{36}{45} = \dfrac{4}{5}$
+SAY: Now a one is two thirds times four fifths, which is eight fifteenths.
++ $a_1 = \dfrac{2}{3}\cdot\dfrac{4}{5} = \dfrac{8}{15}$
+SAY: A quick check. A three is one third times four fifths plus two thirds, which is fourteen fifteenths. Then in the middle equation, one third times eight fifteenths plus two thirds times fourteen fifteenths is eight forty fifths plus twenty eight forty fifths, thirty six forty fifths, four fifths. It checks out.
++ $a_3 = \dfrac{4}{15} + \dfrac{10}{15} = \dfrac{14}{15}$
++ Check: $\dfrac{8}{45} + \dfrac{28}{45} = \dfrac{4}{5}$
++ANS P(reach $\$4$) $= a_1 = \dfrac{8}{15} \approx 0.533$
+## Part (c)
+CLEAR
+SAY: Part c. The expected number of rounds. Let mu i be the average number of rounds if she starts with i dollars. We want mu one. Cheat sheet rules. Mu is zero at absorbing states. Otherwise it is one plus the sum of p i j times mu j. The one is for the round she plays now.
++ $\mu_i$ = average rounds from $i$, want $\mu_1$
++ $\mu_0 = 0$, $\mu_4 = 0$
++ $\mu_i = 1 + \sum_j p_{ij}\,\mu_j$
+SAY: Same three equations as before, with a one added in each.
++ $\mu_1 = 1 + \dfrac{2}{3}\mu_2$
++ $\mu_2 = 1 + \dfrac{1}{3}\mu_1 + \dfrac{2}{3}\mu_3$
++ $\mu_3 = 1 + \dfrac{1}{3}\mu_2$
+---
+CLEAR
+SAY: Plug in. One third times the bracket one plus two thirds mu two gives one third plus two ninths mu two. Two thirds times the bracket one plus one third mu two gives two thirds plus two ninths mu two.
++ $\dfrac{1}{3}\mu_1 = \dfrac{1}{3} + \dfrac{2}{9}\mu_2$
++ $\dfrac{2}{3}\mu_3 = \dfrac{2}{3} + \dfrac{2}{9}\mu_2$
+SAY: Put both into the middle equation. The plain numbers are one plus one third plus two thirds, which is three thirds plus one third plus two thirds, six thirds, which is two. And the mu two terms add to four ninths.
++ $\mu_2 = 1 + \dfrac{1}{3} + \dfrac{2}{3} + \dfrac{4}{9}\mu_2$
++ $\mu_2 = 2 + \dfrac{4}{9}\mu_2$
+---
+CLEAR
+SAY: Move the mu two terms left. Five ninths mu two equals two. Multiply by nine fifths, so mu two is eighteen fifths.
++ $\dfrac{5}{9}\mu_2 = 2$
++ $\mu_2 = 2\cdot\dfrac{9}{5} = \dfrac{18}{5}$
+SAY: Now mu one is one plus two thirds times eighteen fifths. Two thirds times eighteen fifths is thirty six fifteenths, which is twelve fifths. Add the one, five fifths, and we get seventeen fifths.
++ $\mu_1 = 1 + \dfrac{2}{3}\cdot\dfrac{18}{5} = 1 + \dfrac{12}{5}$
++ $= \dfrac{5}{5} + \dfrac{12}{5} = \dfrac{17}{5}$
++ANS Expected rounds $= \mu_1 = \dfrac{17}{5} = 3.4$
+## How to spot it
+CLEAR
+SAY: How to spot this on the exam. Any story where something goes up or down one step until it hits a boundary, like a gambler or a game, is this problem. Write the matrix, mark the stopping states, then one unknown per state. For the chance of hitting a target, use the a equations. For average length, use the mu equations with the plus one.
++ Up/down until a boundary: absorbing chain
++ Chance to hit target: $a_i = \sum_j p_{ij}a_j$
++ Average length: $\mu_i = 1 + \sum_j p_{ij}\mu_j$
+SAY: A common mistake. Setting the wrong boundary values. For the chance of reaching four, a four is one and a zero is zero. For the average rounds, both ends are zero.
++NOTE Chance: $a_0 = 0$, $a_4 = 1$. Rounds: $\mu_0 = \mu_4 = 0$.

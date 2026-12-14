@@ -1,0 +1,7 @@
+tool/tts-venv/
+tool/*.onnx
+tool/*.bin
+work/
+__pycache__/
+.DS_Store
+WRITER_BRIEF.md

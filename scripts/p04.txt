@@ -1,0 +1,111 @@
+TITLE: Problem 4 - two random numbers given by a table
+## Intro
+CLEAR
+SAY: Okay, problem four. X and Y are two random numbers, and each one is zero, one or two. A table gives the chance of every pair. Each row is a value of X, each column is a value of Y, and each cell is the chance of both happening.
++MATRIX label=$p_{X,Y} =$ | rows=X=0,X=1,X=2 | cols=Y=0,Y=1,Y=2 | 1/6 ; 1/6 ; 0 // 1/6 ; 0 ; 1/6 // 0 ; 1/6 ; 1/6
+SAY: Part a, find the marginal chances of X and of Y, and say whether they're independent. Part b, find the chances for Y given that X equals one, and the average. Part c, find the covariance and the correlation.
++ (a) marginals, independent?
++ (b) $p_{Y|X}(y \mid 1)$ and $\mathrm{E}(Y \mid X=1)$
++ (c) $\mathrm{cov}(X,Y)$ and $\mathrm{corr}(X,Y)$
+SAY: The big idea is that everything comes from the table. Add along rows or columns, and divide when you're given something.
+## Part (a)
+CLEAR
+SAY: The marginal of X is the chance of X alone, whatever Y is. So we add the joint chances over every value of y. That's the three cells in the row.
++ $p_X(x) = \sum_y p_{X,Y}(x,y)$
+SAY: Row X equals zero has cells one sixth, one sixth, and zero. Add the tops, two sixths, which is one third.
++ $p_X(0) = \dfrac{1}{6} + \dfrac{1}{6} + 0 = \dfrac{2}{6} = \dfrac{1}{3}$
+SAY: Row X equals one has one sixth, zero, one sixth. Again one third.
++ $p_X(1) = \dfrac{1}{6} + 0 + \dfrac{1}{6} = \dfrac{1}{3}$
+SAY: Row X equals two has zero, one sixth, one sixth. Again one third.
++ $p_X(2) = 0 + \dfrac{1}{6} + \dfrac{1}{6} = \dfrac{1}{3}$
+---
+CLEAR
+SAY: Check, the three add to one. Good. So X is equally likely to be zero, one or two.
++ $\dfrac{1}{3} + \dfrac{1}{3} + \dfrac{1}{3} = 1$
++ANS $p_X(x) = \dfrac{1}{3}$ for $x \in \{0,1,2\}$
+SAY: For Y we add down each column instead. Column zero has one sixth, one sixth, zero. Column one has one sixth, zero, one sixth. Column two has zero, one sixth, one sixth. Each one adds up to one third.
++ $p_Y(0) = \dfrac{1}{6} + \dfrac{1}{6} + 0 = \dfrac{1}{3}$
++ $p_Y(1) = \dfrac{1}{6} + 0 + \dfrac{1}{6} = \dfrac{1}{3}$
++ $p_Y(2) = 0 + \dfrac{1}{6} + \dfrac{1}{6} = \dfrac{1}{3}$
++ANS $p_Y(y) = \dfrac{1}{3}$ for $y \in \{0,1,2\}$
+---
+CLEAR
+SAY: Are they independent? The cheat sheet test, under Independence of random variables, says the joint chance must equal the product of the marginals in every cell. One failing cell is enough to say no.
++ Independent iff $p_{X,Y}(x,y) = p_X(x)\, p_Y(y)$ for all $x, y$
+SAY: Pick a cell with chance zero, like X equals zero and Y equals two. The table says zero. But the marginals multiply to one third times one third, which is one ninth.
++ $p_{X,Y}(0,2) = 0$
++ $p_X(0)\, p_Y(2) = \dfrac{1}{3}\cdot\dfrac{1}{3} = \dfrac{1}{9}$
+SAY: Zero is not one ninth. So the test fails. Knowing X is zero tells you Y is not two.
++ANS Not independent: $0 \neq \dfrac{1}{9}$
+## Part (b)
+CLEAR
+SAY: Part b. On your cheat sheet, under Conditioning, a conditional chance is the joint over the marginal of what you know. We know X, so we divide by the chance of X.
++ $p_{Y|X}(y \mid x) = \dfrac{p_{X,Y}(x,y)}{p_X(x)}$
+SAY: Put in x equals one. The bottom is one third for every y. The tops are the row X equals one: one sixth, zero, one sixth.
++ $p_X(1) = \dfrac{1}{3}$
++ Row $X=1$: $\dfrac{1}{6},\ 0,\ \dfrac{1}{6}$
+SAY: For y equals zero, one sixth over one third. Dividing by a third is multiplying by three. That's three sixths, which is one half.
++ $p_{Y|X}(0 \mid 1) = \dfrac{1/6}{1/3} = \dfrac{1}{6}\cdot 3 = \dfrac{1}{2}$
+---
+CLEAR
+SAY: For y equals one, the top is zero, so the answer is zero. That's allowed. When X is one, Y is never one.
++ $p_{Y|X}(1 \mid 1) = \dfrac{0}{1/3} = 0$
+SAY: For y equals two, same as y equals zero. One half.
++ $p_{Y|X}(2 \mid 1) = \dfrac{1}{2}$
+SAY: Check, they add to one half plus zero plus one half, which is one.
++ANS $p_{Y|X}(y \mid 1) = \dfrac{1}{2},\ 0,\ \dfrac{1}{2}$ for $y = 0, 1, 2$
+---
+CLEAR
+SAY: Now the conditional average. Each value of y times its conditional chance, added up.
++ $\mathrm{E}(Y \mid X=1) = \sum_y y\, p_{Y|X}(y \mid 1)$
+SAY: Three terms. Zero times one half, one times zero, and two times one half.
++ $= 0\cdot\dfrac{1}{2} + 1\cdot 0 + 2\cdot\dfrac{1}{2}$
+SAY: That's zero plus zero plus one.
++ANS $\mathrm{E}(Y \mid X=1) = 1$
+## Part (c)
+CLEAR
+SAY: Part c. The plan. On your cheat sheet, under Covariance and correlation, there are two formulas. They need five numbers: the average of X, the average of Y, the variances of X and Y, and the average of X times Y.
++ $\mathrm{cov}(X,Y) = \mathrm{E}(XY) - \mathrm{E}(X)\mathrm{E}(Y)$
++ $\mathrm{corr}(X,Y) = \dfrac{\mathrm{cov}(X,Y)}{\sqrt{V(X)\,V(Y)}}$
+---
+CLEAR
+SAY: Start with the average of X. Each value times its chance, all chances one third.
++ $\mathrm{E}(X) = 0\cdot\dfrac{1}{3} + 1\cdot\dfrac{1}{3} + 2\cdot\dfrac{1}{3}$
+SAY: Add the tops, zero plus one plus two is three, over three. That's one. Y has the same chances, so it also has average one.
++ $\mathrm{E}(X) = \dfrac{3}{3} = 1$
++ $\mathrm{E}(Y) = 1$
+SAY: For the variance, use the shortcut from the cheat sheet. The average of X squared minus the average of X, squared.
++ $V(X) = \mathrm{E}(X^2) - [\mathrm{E}(X)]^2$
+---
+CLEAR
+SAY: Square each value, times its chance. Zero, one, and four, each times one third. That adds to five thirds.
++ $\mathrm{E}(X^2) = 0\cdot\dfrac{1}{3} + 1\cdot\dfrac{1}{3} + 4\cdot\dfrac{1}{3} = \dfrac{5}{3}$
+SAY: Subtract the average squared. Five thirds minus one is five thirds minus three thirds, which is two thirds. Y has the same variance.
++ $V(X) = \dfrac{5}{3} - 1 = \dfrac{2}{3}$
++ $V(Y) = \dfrac{2}{3}$
+---
+CLEAR
+SAY: Now the average of X times Y. For every cell, x times y times the chance, then add them all.
++ $\mathrm{E}(XY) = \sum_{x,y} x\, y\; p_{X,Y}(x,y)$
+SAY: If x or y is zero, the term is zero. So only four cells are left. The cell one comma one has chance zero, so we drop it. The other three have chance one sixth.
++ $= 1\cdot 2\cdot\dfrac{1}{6} + 2\cdot 1\cdot\dfrac{1}{6} + 2\cdot 2\cdot\dfrac{1}{6}$
+SAY: Pull out the one sixth. Two plus two plus four is eight. Eight sixths simplifies to four thirds.
++ $= \dfrac{1}{6}(2 + 2 + 4) = \dfrac{8}{6} = \dfrac{4}{3}$
+---
+CLEAR
+SAY: Covariance. Four thirds minus one times one. Four thirds minus three thirds is one third.
++ANS $\mathrm{cov}(X,Y) = \dfrac{4}{3} - 1\cdot 1 = \dfrac{1}{3}$
+SAY: Now correlation. Under the square root, two thirds times two thirds is four ninths. The square root of four ninths is two thirds.
++ $\sqrt{V(X)V(Y)} = \sqrt{\dfrac{4}{9}} = \dfrac{2}{3}$
+SAY: Divide. One third over two thirds is one third times three halves. That's three sixths, which is one half.
++ $\mathrm{corr}(X,Y) = \dfrac{1/3}{2/3} = \dfrac{1}{3}\cdot\dfrac{3}{2} = \dfrac{1}{2}$
+SAY: Check, a correlation is always between minus one and one, and one half is. It's positive, so X and Y tend to be big together.
++ANS $\mathrm{corr}(X,Y) = \dfrac{1}{2}$
+## How to spot this
+CLEAR
+SAY: How do you spot this on the exam? Whenever you're given a table of chances, rows add up to the marginal of X, columns add up to the marginal of Y. For a conditional, take one row and divide by its total.
++ Table given? Row sums $\to p_X$, column sums $\to p_Y$
++ Conditional: take one row, divide by its total
++ Independent? Check one zero cell
+SAY: A common mistake is saying they're independent just because the marginals look nice. You have to check the product in every cell. One zero cell with nonzero marginals already breaks it.
++NOTE Equal marginals do NOT mean independent. Check the cells!

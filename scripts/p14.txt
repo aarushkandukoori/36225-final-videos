@@ -1,0 +1,107 @@
+TITLE: Problem 14 - a chain that ends up stuck at 1 or at 4
+## Intro
+SAY: Problem fourteen. A chain hops between four states. Two of them are traps, where the chain gets stuck forever. We find which states are traps, the chance of getting stuck in state 1, what the matrix settles to, and the average time to get stuck.
++MATRIX label=$P =$ | rows=1,2,3,4 | cols=1,2,3,4 | 1 ; 0 ; 0 ; 0 // \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} ; \frac{1}{4} // 0 ; \frac{1}{2} ; 0 ; \frac{1}{2} // 0 ; 0 ; 0 ; 1
+SAY: Row is where you are, column is where you hop next. The big idea is first step analysis. Split into cases by where the first hop lands, then add up the chance of each case times the answer from there.
++ Idea: first-step analysis
+---
+CLEAR
+SAY: Let's read the rows. From state 1 the only hop is back to 1. From 2, you go to any of the four states, each with chance one quarter. From 3, you go to 2 or 4, each one half. From 4, the only hop is back to 4.
++ $1 \to 1$ (chance 1)
++ $2 \to 1,2,3,4$ (each $\dfrac{1}{4}$)
++ $3 \to 2, 4$ (each $\dfrac{1}{2}$)
++ $4 \to 4$ (chance 1)
+## Part (a)
+CLEAR
+SAY: Part a. Which states are absorbing? On your cheat sheet, under Markov chains, a state s is absorbing when the chance to hop back to itself is one. Look along the diagonal of P.
++ Absorbing: $p_{ss} = 1$
++ $p_{11} = 1$, $p_{22} = \dfrac{1}{4}$, $p_{33} = 0$, $p_{44} = 1$
++ Absorbing: states 1 and 4
+SAY: Now the transient ones. A state is transient if it can reach some state that never gets back to it. Take state 2. It can reach 1 in one hop. But from 1 you only stay at 1, so you never return to 2. So 2 is transient.
++ $p_{21} = \dfrac{1}{4} > 0$, so $1 \in A(2)$
++ $A(1) = \{1\}$, so $2 \notin A(1)$
++ So 2 is transient
+SAY: Same for state 3. It reaches 4 in one hop, and 4 never comes back to 3. So 3 is transient.
++ $p_{34} = \dfrac{1}{2} > 0$, so $4 \in A(3)$
++ $A(4) = \{4\}$, so $3 \notin A(4)$
++ANS Absorbing: 1 and 4. Transient: 2 and 3.
+## Part (b)
+CLEAR
+SAY: Part b. For each start, the chance of getting stuck in state 1. Call it a i. On your cheat sheet there is the absorption probability rule. For the target state it is one. For the other absorbing states it is zero. For transient states, use first step analysis.
++ $a_i$ = P(absorbed in 1 from $i$)
++ $a_1 = 1$ (already stuck at 1)
++ $a_4 = 0$ (stuck at 4 forever)
++ $a_i = \sum_j p_{ij}\,a_j$ for transient $i$
+SAY: For state 2, each hop has chance one quarter, and we get a one, a two, a three, and a four.
++ $a_2 = \dfrac{1}{4}a_1 + \dfrac{1}{4}a_2 + \dfrac{1}{4}a_3 + \dfrac{1}{4}a_4$
++ $a_2 = \dfrac{1}{4} \cdot 1 + \dfrac{1}{4}a_2 + \dfrac{1}{4}a_3 + 0$
+SAY: For state 3, the hops go to 2 or 4, each one half. With a four equal to zero, a three is one half of a two.
++ $a_3 = \dfrac{1}{2}a_2 + \dfrac{1}{2}a_4$
++ $a_3 = \dfrac{1}{2}a_2$
+---
+CLEAR
+SAY: Put one half a two in place of a three, so only one unknown is left. One quarter times one half is one eighth.
++ $a_2 = \dfrac{1}{4} + \dfrac{1}{4}a_2 + \dfrac{1}{4}\cdot\dfrac{1}{2}a_2$
++ $a_2 = \dfrac{1}{4} + \dfrac{1}{4}a_2 + \dfrac{1}{8}a_2$
+SAY: Move the a two terms to the left. Over a bottom of eight, that is eight eighths minus two eighths minus one eighth, which is five eighths.
++ $a_2 - \dfrac{1}{4}a_2 - \dfrac{1}{8}a_2 = \dfrac{1}{4}$
++ $\dfrac{5}{8}a_2 = \dfrac{1}{4}$
+SAY: Multiply by the flip, eight fifths. One quarter times eight fifths is eight twentieths, which reduces to two fifths.
++ $a_2 = \dfrac{1}{4} \cdot \dfrac{8}{5} = \dfrac{8}{20} = \dfrac{2}{5}$
+SAY: Then a three is one half of two fifths, which is one fifth.
++ $a_3 = \dfrac{1}{2} \cdot \dfrac{2}{5} = \dfrac{1}{5}$
+SAY: Quick check in the a two equation. One quarter plus one quarter times two fifths plus one quarter times one fifth. That is five twentieths plus two twentieths plus one twentieth, which is eight twentieths, two fifths. It works.
++ Check: $\dfrac{5}{20} + \dfrac{2}{20} + \dfrac{1}{20} = \dfrac{8}{20} = \dfrac{2}{5}$
++ANS $a_1 = 1$, $a_2 = \dfrac{2}{5}$, $a_3 = \dfrac{1}{5}$, $a_4 = 0$
+## Part (c)
+CLEAR
+SAY: Part c. The limit of P to the n. The entry in row i and column j of P to the n is the chance of being at j after n steps, starting at i. Transient states are left for good, so columns 2 and 3 go to zero.
++ $[P^n]_{ij} = P(X_n = j \mid X_0 = i)$
++ Columns 2 and 3 $\to 0$ (transient)
+SAY: Row 1 stays at 1 forever, so it is one, zero, zero, zero. Row 4 stays at 4 forever, so it is zero, zero, zero, one.
++ Row 1: $(1, 0, 0, 0)$
++ Row 4: $(0, 0, 0, 1)$
+SAY: For start 2, the chain ends stuck at 1 with chance a two, two fifths, from part b. The rest of the chance, three fifths, is stuck at 4.
++ Row 2: $\left(\dfrac{2}{5}, 0, 0, 1 - \dfrac{2}{5}\right)$
++ $= \left(\dfrac{2}{5}, 0, 0, \dfrac{3}{5}\right)$
+SAY: Same for start 3, with a three, one fifth. So stuck at 1 with chance one fifth, and stuck at 4 with chance four fifths.
++ Row 3: $\left(\dfrac{1}{5}, 0, 0, \dfrac{4}{5}\right)$
+---
+CLEAR
+SAY: Stack the rows. Check that rows two and three add to one. Two fifths plus three fifths is one, and one fifth plus four fifths is one.
++MATRIX label=$\lim P^n =$ | rows=1,2,3,4 | cols=1,2,3,4 | 1 ; 0 ; 0 ; 0 // \frac{2}{5} ; 0 ; 0 ; \frac{3}{5} // \frac{1}{5} ; 0 ; 0 ; \frac{4}{5} // 0 ; 0 ; 0 ; 1
++ANS Rows 2 and 3 each add to 1. Done.
+## Part (d)
+CLEAR
+SAY: Part d. Start at 2. The expected number of steps until we get stuck. Let T be the number of steps until the chain first sits at 1 or 4, and let mu i be the average of T starting from i. The cheat sheet rules are, mu is zero at absorbing states, and otherwise it is one plus the sum of p i j times mu j. The one is for the first hop.
++ $\mu_i$ = average steps to absorption from $i$
++ $\mu_1 = 0$, $\mu_4 = 0$
++ $\mu_i = 1 + \sum_j p_{ij}\,\mu_j$ otherwise
+SAY: For state 2, each hop has chance one quarter. Mu one and mu four are zero, so they drop out.
++ $\mu_2 = 1 + \dfrac{1}{4}\mu_1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4}\mu_3 + \dfrac{1}{4}\mu_4$
++ $\mu_2 = 1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4}\mu_3$
+SAY: For state 3, the hops go to 2 or 4, each one half. So mu three is one plus one half mu two.
++ $\mu_3 = 1 + \dfrac{1}{2}\mu_2 + \dfrac{1}{2}\mu_4$
++ $\mu_3 = 1 + \dfrac{1}{2}\mu_2$
+---
+CLEAR
+SAY: Put that in for mu three. Keep the brackets. Then multiply out. One quarter times one is one quarter. One quarter times one half mu two is one eighth mu two.
++ $\mu_2 = 1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4}\left(1 + \dfrac{1}{2}\mu_2\right)$
++ $\mu_2 = 1 + \dfrac{1}{4}\mu_2 + \dfrac{1}{4} + \dfrac{1}{8}\mu_2$
+SAY: Add the plain numbers. One plus one quarter is five quarters. Then move the mu two terms to the left. Eight eighths minus two eighths minus one eighth is five eighths.
++ $\mu_2 = \dfrac{5}{4} + \dfrac{1}{4}\mu_2 + \dfrac{1}{8}\mu_2$
++ $\mu_2 - \dfrac{1}{4}\mu_2 - \dfrac{1}{8}\mu_2 = \dfrac{5}{4}$
++ $\dfrac{5}{8}\mu_2 = \dfrac{5}{4}$
+SAY: Multiply by eight fifths. Five fourths times eight fifths is forty over twenty, which is two.
++ $\mu_2 = \dfrac{5}{4} \cdot \dfrac{8}{5} = \dfrac{40}{20} = 2$
+SAY: And mu three is one plus one half times two, which is two as well.
++ $\mu_3 = 1 + \dfrac{1}{2} \cdot 2 = 2$
++ANS From state 2, expected steps to absorption $= 2$
+## How to spot it
+CLEAR
+SAY: How to spot this on the exam. A state with a one on the diagonal is a trap. If you see the words absorbed, stuck, or eventually, write one unknown per state, set trap values, and use first step analysis. For chances, no extra one. For average steps, add one for the first hop.
++ A 1 on the diagonal = absorbing
++ Chance of absorption: $a_i = \sum_j p_{ij}a_j$
++ Expected steps: $\mu_i = 1 + \sum_j p_{ij}\mu_j$
+SAY: A common mistake is to forget the plus one in the expected steps equation. Without it, you would get zero.
++NOTE Expected time needs the +1 for each hop. Chances do not.

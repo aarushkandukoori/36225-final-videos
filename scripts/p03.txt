@@ -1,0 +1,135 @@
+TITLE: Problem 3 - the smaller of two uniform numbers, and their sum
+## Intro
+CLEAR
+SAY: Okay, problem three. X and Y are independent random numbers, each uniform between zero and one. So the point X comma Y is spread evenly over the unit square.
++ $X, Y \sim \mathrm{Unif}(0,1)$, independent
++ $W = \min(X, Y)$   and   $Z = X + Y$
+SAY: Part a: for W, the smaller of the two, find the c d f, the p d f, and the average. Part b: for Z, the sum, find the c d f and the p d f. The hint says the chance Z is at most z is an area inside the square.
++ (a) c.d.f., p.d.f., $\mathrm{E}(W)$
++ (b) c.d.f., p.d.f. of $Z$
+SAY: Two big ideas. For the minimum, flip it: the smaller one is above w exactly when both are. For the sum, a chance is an area.
++ Min: $W > w$ means both $> w$
++ Sum: chance = area below $x + y = z$
+---
+CLEAR
+SAY: First, two facts about one uniform zero-to-one number. On your cheat sheet, under Uniform, the p d f is one over b minus a, which is one. The c d f is x minus a over b minus a, which is just x.
++ $f_X(x) = \dfrac{1}{1-0} = 1$ for $0 \leq x \leq 1$
++ $F_X(x) = \dfrac{x-0}{1-0} = x$
+SAY: Y is also uniform zero to one, so the same facts hold for Y.
++ $f_Y(y) = 1$, $F_Y(y) = y$
+## Part (a)
+CLEAR
+SAY: First the range. X and Y are both between zero and one, so the smaller one is too.
++ $0 \leq W \leq 1$
+SAY: Take any w between zero and one. We work with W above w, because that turns into both. The smaller number is above w exactly when both numbers are.
++ $\{W > w\} = \{X > w \ \mathrm{and}\ Y > w\}$
+SAY: X and Y are independent, so by the cheat sheet, under Independence of random variables, the chance of both is the product.
++ $P(W > w) = P(X > w)\, P(Y > w)$
+CLEAR
+SAY: Each one is a complement. The chance X is above w is one minus the c d f, so one minus w. Same for Y.
++ $P(X > w) = 1 - F_X(w) = 1 - w$
++ $P(Y > w) = 1 - w$
+SAY: Two equal factors make a square.
++ $P(W > w) = (1-w)^2$
+SAY: Your cheat sheet shortcut for the min of n independent copies says the same thing. Here n is two.
++ Check: $(1 - F(w))^2 = (1-w)^2$
+---
+CLEAR
+SAY: The c d f is the chance of the opposite event, so subtract from one.
++ $F_W(w) = 1 - (1-w)^2$ for $0 \leq w \leq 1$
+SAY: Below zero, W is never that small, so zero. Above one, W is always smaller, so one.
++ $F_W(w) = 0$ for $w < 0$
++ $F_W(w) = 1$ for $w > 1$
+SAY: Before differentiating, multiply out the square. One minus w times one minus w is one minus two w plus w squared.
++ $(1-w)^2 = 1 - 2w + w^2$
+SAY: Subtract from one. The minus flips every sign inside. That leaves two w minus w squared.
++ $F_W(w) = 1 - (1 - 2w + w^2) = 2w - w^2$
+---
+CLEAR
+SAY: Now the p d f is the derivative. The derivative of two w is two. The derivative of w squared is two w.
++ $f_W(w) = \dfrac{d}{dw}\left(2w - w^2\right) = 2 - 2w$
+SAY: Factor out the two. The outside pieces are constants, so zero there.
++ANS $f_W(w) = 2(1-w)$ for $0 \leq w \leq 1$, and $0$ otherwise
+SAY: Now the average. From the cheat sheet, E of W is the integral of w times the p d f. Only zero to one matters.
++ $\mathrm{E}(W) = \int_0^1 w \cdot 2(1-w)\, dw$
+SAY: Multiply out inside. Two w times one minus w is two w minus two w squared.
++ $= \int_0^1 \left(2w - 2w^2\right) dw$
+---
+CLEAR
+SAY: Antiderivatives. The antiderivative of w is w squared over two, and of w squared is w cubed over three. The twos multiply in.
++ $2\cdot\dfrac{w^2}{2} - 2\cdot\dfrac{w^3}{3} = w^2 - \dfrac{2w^3}{3}$
+SAY: Plug in one and zero. At zero everything is zero. At one we get one minus two thirds.
++ $\mathrm{E}(W) = \left(1 - \dfrac{2}{3}\right) - 0$
+SAY: One is three thirds, so three thirds minus two thirds is one third.
++ANS $\mathrm{E}(W) = \dfrac{1}{3}$
+SAY: That makes sense. The smaller of two numbers should average less than one half.
++ Check: $\dfrac{1}{3} < \dfrac{1}{2}$
+## Part (b)
+CLEAR
+SAY: Part b, the sum. The range: the smallest sum is zero plus zero, the largest is one plus one. So Z is between zero and two.
++ $0 \leq Z \leq 2$
+SAY: The joint p d f is the product of the two p d fs, so one times one, which is one on the unit square. Outside the square it's zero.
++ $f_{X,Y}(x,y) = f_X(x) f_Y(y) = 1$ on the unit square
+SAY: From the cheat sheet, under Multiple random variables, a chance is a double integral of the joint p d f over a region. With the p d f equal to one, that's just the area of the region.
++ $P((X,Y) \in A) = \iint_A 1\, dx\, dy = \mathrm{area}(A)$
+---
+CLEAR
+SAY: So the c d f of Z is the area of the part of the square where x plus y is at most z. That's the part below the line x plus y equals z.
++ $F_Z(z) = P(X + Y \leq z)$
++ = area of square below $x + y = z$
+SAY: Outside zero to two it's easy. Below zero, zero. Above two, one.
++ $F_Z(z) = 0$ for $z < 0$
++ $F_Z(z) = 1$ for $z > 2$
+SAY: Between zero and two, the shape changes at z equals one, when the line passes through the corners one comma zero and zero comma one. So two cases.
++ Case 1: $0 \leq z \leq 1$
++ Case 2: $1 < z \leq 2$
+---
+CLEAR
+SAY: Case one, z between zero and one. Put y equal to zero and the line hits the bottom edge at x equals z. Put x equal to zero and it hits the left edge at y equals z.
++ Line meets edges at $(z, 0)$ and $(0, z)$
+SAY: The line cuts off the bottom left corner. The part below it is a right triangle with corners at zero zero, z zero, and zero z.
++ Triangle: $(0,0)$, $(z,0)$, $(0,z)$
+SAY: Both legs have length z. Area of a right triangle is one half times leg times leg.
++ANS $F_Z(z) = \dfrac{1}{2}\cdot z\cdot z = \dfrac{z^2}{2}$ for $0 \leq z \leq 1$
+---
+CLEAR
+SAY: Case two, z between one and two. Now the line hits the right edge, where x is one, at y equals z minus one. And it hits the top edge, where y is one, at x equals z minus one.
++ Line meets edges at $(1, z-1)$ and $(z-1, 1)$
+SAY: The part below the line now has five corners, which is hard to measure. So take the whole square, area one, and remove the small triangle in the top right corner.
++ $F_Z(z) = 1 - \mathrm{area}(\text{corner triangle})$
+SAY: The corner triangle has legs from z minus one up to one. Each leg is one minus z minus one, which is two minus z.
++ leg $= 1 - (z - 1) = 2 - z$
+SAY: Area is one half times leg squared.
++ANS $F_Z(z) = 1 - \dfrac{(2-z)^2}{2}$ for $1 < z \leq 2$
+---
+CLEAR
+SAY: Put it all together. That's the complete c d f.
++ $F_Z(z) = 0$ for $z < 0$
++ $F_Z(z) = \dfrac{z^2}{2}$ for $0 \leq z \leq 1$
++ $F_Z(z) = 1 - \dfrac{(2-z)^2}{2}$ for $1 < z \leq 2$
++ $F_Z(z) = 1$ for $z > 2$
+SAY: Quick check, the two middle pieces must agree at z equals one. One half on the left. On the right, one minus one half, which is one half. Good, no jumps.
++ At $z=1$: $\dfrac{1}{2} = 1 - \dfrac{1}{2}$
+---
+CLEAR
+SAY: Now the p d f, the derivative. For the first piece, z squared over two gives z.
++ $\dfrac{d}{dz}\left(\dfrac{z^2}{2}\right) = z$
+SAY: For the second piece, multiply out two minus z squared. That's four minus four z plus z squared.
++ $(2-z)^2 = 4 - 4z + z^2$
+SAY: Divide by two, then subtract from one. The minus flips the signs. We get minus one plus two z minus z squared over two.
++ $1 - \dfrac{4 - 4z + z^2}{2} = -1 + 2z - \dfrac{z^2}{2}$
+SAY: Differentiate term by term. The constant goes to zero, two z gives two, and z squared over two gives z. So two minus z.
++ $\dfrac{d}{dz}\left(-1 + 2z - \dfrac{z^2}{2}\right) = 2 - z$
+---
+CLEAR
+SAY: The outside pieces are constants, so zero. Here's the p d f. It's a triangle shape, going up to one at z equals one and back down, so it's called triangular.
++ANS $f_Z(z) = z$ for $0 \leq z \leq 1$
++ANS $f_Z(z) = 2 - z$ for $1 < z \leq 2$
++ $f_Z(z) = 0$ otherwise
+## How to spot this
+CLEAR
+SAY: How do you spot this on the exam? For a minimum or maximum of independent numbers, flip to above w, or at most w, and multiply. For a sum of two uniforms, draw the square and the line, and find the area.
++ Min of independent numbers: $P(W > w) = (1-F(w))^2$
++ Sum of two uniforms: draw the square, find the area
+SAY: A common mistake is forgetting that the shape changes at z equals one. Below one it's a small triangle. Above one it's the whole square minus a corner triangle. Always check that the pieces agree at one.
++NOTE The area formula changes at $z = 1$. Check the pieces match there!

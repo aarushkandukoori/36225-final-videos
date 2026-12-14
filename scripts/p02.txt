@@ -1,0 +1,103 @@
+TITLE: Problem 2 - the largest of three uniform numbers
+## Intro
+CLEAR
+SAY: Okay, problem two. We have three random numbers, X one, X two and X three. Each lands anywhere from zero to two, every value equally likely, and they're independent of each other.
++ $X_i \sim \mathrm{Unif}(0,2)$, independent
++ $Y = \max(X_1, X_2, X_3)$
+SAY: Y is the largest of the three. Part a, find the c d f and p d f of Y, for every number y. Part b, find the average and variance. Part c, find the chance Y is above one point five, given that it's above one.
++ (a) c.d.f. and p.d.f. of $Y$
++ (b) $\mathrm{E}(Y)$ and $V(Y)$
++ (c) $P(Y > 1.5 \mid Y > 1)$
+SAY: The big idea is this. The largest is at most y exactly when all three are at most y. And since they're independent, we just multiply.
++ Idea: $\max \leq y$ means all three $\leq y$
+## Part (a)
+CLEAR
+SAY: First, the range. Each number is between zero and two, so the largest one is too.
++ $0 \leq X_i \leq 2 \Rightarrow 0 \leq Y \leq 2$
+SAY: Next, the c d f of one X. On your cheat sheet, under Uniform, it's x minus a over b minus a. With a equals zero and b equals two, that's x over two. Call it capital F.
++ $F(x) = \dfrac{x-0}{2-0} = \dfrac{x}{2}$ for $0 \leq x \leq 2$
+SAY: Now start from the definition of the c d f of Y.
++ $F_Y(y) = P(Y \leq y)$
++ $= P(\max(X_1,X_2,X_3) \leq y)$
+SAY: The largest is at most y exactly when all three are at most y.
++ $= P(X_1 \leq y,\ X_2 \leq y,\ X_3 \leq y)$
+---
+CLEAR
+SAY: The X's are independent, so we multiply the three chances. That's on your cheat sheet, under Probability of events, Independence.
++ $F_Y(y) = P(X_1 \leq y)\, P(X_2 \leq y)\, P(X_3 \leq y)$
+SAY: Each one of those is capital F of y, because all three have the same c d f. Three equal factors make a cube.
++ $F_Y(y) = F(y)^3$
+SAY: Your cheat sheet has this shortcut too, under Continuous random variables, for the max of n independent copies. Here n is three.
+SAY: For y between zero and two, F of y is y over two. Cube the top and the bottom. Two cubed is eight.
++ $F_Y(y) = \left(\dfrac{y}{2}\right)^3 = \dfrac{y^3}{8}$ for $0 \leq y \leq 2$
+SAY: Now the outside pieces. For y below zero, Y is never that small, so the chance is zero. For y above two, Y is always smaller, so the chance is one.
++ $F_Y(y) = 0$ for $y < 0$
++ $F_Y(y) = 1$ for $y > 2$
++ANS $F_Y(y) = \dfrac{y^3}{8}$ for $0 \leq y \leq 2$
+---
+CLEAR
+SAY: Now the p d f. It's the derivative of the c d f. Write y cubed over eight as one eighth times y cubed. The power rule says the derivative of y cubed is three y squared.
++ $f_Y(y) = \dfrac{d}{dy}\left(\dfrac{1}{8}\, y^3\right) = \dfrac{1}{8}\cdot 3y^2$
+SAY: Multiply to get three y squared over eight. The outside pieces are constants, so their derivative is zero.
++ANS $f_Y(y) = \dfrac{3y^2}{8}$ for $0 \leq y \leq 2$, and $0$ otherwise
+## Part (b)
+CLEAR
+SAY: Part b. The average. On your cheat sheet, under Random variables, expectation, variance, it's the integral of y times the p d f. Only zero to two matters.
++ $\mathrm{E}(Y) = \int_0^2 y \cdot \dfrac{3y^2}{8}\, dy$
+SAY: Multiply inside. y times y squared is y cubed. Pull the three eighths out front.
++ $= \dfrac{3}{8}\int_0^2 y^3\, dy$
+SAY: The antiderivative of y cubed is y to the fourth over four. Plug in two and zero. Two to the fourth is sixteen, sixteen over four is four.
++ $\int_0^2 y^3\, dy = \dfrac{2^4}{4} - 0 = 4$
+SAY: Multiply by three eighths. Twelve over eight, which simplifies to three halves.
++ANS $\mathrm{E}(Y) = \dfrac{3}{8}\cdot 4 = \dfrac{3}{2}$
+---
+CLEAR
+SAY: For the variance, use the shortcut from the cheat sheet. The variance is the average of Y squared minus the average of Y, squared. So we need the average of Y squared.
++ $V(Y) = \mathrm{E}(Y^2) - \left(\mathrm{E}(Y)\right)^2$
+SAY: Same recipe, with y squared in place of y.
++ $\mathrm{E}(Y^2) = \int_0^2 y^2 \cdot \dfrac{3y^2}{8}\, dy = \dfrac{3}{8}\int_0^2 y^4\, dy$
+SAY: The antiderivative of y to the fourth is y to the fifth over five. Two to the fifth is thirty-two. So the integral is thirty-two over five.
++ $\int_0^2 y^4\, dy = \dfrac{2^5}{5} = \dfrac{32}{5}$
+SAY: Multiply by three eighths. That's ninety-six over forty. Divide top and bottom by eight and you get twelve over five.
++ $\mathrm{E}(Y^2) = \dfrac{3}{8}\cdot\dfrac{32}{5} = \dfrac{96}{40} = \dfrac{12}{5}$
+---
+CLEAR
+SAY: Now plug in. Twelve fifths minus three halves squared. Three halves squared is nine fourths.
++ $V(Y) = \dfrac{12}{5} - \left(\dfrac{3}{2}\right)^2 = \dfrac{12}{5} - \dfrac{9}{4}$
+SAY: Common bottom of twenty. Forty-eight over twenty minus forty-five over twenty is three over twenty.
++ $= \dfrac{48}{20} - \dfrac{45}{20}$
++ANS $\mathrm{E}(Y) = \dfrac{3}{2}$, $V(Y) = \dfrac{3}{20}$
+SAY: Quick sanity check. One X on its own averages one. The largest of three should average more, and three halves is more. Good.
++ Check: $\mathrm{E}(X_i) = 1 < \dfrac{3}{2}$
+## Part (c)
+CLEAR
+SAY: Part c. A conditional chance. The cheat sheet says P of A given B is P of A and B, over P of B.
++ $P(Y>1.5 \mid Y>1) = \dfrac{P(Y>1.5  \mathrm{and}  Y>1)}{P(Y>1)}$
+SAY: If Y is above one point five, it's automatically above one. So both happening is the same as just Y above one point five.
++ $= \dfrac{P(Y > 1.5)}{P(Y > 1)}$
+SAY: Our c d f gives at-most chances, so flip with the complement rule. The chance Y is above y is one minus F of y.
++ $P(Y > y) = 1 - F_Y(y)$
++ $= \dfrac{1 - F_Y(1.5)}{1 - F_Y(1)}$
+---
+CLEAR
+SAY: F of one point five. Write it as three halves. Three halves cubed is twenty-seven eighths, then divide by eight to get twenty-seven over sixty-four.
++ $F_Y(1.5) = \dfrac{(3/2)^3}{8} = \dfrac{27}{64}$
+SAY: F of one is one cubed over eight, which is one eighth.
++ $F_Y(1) = \dfrac{1^3}{8} = \dfrac{1}{8}$
+SAY: Top: one minus twenty-seven sixty-fourths is thirty-seven sixty-fourths. Bottom: one minus one eighth is seven eighths.
++ $1 - \dfrac{27}{64} = \dfrac{37}{64}$
++ $1 - \dfrac{1}{8} = \dfrac{7}{8}$
+---
+CLEAR
+SAY: Divide by seven eighths by multiplying by eight sevenths. Sixty-four is eight times eight, so one eight cancels.
++ $\dfrac{37/64}{7/8} = \dfrac{37}{64}\cdot\dfrac{8}{7} = \dfrac{37}{56}$
+SAY: With a calculator, that's about zero point six six one.
++ANS $P(Y > 1.5 \mid Y > 1) = \dfrac{37}{56} \approx 0.661$
+## How to spot this
+CLEAR
+SAY: How do you spot this on the exam? Any time you see the maximum of independent variables, write the c d f first. Max at most y means all at most y, then multiply. For a minimum, you'd flip it and work with above y instead.
++ Max of independent numbers?
++ $F_Y(y) = F(y)^n$
++ Conditional with nested events? Top is just the smaller event.
+SAY: A common mistake is writing the c d f only for zero to two. The question says be complete, so also write zero below the range and one above it.
++NOTE "Be complete" means: 0 below the range, 1 above it!

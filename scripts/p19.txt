@@ -1,0 +1,54 @@
+TITLE: Problem 19 - counting sunny days (CLT)
+## Intro
+CLEAR
+SAY: Okay, problem nineteen. Each day is sunny with chance point four, and days are independent. A year has three sixty five days. We want the chance of more than one sixty sunny days, using the central limit theorem.
++ $P(\mathrm{sunny}) = 0.4$,  365 days
++ Want $P(\mathrm{more\ than\ 160\ sunny})$
+SAY: The big idea. Turn each day into a zero or one, add them up to count sunny days, and a sum of many i.i.d. numbers is roughly normal. So we need the mean and S D of the count first.
+## First job
+CLEAR
+SAY: Give each day a number B sub i. It is one if the day is sunny, zero if not. That is a Bernoulli with p equal to point four, and the days are i.i.d.
++ $B_i = 1$ if sunny, $0$ if not
++ $B_i \sim \mathrm{Bern}(0.4)$,  i.i.d.
+SAY: Add them up and call the total S. A sunny day adds one, so S counts the sunny days.
++ $S = B_1 + B_2 + \cdots + B_{365}$
+SAY: On your cheat sheet, under Common discrete distributions, the number of successes in n independent Bernoulli tries is a Binomial. Here n is three sixty five and p is point four.
++ $S \sim \mathrm{Bin}(365,\ 0.4)$
+SAY: The same line gives the mean, n times p. Three sixty five times point four is one forty six.
+CLEAR
++ $\mathrm{E}(S) = np = 365 \times 0.4 = 146$
+SAY: And the variance, n p times one minus p. One minus point four is point six. One forty six times point six is eighty seven point six.
++ $V(S) = np(1-p) = 146 \times 0.6 = 87.6$
+SAY: Take the square root for the S D, about nine point three six. The CLT divides by the S D, not the variance.
++ANS $\mathrm{SD}(S) = \sqrt{87.6} \approx 9.36$
+## Use the CLT
+CLEAR
+SAY: Now the CLT. Check it applies. We have many numbers, much more than thirty, and they are i.i.d. Good.
++ $n = 365 \geq 30$,  i.i.d.
+SAY: The chance we want is S greater than one sixty. The formula on your cheat sheet is for less than or equal, so we use the complement. One minus the chance that S is at most one sixty.
++ $P(S > 160) = 1 - P(S \leq 160)$
+SAY: The CLT formula, last line of that section, says the chance S is at most s is about Phi of s minus n mu, over sigma root n. And n mu is the mean, one forty six. Sigma root n is the S D, nine point three six.
+CLEAR
++ $P(S \leq s) \approx \Phi\left(\dfrac{s - n\mu}{\sigma\sqrt{n}}\right)$
++ $n\mu = 146$,  $\sigma\sqrt{n} = 9.36$
+SAY: Put in s equal to one sixty. Remember, there is no continuity correction in this class, so we use one sixty exactly, not one sixty and a half.
++ $P(S > 160) \approx 1 - \Phi\left(\dfrac{160-146}{9.36}\right)$
+SAY: One sixty minus one forty six is fourteen. Fourteen divided by nine point three six is about one point four nine six.
+CLEAR
++ $160 - 146 = 14$
++ $\dfrac{14}{9.36} \approx 1.4957$
+SAY: Now read the table. It goes up in steps of point one, so round to the nearest step. One point four nine six is closest to one point five. Find one point five in a z column, and the number next to it is point nine three three two.
++ $1.4957 \approx 1.5$
++ $\Phi(1.5) = 0.9332$
+SAY: Subtract from one. One minus point nine three three two is point zero six six eight.
++ANS $P(S > 160) \approx 1 - 0.9332 = 0.0668$
+SAY: Quick sanity check. One sixty is above the mean of one forty six, so more than one sixty should be unlikely. Point zero six seven is small. Good.
++ Check: $160 > 146$ and $0.0668 < 0.5$
+## How to spot it
+CLEAR
+SAY: How to spot this on the exam. Count of successes over many independent tries, with a chance asked: it's a binomial, and the CLT gives a normal approximation. Find the mean and S D, standardize, read Phi.
++ Count over many tries: Binomial
++ Mean $np$, SD $\sqrt{np(1-p)}$
++ Standardize, read $\Phi$
+SAY: Common mistake. Do not divide by the variance eighty seven point six. Divide by its square root, nine point three six. And do not add one half.
++NOTE Divide by SD 9.36, not variance 87.6. No $\pm 0.5$!

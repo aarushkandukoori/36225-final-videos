@@ -1,0 +1,85 @@
+TITLE: Problem 11 - cars and trucks on a highway (Markov chain)
+## Intro
+CLEAR
+SAY: Okay, problem eleven. A highway has only cars and trucks. Right behind a truck, the next vehicle is a car three times out of four. Right behind a car, the next vehicle is a truck one time out of five. We call a truck state one and a car state two, and X sub n is the type of the nth vehicle.
++ Truck $= 1$, Car $= 2$
++ Behind a truck: car with chance $\dfrac{3}{4}$
++ Behind a car: truck with chance $\dfrac{1}{5}$
+SAY: The big idea is that the next vehicle depends only on the one in front of it. That is a Markov chain, with a two by two matrix. All four parts then use that one matrix.
+## Part (a)
+CLEAR
+SAY: Part a, write the transition matrix. Row is the vehicle now, column is the next vehicle. Row one is a truck now. A car comes next with chance three fourths, so p one two is three fourths.
++ $S = \{1, 2\}$
++ $p_{12} = \dfrac{3}{4}$
+SAY: Each row adds to one, from your cheat sheet under Markov chains. So p one one is one minus three fourths, which is one fourth.
++ $p_{11} = 1 - \dfrac{3}{4} = \dfrac{1}{4}$
+SAY: Row two is a car now. A truck comes next with chance one fifth, so p two one is one fifth. And p two two is one minus one fifth, which is four fifths.
++ $p_{21} = \dfrac{1}{5}$,  $p_{22} = 1 - \dfrac{1}{5} = \dfrac{4}{5}$
++MATRIX label=$P =$ | rows=1,2 | cols=1,2 | \frac{1}{4} ; \frac{3}{4} // \frac{1}{5} ; \frac{4}{5}
++ANS Order: 1 = truck, 2 = car, $P$ as above
+## Part (b)
+CLEAR
+SAY: Part b. About what fraction of all vehicles are cars? The main result on your cheat sheet says that if the chain is irreducible and aperiodic, the long run fractions are the stationary distribution pi. So we check those two things.
++ Long-run fraction $= \pi_j$
++ needs: irreducible and aperiodic
+SAY: Every entry of the matrix is bigger than zero. So truck reaches car, car reaches truck, one single group, irreducible. And already the one step chances are all positive, so it is aperiodic.
++ All entries $> 0$
++ $\Rightarrow$ irreducible and aperiodic
+SAY: Each vehicle is one hop, so the fraction of cars is pi sub two. To find pi we use the balance equation for state one. Pi one equals pi one times p one one plus pi two times p two one.
++ Fraction of cars $\approx \pi_2$
++ $\pi_1 = \dfrac{1}{4}\, \pi_1 + \dfrac{1}{5}\, \pi_2$
+---
+CLEAR
+SAY: Subtract one fourth pi one from both sides. One minus one fourth is three fourths. So three fourths pi one equals one fifth pi two.
++ $\dfrac{3}{4}\, \pi_1 = \dfrac{1}{5}\, \pi_2$
+SAY: Multiply both sides by five. Five times three fourths is fifteen fourths. So pi two equals fifteen fourths pi one.
++ $\pi_2 = \dfrac{15}{4}\, \pi_1$
+SAY: The equation for state two says the same thing, so it adds nothing. We use the add to one equation instead. Pi one plus pi two is one.
++ $\pi_1 + \pi_2 = 1$
+SAY: Put it in. Four fourths plus fifteen fourths is nineteen fourths pi one, which equals one.
++ $\dfrac{4}{4}\, \pi_1 + \dfrac{15}{4}\, \pi_1 = \dfrac{19}{4}\, \pi_1 = 1$
+---
+CLEAR
+SAY: So pi one is four nineteenths. Then pi two is fifteen fourths times four nineteenths. The fours cancel, fifteen nineteenths.
++ $\pi_1 = \dfrac{4}{19}$
++ $\pi_2 = \dfrac{15}{4} \cdot \dfrac{4}{19} = \dfrac{15}{19}$
+SAY: Check. Four nineteenths plus fifteen nineteenths is nineteen nineteenths, one. As a decimal, fifteen over nineteen is about point seven nine, so about seventy nine percent of vehicles are cars.
++ANS About $\dfrac{15}{19} \approx 79\%$ are cars
+## Part (c)
+CLEAR
+SAY: Part c. The first vehicle is three times as likely to be a car as a truck. Find the chance X two is a truck. Call the truck chance q. Then the car chance is three q, and they add to one. So four q is one, and q is one fourth.
++ $P(X_0 = 1) = q$, $P(X_0 = 2) = 3q$
++ $4q = 1$, $q = \dfrac{1}{4}$
+SAY: So the first vehicle has p m f one fourth truck, three fourths car. We move it forward one hop at a time. First hop, the chance X one is a truck. Truck then truck, or car then truck. That is row times column one.
++ $p_{X_0} = \left(\dfrac{1}{4},\ \dfrac{3}{4}\right)$
++ $P(X_1 = 1) = \dfrac{1}{4} \cdot \dfrac{1}{4} + \dfrac{3}{4} \cdot \dfrac{1}{5}$
+---
+CLEAR
+SAY: Multiply out. One sixteenth plus three twentieths. Common bottom eighty. Five eightieths plus twelve eightieths is seventeen eightieths.
++ $\dfrac{1}{16} + \dfrac{3}{20} = \dfrac{5}{80} + \dfrac{12}{80} = \dfrac{17}{80}$
+SAY: X one is a truck or a car, so the car chance is one minus seventeen eightieths, which is sixty three eightieths.
++ $P(X_1 = 2) = 1 - \dfrac{17}{80} = \dfrac{63}{80}$
+SAY: Second hop, same move. Seventeen eightieths times one fourth, plus sixty three eightieths times one fifth.
++ $P(X_2 = 1) = \dfrac{17}{80} \cdot \dfrac{1}{4} + \dfrac{63}{80} \cdot \dfrac{1}{5}$
+SAY: That is seventeen over three twenty plus sixty three over four hundred. Common bottom sixteen hundred. Eighty five plus two fifty two is three thirty seven.
++ $= \dfrac{17}{320} + \dfrac{63}{400} = \dfrac{85}{1600} + \dfrac{252}{1600}$
++ANS $P(X_2 = 1) = \dfrac{337}{1600} \approx 0.211$
+## Part (d)
+CLEAR
+SAY: Part d. We are told X two is a car. Find the chance X four is a truck. That is two hops away. Because the hop chances never change, only the start state and the number of hops matter. So it is the two step chance from car to truck.
++ $P(X_4 = 1 \mid X_2 = 2) = P_{21}(2)$
+SAY: List the two hop routes from car to truck. The middle vehicle is a truck or a car. So car, truck, truck. Or car, car, truck.
++ $2 \to 1 \to 1$  or  $2 \to 2 \to 1$
+SAY: Multiply the hops along each route. First route, p two one times p one one, one fifth times one fourth, one twentieth. Second route, p two two times p two one, four fifths times one fifth, four twenty fifths.
++ $p_{21}\, p_{11} = \dfrac{1}{5} \cdot \dfrac{1}{4} = \dfrac{1}{20}$
++ $p_{22}\, p_{21} = \dfrac{4}{5} \cdot \dfrac{1}{5} = \dfrac{4}{25}$
+SAY: Add the routes, they are the only ways. Common bottom one hundred. Five hundredths plus sixteen hundredths is twenty one hundredths.
++ANS $P(X_4 = 1 \mid X_2 = 2) = \dfrac{5}{100} + \dfrac{16}{100} = \dfrac{21}{100}$
+## Wrap up
+CLEAR
+SAY: How to spot this on the exam. Any problem that says the next one depends on the one in front, or gives chances like three out of four followed by, is a Markov chain. Long run fraction means solve for pi. Given the start and some steps later means add up the routes, or multiply the row vector by the matrix.
++ "Followed by" $\Rightarrow$ transition matrix
++ "Fraction of all" $\Rightarrow$ $\pi$
++ "After $k$ steps" $\Rightarrow$ add up routes
+SAY: Common mistake. Mixing up row and column. The row is where you are now, and the column is where you go next. If you swap them, your rows will not add to one.
++NOTE Row = now, column = next. Rows must add to 1!
